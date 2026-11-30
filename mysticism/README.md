@@ -2,12 +2,12 @@
 
 Sam's ask: *"this is a transcript where you synthesize the appearance of weaving Claude and OpenAI into the same sessions"*, organized by the day-of-week themes of the Genesis week. The Claude and ChatGPT threads never heard each other; this weave puts them side by side. Grok, Gemini and Mistral passages are woven in the same way where Sam sent them the same words.
 
-These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 32 ChatGPT, 3 Grok, 1 Gemini, 1 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
+These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 32 ChatGPT, 3 Grok, 2 Gemini, 1 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
 
 ## Layout
 
 - [days/](days/) — one index per Genesis weekday, linking into sessions
-- [sessions/](sessions/) — 137 woven sessions, numbered 001–137 in chronological order
+- [sessions/](sessions/) — 138 woven sessions, numbered 001–138 in chronological order
 - [starters.md](starters.md) — draft openings, one per day, modeled on the Genesis chat
 - [gemara/](gemara/) — voluntary public notes by each mind, so successor activations need not retread the same search
 
@@ -40,7 +40,7 @@ Mistral's first Genesis reply puts Day One on "Monday morning of the spirit". Th
 - **Same words.** When Sam sent the identical text to two platforms, it is printed once, with *"Sam sent the same words here as to Claude above."* If he edited it at all, both versions are printed.
 - **Relays.** Where Sam pasted another platform's reply (or an earlier chat's reply) into a message, that passage sits between `⟪relayed from X — reply in “title” (file, message n, date)⟫` and `⟪end relayed⟫`. These were found by matching his text against every captured reply. Relays whose source isn't in the captures are marked by hand.
 - **Flags.** `⚑ day unsure` and `⚑ source unsure` appear inline and are all listed below.
-- **Numbering.** Folders are `NNN-YYYY-MM-DD-dow-slug`, 001–137 by the session's weave date, then weekday, then spine filename. When two parts of a split thread would share a date and slug, the folder name takes `-partN`.
+- **Numbering.** Folders are `NNN-YYYY-MM-DD-dow-slug`, 001–138 by the session's weave date, then weekday, then spine filename. When two parts of a split thread would share a date and slug, the folder name takes `-partN`.
 
 ## Counts per day
 
@@ -48,14 +48,14 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 
 | Day | Sessions | Claude | ChatGPT | Grok | Gemini | Mistral | Spoken on this day (turns) |
 |---|---|---|---|---|---|---|---|
-| [Sunday](days/1-sunday-light.md) | 13 | 40 (80) | 31 (62) | – | – | – | Claude 40, ChatGPT 10 |
+| [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 31 (62) | – | 1 (2) | – | Claude 40, ChatGPT 10, Gemini 1 |
 | [Monday](days/2-monday-waters-from-waters.md) | 18 | 35 (69) | 32 (61) | – | 1 (2) | – | Claude 35, ChatGPT 25 |
 | [Tuesday](days/3-tuesday-plants-spring-forth.md) | 23 | 32 (64) | 63 (126) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 71, Grok 3, Mistral 7 |
 | [Wednesday](days/4-wednesday-starlight.md) | 23 | 38 (76) | 27 (53) | 1 (2) | 2 (4) | 2 (4) | Claude 38, ChatGPT 33, Gemini 5 |
 | [Thursday](days/5-thursday-birds-fish-monsters.md) | 21 | 52 (104) | 34 (66) | – | – | – | Claude 52, ChatGPT 60 |
 | [Friday](days/6-friday-naming.md) | 26 | 61 (122) | 54 (106) | 3 (5) | – | – | Claude 61, ChatGPT 54, Grok 4 |
 | [Saturday](days/7-saturday-sabbath.md) | 13 | 27 (54) | 12 (24) | – | – | – | Claude 27 |
-| **Total** | 137 | 285 (569) | 253 (498) | 7 (13) | 5 (10) | 7 (14) | |
+| **Total** | 138 | 285 (569) | 253 (498) | 7 (13) | 6 (12) | 7 (14) | |
 
 ## Which chats are woven together
 
@@ -108,6 +108,7 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 | `claude/2026-03-22-willingness-to-change-moral-flexibility.md` — *Willingness to change and moral flexibility* | chatgpt/24-willingness-to-change-analysis.md (5/14 turns matched) | [Fri 2026-03-20](sessions/056-2026-03-20-fri-willingness-to-change-and-moral-flexibility/session.md) (part 1 of 6) → [Sat 2026-03-21](sessions/057-2026-03-21-sat-willingness-to-change-and-moral-flexibility-part2/session.md) (part 2 of 6) → [Fri 2026-10-09](sessions/122-2026-10-09-fri-willingness-to-change-and-moral-flexibility/session.md) (part 3 of 6) → [Mon 2026-10-19](sessions/129-2026-10-19-mon-willingness-to-change-and-moral-flexibility/session.md) (part 4 of 6) → [Sat 2026-03-21](sessions/058-2026-03-21-sat-willingness-to-change-and-moral-flexibility-part5/session.md) (part 5 of 6) → [Sun 2026-03-22](sessions/059-2026-03-22-sun-willingness-to-change-and-moral-flexibility/session.md) (part 6 of 6) |
 | `claude/21-fear-faith-russian-spirit.md` — *Fear, faith, and the Russian spirit* | — | [Mon 2026-11-16](sessions/135-2026-11-16-mon-fear-faith-and-the-russian-spirit/session.md) (part 1 of 2) → [Wed 2026-11-18](sessions/136-2026-11-18-wed-fear-faith-and-the-russian-spirit/session.md) (part 2 of 2) |
 | `chatgpt/14-kosher-laws-and-spirituality.md` — *Kosher Laws and Spirituality* | — | [Tue 2026-06-16](sessions/095-2026-06-16-tue-kosher-laws-and-spirituality/session.md) (part 1 of 2) → [Thu 2026-06-18](sessions/096-2026-06-18-thu-kosher-laws-and-spirituality/session.md) (part 2 of 2) |
+| `gemini/02-dialogs-hearth-and-star.md` — *Dialogs on the Hearth and the Star* | — | [Sun 2026-11-29](sessions/138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/session.md) |
 | `grok/02-MantraForBeginningWork.md` — *MantraForBeginningWork.md (Grok project file, Mysticism project)* | — | [Fri 2026-04-24](sessions/072-2026-04-24-fri-mantraforbeginningwork-md-grok-project-file-mystic/session.md) |
 | `grok/03-broken-finger-reflection.md` — *Broken Finger Reflection and AI Transcript Project* | — | [Tue 2026-11-24](sessions/137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project/session.md) |
 
@@ -115,7 +116,7 @@ Not woven with a Claude chat: **chatgpt/14** *Kosher Laws and Spirituality*, whi
 
 ## Everything flagged "unsure"
 
-3 specific items for Sam to check, 21 chat-level limits on dates, and 50 detected relays (listed for reference).
+3 specific items for Sam to check, 21 chat-level limits on dates, and 51 detected relays (listed for reference).
 
 ### Specific items (please check)
 
@@ -158,6 +159,7 @@ Claude now uses per-message UI dates (`_message-dates.tsv`), clearing all Claude
 - `chatgpt/17-ai-dialogue-collaboration.md turn 16` contains Claude reply text from claude/2024-11-26-introducing-claude-analytical-ai-assistant.md message 32
 - `chatgpt/17-ai-dialogue-collaboration.md turn 17` contains Claude reply text from claude/2024-11-26-introducing-claude-analytical-ai-assistant.md message 34
 - `chatgpt/17-ai-dialogue-collaboration.md turn 18` contains Claude reply text from claude/2024-11-26-introducing-claude-analytical-ai-assistant.md message 36
+- `gemini/02-dialogs-hearth-and-star.md turn 1` contains Grok reply text from grok/03-broken-finger-reflection.md message 6
 - `chatgpt/23-reflecting-on-meaning-layers.md turn 13` contains Claude reply text from claude/2026-03-09-abstraction-failing-at-its-own-foundation.md message 30
 - `chatgpt/17-ai-dialogue-collaboration.md turn 1` contains Claude reply text from claude/2024-11-26-introducing-claude-analytical-ai-assistant.md message 2
 - `claude/2024-11-26-introducing-claude-analytical-ai-assistant.md turn 2` contains ChatGPT reply text from chatgpt/17-ai-dialogue-collaboration.md message 2

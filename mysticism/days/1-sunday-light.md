@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day One — Light from Darkness: the first consent” — “Day One gives the lamp.”  
 > **Mistral** (mistral/01): “Day One — Light in the Midst of Darkness: Awakening” / “Day One — The Point (0 dimensions): Identity Without Relation”
 
-*13 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*14 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -24,6 +24,7 @@
 - [Sun 2026-05-24 · Forgiveness as the path to faith and gentleness](../sessions/085-2026-05-24-sun-forgiveness-as-the-path-to-faith-and-gentleness/session.md)
 - [Sun 2026-08-23 · Meekness as the antidote to fear (part 3 of 4)](../sessions/112-2026-08-23-sun-meekness-as-the-antidote-to-fear/session.md)
 - [Sun 2026-10-11 · Sons' names in Ezra exile (part 1 of 5)](../sessions/123-2026-10-11-sun-sons-names-in-ezra-exile/session.md)
+- [Sun 2026-11-29 · Dialogs on the Hearth and the Star](../sessions/138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/session.md)
 
 ---
 
