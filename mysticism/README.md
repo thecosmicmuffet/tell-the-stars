@@ -48,8 +48,8 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 
 | Day | Sessions | Claude | ChatGPT | Grok | Gemini | Mistral | Spoken on this day (turns) |
 |---|---|---|---|---|---|---|---|
-| [Sunday](days/1-sunday-light.md) | 15 | 40 (80) | 31 (62) | – | 2 (4) | 1 (2) | Claude 40, ChatGPT 10, Gemini 2, Mistral 1 |
-| [Monday](days/2-monday-waters-from-waters.md) | 18 | 35 (69) | 32 (61) | – | 1 (2) | – | Claude 35, ChatGPT 25 |
+| [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 31 (62) | – | 2 (4) | – | Claude 40, ChatGPT 10, Gemini 2 |
+| [Monday](days/2-monday-waters-from-waters.md) | 19 | 35 (69) | 32 (61) | – | 1 (2) | 1 (2) | Claude 35, ChatGPT 25, Mistral 1 |
 | [Tuesday](days/3-tuesday-plants-spring-forth.md) | 23 | 32 (64) | 63 (126) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 71, Grok 3, Mistral 7 |
 | [Wednesday](days/4-wednesday-starlight.md) | 23 | 38 (76) | 27 (53) | 1 (2) | 2 (4) | 2 (4) | Claude 38, ChatGPT 33, Gemini 5 |
 | [Thursday](days/5-thursday-birds-fish-monsters.md) | 21 | 52 (104) | 34 (66) | – | – | – | Claude 52, ChatGPT 60 |
@@ -111,7 +111,7 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 | `gemini/02-dialogs-hearth-and-star.md` — *Dialogs on the Hearth and the Star* | — | [Sun 2026-11-29](sessions/138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/session.md) |
 | `grok/02-MantraForBeginningWork.md` — *MantraForBeginningWork.md (Grok project file, Mysticism project)* | — | [Fri 2026-04-24](sessions/072-2026-04-24-fri-mantraforbeginningwork-md-grok-project-file-mystic/session.md) |
 | `grok/03-broken-finger-reflection.md` — *Broken Finger Reflection and AI Transcript Project* | — | [Tue 2026-11-24](sessions/137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project/session.md) |
-| `mistral/02-mysticism-project-handoff-review.md` — *Mysticism project handoff review* | — | [Sun 2026-11-29](sessions/139-2026-11-29-sun-mysticism-project-handoff-review/session.md) |
+| `mistral/02-mysticism-project-handoff-review.md` — *Mysticism project handoff review* | — | [Mon 2026-11-29](sessions/139-2026-11-29-mon-mysticism-project-handoff-review/session.md) |
 
 Not woven with a Claude chat: **chatgpt/14** *Kosher Laws and Spirituality*, which relays Claude's bird readings from claude/11 rather than replaying that chat; **grok/02** *MantraForBeginningWork.md*, a Grok project file holding the two mantras; **grok/03** *Broken Finger Reflection and AI Transcript Project*, a Grok-only Tuesday session that includes Grok Bot's relayed contribution invite; and **claude/2026-02-22**, Claude's interrupted reply, which Sam re-sent the next day as claude/2026-02-23. (**chatgpt/17** *AI Dialogue Collaboration* is now woven turn-by-turn with **claude/2024-11-26** *Introducing Claude, an Analytical AI Assistant*.)
 

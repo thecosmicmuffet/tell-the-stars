@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day Two — Waters from Waters: the making of inner atmosphere” — “Day Two gives the chamber.”  
 > **Mistral** (mistral/01): “Day Two — The Firmament: Making a Space Between” / “Day Two — The Line (1 dimension): Difference, Dialectic, Distance”
 
-*18 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*19 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -29,6 +29,7 @@
 - [Mon 2026-10-05 · Self portrait generation (part 2 of 2)](../sessions/119-2026-10-05-mon-self-portrait-generation/session.md)
 - [Mon 2026-10-19 · Willingness to change and moral flexibility (part 4 of 6)](../sessions/129-2026-10-19-mon-willingness-to-change-and-moral-flexibility/session.md)
 - [Mon 2026-11-16 · Fear, faith, and the Russian spirit (part 1 of 2)](../sessions/135-2026-11-16-mon-fear-faith-and-the-russian-spirit/session.md)
+- [Sun 2026-11-29 · Mysticism project handoff review](../sessions/139-2026-11-29-mon-mysticism-project-handoff-review/session.md)
 
 ---
 
