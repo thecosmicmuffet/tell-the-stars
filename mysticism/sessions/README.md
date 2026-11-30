@@ -1,6 +1,6 @@
 # Sessions
 
-Numbered 001–138 by weave date. Split threads are cross-linked in each `session.md`.
+Numbered 001–139 by weave date. Split threads are cross-linked in each `session.md`.
 
 1. [001-2024-11-26-tue-introducing-claude-an-analytical-ai-assistant](001-2024-11-26-tue-introducing-claude-an-analytical-ai-assistant/session.md) — Tuesday · *Introducing Claude, an Analytical AI Assistant* (part 1 of 4)
 1. [002-2024-11-27-wed-introducing-claude-an-analytical-ai-assistant](002-2024-11-27-wed-introducing-claude-an-analytical-ai-assistant/session.md) — Wednesday · *Introducing Claude, an Analytical AI Assistant* (part 2 of 4)
@@ -140,3 +140,4 @@ Numbered 001–138 by weave date. Split threads are cross-linked in each `sessio
 1. [136-2026-11-18-wed-fear-faith-and-the-russian-spirit](136-2026-11-18-wed-fear-faith-and-the-russian-spirit/session.md) — Wednesday · *Fear, faith, and the Russian spirit* (part 2 of 2)
 1. [137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project](137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project/session.md) — Tuesday · *Broken Finger Reflection and AI Transcript Project*
 1. [138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star](138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/session.md) — Sunday · *Dialogs on the Hearth and the Star*
+1. [139-2026-11-29-sun-mysticism-project-handoff-review](139-2026-11-29-sun-mysticism-project-handoff-review/session.md) — Sunday · *Mysticism project handoff review*
