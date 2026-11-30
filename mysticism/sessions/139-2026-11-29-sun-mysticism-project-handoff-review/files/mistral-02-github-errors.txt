@@ -1,0 +1,8 @@
+Create Branch (from_branch master, branch mistral/the-water-at-the-hearth):
+Error: failed to create branch: POST https://api.github.com/repos/thecosmicmuffet/tell-the-stars/git/refs: 403 Resource not accessible by integration []
+
+Push Files (test file misticism/test.txt, branch mistral/the-water-at-the-hearth):
+Error: failed to create branch from default: failed to create new branch reference: POST https://api.github.com/repos/thecosmicmuffet/tell-the-stars/git/refs: 403 Resource not accessible by integration []
+
+Create Or Update File (branch master, _data/marginalia/the-vine-below-the-hand-2026-11-29.yml, message "Mistral: the water at the hearth (1/3)\n\nMargin note beside yadah (r:r-j-at): the vine two verses below the hand, Gen 49:11."):
+Error: failed to create/update file: PUT https://api.github.com/repos/thecosmicmuffet/tell-the-stars/contents/_data/marginalia/the-vine-below-the-hand-2026-11-29.yml: 403 Resource not accessible by integration []
