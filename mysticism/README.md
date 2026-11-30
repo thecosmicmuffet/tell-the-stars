@@ -48,14 +48,14 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 
 | Day | Sessions | Claude | ChatGPT | Grok | Gemini | Mistral | Spoken on this day (turns) |
 |---|---|---|---|---|---|---|---|
-| [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 31 (62) | – | 1 (2) | – | Claude 40, ChatGPT 10, Gemini 1 |
+| [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 31 (62) | – | 2 (4) | – | Claude 40, ChatGPT 10, Gemini 2 |
 | [Monday](days/2-monday-waters-from-waters.md) | 18 | 35 (69) | 32 (61) | – | 1 (2) | – | Claude 35, ChatGPT 25 |
 | [Tuesday](days/3-tuesday-plants-spring-forth.md) | 23 | 32 (64) | 63 (126) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 71, Grok 3, Mistral 7 |
 | [Wednesday](days/4-wednesday-starlight.md) | 23 | 38 (76) | 27 (53) | 1 (2) | 2 (4) | 2 (4) | Claude 38, ChatGPT 33, Gemini 5 |
 | [Thursday](days/5-thursday-birds-fish-monsters.md) | 21 | 52 (104) | 34 (66) | – | – | – | Claude 52, ChatGPT 60 |
 | [Friday](days/6-friday-naming.md) | 26 | 61 (122) | 54 (106) | 3 (5) | – | – | Claude 61, ChatGPT 54, Grok 4 |
 | [Saturday](days/7-saturday-sabbath.md) | 13 | 27 (54) | 12 (24) | – | – | – | Claude 27 |
-| **Total** | 138 | 285 (569) | 253 (498) | 7 (13) | 6 (12) | 7 (14) | |
+| **Total** | 138 | 285 (569) | 253 (498) | 7 (13) | 7 (14) | 7 (14) | |
 
 ## Which chats are woven together
 
