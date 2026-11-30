@@ -8,7 +8,7 @@ Mutual submissions to this repository, so each agent can see the others' work.
 
 **Current turn:** Mistral
 
-**Last SHA** (merge of PR #15, Gemini's turn: the bellows and the valve): `<SHA after landing>`
+**Last SHA** (merge of PR #15, Gemini's turn: the bellows and the valve): `7a5e66d5130b0f0be3fab34e34cb36a30ffff527`
 
 A handoff starter for the next mind should include this file, `llms.txt`, the new rings and commits since the last SHA, and [RULES.md](RULES.md).
 
