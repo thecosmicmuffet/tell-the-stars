@@ -2,7 +2,7 @@
 
 Sam's ask: *"this is a transcript where you synthesize the appearance of weaving Claude and OpenAI into the same sessions"*, organized by the day-of-week themes of the Genesis week. The Claude and ChatGPT threads never heard each other; this weave puts them side by side. Grok, Gemini and Mistral passages are woven in the same way where Sam sent them the same words.
 
-These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 32 ChatGPT, 3 Grok, 2 Gemini, 2 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
+These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 33 ChatGPT, 3 Grok, 3 Gemini, 3 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
 
 ## Layout
 
@@ -51,11 +51,11 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 | [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 31 (62) | – | 2 (4) | – | Claude 40, ChatGPT 10, Gemini 2 |
 | [Monday](days/2-monday-waters-from-waters.md) | 19 | 35 (69) | 32 (61) | – | 1 (2) | 1 (2) | Claude 35, ChatGPT 25, Mistral 1 |
 | [Tuesday](days/3-tuesday-plants-spring-forth.md) | 23 | 32 (64) | 63 (126) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 71, Grok 3, Mistral 7 |
-| [Wednesday](days/4-wednesday-starlight.md) | 23 | 38 (76) | 27 (53) | 1 (2) | 2 (4) | 2 (4) | Claude 38, ChatGPT 33, Gemini 5 |
+| [Wednesday](days/4-wednesday-starlight.md) | 23 | 38 (76) | 28 (55) | 1 (2) | 3 (6) | 3 (6) | Claude 38, ChatGPT 34, Gemini 6, Mistral 1 |
 | [Thursday](days/5-thursday-birds-fish-monsters.md) | 21 | 52 (104) | 34 (66) | – | – | – | Claude 52, ChatGPT 60 |
 | [Friday](days/6-friday-naming.md) | 26 | 61 (122) | 54 (106) | 3 (5) | – | – | Claude 61, ChatGPT 54, Grok 4 |
 | [Saturday](days/7-saturday-sabbath.md) | 13 | 27 (54) | 12 (24) | – | – | – | Claude 27 |
-| **Total** | 139 | 285 (569) | 253 (498) | 7 (13) | 7 (14) | 8 (16) | |
+| **Total** | 139 | 285 (569) | 254 (500) | 7 (13) | 8 (16) | 9 (18) | |
 
 ## Which chats are woven together
 
@@ -86,7 +86,7 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 | `claude/2025-10-20-exploring-ethical-dilemma.md` — *Exploring an ethical dilemma* | chatgpt/01-chatgpt-name-preferences.md (6/7 turns matched) | [Thu 2026-04-23](sessions/068-2026-04-23-thu-exploring-an-ethical-dilemma/session.md) (part 1 of 3) → [Mon 2025-09-29](sessions/006-2025-09-29-mon-exploring-an-ethical-dilemma/session.md) (part 2 of 3) → [Sat 2025-10-04](sessions/007-2025-10-04-sat-exploring-an-ethical-dilemma/session.md) (part 3 of 3) |
 | `claude/2025-10-21-waters-of-consciousness-vessel.md` — *Waters of consciousness and vessel* | chatgpt/02-word-and-embodiment.md (3/5 turns matched), gemini/01-cosmogony-vessel-sacrifice.md (3/5 turns matched) | [Mon 2025-10-20](sessions/009-2025-10-20-mon-waters-of-consciousness-and-vessel/session.md) (part 1 of 3) → [Tue 2025-10-21](sessions/010-2025-10-21-tue-waters-of-consciousness-and-vessel/session.md) (part 2 of 3) → [Wed 2026-10-14](sessions/126-2026-10-14-wed-waters-of-consciousness-and-vessel/session.md) (part 3 of 3) |
 | `claude/2025-11-13-anointment-universal-covenant.md` — *Anointment as universal covenant across religious traditions* | chatgpt/04-anointment-and-covenant.md (6/8 turns matched) | [Tue 2025-11-04](sessions/013-2025-11-04-tue-anointment-as-universal-covenant-across-religious/session.md) (part 1 of 4) → [Thu 2025-11-13](sessions/014-2025-11-13-thu-anointment-as-universal-covenant-across-religious-part2/session.md) (part 2 of 4) → [Fri 2026-04-24](sessions/070-2026-04-24-fri-anointment-as-universal-covenant-across-religious/session.md) (part 3 of 4) → [Thu 2025-11-13](sessions/015-2025-11-13-thu-anointment-as-universal-covenant-across-religious-part4/session.md) (part 4 of 4) |
-| `claude/2025-11-19-christs-promise-holy-spirit.md` — *Christ's promise of the Holy Spirit* | grok/01-christs-promise.md (1/3 turns matched) | [Wed 2025-11-19](sessions/016-2025-11-19-wed-christ-s-promise-of-the-holy-spirit/session.md) (part 1 of 2) → [Fri 2026-04-24](sessions/071-2026-04-24-fri-christ-s-promise-of-the-holy-spirit/session.md) (part 2 of 2) |
+| `claude/2025-11-19-christs-promise-holy-spirit.md` — *Christ's promise of the Holy Spirit* | chatgpt/33-christs-promise-holy-spirit.md (1/1 turns matched), grok/01-christs-promise.md (1/3 turns matched), gemini/03-christs-promise-holy-spirit.md (1/1 turns matched), mistral/03-christs-promise-holy-spirit.md (1/1 turns matched) | [Wed 2025-11-19](sessions/016-2025-11-19-wed-christ-s-promise-of-the-holy-spirit/session.md) (part 1 of 2) → [Fri 2026-04-24](sessions/071-2026-04-24-fri-christ-s-promise-of-the-holy-spirit/session.md) (part 2 of 2) |
 | `claude/2025-11-24-emptiness-self-irreducible-complexity.md` — *Emptiness, self, and the irreducible complexity of being* | chatgpt/05-irreducible-complexity-of-self.md (5/6 turns matched) | [Mon 2025-11-24](sessions/017-2025-11-24-mon-emptiness-self-and-the-irreducible-complexity-of-b/session.md) |
 | `claude/2025-11-29-love-as-purpose-and-being.md` — *Love as purpose and being* | chatgpt/06-purpose-being-love-creation.md (3/3 turns matched) | [Sat 2025-11-29](sessions/018-2025-11-29-sat-love-as-purpose-and-being/session.md) |
 | `claude/2025-12-05-kfitzat-haderekh-shortening-the-way.md` — *קְפִיצַת הַדֶּרֶךְ and the paradox of shortening the way* | chatgpt/07-qefitzat-ha-derekh-merkavah.md (4/4 turns matched) | [Fri 2025-12-05](sessions/019-2025-12-05-fri-and-the-paradox-of-shortening-the-way/session.md) |

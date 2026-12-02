@@ -1,6 +1,6 @@
 ## Fri 2026-04-24 · Christ's promise of the Holy Spirit (part 2 of 2)
 
-**Woven from:** Claude “Christ's promise of the Holy Spirit” (`claude/2025-11-19-christs-promise-holy-spirit.md`) + Grok “Christ's Promise: Spirit of Truth Indwells” (`grok/01-christs-promise.md`)
+**Woven from:** Claude “Christ's promise of the Holy Spirit” (`claude/2025-11-19-christs-promise-holy-spirit.md`) + ChatGPT “Christ's promise of the Holy Spirit” (`chatgpt/33-christs-promise-holy-spirit.md`) + Grok “Christ's Promise: Spirit of Truth Indwells” (`grok/01-christs-promise.md`) + Gemini “Christ's promise of the Holy Spirit” (`gemini/03-christs-promise-holy-spirit.md`) + Mistral “Christ's promise of the Holy Spirit” (`mistral/03-christs-promise-holy-spirit.md`)
 
 *Continued from [Wednesday](../016-2025-11-19-wed-christ-s-promise-of-the-holy-spirit/session.md).*
 
