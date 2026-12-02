@@ -1,0 +1,15 @@
+cons: רוח
+w: רוח
+def: breath, wind, spirit
+bdb: t.bk
+note: >-
+  Breath, wind, spirit. BDB gives the noun רוּחַ 378 occurrences and sorts them
+  as breath of mouth or nostrils, wind, spirit as animation or temper, and
+  spirit of God. The same section holds the scent noun and the denominative
+  verb "smell". BDB's Aramaic section (xt.ag) has רוּחַ too, as "wind, spirit".
+  No name on the tree grows from this root yet.
+family:
+- {w: רוח, x: rwḥ, li: ltn}
+- {w: רוּחַ, x: rûaḥ, p: n.f, d: 'breath, wind, spirit', r: Gen.1.2, li: ltm}
+- {w: רֵיחַ, x: rêaḥ, p: n.m, d: scent, li: lwl}
+- {w: רִיחַ, x: rîaḥ, p: vb. denom, d: smell, li: lwk}
