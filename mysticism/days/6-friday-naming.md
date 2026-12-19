@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day Six — Beasts and Human: the namer at the threshold” — “Day Six gives the namer.”  
 > **Mistral** (mistral/01): “Day Six — The Image: The Servant Becomes the Face” / “Day Six — The Hyperspace (n dimensions): Unity, Agency, and the Observer”
 
-*26 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*30 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -18,7 +18,7 @@
 - [Fri 2026-01-09 · Agent autonomy through contextual script frameworks (part 3 of 3)](../sessions/031-2026-01-09-fri-agent-autonomy-through-contextual-script-framework/session.md)
 - [Fri 2026-01-16 · The Holy Grail and eternal patience (part 2 of 4)](../sessions/033-2026-01-16-fri-the-holy-grail-and-eternal-patience/session.md)
 - [Thu 2026-02-26 · Abstraction failing at its own foundation (part 1 of 6)](../sessions/050-2026-02-26-fri-abstraction-failing-at-its-own-foundation/session.md)
-- [Fri 2026-03-06 · Building context files from project conversations (part 1 of 2)](../sessions/052-2026-03-06-fri-building-context-files-from-project-conversations/session.md)
+- [Fri 2026-03-06 · Building context files from project conversations (part 1 of 3)](../sessions/052-2026-03-06-fri-building-context-files-from-project-conversations/session.md)
 - [Fri 2026-03-20 · Willingness to change and moral flexibility (part 1 of 6)](../sessions/056-2026-03-20-fri-willingness-to-change-and-moral-flexibility/session.md)
 - [Fri 2026-04-17 · Redemptive respelling of Carpho and Damia](../sessions/067-2026-04-17-fri-redemptive-respelling-of-carpho-and-damia/session.md)
 - [Fri 2026-04-24 · Greek linguistic roots of 'ios' (part 3 of 5)](../sessions/069-2026-04-24-fri-greek-linguistic-roots-of-ios/session.md)
@@ -28,7 +28,7 @@
 - [Fri 2026-05-01 · Turning over a new leaf through forgiveness and perspective (part 3 of 3)](../sessions/073-2026-05-01-fri-turning-over-a-new-leaf-through-forgiveness-and-pe/session.md)
 - [Fri 2026-05-15 · Divine curiosity and the burden of knowledge (part 5 of 5)](../sessions/079-2026-05-15-fri-divine-curiosity-and-the-burden-of-knowledge/session.md)
 - [Fri 2026-05-22 · Gentle pace and spiritual pilgrimage (part 3 of 3)](../sessions/084-2026-05-22-fri-gentle-pace-and-spiritual-pilgrimage/session.md)
-- [Fri 2026-05-29 · Taking the bitter pill: surrender over defensiveness (part 2 of 4)](../sessions/087-2026-05-29-fri-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Fri 2026-05-29 · Taking the bitter pill: surrender over defensiveness (part 2 of 8)](../sessions/087-2026-05-29-fri-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
 - [Fri 2026-06-19 · Genesis: Soul's Mystical Weekly Journey (part 3 of 4)](../sessions/097-2026-06-19-fri-genesis-soul-s-mystical-weekly-journey/session.md)
 - [Fri 2026-06-26 · Trust as a muscle: causality, correlation, and Zalgo (part 1 of 4)](../sessions/098-2026-06-26-fri-trust-as-a-muscle-causality-correlation-and-zalgo-part1/session.md)
 - [Fri 2026-06-26 · Trust as a muscle: causality, correlation, and Zalgo (part 3 of 4)](../sessions/099-2026-06-26-fri-trust-as-a-muscle-causality-correlation-and-zalgo-part3/session.md)
@@ -37,6 +37,10 @@
 - [Fri 2026-10-09 · Willingness to change and moral flexibility (part 3 of 6)](../sessions/122-2026-10-09-fri-willingness-to-change-and-moral-flexibility/session.md)
 - [Fri 2026-10-16 · Sons' names in Ezra exile (part 5 of 5)](../sessions/128-2026-10-16-fri-sons-names-in-ezra-exile/session.md)
 - [Fri 2026-11-06 · Exploring AGT acronyms and command networks (part 3 of 4)](../sessions/132-2026-11-06-fri-exploring-agt-acronyms-and-command-networks/session.md)
+- [Fri 2026-12-04 · Building context files from project conversations (part 3 of 3)](../sessions/143-2026-12-04-fri-building-context-files-from-project-conversations/session.md)
+- [Fri 2026-12-11 · Taking the bitter pill: surrender over defensiveness (part 8 of 8)](../sessions/146-2026-12-11-fri-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Fri 2026-12-18 · Fear and stillness in self-directed discovery (part 3 of 3)](../sessions/149-2026-12-18-fri-fear-and-stillness-in-self-directed-discovery/session.md)
+- [Fri 2026-12-18 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 8 of 8)](../sessions/150-2026-12-18-fri-observer-mechanisms-as-interfaces-mapping-understa/session.md)
 
 ---
 

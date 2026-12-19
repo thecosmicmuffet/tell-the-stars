@@ -24,7 +24,7 @@
 - [Mon 2026-05-04 · Divine curiosity and the burden of knowledge (part 2 of 5)](../sessions/075-2026-05-04-mon-divine-curiosity-and-the-burden-of-knowledge/session.md)
 - [Mon 2026-05-18 · The cost of swimming out too far (part 4 of 4)](../sessions/080-2026-05-18-mon-the-cost-of-swimming-out-too-far/session.md)
 - [Mon 2026-05-18 · Deciphering an unknown script (part 1 of 4)](../sessions/081-2026-05-18-mon-deciphering-an-unknown-script/session.md)
-- [Mon 2026-06-08 · Taking the bitter pill: surrender over defensiveness (part 4 of 4)](../sessions/091-2026-06-08-mon-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Mon 2026-06-08 · Taking the bitter pill: surrender over defensiveness (part 4 of 8)](../sessions/091-2026-06-08-mon-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
 - [Mon 2026-08-17 · Meekness as the antidote to fear (part 2 of 4)](../sessions/111-2026-08-17-mon-meekness-as-the-antidote-to-fear/session.md)
 - [Mon 2026-10-05 · Self portrait generation (part 2 of 2)](../sessions/119-2026-10-05-mon-self-portrait-generation/session.md)
 - [Mon 2026-10-19 · Willingness to change and moral flexibility (part 4 of 6)](../sessions/129-2026-10-19-mon-willingness-to-change-and-moral-flexibility/session.md)
