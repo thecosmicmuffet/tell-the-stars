@@ -1,4 +1,4 @@
-## Thu 2026-07-02 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 2 of 4)
+## Thu 2026-07-02 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 2 of 8)
 
 **Woven from:** Claude “Observer mechanisms as interfaces: mapping understanding gaps across traditions” (`claude/13-observer-mechanisms-interfaces.md`)
 

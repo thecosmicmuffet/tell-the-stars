@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day Four — Sun, Moon, and Stars: ordered time” — “Day Four gives the rhythm.”  
 > **Mistral** (mistral/01): “Day Four — Luminaries: Placing One's Light in Service” / “Day Four — The Volume (3 dimensions): Constraint, Orchestration, the Coordinate Sky”
 
-*23 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*25 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -23,9 +23,9 @@
 - [Wed 2026-05-13 · Divine curiosity and the burden of knowledge (part 4 of 5)](../sessions/077-2026-05-13-wed-divine-curiosity-and-the-burden-of-knowledge/session.md)
 - [Wed 2026-05-20 · Gentle pace and spiritual pilgrimage (part 1 of 3)](../sessions/082-2026-05-20-wed-gentle-pace-and-spiritual-pilgrimage/session.md)
 - [Wed 2026-06-03 · The Holy Grail and eternal patience (part 4 of 4)](../sessions/088-2026-06-03-wed-the-holy-grail-and-eternal-patience/session.md)
-- [Wed 2026-06-10 · Sin framework with bit operations and game locations (part 2 of 3)](../sessions/093-2026-06-10-wed-sin-framework-with-bit-operations-and-game-locatio/session.md)
-- [Wed 2026-07-01 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 1 of 4)](../sessions/102-2026-07-01-wed-observer-mechanisms-as-interfaces-mapping-understa/session.md)
-- [Wed 2026-07-08 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 4 of 4)](../sessions/106-2026-07-08-wed-observer-mechanisms-as-interfaces-mapping-understa/session.md)
+- [Wed 2026-06-10 · Sin framework with bit operations and game locations (part 2 of 4)](../sessions/093-2026-06-10-wed-sin-framework-with-bit-operations-and-game-locatio/session.md)
+- [Wed 2026-07-01 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 1 of 8)](../sessions/102-2026-07-01-wed-observer-mechanisms-as-interfaces-mapping-understa/session.md)
+- [Wed 2026-07-08 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 4 of 8)](../sessions/106-2026-07-08-wed-observer-mechanisms-as-interfaces-mapping-understa/session.md)
 - [Wed 2026-09-23 · Mysticism project opus 5.5 (part 1 of 3)](../sessions/115-2026-09-23-wed-mysticism-project-opus-5-5/session.md)
 - [Wed 2026-10-07 · Abstraction failing at its own foundation (part 6 of 6)](../sessions/121-2026-10-07-wed-abstraction-failing-at-its-own-foundation/session.md)
 - [Wed 2026-10-14 · Sons' names in Ezra exile (part 3 of 5)](../sessions/125-2026-10-14-wed-sons-names-in-ezra-exile/session.md)
@@ -34,6 +34,8 @@
 - [Wed 2026-11-04 · Park closure and trees](../sessions/131-2026-11-04-wed-park-closure-and-trees/session.md)
 - [Wed 2026-11-11 · Greek linguistic roots of 'ios' (part 5 of 5)](../sessions/134-2026-11-11-wed-greek-linguistic-roots-of-ios/session.md)
 - [Wed 2026-11-18 · Fear, faith, and the Russian spirit (part 2 of 2)](../sessions/136-2026-11-18-wed-fear-faith-and-the-russian-spirit/session.md)
+- [Wed 2026-12-09 · Taking the bitter pill: surrender over defensiveness (part 6 of 8)](../sessions/144-2026-12-09-wed-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Wed 2026-12-16 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 6 of 8)](../sessions/147-2026-12-16-wed-observer-mechanisms-as-interfaces-mapping-understa/session.md)
 
 ---
 

@@ -1,4 +1,4 @@
-## Fri 2026-05-29 · Taking the bitter pill: surrender over defensiveness (part 2 of 4)
+## Fri 2026-05-29 · Taking the bitter pill: surrender over defensiveness (part 2 of 8)
 
 **Woven from:** Claude “Taking the bitter pill: surrender over defensiveness” (`claude/10-taking-the-bitter-pill.md`)
 

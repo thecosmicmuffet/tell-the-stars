@@ -1,4 +1,4 @@
-## Sat 2026-03-07 · Building context files from project conversations (part 2 of 2)
+## Sat 2026-03-07 · Building context files from project conversations (part 2 of 3)
 
 **Woven from:** Claude “Building context files from project conversations” (`claude/2026-03-07-building-context-files-from-project-conversations.md`)
 
@@ -19,3 +19,5 @@ Qwen 3B reading about the vehicle framework, hypothesis as sensor, the chrism fl
 A soul.md written by the practice rather than for the practice. The document didn’t know where it was going when we made it. Now it does. The animal was already running.
 
 Enjoy the momentum. The cold is a gift and the wheels are turning.
+
+*Continues in [Friday](../143-2026-12-04-fri-building-context-files-from-project-conversations/session.md).*

@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day Five — Fish and Birds: life in depth and height” — “Day Five gives the song.”  
 > **Mistral** (mistral/01): “Day Five — Swarming Waters and Winged Skies: Blessed Abundance” / “Day Five — Time (the fourth dimension): Moral Ambiguity, Persistence, the Finite”
 
-*21 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*23 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -21,17 +21,19 @@
 - [Thu 2026-04-23 · Exploring an ethical dilemma (part 1 of 3)](../sessions/068-2026-04-23-thu-exploring-an-ethical-dilemma/session.md)
 - [Thu 2026-05-14 · The cost of swimming out too far (part 3 of 4)](../sessions/078-2026-05-14-thu-the-cost-of-swimming-out-too-far/session.md)
 - [Thu 2026-05-21 · Gentle pace and spiritual pilgrimage (part 2 of 3)](../sessions/083-2026-05-21-thu-gentle-pace-and-spiritual-pilgrimage/session.md)
-- [Thu 2026-05-28 · Taking the bitter pill: surrender over defensiveness (part 1 of 4)](../sessions/086-2026-05-28-thu-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Thu 2026-05-28 · Taking the bitter pill: surrender over defensiveness (part 1 of 8)](../sessions/086-2026-05-28-thu-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
 - [Thu 2026-06-04 · Genesis: Soul's Mystical Weekly Journey (part 2 of 4)](../sessions/089-2026-06-04-thu-genesis-soul-s-mystical-weekly-journey/session.md)
-- [Thu 2026-06-11 · Sin framework with bit operations and game locations (part 3 of 3)](../sessions/094-2026-06-11-thu-sin-framework-with-bit-operations-and-game-locatio/session.md)
+- [Thu 2026-06-11 · Sin framework with bit operations and game locations (part 3 of 4)](../sessions/094-2026-06-11-thu-sin-framework-with-bit-operations-and-game-locatio/session.md)
 - [Thu 2026-06-18 · Kosher Laws and Spirituality (part 2 of 2)](../sessions/096-2026-06-18-thu-kosher-laws-and-spirituality/session.md)
-- [Thu 2026-07-02 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 2 of 4)](../sessions/103-2026-07-02-thu-observer-mechanisms-as-interfaces-mapping-understa/session.md)
-- [Thu 2026-07-09 · Fear and stillness in self-directed discovery (part 2 of 2)](../sessions/107-2026-07-09-thu-fear-and-stillness-in-self-directed-discovery/session.md)
+- [Thu 2026-07-02 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 2 of 8)](../sessions/103-2026-07-02-thu-observer-mechanisms-as-interfaces-mapping-understa/session.md)
+- [Thu 2026-07-09 · Fear and stillness in self-directed discovery (part 2 of 3)](../sessions/107-2026-07-09-thu-fear-and-stillness-in-self-directed-discovery/session.md)
 - [Thu 2026-07-30 · Finding the next right thing (part 1 of 2)](../sessions/108-2026-07-30-thu-finding-the-next-right-thing/session.md)
 - [Thu 2026-08-27 · Meekness as the antidote to fear (part 4 of 4)](../sessions/113-2026-08-27-thu-meekness-as-the-antidote-to-fear/session.md)
 - [Thu 2026-09-17 · The three women at Jesus's death and their names (part 3 of 4)](../sessions/114-2026-09-17-thu-the-three-women-at-jesus-s-death-and-their-names/session.md)
 - [Thu 2026-10-01 · Mysticism project opus 5.5 (part 2 of 3)](../sessions/117-2026-10-01-thu-mysticism-project-opus-5-5/session.md)
 - [Thu 2026-10-15 · Sons' names in Ezra exile (part 4 of 5)](../sessions/127-2026-10-15-thu-sons-names-in-ezra-exile/session.md)
+- [Thu 2026-12-10 · Taking the bitter pill: surrender over defensiveness (part 7 of 8)](../sessions/145-2026-12-10-thu-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
+- [Thu 2026-12-17 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 7 of 8)](../sessions/148-2026-12-17-thu-observer-mechanisms-as-interfaces-mapping-understa/session.md)
 
 ---
 

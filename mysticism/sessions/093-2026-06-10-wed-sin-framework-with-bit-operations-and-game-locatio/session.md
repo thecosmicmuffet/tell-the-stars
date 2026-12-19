@@ -1,4 +1,4 @@
-## Wed 2026-06-10 · Sin framework with bit operations and game locations (part 2 of 3)
+## Wed 2026-06-10 · Sin framework with bit operations and game locations (part 2 of 4)
 
 **Woven from:** Claude “Sin framework with bit operations and game locations” (`claude/11-sin-framework-bit-operations.md`)
 

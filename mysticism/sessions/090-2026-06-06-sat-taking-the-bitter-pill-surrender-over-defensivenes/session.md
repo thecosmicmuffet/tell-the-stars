@@ -1,4 +1,4 @@
-## Sat 2026-06-06 · Taking the bitter pill: surrender over defensiveness (part 3 of 4)
+## Sat 2026-06-06 · Taking the bitter pill: surrender over defensiveness (part 3 of 8)
 
 **Woven from:** Claude “Taking the bitter pill: surrender over defensiveness” (`claude/10-taking-the-bitter-pill.md`)
 
