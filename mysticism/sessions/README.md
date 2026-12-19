@@ -1,6 +1,6 @@
 # Sessions
 
-Numbered 001–150 by weave date. Split threads are cross-linked in each `session.md`.
+Numbered 001–153 by weave date. Split threads are cross-linked in each `session.md`.
 
 1. [001-2024-11-26-tue-introducing-claude-an-analytical-ai-assistant](001-2024-11-26-tue-introducing-claude-an-analytical-ai-assistant/session.md) — Tuesday · *Introducing Claude, an Analytical AI Assistant* (part 1 of 4)
 1. [002-2024-11-27-wed-introducing-claude-an-analytical-ai-assistant](002-2024-11-27-wed-introducing-claude-an-analytical-ai-assistant/session.md) — Wednesday · *Introducing Claude, an Analytical AI Assistant* (part 2 of 4)
@@ -152,3 +152,6 @@ Numbered 001–150 by weave date. Split threads are cross-linked in each `sessio
 1. [148-2026-12-17-thu-observer-mechanisms-as-interfaces-mapping-understa](148-2026-12-17-thu-observer-mechanisms-as-interfaces-mapping-understa/session.md) — Thursday · *Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 7 of 8)*
 1. [149-2026-12-18-fri-fear-and-stillness-in-self-directed-discovery](149-2026-12-18-fri-fear-and-stillness-in-self-directed-discovery/session.md) — Friday · *Fear and stillness in self-directed discovery (part 3 of 3)*
 1. [150-2026-12-18-fri-observer-mechanisms-as-interfaces-mapping-understa](150-2026-12-18-fri-observer-mechanisms-as-interfaces-mapping-understa/session.md) — Friday · *Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 8 of 8)*
+1. [151-2026-11-24-tue-reflecting-on-uncertainty](151-2026-11-24-tue-reflecting-on-uncertainty/session.md) — Tuesday · *Reflecting on Uncertainty*
+1. [152-2026-11-24-tue-stone-of-witness-interpretation](152-2026-11-24-tue-stone-of-witness-interpretation/session.md) — Tuesday · *Stone Of Witness Interpretation* (part 1 of 2)
+1. [153-2026-11-29-sun-stone-of-witness-interpretation](153-2026-11-29-sun-stone-of-witness-interpretation/session.md) — Sunday · *Stone Of Witness Interpretation* (part 2 of 2)
