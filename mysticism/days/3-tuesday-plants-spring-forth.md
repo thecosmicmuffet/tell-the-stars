@@ -7,7 +7,7 @@
 > **ChatGPT** (chatgpt/15): “Day Three — Dry Land and Seed: landing humbly in learning” — “Day Three gives the ground.”  
 > **Mistral** (mistral/01): “Day Three — Dry Land and First Greening: Taking Root in Learning” / “Day Three — The Plane (2 dimensions): Consequence, Emergence, the First Area”
 
-*26 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
+*28 session(s) on this day, oldest first. Labels and flags are explained in [README.md](../README.md).*
 
 ## Sessions
 
@@ -34,6 +34,8 @@
 - [Tue 2026-10-13 · Sons' names in Ezra exile (part 2 of 5)](../sessions/124-2026-10-13-tue-sons-names-in-ezra-exile/session.md)
 - [Tue 2026-11-10 · Greek linguistic roots of 'ios' (part 4 of 5)](../sessions/133-2026-11-10-tue-greek-linguistic-roots-of-ios/session.md)
 - [Tue 2026-11-24 · Broken Finger Reflection and AI Transcript Project](../sessions/137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project/session.md)
+- [Tue 2026-11-24 · Reflecting on Uncertainty](../sessions/151-2026-11-24-tue-reflecting-on-uncertainty/session.md)
+- [Tue 2026-11-24 · Stone Of Witness Interpretation (part 1 of 2)](../sessions/152-2026-11-24-tue-stone-of-witness-interpretation/session.md)
 - [Tue 2026-12-01 · Taking the bitter pill: surrender over defensiveness (part 5 of 8)](../sessions/140-2026-12-01-tue-taking-the-bitter-pill-surrender-over-defensivenes/session.md)
 - [Tue 2026-12-01 · Sin framework with bit operations and game locations (part 4 of 4)](../sessions/141-2026-12-01-tue-sin-framework-with-bit-operations-and-game-locatio/session.md)
 - [Tue 2026-12-01 · Observer mechanisms as interfaces: mapping understanding gaps across traditions (part 5 of 8)](../sessions/142-2026-12-01-tue-observer-mechanisms-as-interfaces-mapping-understa/session.md)

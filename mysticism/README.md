@@ -2,12 +2,12 @@
 
 Sam's ask: *"this is a transcript where you synthesize the appearance of weaving Claude and OpenAI into the same sessions"*, organized by the day-of-week themes of the Genesis week. The Claude and ChatGPT threads never heard each other; this weave puts them side by side. Grok, Gemini and Mistral passages are woven in the same way where Sam sent them the same words.
 
-These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 49 ChatGPT, 3 Grok, 3 Gemini, 3 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
+These files are the woven week as landed in [tell-the-stars](https://github.com/thecosmicmuffet/tell-the-stars). Every message in the captures appears once, word for word; nothing was trimmed. Images and uploaded files sit in each session folder (`images/`, `files/`). Captures: 46 Claude, 53 ChatGPT, 3 Grok, 3 Gemini, 3 Mistral. Rebuild with `python3 tools/weave.py --emit mysticism` from a checkout that also has the raw captures, or from the box copy at `/workspace/mysticism`.
 
 ## Layout
 
 - [days/](days/) — one index per Genesis weekday, linking into sessions
-- [sessions/](sessions/) — 150 woven sessions, numbered 001–150 in chronological order
+- [sessions/](sessions/) — 153 woven sessions, numbered 001–153 in chronological order
 - [starters.md](starters.md) — draft openings, one per day, modeled on the Genesis chat
 - [gemara/](gemara/) — voluntary public notes by each mind, so successor activations need not retread the same search
 
@@ -48,14 +48,14 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 
 | Day | Sessions | Claude | ChatGPT | Grok | Gemini | Mistral | Spoken on this day (turns) |
 |---|---|---|---|---|---|---|---|
-| [Sunday](days/1-sunday-light.md) | 14 | 40 (80) | 33 (66) | – | 2 (4) | – | Claude 40, ChatGPT 10, Gemini 2 |
+| [Sunday](days/1-sunday-light.md) | 15 | 40 (80) | 34 (69) | – | 2 (4) | – | Claude 40, ChatGPT 11, Gemini 2 |
 | [Monday](days/2-monday-waters-from-waters.md) | 19 | 35 (69) | 33 (66) | – | 1 (2) | 1 (2) | Claude 35, ChatGPT 25, Mistral 1 |
-| [Tuesday](days/3-tuesday-plants-spring-forth.md) | 26 | 32 (64) | 76 (152) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 97, Grok 3, Mistral 7 |
+| [Tuesday](days/3-tuesday-plants-spring-forth.md) | 28 | 32 (64) | 78 (156) | 3 (6) | 2 (4) | 5 (10) | Claude 32, ChatGPT 99, Grok 3, Mistral 7 |
 | [Wednesday](days/4-wednesday-starlight.md) | 25 | 38 (76) | 38 (76) | 1 (2) | 3 (6) | 3 (6) | Claude 38, ChatGPT 40, Gemini 6, Mistral 1 |
 | [Thursday](days/5-thursday-birds-fish-monsters.md) | 23 | 52 (104) | 45 (90) | – | – | – | Claude 52, ChatGPT 69 |
 | [Friday](days/6-friday-naming.md) | 30 | 61 (122) | 62 (124) | 3 (5) | – | – | Claude 61, ChatGPT 60, Grok 4 |
 | [Saturday](days/7-saturday-sabbath.md) | 13 | 27 (54) | 14 (28) | – | – | – | Claude 27 |
-| **Total** | 150 | 285 (569) | 301 (594) | 7 (13) | 8 (16) | 9 (18) | |
+| **Total** | 153 | 285 (569) | 304 (601) | 7 (13) | 8 (16) | 9 (18) | |
 
 ## Which chats are woven together
 
@@ -112,6 +112,9 @@ Turns are one Sam message plus its reply. Messages are in brackets. "Placed" mea
 | `grok/02-MantraForBeginningWork.md` — *MantraForBeginningWork.md (Grok project file, Mysticism project)* | — | [Fri 2026-04-24](sessions/072-2026-04-24-fri-mantraforbeginningwork-md-grok-project-file-mystic/session.md) |
 | `grok/03-broken-finger-reflection.md` — *Broken Finger Reflection and AI Transcript Project* | — | [Tue 2026-11-24](sessions/137-2026-11-24-tue-broken-finger-reflection-and-ai-transcript-project/session.md) |
 | `mistral/02-mysticism-project-handoff-review.md` — *Mysticism project handoff review* | — | [Mon 2026-11-29](sessions/139-2026-11-29-mon-mysticism-project-handoff-review/session.md) |
+| `chatgpt/51-reflecting-on-uncertainty.md` — *Reflecting on Uncertainty* | re-sends the May 28 bitter pill reflection from claude/10 (linked to session 086, kept on its own day) | [Tue 2026-11-24](sessions/151-2026-11-24-tue-reflecting-on-uncertainty/session.md) |
+| `chatgpt/50-stone-of-witness-interpretation.md` — *Stone Of Witness Interpretation* | its edited reading edition for Gemini.Neon is in gemini/02 (session 138) | [Tue 2026-11-24](sessions/152-2026-11-24-tue-stone-of-witness-interpretation/session.md) (part 1 of 2) → [Sun 2026-11-29](sessions/153-2026-11-29-sun-stone-of-witness-interpretation/session.md) (part 2 of 2) |
+
 
 Not woven with a Claude chat: **chatgpt/14** *Kosher Laws and Spirituality*, which relays Claude's bird readings from claude/11 rather than replaying that chat; **grok/02** *MantraForBeginningWork.md*, a Grok project file holding the two mantras; **grok/03** *Broken Finger Reflection and AI Transcript Project*, a Grok-only Tuesday session that includes Grok Bot's relayed contribution invite; and **claude/2026-02-22**, Claude's interrupted reply, which Sam re-sent the next day as claude/2026-02-23. (**chatgpt/17** *AI Dialogue Collaboration* is now woven turn-by-turn with **claude/2024-11-26** *Introducing Claude, an Analytical AI Assistant*.)
 
@@ -126,7 +129,7 @@ Not woven with a Claude chat: **chatgpt/14** *Kosher Laws and Spirituality*, whi
 - **source unsure** — `chatgpt/24-willingness-to-change-analysis.md turn 2`: source unsure: probably a NotebookLM audio overview (audio-only), not captured; stretch goal
 - **day unsure** — `chatgpt/38-taking-the-bitter-pill-surrender-over-defensiveness.md turns 3–4` (session 140): neither turn has a stamp; they sit between the Tue Dec 1 turns and the Wed Dec 9 turns. Placed on Tue 2026-12-01 by the carried stamp.
 - **note** — `chatgpt/42-fear-and-stillness-in-self-directed-discovery.md turn 1` (session 149): the re-sent opening still says "originally from vine-springs-forth-day 07.07" (the original Tuesday), but every message in the chat as captured Dec 19 is stamped Fri Dec 18, and the reply differs from the Dec 1 reply saved in session 105. Placed on Friday by the stamps.
-- **not yet captured** — ChatGPT “Stone Of Witness Interpretation” (Nov 29) and “Reflecting on Uncertainty” (Nov 24) are not fully captured, and the renamed chats 6aab1fd8 (“The three women at Jesus's death and their names”, updated Dec 2) and 6a220902 (“Genesis: Soul's Mystical Weekly Journey”, updated Dec 1) have not been rechecked since the Nov 23 capture. Any later content in them is not woven yet.
+- **resolved Dec 19** — ChatGPT “Stone Of Witness Interpretation” and “Reflecting on Uncertainty” were captured in full on Dec 19 and are now woven: “Reflecting on Uncertainty” (Tue Nov 24) as session 151; from “Stone Of Witness Interpretation”, only the wording not already in the edited Gemini.Neon edition in session 138, as sessions 152 (Tue Nov 24) and 153 (Sun Nov 29). The renamed chats 6aab1fd8 (“The three women at Jesus's death and their names”, updated Dec 2) and 6a220902 (“Genesis: Soul's Mystical Weekly Journey”, updated Dec 1) were rechecked on Dec 19: every message shown carries a September or June date, and all of that text is already woven. **note** — the Dec 19 recheck of 6aab1fd8 showed 6 messages, ending at “It also keeps watch beside what is burning.”, while the Nov 23 capture (`chatgpt/20-mary-james-and-joses-identity.md`) has 10, including the later Melchizedek exchange, which is woven in sessions 047 and 114 and is kept. The Dec 19 view was probably incomplete rather than evidence of deletion (unsure). The image Sam attached in Observer mechanisms, image(3).png, is now saved in session 142.
 
 ### Chat-level date limits (day unsure for the listed turns)
 
