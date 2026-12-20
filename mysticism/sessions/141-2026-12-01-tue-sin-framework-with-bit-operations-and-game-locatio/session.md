@@ -785,9 +785,9 @@ And Goliath's armor is made of **נְחֹשֶׁת — *nechoshet*.**
 
 Our copper-bronze serpent has reappeared as the manufactured skin of the Philistine!
 
-[image: untitled — not downloaded]
+[image: untitled — not downloaded; this image belonged to a superseded version of this reply and is not recoverable from the live chat]
 
-[image: untitled — not downloaded]
+[image: untitled — not downloaded; this image belonged to a superseded version of this reply and is not recoverable from the live chat]
 
 Ezekiel's Pharaoh has become so intimately identified with his medium that when he is removed from the Nile, the fish attached to him are removed as well.
 
@@ -1035,13 +1035,13 @@ And Goliath's armor is made of **נְחֹשֶׁת —** ***nechoshet*** **.**
 
 Our copper-bronze serpent has reappeared as the manufactured skin of the Philistine!
 
-[image: untitled — not downloaded]
+![image: untitled](images/sin-01-untitled-1-pharaoh-crocodiles.jpg)
 
 **Pharaoh**
 
 The scales of the living tannin.
 
-[image: untitled — not downloaded]
+![image: untitled](images/sin-02-untitled-2-goliath-scale-armour.jpg)
 
 **Goliath**
 

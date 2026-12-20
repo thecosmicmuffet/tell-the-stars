@@ -19,11 +19,13 @@ Consider the reciprocal movements:
 
 #### ◆ **ChatGPT** · *Stone Of Witness Interpretation* · `chatgpt/50-stone-of-witness-interpretation.md` · turn 5/6 · Sun 2026-11-29 · day: ChatGPT stamp
 
-*Verbatim excerpt from ChatGPT's reply about the hearth: the rendered diagram's description, including the caption "The divine presence between two fires.", which is not in the edition. The diagram image itself was not saved.*  
+*Verbatim excerpt from ChatGPT's reply about the hearth: the rendered diagram's description, including the caption "The divine presence between two fires.", which is not in the edition. The diagram image itself was saved from the live chat on Dec 19, 2026; it is shown with the edition's text in [session 138](../138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/session.md), and below the description here.*  
 
 **ChatGPT:**
 
 [Rendered diagram: איש Man / אשה Woman, with י and ה removed, leaving אש / אש — "The divine presence between two fires."]
+
+![Diagram: איש Man / אשה Woman → אש / יה / אש — The divine presence between two fires](../138-2026-11-29-sun-dialogs-on-the-hearth-and-the-star/images/stone-ish-ishah-letter-diagram.png)
 
 #### ◆ **ChatGPT** · *Stone Of Witness Interpretation* · `chatgpt/50-stone-of-witness-interpretation.md` · turn 6/6 · Sun 2026-11-29 · day: ChatGPT stamp
 

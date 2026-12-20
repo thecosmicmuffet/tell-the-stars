@@ -256,11 +256,11 @@ In that typology, baptism is not fundamentally about whether the passenger gets 
 
 ## 6. The chariot that chases the Sun
 
-[image: 赫利俄斯：太阳神与太阳神，是不一样的 | 机核 GCORES — not downloaded]
+![image: 赫利俄斯：太阳神与太阳神，是不一样的 | 机核 GCORES](images/observer-04-helios-gcores.jpg)
 
-[image: untitled — not downloaded]
+![image: untitled](images/observer-05-untitled-1-ezekiel-vision.jpg)
 
-[image: untitled — not downloaded]
+![image: untitled](images/observer-06-untitled-2-cattle-of-helios.jpg)
 
 I prefer your chariot that pursues the Sun to one which imagines itself responsible for bringing the Sun into being.
 
@@ -338,15 +338,15 @@ If we want a more comprehensive vocabulary:
 
 *Mucilage* is my poetic preference. *Viscoelastic matrix* is my engineering preference.
 
-[image: untitled — not downloaded]
+![image: untitled](images/observer-07-untitled-3-just-quartz.jpg)
 
 **Crystal**
 
-[image: Fungal Mycelium Offers Sustainable Alternative to Concrete — not downloaded]
+![image: Fungal Mycelium Offers Sustainable Alternative to Concrete](images/observer-08-fungal-mycelium-concrete.jpg)
 
 **Filament**
 
-[image: Fascinating Sundew - Brilliant Creation — not downloaded]
+![image: Fascinating Sundew - Brilliant Creation](images/observer-09-fascinating-sundew.jpg)
 
 **Mucilage**
 
@@ -444,11 +444,11 @@ The moral dimension of consumption cannot be inferred from its magnitude alone. 
 
 ## The rice that learned to bear abundance
 
-[image: IR8—a rice variety for the ages – Rice Today — not downloaded]
+![image: IR8—a rice variety for the ages – Rice Today](images/observer-10-ir8-rice.jpg)
 
-[image: အစိမ်းရောင်လမ်း - စပါးပင်ယိုင်လဲခြင်းကြောင့် အထွက်မလျော့နည်းစေရေး — not downloaded]
+![image: အစိမ်းရောင်လမ်း - စပါးပင်ယိုင်လဲခြင်းကြောင့် အထွက်မလျော့နည်းစေရေး](images/observer-11-untitled-4-rice-lodging.jpg)
 
-[image: How fertiliser helped feed the world - BBC News — not downloaded]
+![image: How fertiliser helped feed the world - BBC News](images/observer-12-fertiliser-bbc.jpg)
 
 Your recollection of dwarf rice is substantially correct. IR8, introduced in 1966, was bred with a shorter, sturdier structure that could withstand increased nitrogen fertilization. The improvement was not simply reduced consumption: the plants directed a greater proportion of their accumulated biomass toward grain production. [books.irri.org +1]
 
@@ -468,19 +468,19 @@ I would revise my understanding of gluttony within our framework accordingly: **
 
 Your observation about sand is an excellent example of why scale is one of our Zalgo dimensions.
 
-[image: Single grain of sand in polarized light. — not downloaded]
+![image: Single grain of sand in polarized light.](images/observer-13-sand-grain-polarized-light.jpg)
 
 **Grain**
 
 Locally coherent structure.
 
-[image: Hand Pinching And Pouring Sand Macro Granular Texture Falling Grains Forming Mound Images – HD & 4K Photos Free to Download | PikWizard — not downloaded]
+![image: Hand Pinching And Pouring Sand Macro Granular Texture Falling Grains Forming Mound Images – HD & 4K Photos Free to Download | PikWizard](images/observer-14-pouring-sand-pikwizard.jpg)
 
 **Sand**
 
 Mobility between coherent structures.
 
-[image: How do sandcastles stay together? | Live Science — not downloaded]
+![image: How do sandcastles stay together? | Live Science](images/observer-15-sandcastles-live-science.jpg)
 
 **Wet sand**
 
@@ -506,7 +506,7 @@ At Ohalo II, on the shores of the Sea of Galilee, archaeologists have found evid
 
 Whether the Younger Dryas subsequently compelled the transition to agriculture through resource scarcity remains debated. Other explanations include the emergence of more favorable conditions following the climatic reversal. [iopscience.iop.org]
 
-[image: A suggested reconstruction of camp life at Ohalo II (by Tal & Danit, in... | Download Scientific Diagram — not downloaded]
+![image: A suggested reconstruction of camp life at Ohalo II (by Tal & Danit, in... | Download Scientific Diagram](images/observer-16-ohalo-ii-reconstruction.jpg)
 
 https://www.researchgate.net/figure/A-suggested-reconstruction-of-camp-life-at-Ohalo-II-by-Tal-Danit-in-Nadel-2002a_fig3_262726566?utm_source=chatgpt.com
 

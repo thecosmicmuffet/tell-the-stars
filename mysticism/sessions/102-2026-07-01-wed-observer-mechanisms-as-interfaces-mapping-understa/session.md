@@ -150,7 +150,7 @@ What I think remains to be developed is the mechanism by which an exception beco
 
 The Psalms, Zen koans, and Taoist internal alchemy are particularly complementary because they approach the problem from different directions.
 
-[image: Chordae | Tim Rayborn — not downloaded]
+![image: Chordae | Tim Rayborn](images/observer-01-chordae-tim-rayborn.jpg)
 
 **The Psalter — preservation of relationship**
 
@@ -158,7 +158,7 @@ The speaker can undergo radical changes in emotional state, understanding, and e
 
 The passenger.
 
-[image: 隠山惟琰 円相図｜古美術・掛け軸の販売・買取・鑑定-松本松栄堂 — not downloaded]
+![image: 隠山惟琰 円相図｜古美術・掛け軸の販売・買取・鑑定-松本松栄堂](images/observer-02-enzan-ien-enso.jpg)
 
 **The koan — transformation of the interface**
 
@@ -166,7 +166,7 @@ The practitioner encounters a question whose apparent terms prevent its satisfac
 
 The container.
 
-[image: Neijing tu (Chart of the Inner Warp) — not downloaded]
+![image: Neijing tu (Chart of the Inner Warp)](images/observer-03-neijing-tu.jpg)
 
 **Neidan — regulation of transformation**
 
