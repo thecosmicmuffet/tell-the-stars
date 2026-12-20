@@ -117,6 +117,8 @@ The relationship with your manager need not be restored in one afternoon. Your w
 
 ### An addition to the map — held loosely
 
+![Rendered map card: The Bitter Pill — Provisional category: gate · delegation · relationship](images/reflecting-bitter-pill-map-card.png)
+
 **The Bitter Pill**
 Provisional category: gate · delegation · relationship
 
@@ -137,7 +139,7 @@ And perhaps the prayer for the bitter pill is simply:
 
 #### ◆ **ChatGPT** · *Reflecting on Uncertainty* · `chatgpt/51-reflecting-on-uncertainty.md` · turn 2/2 · Tue 2026-11-24 · day: ChatGPT stamp
 
-*The second reply contains a rendered diagram, "Three possible dispositions toward the same initial impulse."; only its description was captured, not the image.*  
+*The second reply contains a rendered diagram, "Three possible dispositions toward the same initial impulse.", and the first reply contains a rendered map card, "The Bitter Pill". Both images were saved from the live chat on Dec 19, 2026 and are shown below where they appear.*  
 
 **Sam (Tue, Nov 24 at 4:44 PM):**
 
@@ -196,6 +198,8 @@ The original assertion was too compressed to carry all of that. It presented its
 Correction need not close that entrance. It can supply the energy for its unfolding.
 
 [Rendered diagram: "Three possible dispositions toward the same initial impulse."]
+
+![Rendered diagram: Three possible dispositions toward the same initial impulse. (Instinctual feedback → Defense / Suppression / Explanation)](images/reflecting-three-dispositions-diagram.png)
 
 This also suggests an improvement to the Zalgo handler. The existing formulation asks us to separate layers, preserve the raw log, translate before display, choose a reversible repair, and re-enter steering. [zalgo-codes.md]
 

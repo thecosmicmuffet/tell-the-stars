@@ -32,7 +32,7 @@ There is an established theory in complex systems called *highly optimized toler
 
 Your intuition about the inner ear suggests something constructive about this apparent contradiction.
 
-[image: Une étude pré-clinique démontre que la thérapie génique préserve l'ouïe dans un modèle de perte auditive progressive — not downloaded]
+![image: Une étude pré-clinique démontre que la thérapie génique préserve l'ouïe dans un modèle de perte auditive progressive](images/observer-17-therapie-genique-ouie.jpg)
 
 **Protected fragility**
 
@@ -134,11 +134,11 @@ Freedom may lie partly in the capacity to reintroduce conscious intervention whe
 
 ## 5. Prehistory as the development of recovery mechanisms
 
-[image: To Craft Early Tools, Ancient Human Relatives Transported Stones Over Long Distances 600,000 Years Earlier Than Previously Thought | Smithsonian Institution — not downloaded]
+![image: To Craft Early Tools, Ancient Human Relatives Transported Stones Over Long Distances 600,000 Years Earlier Than Previously Thought | Smithsonian Institution](images/observer-18-smithsonian-early-tools.jpg)
 
-[image: Stone tools reveal modern human-like gripping capabilities 500,000 years ago - News Centre - University of Kent — not downloaded]
+![image: Stone tools reveal modern human-like gripping capabilities 500,000 years ago - News Centre - University of Kent](images/observer-19-kent-stone-tools-gripping.jpg)
 
-[image: Jagers - Canon van Nederland — not downloaded]
+![image: Jagers - Canon van Nederland](images/observer-20-jagers-canon-van-nederland.jpg)
 
 Your speculation about prehistory has some surprisingly relevant counterparts in experimental archaeology and cultural evolution research.
 

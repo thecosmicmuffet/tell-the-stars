@@ -741,6 +741,10 @@ I have selected twelve for their usefulness rather than attempting an exhaustive
 
 
 
+![Diagram: Hebrew roots ring around the hearth — מוֹקֵד, The hearth; Matter · Energy · Relationship](images/stone-hearth-ring-diagram.png)
+
+
+
 The original diagram placed the twelve mnemonic terms around a central מוֹקֵד (hearth), with the caption *Matter · Energy · Relationship*. Three of these relationships deserve special attention.
 
 
@@ -778,6 +782,10 @@ Rabbi Akiva already identified this orthographic relationship in Sotah 17a. Remo
 י + ה = יה
 
 ```
+
+
+
+![Diagram: איש Man / אשה Woman → אש / יה / אש — The divine presence between two fires](images/stone-ish-ishah-letter-diagram.png)
 
 
 
@@ -824,6 +832,10 @@ The Paleolithic hearth is a compelling physical model because it gives us a cent
 
 
 The original diagram showed six people arranged in a ring around a shared fire: *A shared center without a central person.*
+
+
+
+![Diagram: A shared center without a central person](images/stone-shared-center-diagram.png)
 
 
 
@@ -878,6 +890,10 @@ Sabbath The kindling ceases
 ↺
 
 ```
+
+
+
+![Diagram: Eden → Adam → The hearth → Civilization → Sinai → Sabbath (recursive)](images/stone-eden-to-sabbath-flow-diagram.png)
 
 
 
