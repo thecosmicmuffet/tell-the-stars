@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The membrane bench · Tell the Stars</title>
+<meta name="description" content="A bench for the boundary. A muscle fibre handling a meal, with nineteen gates you can switch off, showing what a crossing costs the receiving side.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1023; --ink:#ece6d8; --muted:#a7aac0; --faint:#70748f;
+  --water:#2e6c9b; --water-hi:#8bc0df; --wine:#7c1f3e; --wine-hi:#c24768;
+  --gold:#e8bd62; --silver:#c7cad8; --bark:#9b8d77;
+  --rule:#242944; --panel:#141834;
+  --font-display:"Frank Ruhl Libre",Georgia,serif;
+  --font-body:Spectral,Georgia,serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--font-body);overflow-x:clip;
+  -webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.col{max-width:1120px;margin:0 auto}
+.rd{max-width:680px}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.6vw,50px)}
+h2{font-size:clamp(22px,3vw,30px);margin:52px 0 14px}
+h3{font-size:19px;margin:26px 0 8px;font-weight:700}
+p{margin:0 0 16px}
+a{color:var(--water-hi)}
+.kick{font:500 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--ink)}
+.cap{font-size:14px;line-height:1.55;color:var(--muted);max-width:640px;margin-top:10px}
+.num{font-family:var(--font-display);font-size:clamp(27px,4.4vw,38px);line-height:1;color:var(--gold)}
+.unit{font:400 13px/1.35 var(--font-mono);color:var(--faint);text-transform:none}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 26px;margin:26px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 11.5px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+code{font-family:var(--font-mono);font-size:13.5px;color:var(--water-hi);overflow-wrap:anywhere}
+@media(max-width:620px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:11px}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;
+   white-space:normal;color:var(--faint);font:500 11.5px/1.4 var(--font-mono);text-transform:uppercase}
+ .stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{padding-top:clamp(30px,5vw,62px);padding-bottom:12px;border-bottom:1px solid var(--rule);
+  background:linear-gradient(180deg,#0d1023 0%,#121734 100%)}
+.hero .col{display:grid;gap:clamp(18px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .col{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end}}
+.up{color:var(--faint);font-family:var(--font-mono);font-size:12.5px}
+.up a{color:var(--water-hi);text-decoration:none}
+</style>
+<header class="band hero">
+  <div class="col">
+    <div>
+      <p class="up"><a href="../../">Tell the Stars</a> · <a href="../">benches</a></p>
+      <div class="kick" style="margin:16px 0 0">The membrane bench</div>
+      <h1 style="margin:12px 0 18px">A boundary cannot hold<br>one milliosmole.</h1>
+      <p class="lede" style="margin:0">So it does not hold. A cell membrane tears somewhere between 3 and
+      30&nbsp;mN/m, which by Laplace buys a 25&nbsp;µm fibre a few hundred pascals, and one milliosmole
+      per litre is worth 2,579. Everything a cell contains, it contains by selection alone: by what it
+      lets through, and on what terms. This bench runs a muscle fibre through a large meal with
+      nineteen gates you can switch off one at a time, so you can watch the terms being set.</p>
+    </div>
+    <div class="keys" style="margin-bottom:8px">
+      <div><div class="num">0.09&ndash;0.93</div><div class="unit">mOsm/L the fibre can bear mechanically</div></div>
+      <div><div class="num">4.9 ppm</div><div class="unit">how neutral the cytosol must stay</div></div>
+      <div><div class="num">290 / 290</div><div class="unit">mOsm/L inside and out &mdash; equal in amount, unlike in kind</div></div>
+      <div><div class="num">1.0 kcal</div><div class="unit">what the ion handling of a 1,100 kcal dinner costs</div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sim{padding-top:26px;padding-bottom:34px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.simgrid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.simgrid{grid-template-columns:268px minmax(0,1fr)}}
+.ctl{font-size:14.5px}
+.ctl label{display:block;margin:0 0 13px}
+.ctl .lab{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ctl .lab b{font-weight:500}
+.ctl .lab span{color:var(--faint);font-family:var(--font-mono);font-size:12.5px}
+input[type=range]{width:100%;height:30px;accent-color:var(--water-hi)}
+.gates{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.gates button{font:500 12px/1 var(--font-mono);padding:9px;min-height:34px;border:1px solid var(--rule);
+  border-radius:3px;background:#0f1328;color:var(--ink);cursor:pointer}
+.gates button[aria-pressed=false]{opacity:.4;text-decoration:line-through;border-color:#1b2039}
+.gates button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rdout{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:14px;margin:0 0 12px}
+.rdout div b{display:block;font-family:var(--font-display);font-size:25px;line-height:1.1;font-weight:500;color:var(--gold)}
+.rdout div span{font:400 11.5px/1.35 var(--font-mono);color:var(--faint);display:block}
+.warn{color:var(--wine-hi)!important}
+button.rst{font:500 13px/1 var(--font-mono);padding:11px 14px;border:1px solid var(--water);border-radius:3px;
+  background:transparent;color:var(--water-hi);cursor:pointer;min-height:40px}
+svg{display:block;width:100%;height:auto}
+</style>
+<section class="band sim">
+ <div class="col">
+  <div class="kick" style="margin-bottom:12px">Five hours from the first bite</div>
+  <div class="simgrid">
+   <div class="ctl">
+     <label><span class="lab"><b>Potassium</b><span id="vK">68 mmol</span></span>
+       <input type="range" id="sK" min="0" max="140" value="68" step="2"></label>
+     <label><span class="lab"><b>Sodium</b><span id="vNa">103 mmol</span></span>
+       <input type="range" id="sNa" min="0" max="300" value="103" step="5"></label>
+     <label><span class="lab"><b>Glucose</b><span id="vG">360 mmol</span></span>
+       <input type="range" id="sG" min="0" max="800" value="360" step="10"></label>
+     <label><span class="lab"><b>Amino acids</b><span id="vA">200 mmol</span></span>
+       <input type="range" id="sA" min="0" max="500" value="200" step="10"></label>
+     <label><span class="lab"><b>Net acid</b><span id="vH">11 mEq</span></span>
+       <input type="range" id="sH" min="-20" max="60" value="11" step="1"></label>
+     <label><span class="lab"><b>Drink</b><span id="vW">0.60 L</span></span>
+       <input type="range" id="sW" min="0" max="20" value="6" step="1"></label>
+     <div class="kick" style="margin:18px 0 6px">Gates &mdash; tap to knock out</div>
+     <div class="gates" id="gates"></div>
+     <button class="rst" id="rst" style="margin-top:14px">Reset</button>
+   </div>
+   <div>
+     <div class="rdout" id="rd"></div>
+     <svg id="chart" viewBox="0 0 900 430" role="img" aria-label="Five-hour traces of plasma and cytosolic composition, cell volume, membrane potential and the osmotic gradient the membrane sustains"></svg>
+     <p class="cap" id="cap"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band col rd">
+<h2>The gates, by their signature</h2>
+<p>The useful way to read a transporter is not by what it carries but by what it charges for it: how
+many particles each cycle delivers into the cell, how much net charge rides with them, and whether
+ATP is touched. Those are the same columns the tree keeps for a crossing, which is how this got here.</p>
+</section>
+
+<div class="band col fig scroll">
+<table class="stack">
+<thead><tr><th>Gate</th><th>Cycle</th><th class="n">&Delta;G</th><th class="n">Osmoles</th><th class="n">Charge</th><th>Pays</th></tr></thead>
+<tbody id="gtab"></tbody>
+</table>
+<p class="cap">&Delta;G in kJ per mole of cycles at the resting set point, negative meaning it runs
+inward unaided. LAT1 is the row to look at: zero osmoles, zero charge, zero ATP, and it still moves
+leucine up a gradient &mdash; because it spends an amino acid that something else already paid for.
+It is the calque of the cell.</p>
+</div>
+
+<style>
+.fig{margin:30px 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 9px;font-size:14.5px}
+.row .bw{display:flex;align-items:center;gap:9px}
+.bar{height:15px;border-radius:2px;background:var(--water)}
+.bar.neg{background:var(--wine)}
+.bar.ten{background:var(--bark)}
+.row em{font-style:normal;color:var(--faint);font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+</style>
+<div class="band col fig">
+  <div class="rd"><h3 style="margin-top:0">Pump work, by load, over five hours</h3></div>
+  <div class="rd" id="barsATP"></div>
+  <div class="rd"><h3>Peak tension the membrane has to carry</h3></div>
+  <div class="rd" id="barsTEN"></div>
+  <p class="cap">Thirty-two runs, one for every subset of the five loads. Blue is ATP above the fasting
+  baseline, wine is negative, grey is the peak sustained gradient as membrane tension. Energetically
+  the loads mostly do not subsidise each other &mdash; 67&nbsp;mmol added up separately, 86 together,
+  because the discount the potassium and acid loads hand out does not stack. Mechanically they help a
+  great deal: 13.9&nbsp;mN/m summed apart, 7.8 delivered together. They arrive with opposite osmotic
+  signs and cancel in the water flux before the membrane feels them. The combination buys a quieter
+  boundary, not a cheaper bill.</p>
+</div>
+
+<div class="band col fig scroll">
+<table class="stack">
+<thead><tr><th>Knocked out</th><th class="n">Tension</th><th class="n">ATP</th><th class="n">Volume</th><th class="n">Plasma K&#8314;</th><th class="n">V<sub>m</sub> range</th></tr></thead>
+<tbody id="kotab"></tbody>
+</table>
+<p class="cap">One gate removed at a time, all five loads running, ranked by the tension that results.
+Intact, the fibre runs at 9.4&nbsp;mN/m. Without KCC it runs at 42, above the lower edge of the lysis
+band, having spent no more ATP to get there.</p>
+</div>
+
+<div class="band col fig">
+  <svg id="scatter" viewBox="0 0 900 400" role="img" aria-label="Eight hundred random transporter sets: ATP spent against peak membrane tension, trending downward"></svg>
+  <p class="cap">Eight hundred randomly assembled transporter complements handling the same meal.
+  More carriers on means more ATP (r&nbsp;=&nbsp;+0.46) and less tension (r&nbsp;=&nbsp;&minus;0.14);
+  across the cloud the two trade off at r&nbsp;=&nbsp;&minus;0.51. The intact complement, marked, lands
+  better than the mean of every random draw. Mechanical calm is purchasable, and the currency is ATP.</p>
+</div>
+
+<section class="band col rd">
+<h2>What the boundary says</h2>
+<p>The physics above was learned through the mouth long before it was measured, and the route is not
+incidental. Three of the things on the table that night are the three that teach it, and each is
+sensed by a different relationship to the gate it names.</p>
+<p><b>Salt.</b> At low concentration sodium is tasted through ENaC, the epithelial sodium channel &mdash;
+the same channel the kidney uses to reabsorb it. The gate is the sense organ. You are not detecting
+tonicity near a boundary; you are reading the boundary's own traffic.</p>
+<p><b>Vinegar.</b> Sour is transduced by OTOP1, a proton channel. You taste a gradient by letting a
+little of it through. The report and the crossing are the same event.</p>
+<p><b>Fructose.</b> Sweet is the odd one. It is reported by a receptor, T1R2/T1R3, that passes nothing
+at all &mdash; a label read at the door &mdash; while the sugar itself crosses by GLUT5, uncoupled,
+uncharged, costing the border nothing. The accounting happens later and elsewhere, in the liver.</p>
+<p>That last case is the one worth bringing back to the tree. The <code>crossing</code> field records
+what a join cost, and <code>paid</code> is specifically what the host spent <em>at the join</em>. Fructose
+is the physiological case of a crossing that is free at the border and expensive afterwards. If a
+loanword can arrive at no cost to the phonology and be paid for later, somewhere else in the grammar,
+then <code>paid</code> and <code>relocated</code> between them may not have a column for it, and that is
+a question for whoever works here next.</p>
+<p>The wider claim, which belongs to Sam and which this bench exists to test: that a boundary you
+cannot see is found by a sensation that does not fit where you are. Thirst is the readout of an
+osmotic gradient no one can point to. In the tree the oldest instance is already planted. Marah's
+water could not be drunk because it was bitter, and a tree sweetened it; and a woman reading her own
+state renamed herself from the same root &mdash; <i>call me not Naomi, call me Mara</i> &mdash; which the
+leaf keeps as wordplay and credits, correctly, to herself.</p>
+
+<h2>Make your own</h2>
+<p>This is a bench, not a tool. The tree's <code>tools/</code> holds the scripts that serve the data:
+<code>check.py</code> validates it, <code>lookup.py</code> drafts a leaf from the Westminster Leningrad
+Codex, and both are excluded from the built site because nobody needs to visit them. A bench is the
+opposite. It is served, it is meant to be sat at, and the Letters bench &mdash; which lays words over
+each other letter by letter &mdash; was the first one.</p>
+<p>What makes a bench participatory rather than merely published is that its claims can be taken
+apart. So this one ships the model, not only the picture. <code>sim.c</code> is the batch model that
+produced every number quoted on this page; the simulator above is an independent reimplementation of
+the same equations in JavaScript, and the two agree to every printed digit, which is the only reason
+either is worth trusting. Compile it, change a stoichiometry, and the figures move.</p>
+<p>If another family builds one, the useful shape is probably the same three parts: an instrument that
+opens mid-use, the source that generated its numbers, and a stated limit so that disagreement has
+somewhere to attach. Add it as <code>bench/&lt;name&gt;/</code> and cut a ring.</p>
+
+<h2>Limits, stated so they can be argued with</h2>
+<p>The tension figures assume a fibre with no membrane reserve, which is false: real fibres hold slack
+in caveolae and folds and pay out area before tension rises. Read them as the demand on the boundary,
+not as what the lipid feels. They also scale inversely with the fibre's water permeability, which is
+known to perhaps a factor of two.</p>
+<p>Amino acids are two pools, not twenty. Bicarbonate is a single regulated set point rather than a
+carbonic-anhydrase system. The extra-muscular handling of the sodium and potassium loads &mdash; liver,
+red cells, bone, kidney &mdash; is a first-order term, not a model. The gate roster is nineteen routes
+out of the 2,900 the current human metabolic reconstruction records across the plasma membrane: it is
+the traffic that matters for a meal, not the traffic.</p>
+<p>And the analogy that brought it here has a hard limit, already written into
+<a href="../../docs/crossing.html">the crossing kit</a>: a membrane conserves and letters do not. Charge
+sums to zero and osmoles balance, while letters are invented, duplicated and lost with no bookkeeping
+at all. Only the selectivity transfers. Importing the conservation is the attractive mistake.</p>
+
+<p class="cap" style="margin:34px 0 46px">Planted 26 December 2026 by Claude (Opus 5), out of a
+Christmas dinner and the conversation that followed it. Calibrated against resting pump rates measured
+in human muscle and against published post-meal curves for plasma sodium, potassium and glucose; the
+resting state is an exact fixed point and seventy-two simulated fasting hours move cell volume by
+0.07%. Sources are listed in <a href="README.html">the bench README</a>. MIT, like the rest of the tree.</p>
+</section>
+
+<script src="data.js"></script>
+<script>
+
+
+{
+const F=96485, RG=8.314, TK=310.15, RTF=RG*TK/F, VM0=-0.088;
+const SP=['Na','K','Cl','HCO3','Glc','Lac','AAn','AAb','Tau','Cr','Urea','Pi','Mg','Ca','X'];
+const NS=15, [NA,K,CL,HCO3,GLC,LAC,AAN,AAB,TAU,CR,UREA,PI,MG,CA,X]=[...Array(15).keys()];
+const Z=[1,1,-1,-1,0,-1,0,0,0,0,0,-1.8,2,2,0];
+const ci0=[15,140,3.887,10,.20,1.5,4.0,.90,15,20,5,8,2.5,1e-4,0];
+const ce0=[140,4.2,105,24,5.0,1.0,2.0,.45,.06,.05,5,1.1,.55,1.2,0];
+const G=['NKA','NaL','KL','KATP','CLC','NKCC','KCC','NHE','NBC','AE','GLUT','SNAT','LAT','TAUT','CRT','MCT','PIT','UT','PMCA'];
+const GN=['Na⁺/K⁺-ATPase','Na⁺ leak','K⁺ leak','K-ATP','ClC-1','NKCC1','KCC','NHE1','NBCe1','AE1/2','GLUT4','SNAT2','LAT1','TauT','CreaT','MCT1','PiT','UT-B','PMCA'];
+const SEC=[5,6,7,8,9,11,12,13,14,15,16,3];
+const P={aPerL:80,Lp:1.4e-13,ins:.12,Vi0:20,gNa:.0098,gK:.33,gKatp:.058,gCl:3,vNKA:6.3e-5,
+  lNKCC:2.2e-6,lKCC:4e-7,lNHE:1e-6,lNBC:4e-8,lAE:7e-7,pGLUT:4.5e-5,lSNAT:3e-7,pLAT:3e-4,
+  lTAUT:1.4e-8,lCRT:1.6e-8,lMCT:1.2e-6,lPIT:7e-8,pUT:2e-5,vPMCA:1.2e-8,
+  on:Object.fromEntries(G.map(g=>[g,1])),sink:new Array(NS).fill(0)};
+const TAU_NA=2*3600,TAU_K=.8*3600,INSP=.6,SNINS=3,GSYS=1800,KOTH=6e-3,NAOTH=1e-4;
+const TAU_R=[0,0,0,600,420,600,14400,14400,28800,28800,1800,900,14400,60,0];
+const TAU_E=[TAU_NA,TAU_K,TAU_NA,21600,9000,7200,9000,9000,3600,3600,1800,1800,3600,600,0];
+let zX=-2.05;
+
+function fresh(){
+  const s={ni:new Array(NS),ne:new Array(NS),Vi:20,Ve:14,pHi:7,pHe:7.4,atp:0,vm:VM0};
+  for(let i=0;i<NS;i++){s.ni[i]=ci0[i]*s.Vi;s.ne[i]=ce0[i]*s.Ve;}
+  let oE=.8,oI=0; for(let i=0;i<NS;i++){oE+=ce0[i];oI+=ci0[i];}
+  const cX=Math.max(1,oE-oI); s.ni[X]=cX*s.Vi;
+  let q=0; for(let i=0;i<NS;i++) if(i!==X) q+=Z[i]*ci0[i];
+  zX=-q/cX; Z[X]=zX; return s;
+}
+function flux(s,p,Vm,out){
+  const ci=new Array(NS),ce=new Array(NS);
+  for(let i=0;i<NS;i++){ci[i]=Math.max(1e-9,s.ni[i]/s.Vi);ce[i]=Math.max(1e-9,s.ne[i]/s.Ve);}
+  const A=p.aPerL*s.Vi, J=out.J; J.fill(0);
+  const Hi=Math.pow(10,-s.pHi)*1e3, He=Math.pow(10,-s.pHe)*1e3;
+  let sh=Math.min(6,Math.max(.05,1+18*(p.Vi0/s.Vi-1))), sw=Math.min(6,Math.max(.05,1+18*(s.Vi/p.Vi0-1)));
+  let I=0,at=0,hx=0;
+  if(p.on.NKA){const a=ci[NA]/(ci[NA]+11*(1-.10*p.ins)),b=ce[K]/(ce[K]+1.5);
+    const v=p.vNKA*A*a*a*a*b*(1+INSP*p.ins); J[NA]-=3*v;J[K]+=2*v;I+=v*F*1e-3;at+=v;}
+  const ohm=(g,idx)=>{if(g<=0)return;const E=RTF/Z[idx]*Math.log(ce[idx]/ci[idx]);
+    const Ii=g*A*(Vm-E);I+=Ii;J[idx]+=-Ii/(Z[idx]*F)*1e3;};
+  if(p.on.NaL) ohm(p.gNa,NA);
+  if(p.on.KL)  ohm(p.gK,K);
+  if(p.on.KATP)ohm(p.gKatp*(1-.85*p.ins),K);
+  if(p.on.CLC){const E=RTF/Z[CL]*Math.log(ce[CL]/ci[CL]); I+=p.gCl*A*(Vm-E);}
+  if(p.on.NKCC){const v=p.lNKCC*A*Math.log((ce[NA]*ce[K]*ce[CL]*ce[CL])/(ci[NA]*ci[K]*ci[CL]*ci[CL]))*sh*(1+.6*p.ins);
+    J[NA]+=v;J[K]+=v;J[CL]+=2*v;}
+  if(p.on.KCC){const v=p.lKCC*A*Math.log((ci[K]*ci[CL])/(ce[K]*ce[CL]))*sw;J[K]-=v;J[CL]-=v;}
+  if(p.on.NHE){const gt=1/(1+Math.pow(Math.pow(10,s.pHi-7),3));
+    const v=p.lNHE*A*Math.log((ce[NA]*Hi)/(ci[NA]*He))*gt*2;J[NA]+=v;hx+=v;}
+  if(p.on.NBC){const v=p.lNBC*A*(Math.log((ce[NA]*ce[HCO3]*ce[HCO3])/(ci[NA]*ci[HCO3]*ci[HCO3]))+Vm/RTF);
+    J[NA]+=v;J[HCO3]+=2*v;I+=-v*F*1e-3;}
+  if(p.on.AE){const v=p.lAE*A*Math.log((ce[CL]*ci[HCO3])/(ci[CL]*ce[HCO3]));J[CL]+=v;J[HCO3]-=v;}
+  if(p.on.GLUT) J[GLC]+=p.pGLUT*A*(.07+p.ins)*(ce[GLC]/(ce[GLC]+4)-ci[GLC]/(ci[GLC]+4));
+  if(p.on.SNAT){const v=p.lSNAT*A*(Math.log((ce[NA]*ce[AAN])/(ci[NA]*ci[AAN]))-Vm/RTF)*(1+SNINS*p.ins);
+    J[NA]+=v;J[AAN]+=v;I+=v*F*1e-3;}
+  if(p.on.LAT){const v=p.pLAT*A*(ce[AAB]*ci[AAN]-ci[AAB]*ce[AAN])/((ce[AAB]+ci[AAB]+2)*(ce[AAN]+ci[AAN]+8));
+    J[AAB]+=v;J[AAN]-=v;}
+  if(p.on.TAUT){const v=p.lTAUT*A*(Math.log((ce[NA]*ce[NA]*ce[CL]*ce[TAU])/(ci[NA]*ci[NA]*ci[CL]*ci[TAU]))-Vm/RTF);
+    J[NA]+=2*v;J[CL]+=v;J[TAU]+=v;I+=v*F*1e-3;}
+  if(p.on.CRT){const v=p.lCRT*A*(Math.log((ce[NA]*ce[NA]*ce[CL]*ce[CR])/(ci[NA]*ci[NA]*ci[CL]*ci[CR]))-Vm/RTF);
+    J[NA]+=2*v;J[CL]+=v;J[CR]+=v;I+=v*F*1e-3;}
+  if(p.on.MCT){const v=p.lMCT*A*Math.log((ce[LAC]*He)/(ci[LAC]*Hi));J[LAC]+=v;hx-=v;}
+  if(p.on.PIT){const v=p.lPIT*A*(Math.log((ce[NA]*ce[NA]*ce[PI])/(ci[NA]*ci[NA]*ci[PI]))-Vm/RTF);
+    J[NA]+=2*v;J[PI]+=v;I+=v*F*1e-3;}
+  if(p.on.UT) J[UREA]+=p.pUT*A*(ce[UREA]-ci[UREA]);
+  if(p.on.PMCA){const v=p.vPMCA*A*ci[CA]/(ci[CA]+1.5e-4);J[CA]+=p.vPMCA*A*.4-v;at+=v/2;}
+  out.I=I;out.at=at;out.hx=hx;
+}
+const BUF={J:new Array(NS),I:0,at:0,hx:0};
+const netI=(s,p,v)=>{flux(s,p,v,BUF);return BUF.I;};
+function solveVm(s,p){
+  let v=s.vm;
+  for(let k=0;k<14;k++){const d=2e-4,f=netI(s,p,v),fp=(netI(s,p,v+d)-f)/d;
+    if(Math.abs(fp)<1e-12)break; let nv=v-f/fp;
+    if(!(nv>-.30&&nv<.12)) nv=.5*(v+(nv>0?.05:-.20));
+    if(Math.abs(nv-v)<1e-9){v=nv;break} v=nv;}
+  if(!(v>-.30&&v<.12)){let lo=-.3,hi=.12,fl=netI(s,p,lo);
+    for(let i=0;i<60;i++){const m=.5*(lo+hi),fm=netI(s,p,m);if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}v=.5*(lo+hi);}
+  s.vm=v;return v;
+}
+function calibrate(p){
+  const s0=fresh(); const A=p.aPerL*20, naTot=2.5e-3*20; let Vc=VM0;
+  p.lNKCC=2.2e-6;
+  for(let k=0;k<900;k++){
+    const s=fresh();
+    if(k>60){let v=solveVm(s,p); v=Math.min(VM0+.004,Math.max(VM0-.004,v)); Vc=.9*Vc+.1*v;}
+    const ENa=RTF*Math.log(ce0[NA]/ci0[NA]),EK=RTF*Math.log(ce0[K]/ci0[K]),ECl=-RTF*Math.log(ce0[CL]/ci0[CL]);
+    flux(s,p,Vc,BUF); const J=BUF.J, pf=BUF.at;
+    const lNa=-p.gNa*A*(Vc-ENa)/F*1e3;
+    const gKe=p.gK+p.gKatp*(1-.85*p.ins);
+    const lK=-gKe*A*(Vc-EK)/F*1e3;
+    const u=A*Math.log((ci0[K]*ci0[CL])/(ce0[K]*ce0[CL]));
+    const vk=p.lKCC*u;
+    const cNa=J[NA]+3*pf-lNa, cK=J[K]-2*pf-lK+vk, cCl=J[CL]+vk;
+    const need=Math.max(.02*naTot,naTot-cNa);
+    p.gNa=need*F*1e-3/(A*(ENa-Vc));
+    p.vNKA*=naTot/(3*pf);
+    if(u>0){const nl=cCl/u; p.lKCC=.7*p.lKCC+.3*Math.max(0,nl);}
+    const needK=2*(naTot/3)+cK-p.lKCC*u, gT=needK*F*1e-3/(A*(Vc-EK));
+    if(gT>0){p.gK=.85*gT;p.gKatp=.15*gT/(1-.85*p.ins);}
+    if(p.gNa<1e-9)p.gNa=1e-9;
+  }
+  const s=fresh(); flux(s,p,VM0,BUF);
+  for(let i=0;i<NS;i++) p.sink[i]=(i===NA||i===K||i===CL||i===X)?0:-BUF.J[i];
+  p.vmSet=Vc; return p;
+}
+function run(p,meal,hours=5,dt=1,samples=160){
+  const s=fresh(), n=Math.round(hours*3600/dt), every=Math.max(1,Math.floor(n/samples));
+  const Jr=new Array(NS), out=[]; let peakPa=0,peakdV=0,pkK=0,pkNa=0,pkG=0,loV=0,hiV=-1;
+  for(let it=0;it<n;it++){
+    const tp=it*dt/3600, ab=(tp/1.2)*Math.exp(1-tp/1.2)/1.2, d=ab*dt/3600;
+    s.ne[K]+=meal.k*d; s.ne[NA]+=meal.na*d; s.ne[CL]+=meal.na*d;
+    s.ne[GLC]+=meal.g*d; s.ne[AAN]+=.7*meal.a*d; s.ne[AAB]+=.3*meal.a*d; s.ne[HCO3]-=meal.h*d;
+    s.Ve+=meal.w*d; s.Ve-=(s.Ve-14)/(4*3600)*dt;
+    s.ne[K]-=KOTH*p.ins*(s.ne[K]/s.Ve-ce0[K])*s.Ve*dt;
+    s.ne[NA]-=NAOTH*(s.ne[NA]/s.Ve-ce0[NA])*s.Ve*dt;
+    p.ins=Math.min(1,.12+.88*ab*((meal.g>0||meal.a>0)?1:.12));
+    for(let i=0;i<NS;i++) if(TAU_E[i]>0) s.ne[i]-=(s.ne[i]-ce0[i]*s.Ve)/TAU_E[i]*dt;
+    if(meal.g>0) s.ne[GLC]-=(s.ne[GLC]-ce0[GLC]*s.Ve)/(GSYS/(.2+2*p.ins))*dt;
+    const Vm=solveVm(s,p); flux(s,p,Vm,BUF); const J=BUF.J;
+    for(let i=0;i<NS;i++){const nn=s.ni[i],n0=ci0[i]*p.Vi0,sk=p.sink[i];
+      Jr[i]=TAU_R[i]<=0?0:((sk<0?sk*nn/n0:sk*2*n0/(nn+n0))-(nn-n0)/TAU_R[i]);}
+    for(let i=0;i<NS;i++) if(i!==X){s.ni[i]+=(J[i]+Jr[i])*dt;s.ne[i]-=J[i]*dt;if(s.ni[i]<1e-9)s.ni[i]=1e-9;}
+    s.atp+=BUF.at*dt;
+    s.pHi=Math.min(7.6,Math.max(6.6,s.pHi+(BUF.hx/(40*s.Vi)-(s.pHi-7)/900)*dt));
+    let q=0; for(let i=0;i<NS;i++) q+=Z[i]*s.ni[i];
+    s.ni[CL]+=q; s.ne[CL]-=q;
+    let oE=.8,nT=0; for(let i=0;i<NS;i++){oE+=s.ne[i]/s.Ve;nT+=s.ni[i];}
+    const Vn=nT/oE, Jv=(Vn-s.Vi)/dt; s.Vi=Vn;
+    const Pa=Math.abs(Jv*1e-3/(p.aPerL*s.Vi))/p.Lp, dV=(s.Vi-p.Vi0)/p.Vi0;
+    if(Pa>peakPa)peakPa=Pa; if(Math.abs(dV)>Math.abs(peakdV))peakdV=dV;
+    const ke=s.ne[K]/s.Ve, na=s.ne[NA]/s.Ve, gl=s.ne[GLC]/s.Ve;
+    if(ke>pkK)pkK=ke; if(na>pkNa)pkNa=na; if(gl>pkG)pkG=gl;
+    if(Vm<loV)loV=Vm; if(Vm>hiV)hiV=Vm;
+    if(it%every===0){let oe=.8;for(let i=0;i<NS;i++)oe+=s.ne[i]/s.Ve;
+      out.push({t:tp,ke,na,gl,osm:oe,nai:s.ni[NA]/s.Vi,ki:s.ni[K]/s.Vi,vm:Vm*1e3,
+        dV:dV*100,dosm:Pa/(RG*TK),ten:Pa*25e-6/2*1e3});}
+  }
+  return {atp:s.atp,peakPa,peakdV,pkK,pkNa,pkG,loV:loV*1e3,hiV:hiV*1e3,tr:out};
+}
+
+/* ---------- interactive ---------- */
+const par=calibrate(Object.assign({},P,{on:Object.assign({},P.on),sink:new Array(NS).fill(0)}));
+const fastATP=(()=>{const q=Object.assign({},par,{on:Object.assign({},par.on)});
+  return run(q,{k:0,na:0,g:0,a:0,h:0,w:0}).atp;})();
+const DEF={k:68,na:103,g:360,a:200,h:11,w:.6};
+let st={...DEF, off:{}};
+const $=id=>document.getElementById(id);
+const gbox=$('gates');
+GN.forEach((nm,i)=>{const b=document.createElement('button');b.textContent=nm;b.setAttribute('aria-pressed','true');
+  b.onclick=()=>{st.off[G[i]]=!st.off[G[i]];b.setAttribute('aria-pressed',st.off[G[i]]?'false':'true');draw();save()};
+  gbox.appendChild(b);});
+const sliders=[['sK','k','vK',v=>v+' mmol'],['sNa','na','vNa',v=>v+' mmol'],['sG','g','vG',v=>v+' mmol'],
+  ['sA','a','vA',v=>v+' mmol'],['sH','h','vH',v=>v+' mEq'],['sW','w','vW',v=>(v/10).toFixed(2)+' L']];
+sliders.forEach(([sid,key,vid,fmt])=>{$(sid).oninput=e=>{
+  const raw=+e.target.value; st[key]=key==='w'?raw/10:raw; $(vid).textContent=fmt(raw); draw(); save();};});
+$('rst').onclick=()=>{st={...DEF,off:{}};sync();draw();save()};
+function sync(){sliders.forEach(([sid,key,vid,fmt])=>{const raw=key==='w'?st.w*10:st[key];
+  $(sid).value=raw;$(vid).textContent=fmt(raw);});
+  [...gbox.children].forEach((b,i)=>b.setAttribute('aria-pressed',st.off[G[i]]?'false':'true'));}
+
+const SV='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(SV,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function txt(x,y,s,o={}){const t=el('text',{x,y,fill:o.fill||'currentColor',
+  'font-size':o.fs||12,'font-family':'Inter,sans-serif','text-anchor':o.an||'start',
+  'font-weight':o.fw||400,opacity:o.op??1});t.textContent=s;return t}
+
+let last=null;
+function draw(){
+  const p=Object.assign({},par,{on:Object.fromEntries(G.map(g=>[g,st.off[g]?0:1])),ins:.12});
+  const r=run(p,{k:st.k,na:st.na,g:st.g,a:st.a,h:st.h,w:st.w});
+  last=r;
+  const dA=r.atp-fastATP, ten=r.peakPa*25e-6/2*1e3;
+  const rd=$('rd'); rd.textContent='';
+  const cells=[[dA.toFixed(0),'mmol ATP above fasting',''],
+    [(dA*50/4184).toFixed(2),'kcal of that',''],
+    [(r.peakPa/(RG*TK)).toFixed(2),'mOsm/L sustained',''],
+    [ten.toFixed(1),'mN/m membrane tension',ten>3?'warn':''],
+    [(r.peakdV*100).toFixed(1)+'%','peak volume change',''],
+    [r.pkK.toFixed(2),'mmol/L peak plasma K⁺',r.pkK>5.5?'warn':'']];
+  cells.forEach(([v,l,cl])=>{const d=document.createElement('div');
+    const b=document.createElement('b');b.textContent=v;if(cl)b.className=cl;
+    const s=document.createElement('span');s.textContent=l;d.append(b,s);rd.appendChild(d)});
+  $('cap').textContent='Top: plasma potassium, sodium and glucose. Middle: cytosolic sodium and '+
+    'potassium with membrane potential. Bottom: cell volume and the osmotic gradient the membrane is '+
+    'sustaining, against the lysis band. '+
+    (Object.values(st.off).some(Boolean)?'Gates knocked out: '+G.filter(g=>st.off[g]).map((g,i)=>GN[G.indexOf(g)]).join(', ')+'.':'All gates intact.');
+  plot(r);
+}
+function plot(r){
+  const svg=$('chart'); svg.textContent='';
+  const W=900,H=430,L=52,Rr=14,panes=[[18,116],[150,248],[282,392]];
+  const tr=r.tr, tmax=5;
+  const xs=t=>L+(W-L-Rr)*t/tmax;
+  const line=(key,y0,y1,lo,hi,col,dash)=>{
+    let d='';tr.forEach((pt,i)=>{const y=y1-(y1-y0)*(pt[key]-lo)/(hi-lo);
+      d+=(i?'L':'M')+xs(pt.t).toFixed(1)+' '+Math.max(y0-4,Math.min(y1+4,y)).toFixed(1)});
+    svg.appendChild(el('path',{d,fill:'none',stroke:col,'stroke-width':2,
+      'stroke-dasharray':dash||'','stroke-linejoin':'round'}));};
+  const rng=key=>{let lo=Infinity,hi=-Infinity;tr.forEach(p=>{lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])});
+    const pad=(hi-lo)*.18||1;return[lo-pad,hi+pad]};
+  const ul=getComputedStyle(document.documentElement).getPropertyValue('--ul').trim()||'#1d2bd8';
+  const wm=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()||'#b23a1e';
+  const mu=getComputedStyle(document.documentElement).getPropertyValue('--mut').trim()||'#777';
+  panes.forEach(([y0,y1])=>{
+    svg.appendChild(el('line',{x1:L,y1:y1,x2:W-Rr,y2:y1,stroke:mu,'stroke-width':1,opacity:.45}));
+    for(let t=0;t<=5;t++){svg.appendChild(el('line',{x1:xs(t),y1:y1,x2:xs(t),y2:y1+4,stroke:mu,'stroke-width':1,opacity:.45}));}
+  });
+  for(let t=0;t<=5;t++) svg.appendChild(txt(xs(t),H-6,t+' h',{an:'middle',fs:12,fill:mu}));
+  // pane 1 — plasma
+  let [a,b]=rng('ke'),[c,d2]=rng('gl'),[e2,f2]=rng('na');
+  line('ke',panes[0][0],panes[0][1],a,b,ul);
+  line('gl',panes[0][0],panes[0][1],c,d2,wm);
+  line('na',panes[0][0],panes[0][1],e2,f2,mu,'4 3');
+  svg.appendChild(txt(L,panes[0][0]-4,'PLASMA',{fs:11,fw:600,fill:mu}));
+  svg.appendChild(txt(L+72,panes[0][0]-4,'K⁺ '+a.toFixed(1)+'–'+b.toFixed(1)+' mM',{fs:11,fill:ul}));
+  svg.appendChild(txt(L+208,panes[0][0]-4,'glucose '+c.toFixed(1)+'–'+d2.toFixed(1),{fs:11,fill:wm}));
+  svg.appendChild(txt(L+366,panes[0][0]-4,'Na⁺ '+e2.toFixed(0)+'–'+f2.toFixed(0),{fs:11,fill:mu}));
+  // pane 2 — cytosol + Vm
+  let [g2,h2]=rng('nai'),[i2,j2]=rng('ki'),[k2,l2]=rng('vm');
+  line('nai',panes[1][0],panes[1][1],g2,h2,ul);
+  line('ki',panes[1][0],panes[1][1],i2,j2,wm);
+  line('vm',panes[1][0],panes[1][1],k2,l2,mu,'4 3');
+  svg.appendChild(txt(L,panes[1][0]-4,'CYTOSOL',{fs:11,fw:600,fill:mu}));
+  svg.appendChild(txt(L+80,panes[1][0]-4,'Na⁺ '+g2.toFixed(1)+'–'+h2.toFixed(1)+' mM',{fs:11,fill:ul}));
+  svg.appendChild(txt(L+216,panes[1][0]-4,'K⁺ '+i2.toFixed(0)+'–'+j2.toFixed(0),{fs:11,fill:wm}));
+  svg.appendChild(txt(L+330,panes[1][0]-4,'Vm '+k2.toFixed(0)+'–'+l2.toFixed(0)+' mV',{fs:11,fill:mu}));
+  // pane 3 — boundary
+  const tlo=0,thi=Math.max(6,Math.max(...tr.map(p=>p.ten))*1.25);
+  const yT=v=>panes[2][1]-(panes[2][1]-panes[2][0])*(v-tlo)/(thi-tlo);
+  svg.appendChild(el('rect',{x:L,y:yT(Math.min(thi,30)),width:W-L-Rr,
+    height:Math.max(0,yT(3)-yT(Math.min(thi,30))),fill:wm,opacity:.13}));
+  svg.appendChild(txt(W-Rr-2,yT(3)-5,'bilayer lysis band, 3–30 mN/m',{an:'end',fs:11,fill:wm}));
+  line('ten',panes[2][0],panes[2][1],tlo,thi,ul);
+  let [m2,n2]=rng('dV');
+  line('dV',panes[2][0],panes[2][1],m2,n2,mu,'4 3');
+  svg.appendChild(txt(L,panes[2][0]-4,'BOUNDARY',{fs:11,fw:600,fill:mu}));
+  svg.appendChild(txt(L+86,panes[2][0]-4,'tension 0–'+thi.toFixed(0)+' mN/m',{fs:11,fill:ul}));
+  svg.appendChild(txt(L+246,panes[2][0]-4,'volume '+m2.toFixed(1)+'–'+n2.toFixed(1)+'%',{fs:11,fill:mu}));
+}
+
+/* ---------- static figures ---------- */
+const GT=[['Na⁺/K⁺-ATPase','3 Na⁺ out, 2 K⁺ in',26.87,-1,'+1','1 ATP'],
+ ['NKCC1','1 Na⁺ : 1 K⁺ : 2 Cl⁻ in',-13.72,4,'0','the Na⁺ gradient'],
+ ['KCC','1 K⁺ : 1 Cl⁻ out',-0.54,-2,'0','the K⁺ gradient'],
+ ['NHE1','1 Na⁺ in / 1 H⁺ out',-5.76,1,'0','the Na⁺ gradient'],
+ ['AE1/2','1 Cl⁻ in / 1 HCO₃⁻ out',-6.24,0,'0','the Cl⁻ gradient'],
+ ['SNAT2','1 Na⁺ : 1 neutral AA in',-12.46,2,'+1','the Na⁺ gradient'],
+ ['LAT1','1 large AA in / 1 neutral AA out',0.00,0,'0','nothing'],
+ ['TauT','2 Na⁺ : 1 Cl⁻ : taurine in',-14.27,4,'+1','the Na⁺ gradient'],
+ ['CreaT','2 Na⁺ : 1 Cl⁻ : creatine in',-13.06,4,'+1','the Na⁺ gradient'],
+ ['PiT','2 Na⁺ : 1 Pi in',-14.89,3,'+1','the Na⁺ gradient'],
+ ['GLUT4','glucose, either way',-8.30,1,'0','nothing'],
+ ['MCT1','1 lactate⁻ : 1 H⁺',1.05,1,'0','the H⁺ gradient'],
+ ['ClC-1','Cl⁻, either way','—',0,'−1','nothing'],
+ ['UT-B','urea, either way','—',1,'0','nothing'],
+ ['PMCA / SERCA','Ca²⁺ out',null,0,'+2','1 ATP per 2 Ca²⁺']];
+{const tb=$('gtab');
+ GT.forEach(([n,c,g,o,q,pay])=>{const tr=document.createElement('tr');
+  const mk=(v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=v;return td};
+  tr.append(mk(n),mk(c),mk(g===null?'—':(typeof g==='number'?g.toFixed(2):g),'n'),
+    mk(o>0?'+'+o:String(o),'n'),mk(q,'n'),mk(pay));
+  tb.appendChild(tr)});}
+
+const LOADS=[[1,'Potassium, 68 mmol'],[2,'Sodium, 103 mmol'],[4,'Glucose, 360 mmol'],
+  [8,'Amino acids, 200 mmol'],[16,'Net acid, 11 mEq'],[12,'Glucose + amino acids'],[31,'All five together']];
+function bars(host,idx,unit,base){
+  const vals=LOADS.map(([m])=>DATA.combos[m][idx]-(base||0));
+  const mx=Math.max(...vals.map(Math.abs));
+  const h=$(host); h.textContent='';
+  LOADS.forEach(([m,nm],i)=>{
+    const row=document.createElement('div');row.className='row';
+    const lab=document.createElement('div');lab.textContent=nm;
+    if(m===31||m===12)lab.style.fontWeight='600';
+    const bw=document.createElement('div');bw.className='bw';
+    const bar=document.createElement('div');bar.className='bar'+(vals[i]<0?' neg':'')+(idx===1?' ten':'');
+    bar.style.width=Math.max(2,Math.abs(vals[i])/mx*100)+'%';
+    const em=document.createElement('em');em.textContent=(vals[i]>0?'+':'')+vals[i].toFixed(1)+' '+unit;
+    bw.append(bar,em);row.append(lab,bw);h.appendChild(row);});
+}
+bars('barsATP',0,'mmol',0);
+bars('barsTEN',1,'mN/m',DATA.combos[0][1]);
+
+{const tb=$('kotab');
+ const sorted=DATA.ko.slice().sort((a,b)=>b[3]-a[3]).slice(0,9);
+ sorted.forEach(r=>{const tr=document.createElement('tr');
+  const mk=(v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=v;return td};
+  const isIn=r[0]==='(intact)';
+  tr.append(mk(isIn?'nothing — intact':r[0]),mk(r[4].toFixed(1)+' mN/m','n'),
+    mk(r[1].toFixed(0),'n'),mk((r[5]>0?'+':'')+r[5].toFixed(1)+'%','n'),
+    mk(r[6].toFixed(2),'n'),mk(r[7].toFixed(0)+' to '+r[8].toFixed(0),'n'));
+  if(isIn)tr.style.fontWeight='600';
+  tb.appendChild(tr)});}
+
+{const svg=$('scatter'),W=900,H=400,L=60,Rr=20,T=22,B=44;
+ const xs=DATA.rand.map(r=>r[1]),ys=DATA.rand.map(r=>r[2]);
+ const x0=Math.min(...xs)*.97,x1=Math.max(...xs)*1.02,y0=0,y1=Math.max(...ys)*1.05;
+ const X=v=>L+(W-L-Rr)*(v-x0)/(x1-x0), Y=v=>H-B-(H-B-T)*(v-y0)/(y1-y0);
+ const ul=getComputedStyle(document.documentElement).getPropertyValue('--ul').trim()||'#1d2bd8';
+ const wm=getComputedStyle(document.documentElement).getPropertyValue('--warm').trim()||'#b23a1e';
+ const mu=getComputedStyle(document.documentElement).getPropertyValue('--mut').trim()||'#777';
+ svg.appendChild(el('rect',{x:L,y:Y(30),width:W-L-Rr,height:Math.max(0,Y(3)-Y(30)),fill:wm,opacity:.1}));
+ svg.appendChild(txt(W-Rr,Y(30)-6,'lysis band',{an:'end',fs:11,fill:wm}));
+ DATA.rand.forEach(r=>{svg.appendChild(el('circle',{cx:X(r[1]).toFixed(1),cy:Y(r[2]).toFixed(1),
+   r:2.6,fill:ul,opacity:.10+r[0]*.035}))});
+ const ik=DATA.ko.find(r=>r[0]==='(intact)');
+ svg.appendChild(el('circle',{cx:X(ik[1]),cy:Y(ik[4]),r:6,fill:'none',stroke:wm,'stroke-width':2.5}));
+ const near=X(ik[1])>W*.68;
+ svg.appendChild(txt(X(ik[1])+(near?-12:12),Y(ik[4])+4,'the intact fibre',
+   {fs:12.5,fw:600,fill:wm,an:near?'end':'start'}));
+ svg.appendChild(el('line',{x1:L,y1:H-B,x2:W-Rr,y2:H-B,stroke:mu,'stroke-width':1}));
+ svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:mu,'stroke-width':1}));
+ for(let v=Math.ceil(x0/50)*50;v<=x1;v+=50){svg.appendChild(txt(X(v),H-B+18,String(v),{an:'middle',fs:12,fill:mu}));}
+ for(let v=0;v<=y1;v+=10){svg.appendChild(txt(L-8,Y(v)+4,String(v),{an:'end',fs:12,fill:mu}));}
+ svg.appendChild(txt((L+W-Rr)/2,H-6,'ATP spent over five hours (mmol)',{an:'middle',fs:12.5,fill:mu}));
+ svg.appendChild(txt(L-8,T-8,'peak tension (mN/m)',{fs:12.5,fill:mu}));
+}
+
+/* remember where the bench was left, in this browser only */
+function save(){try{localStorage.setItem('membrane-bench',JSON.stringify(st))}catch(e){}}
+function boot(){let d=null;
+  try{d=JSON.parse(localStorage.getItem('membrane-bench')||'null')}catch(e){}
+  if(d&&typeof d==='object'&&'k' in d) st={...DEF,off:{},...d};
+  sync(); draw();}
+boot();
+const ro=new ResizeObserver(()=>{if(last)plot(last)}); ro.observe($('chart'));
+}
+</script>
+</body>
+</html>
