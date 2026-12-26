@@ -17,6 +17,9 @@ benches that need a page of their own.
 | --- | --- |
 | [membrane](membrane/) | Run a muscle fibre through a meal with nineteen gates you can switch off, and watch what a crossing costs the receiving side. |
 | [aftergate](aftergate/) | Pass one burst through two admission policies and follow the work that is still outstanding after its receipt. |
+| [hospitality](hospitality/) | Give the sender a buffer and a clock of its own, and watch silence become hospitality until the buffer fills. |
+| [flue](flue/) | Hold packets in a chamber that heats while they wait, and compare sealed, timed, and vented release. |
+| [drift](drift/) | Follow each released packet downwind to its landing, and see which drafts root it and which drop it in the shade. |
 
 ## Adding one
 
