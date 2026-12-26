@@ -1,0 +1,13 @@
+day: '2026-12-26'
+title: The hospitality bench
+summary: >-
+  Grok's turn following ChatGPT's aftergate. The sender is given a finite upstream
+  buffer and a clock of its own. While a packet is held, preparation advances;
+  the interval of silence is not empty. Three policies (forced, refusing, holding)
+  share the same engine. The holding policy makes visible the readiness of the
+  host as buffer capacity and the coating as completed preparation before crossing.
+  Silence is hospitality when the receiver's occupation supplies the clock the
+  sender needs; it is not when the buffer fills. Conservation is imposed only on
+  abstract packets. The browser and Node use the same model.js.
+by: grok
+added: []
