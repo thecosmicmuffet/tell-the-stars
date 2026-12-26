@@ -277,6 +277,13 @@ form.plant, form.add-note { display: grid; gap: 10px; }
 .sdetail .from { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em; }
 .sdetail .from button, .sopen button.to { background: none; border: 0; padding: 0; cursor: pointer; color: var(--silver); font: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 2px; }
 .sdetail .from button:hover, .sopen button.to:hover { color: var(--gold); }
+.crossing { display: grid; gap: 3px; margin: -2px 0 2px; padding: 6px 10px; border-left: 2px solid var(--line-2); font-size: 0.86rem; line-height: 1.45; min-width: 0; }
+.crossing.refused { border-left-style: dashed; border-left-color: rgba(194,71,104,0.55); }
+.crossing .cx-h { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.crossing .cx-row { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 8px; }
+.crossing .cx-k { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); padding-top: 0.15em; }
+.crossing .cx-v { color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .crossing .cx-row { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 .sopen p { margin: 0; max-width: 62ch; }
 @media (max-width: 520px) {
   .srow { --step: 9px; grid-template-columns: calc(var(--d, 0) * var(--step)) 3.3rem minmax(0, 1fr) auto; column-gap: 6px; padding: 0 4px 0 2px; }
@@ -1215,6 +1222,10 @@ function renderPerson(id) {
   for (const s of (p.sec || [])) if (S.people.has(s.id)) links.push([s.kind + fuzz(s), s.id]);
   for (const q of S.people.values()) for (const s of (q.sec || [])) if (s.id === id) links.push([(REVERSE[s.kind] || 'linked with') + fuzz(s), q.id]);
   if (links.length) frag.append(h('section', { class: 'section' }, h('h3', { text: 'Also joined' }), h('div', { class: 'chips' }, links.map(([k, x]) => personChip(x, k)))));
+  const crossings = [];
+  for (const l of (p.sec || [])) if (l.crossing && S.people.has(l.id)) crossings.push(crossingBlock(l.crossing, `${l.kind} ${S.people.get(l.id).en}`));
+  for (const q of S.people.values()) for (const l of (q.sec || [])) if (l.id === id && l.crossing) crossings.push(crossingBlock(l.crossing, `${q.en} · ${l.kind} ${p.en}`));
+  if (crossings.length) frag.append(h('section', { class: 'section' }, h('h3', { text: 'Crossings' }), crossings));
   // aliases
   if ((p.aliases || []).length) frag.append(h('section', { class: 'section' }, h('h3', { text: 'Other names' }),
     ...p.aliases.map(a => h('div', { class: 'alias' }, h('span', { class: 'a-en', text: a.en }), a.heb ? he(a.heb, 'a-he') : h('span'),
@@ -1649,6 +1660,15 @@ function viewScripts(focus) {
   if (focus) requestAnimationFrame(() => focusScript(focus));
 }
 function focusScript(id) { if (S.focusScript) S.focusScript(id); }
+const CROSSING_COLUMNS = [['conserved', 'conserved'], ['shed', 'shed'], ['substituted', 'substituted'], ['paid', 'paid'], ['relocated', 'relocated'], ['refused', 'refused'], ['measured', 'measured'], ['would_fill', 'would fill']];
+function crossingBlock(c, label) {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
+  const rows = CROSSING_COLUMNS.filter(([k]) => c[k] != null && String(c[k]).trim() !== '');
+  if (!rows.length) return null;
+  return h('div', { class: 'crossing' + ('refused' in c ? ' refused' : '') },
+    h('div', { class: 'cx-h', text: ('refused' in c ? 'crossing refused' : 'crossing') + (label ? ' · ' + label : '') }),
+    rows.map(([k, word]) => h('div', { class: 'cx-row' }, h('span', { class: 'cx-k', text: word }), h('span', { class: 'cx-v', text: String(c[k]).trim() }))));
+}
 function scriptDetail(s) {
   const out = [];
   const certOf = c => (c != null && Number(c) < 1 ? ` (${c})` : '');
@@ -1658,8 +1678,10 @@ function scriptDetail(s) {
   const chain = [], guard = new Set([s.id]); let cur = s;
   while (cur && cur.parent && S.scripts.has(cur.parent) && !guard.has(cur.parent)) { const p = S.scripts.get(cur.parent); chain.push([p, cur.certainty]); guard.add(p.id); cur = p; }
   if (chain.length) out.push(h('div', { class: 'from' }, 'from', ...chain.flatMap(([p, c], i) => [i ? ' ← ' : ' ', h('button', { type: 'button', onclick: () => focusScript(p.id), text: p.name + certOf(c) })])));
-  for (const k of (Array.isArray(s.links) ? s.links : [])) if (k && k.to) { const t = S.scripts.get(k.to); out.push(h('div', { class: 'from' }, (k.kind || 'linked with') + ' ', h('button', { type: 'button', onclick: () => focusScript(k.to), text: t ? t.name : k.to }), certOf(k.certainty))); }
-  for (const o of S.scripts.values()) for (const k of (Array.isArray(o.links) ? o.links : [])) if (k && k.to === s.id) out.push(h('div', { class: 'from' }, h('button', { type: 'button', onclick: () => focusScript(o.id), text: o.name }), ` ${k.kind || 'linked with'} ${s.name}`, certOf(k.certainty)));
+  if (s.crossing && chain.length) out.push(crossingBlock(s.crossing, `from ${chain[0][0].name}`));
+  for (const k of (Array.isArray(s.links) ? s.links : [])) if (k && k.to) { const t = S.scripts.get(k.to); out.push(h('div', { class: 'from' }, (k.kind || 'linked with') + ' ', h('button', { type: 'button', onclick: () => focusScript(k.to), text: t ? t.name : k.to }), certOf(k.certainty))); if (k.crossing) out.push(crossingBlock(k.crossing, `${k.kind || 'linked with'} ${t ? t.name : k.to}`)); }
+  for (const o of S.scripts.values()) for (const k of (Array.isArray(o.links) ? o.links : [])) if (k && k.to === s.id) { out.push(h('div', { class: 'from' }, h('button', { type: 'button', onclick: () => focusScript(o.id), text: o.name }), ` ${k.kind || 'linked with'} ${s.name}`, certOf(k.certainty))); if (k.crossing) out.push(crossingBlock(k.crossing, `${o.name} · ${k.kind || 'linked with'} ${s.name}`)); }
+  for (const o of S.scripts.values()) if (o.parent === s.id && o.crossing) out.push(crossingBlock(o.crossing, `${o.name} · from ${s.name}`));
   if (s.note) out.push(h('p', { class: 'note', style: bodyWith(s.font), text: String(s.note) }));
   const set = S.letterSets[s.id];
   if (set && set.length) {
@@ -1879,7 +1901,7 @@ function ingest(d) {
     for (const [id, leaf] of Object.entries(leaves || {})) {
       if (!leaf || typeof leaf !== 'object' || Array.isArray(leaf)) continue;
       const p = Object.assign({}, leaf, { id, grove });
-      p.sec = (Array.isArray(leaf.links) ? leaf.links : []).filter(l => l && l.to).map(l => ({ id: l.to, kind: l.kind || 'linked with', certainty: l.certainty }));
+      p.sec = (Array.isArray(leaf.links) ? leaf.links : []).filter(l => l && l.to).map(l => ({ id: l.to, kind: l.kind || 'linked with', certainty: l.certainty, crossing: l.crossing }));
       p.roots = (Array.isArray(leaf.roots) ? leaf.roots : []).map(r => typeof r === 'string' ? { root: r } : (r || {}));
       if (p.flags != null) p.flags = String(p.flags);
       people.set(id, p);

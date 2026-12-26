@@ -6,7 +6,9 @@
 
 Errors (exit 1): unreadable YAML, a leaf or script with no name or a missing parent, the same
 id in two groves, a cycle in a lineage, a link or margin note pointing at nothing, a letter file
-outside a script folder, a malformed ring.
+outside a script folder, a malformed ring, a malformed `crossing` (an unknown key, an empty or
+non-string value, a refusal beside a filled column or with nothing measured, a filled column on a
+join that touches an unread script).
 Warnings: an unusual kind or status, a reference not in OSIS form, a root named by consonants with
 no root file yet, a letters folder with no script file, a ring listing ids that are not on the tree.
 """
@@ -71,6 +73,51 @@ def stem(path):
 
 def letters(s):
     return ''.join(ch for ch in str(s) if 'א' <= ch <= 'ת')
+
+
+# ------------------------------------------------------------------ crossing
+# An optional `crossing:` mapping says what a join cost. It hangs on a `links[]` entry (scripts and
+# leaves), or at the top of a script, where it describes the join to `parent`.
+CROSSING_VALUES = ('conserved', 'shed', 'substituted', 'paid', 'relocated')
+CROSSING_REFUSAL = ('refused', 'measured', 'would_fill')
+CROSSING_KEYS = CROSSING_VALUES + CROSSING_REFUSAL
+
+
+def unread(sid):
+    sc = scripts.get(sid)
+    return bool(sc) and sc.get('status') == 'unread'
+
+
+def check_crossing(path, c, where, unread_join):
+    """Validate one `crossing` mapping. `where` names it in messages; `unread_join` is true when the
+    script it sits on, or either end of the join, has status: unread."""
+    if not isinstance(c, dict):
+        err(path, f'{where} `crossing` must be a mapping of columns, like {{conserved: ...}}')
+        return
+    if not c:
+        err(path, f'{where} `crossing` is empty; fill a column, or record a shaped refusal (`refused`)')
+        return
+    for k, v in c.items():
+        if k not in CROSSING_KEYS:
+            hint = ' (write `would_fill`, with an underscore)' if k == 'would-fill' else ''
+            err(path, f'{where} `crossing` has an unknown key `{k}`{hint}; the keys are {", ".join(CROSSING_KEYS)}')
+        elif not isinstance(v, str) or not v.strip():
+            err(path, f'{where} `crossing.{k}` must be a non-empty string')
+    filled = [k for k in CROSSING_VALUES if k in c]
+    if 'refused' in c:
+        if filled:
+            err(path, f'{where} a refused crossing cannot also fill {", ".join(filled)}; a refusal keeps the value columns empty')
+        if 'measured' not in c and 'would_fill' not in c:
+            err(path, f'{where} a refused crossing needs `measured` or `would_fill`, so the refusal is shaped, not silent')
+    else:
+        shaped = [k for k in ('measured', 'would_fill') if k in c]
+        if shaped:
+            err(path, f'{where} `{"` and `".join(shaped)}` {"belong" if len(shaped) > 1 else "belongs"} to a refusal; add `refused`, or use the value columns')
+        if not filled and not shaped:
+            err(path, f'{where} `crossing` fills no column')
+    if unread_join and 'refused' not in c:
+        err(path, f'{where} this join touches a script with `status: unread`; only a shaped refusal (`refused`) may be recorded there'
+            + (f', not {", ".join(filled)}' if filled else ''))
 
 
 # ------------------------------------------------------------------ roots
@@ -158,6 +205,10 @@ for lid, leaf in leaves.items():
         c = k.get('certainty')
         if c is not None and not (isinstance(c, (int, float)) and 0 <= c <= 1):
             err(path, '`certainty` must be a number from 0 to 1')
+        if 'crossing' in k:
+            check_crossing(path, k['crossing'], f'link to `{k["to"]}`:', False)
+    if 'crossing' in leaf:
+        err(path, '`crossing` goes on a `links` entry of a leaf, not at the top of the file')
 
 # cycles
 for lid in leaves:
@@ -217,6 +268,13 @@ for sid, sc in scripts.items():
         c = k.get('certainty')
         if c is not None and not (isinstance(c, (int, float)) and 0 <= c <= 1):
             err(path, '`certainty` must be a number from 0 to 1')
+        if 'crossing' in k:
+            check_crossing(path, k['crossing'], f'link to `{k["to"]}`:', unread(sid) or unread(k['to']))
+    if 'crossing' in sc:
+        parent = sc.get('parent')
+        if not parent:
+            err(path, '`crossing` at the top of a script describes the join to `parent`, and there is no parent; put it on a `links` entry')
+        check_crossing(path, sc['crossing'], 'join to parent:', unread(sid) or unread(parent))
 
 for sid in scripts:
     seen, cur = set(), sid

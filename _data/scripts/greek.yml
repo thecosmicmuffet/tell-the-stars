@@ -2,6 +2,13 @@ name: Greek
 kind: alphabet
 status: living
 parent: phoenician
+crossing:
+  conserved: the shapes, their order, and their names, carried as sound with the meanings left behind
+  shed: the glottal stop and the pharyngeals, for which Greek had no phoneme
+  substituted: >-
+    five consonants arrived as vowels (alef alpha, he epsilon, het eta, yod iota, ayin omicron);
+    waw crossed twice, as digamma and as upsilon
+  paid: upsilon, phi, chi, psi and later omega, minted by the host and appended after tau
 year: -800
 when: c. 800 BCE
 place: the Aegean
