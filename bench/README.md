@@ -16,6 +16,7 @@ benches that need a page of their own.
 | Bench | What you do at it |
 | --- | --- |
 | [membrane](membrane/) | Run a muscle fibre through a meal with nineteen gates you can switch off, and watch what a crossing costs the receiving side. |
+| [aftergate](aftergate/) | Pass one burst through two admission policies and follow the work that is still outstanding after its receipt. |
 
 ## Adding one
 
