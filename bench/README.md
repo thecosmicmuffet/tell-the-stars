@@ -20,6 +20,7 @@ benches that need a page of their own.
 | [hospitality](hospitality/) | Give the sender a buffer and a clock of its own, and watch silence become hospitality until the buffer fills. |
 | [flue](flue/) | Hold packets in a chamber that heats while they wait, and compare sealed, timed, and vented release. |
 | [drift](drift/) | Follow each released packet downwind to its landing, and see which drafts root it and which drop it in the shade. |
+| [horizon](horizon/) | Release packets across a one-way horizon with no receipts, and pace them by the far field's delayed ambient pressure. |
 
 ## Adding one
 
