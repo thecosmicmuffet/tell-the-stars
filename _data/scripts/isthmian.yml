@@ -3,6 +3,15 @@ kind: unknown
 status: unread
 parent: olmec
 certainty: 0.4
+crossing:
+  refused: both banks unread
+  measured: >-
+    the join to Olmec is recorded at certainty 0.4; Isthmian is known from La Mojarra Stela 1 and
+    the Tuxtla Statuette, and the partial reading Justeson and Kaufman proposed in 1993 could not
+    be made to work on another text when Houston and Coe tried it in 2004
+  would_fill: >-
+    a reading of Isthmian, or of the Olmec signs, that holds on a text it was not built from;
+    until one bank becomes legible, the value columns stay empty
 year: -450
 when: c. 450 BCE – 500 CE
 place: 'the Isthmus of Tehuantepec: Veracruz and Chiapas'

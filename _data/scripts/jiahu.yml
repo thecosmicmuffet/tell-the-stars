@@ -2,7 +2,19 @@ name: Jiahu signs
 kind: symbols
 status: unread
 links:
-- {to: chinese, kind: signs like, certainty: 0.1}
+- to: chinese
+  kind: signs like
+  certainty: 0.1
+  crossing:
+    refused: sending bank unread
+    measured: >-
+      on close study only eleven signs are clearly incised, on tortoise shells and bone; the
+      excavators saw likenesses to later Chinese characters, among them 目, eye, and 日, sun, and
+      their 2003 report in Antiquity calls the signs not writing but part of a long history of
+      sign use that led to it
+    would_fill: >-
+      a sign-by-sign comparison of the Jiahu signs with the oracle-bone characters, saying which
+      look like which and how close each likeness is, as this file's open question asks
 year: -6500
 when: the seventh millennium BCE
 place: Jiahu, a Neolithic village in Henan, China

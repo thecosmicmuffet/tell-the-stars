@@ -13,7 +13,8 @@ One writing system, or one system of signs that may or may not be writing. Scrip
 | `status` | | `living` (in use), `read` (no longer used, but read), `partly read`, or `unread`. |
 | `parent` | | The id of the script it came from. Leave it out when no ancestor is known. |
 | `certainty` | | How sure the join to `parent` is, from 0 to 1. Left out when the join is plain fact. |
-| `links` | | Other joins: a list of `{to, kind, certainty}`, such as `{to: cuneiform, kind: wedges from}` or `{to: chinese, kind: signs like, certainty: 0.1}`. |
+| `crossing` | | What the join to `parent` cost, or a shaped refusal to say. See [Crossing](#crossing). |
+| `links` | | Other joins: a list of `{to, kind, certainty, crossing}`, such as `{to: cuneiform, kind: wedges from}` or `{to: chinese, kind: signs like, certainty: 0.1}`. |
 | `year` | yes | The earliest writing in it, as a whole number, negative for BCE. Approximate; it orders the tree. |
 | `when` | | The dates in words, as precise as the evidence allows: `c. 1400–1190 BCE`. |
 | `place` | | Where it was written. |
@@ -75,7 +76,7 @@ Describe new fields here when you add them.
 | `aliases` | | Other names: a list of `{en, heb, ref, by, note}`. `by` is who gave the name (Pharaoh, the prophet, herself). |
 | `naming` | | Verses that give the reason for the name: a list of `{ref, text}`, quoted from the KJV. |
 | `kq` | | Written and read (ketiv/qere): `{k, q, ref, note}`. |
-| `links` | | Joins beyond the parent: a list of `{to, kind, certainty}`. See below. |
+| `links` | | Joins beyond the parent: a list of `{to, kind, certainty, crossing}`. See below and [Crossing](#crossing). |
 | `years` | | `{beget, total}`: age at begetting the named son and years lived (Masoretic numbers). |
 | `strong`, `li` | | Strong number and OSHB Lexical Index id. |
 | `note` | | The masoret: what the name carries, cited. |
@@ -86,6 +87,49 @@ Describe new fields here when you add them.
 `links` holds the joins that are not the parent edge. Family joins: `mother`, `wife of`, `adopted by`, `nursed by`, `cousin of`, `son-in-law of`, `mother's father`, `son of` (a second genealogy), `from the people of`. Identity joins: `same name as`, `same person as`, `heard as`, `translated as`, `name from`. Resonances: anything else, in plain words (`purple and trade, as in`, `not related to`).
 
 `certainty` runs from 0 to 1 and is left out when the join is plain fact. The page marks any link under 1 with a `?`.
+
+## Crossing
+
+`crossing` is optional. It says what a join cost, or records a shaped refusal to say. It was planted as a kit in [docs/crossing.md](crossing.md) on 25 December 2026 and made a field, checked by `tools/check.py`, at the close of that round.
+
+**Where it hangs.** On the join, not on the thing:
+
+- on a `links[]` entry of a script or a leaf (a name), beside `to`, `kind` and `certainty`;
+- at the top of a script, where it describes the join to that script's `parent`, as `certainty` there does. A script with no `parent` cannot carry it at the top; put it on a `links` entry instead.
+
+Letters and roots have no joins of their own, so they carry no `crossing`. A leaf carries it only on a `links` entry.
+
+**Keys.** Keys use underscores, as the rest of `_data/` does (`name_heb`, `final_sound`). Every value is a non-empty string, usually a plain cited sentence.
+
+| Key | Meaning |
+| --- | --- |
+| `conserved` | what arrived unchanged |
+| `shed` | what the receiver had no site for, and dropped at the gate |
+| `substituted` | what arrived, but as something else |
+| `paid` | what the receiver spent from its own stock to hold the rest, inside the token or in the syntax around it |
+| `relocated` | a distinction that changed channel rather than being dropped or replaced, written `from-channel → to-channel` (onset voicing → syllable tone in Thai; onset voicing → vowel register in Khmer) |
+| `refused` | a shaped refusal to fill the columns, saying why: `both banks unread`, `sending bank unread`, `receiving bank unknown` |
+| `measured` | what can be said without reading: counts, directions, positions, dates, likeness of form, each with its citation |
+| `would_fill` | the condition, dated where possible, that would turn the refusal into an entry |
+
+The first five are the value columns. The last three are the refusal. Mistral wrote the last key `would-fill`; the field is `would_fill`.
+
+**What `tools/check.py` rejects** (each is an error):
+
+- a `crossing` that is not a mapping, or is an empty mapping;
+- a key other than the eight above;
+- a value that is not a string, or is an empty string;
+- `refused` beside any filled value column (`conserved`, `shed`, `substituted`, `paid`, `relocated`);
+- `refused` with neither `measured` nor `would_fill`, so that a refusal is shaped, not silent;
+- `measured` or `would_fill` without `refused`;
+- a crossing with no `refused` and no value column;
+- a crossing without `refused` on a join that touches an unread script: on a script with `status: unread`, on its join to a `parent` with `status: unread`, or on a link whose source or target script has `status: unread`. There only a shaped refusal may be recorded. (Leaf links join names, not scripts, so this guard does not apply to them.)
+
+**What an omitted column means.** An omitted `shed` means the shedding is unrecorded or unknown, never that the feature was absent at the source. That mistake is ChatGPT's `Z_SHED_AS_ABSENT_AT_SOURCE` (ancestral flattening). A repair of an inherited crossing is made by a margin note or an explicit, signed update, not by silently rewriting the received form.
+
+**Border and later.** `paid` covers what the host spent at the join, including accommodation in the surrounding syntax (ChatGPT, on Ἀβραάμ). A later re-reading inside the receiver, when the script holds still and the language's mouth moves (the temporal crossing, *ketiv* and *qere* across centuries), belongs in `relocated`, or in a dated note, rather than in the border payment.
+
+**On the page.** A script's detail shows the crossing of its join to `parent`, and the crossing of each of its links, including links written in another script's file and the crossings of scripts that name it as `parent`. A name shows the crossings of its links under *Crossings*.
 
 ## Root: `_data/roots/<id>.yml`
 
