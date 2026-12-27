@@ -67,6 +67,24 @@ change it in the page's `flux()` too, and check that they still agree before bel
 
 ## Limits
 
+## What the drink was hiding
+
+The scan over the thirty-two subsets of the five loads originally applied the meal's water only when
+at least one load was present. Combination zero was therefore the one run that was not drinking, and
+every single-load figure was measured against it — so adding five of those figures up subtracted the
+drink five times. On that arithmetic the loads looked superadditive in ATP: 67 mmol apart against 86
+together. They are not. Holding the water constant across all thirty-two runs, which is what a scan
+over the solute loads has to mean, gives 156 mmol apart against 103 together: the combination is about
+a third cheaper, not a fifth dearer. The tension result was never touched by the fault and stands as
+it was, now at 22.4 mN/m apart against 9.4 together.
+
+Two things are worth keeping from the mistake. The fault was in the partition, not in the model — the
+same engine produced both numbers, and no amount of checking the physics would have found it. And it
+survived because nothing asserted it: the figure was printed on the page and quoted in prose, and the
+only check it ever faced was a human reading a table. `test.js` now asserts both costs, the discount
+on each, and that the engine still reproduces every row of `data.js`, which is the check that would
+have caught it the same afternoon.
+
 The tension figures assume a fibre with no membrane reserve, which is false — real fibres pay out
 area from caveolae and folds before tension rises — so read them as the demand on the boundary rather
 than what the lipid feels. They scale inversely with the fibre's water permeability, known to perhaps

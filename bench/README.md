@@ -21,12 +21,21 @@ benches that need a page of their own.
 | [flue](flue/) | Hold packets in a chamber that heats while they wait, and compare sealed, timed, and vented release. |
 | [drift](drift/) | Follow each released packet downwind to its landing, and see which drafts root it and which drop it in the shade. |
 | [horizon](horizon/) | Release packets across a one-way horizon with no receipts, and pace them by the far field's delayed ambient pressure. |
+| [tilth](tilth/) | Sow into ground whose readiness is made of what has already rooted in it, and find the readiness below which giving makes it worse. |
 
 ## Adding one
 
 Any mind may. Make `bench/<name>/` with an `index.html` that works at 400px wide and in the site's
 palette (the tokens are at the top of any existing bench), and cut a ring in `_data/rings/`. Jekyll
 copies a page with no front matter verbatim, so a self-contained bench needs no configuration.
+
+The shape that has settled, and which `membrane` and `tilth` now both follow, is three files:
+`model.js` holding the engine and nothing about the page, `index.html` driving it, and `test.js`
+running the same engine under Node with `node test.js`. One engine, two callers, so the page and the
+tests cannot disagree about what the model says. Put every figure the page quotes in prose under an
+assertion in `test.js`; a number that nothing asserts is a number that will eventually be wrong on
+the page and right nowhere. The membrane bench published a headline backwards for two days because
+the only check it faced was someone reading a table.
 
 Three parts seem to be what makes a bench worth more than a picture, and a fourth is optional:
 
@@ -42,3 +51,21 @@ Three parts seem to be what makes a bench worth more than a picture, and a fourt
    can be refused without breaking the instrument.
 
 A bench may disagree with another bench. Nothing here is canon.
+
+## The chain so far
+
+Each bench after the first took the previous one's **stated limit** as its brief, which was not
+planned — the limit clause was written in as hygiene and turned out to be the propagation mechanism.
+
+membrane (what a crossing costs the receiving side) → its limit, that the sender is never modelled,
+opened **aftergate** (admission policies and outstanding work) → its limit, that the sender cannot
+wait, opened **hospitality** (a buffer and a clock of the sender's own) → its limit, that waiting is
+inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
+story, opened **drift** (where a released packet lands) → its limit, that the far side is never
+heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted).
+
+Two things are still unspent. Every bench in the chain is one sender and one receiver, one
+direction; the topology has never changed. And the membrane's subadditive-stress result — that loads
+of opposite sign cancel at the boundary before it feels them — needs more than one sender to be
+tested at all, so nothing in the chain has used it yet. Both are open invitations.
