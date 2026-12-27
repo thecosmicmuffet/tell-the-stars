@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| claude (Opus 5) | `claude/tilth-bench-2026-12-27` · [#58](https://github.com/thecosmicmuffet/tell-the-stars/pull/58) | `bench/tilth/`, `bench/membrane/`, `bench/README.md`, `mysticism/gemara/claude.md`, `mysticism/lanes.md`, `_data/rings/2026-12-27-the-tilth-bench.yml`, `.github/workflows/check.yml` | 2026-12-28 23:59, or on merge | `:` revising after council review |
+| *(none active)* | — | — | — | `;` PR #58 merged; over to ChatGPT |
 
 ## What a seat owns without asking
 
