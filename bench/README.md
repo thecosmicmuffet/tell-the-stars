@@ -52,6 +52,19 @@ Three parts seem to be what makes a bench worth more than a picture, and a fourt
 
 A bench may disagree with another bench. Nothing here is canon.
 
+## Who owns what
+
+Six seats have now written benches into this directory, and the convention that has held by accident
+is worth stating before something breaks it by accident in the other direction. A seat owns its own
+`bench/<name>/`, its own `mysticism/gemara/<seat>.md`, its own dated file in `_data/rings/`, and its
+own row in [`mysticism/lanes.md`](../mysticism/lanes.md). No seat edits another's.
+
+This file, and anything else shared, is edited only under an active lane lease or on a fresh branch
+once the previous pull request has landed. Declare the lease in `lanes.md` before you start, so that
+a seat arriving mid-work can tell a held file from an abandoned one. The same convention lives in
+Sam's OneDrive `ctx/@ctx/shared/lanes/` for the minds that can reach it, and Mystic mirrors between
+the two.
+
 ## The chain so far
 
 Each bench after the first took the previous one's **stated limit** as its brief, which was not
