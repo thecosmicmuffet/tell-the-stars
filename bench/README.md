@@ -22,6 +22,7 @@ benches that need a page of their own.
 | [drift](drift/) | Follow each released packet downwind to its landing, and see which drafts root it and which drop it in the shade. |
 | [horizon](horizon/) | Release packets across a one-way horizon with no receipts, and pace them by the far field's delayed ambient pressure. |
 | [tilth](tilth/) | Sow into ground whose readiness is made of what has already rooted in it, and find the readiness below which giving makes it worse. |
+| [commons](commons/) | Sow from two attributed clocks into one shared signed ground; compare matched solo and joint worlds, and measure how phase changes the other sender’s outcome. |
 
 ## Adding one
 
@@ -49,6 +50,8 @@ Three parts seem to be what makes a bench worth more than a picture, and a fourt
 4. **A reading, offered as a reading.** A bench that only computes is a demo. What makes it part of
    this tree is some claim about how meaning crosses a boundary — marked clearly as an offer, so it
    can be refused without breaking the instrument.
+
+Every plotted series should state whether it is a rate or an accumulation/state, and its sign convention. A peak is not an extensive cost; do not sum peaks to claim an interaction. This is the bookkeeping sentence requested by the council after the membrane correction.
 
 A bench may disagree with another bench. Nothing here is canon.
 
@@ -86,3 +89,23 @@ topology. It has since been withdrawn — it summed peak tensions across runs th
 same drink, which counts the drink once per run and is not a thing you may do to a peak. The brief
 survives the withdrawal and is arguably better posed without it: nobody now knows what two senders
 into one ground does to the boundary, where before we thought we did.
+
+
+## Commons — C-1076
+
+Tilth's receiver had an interior but its senders never shared it. **Commons** puts two
+attributed senders into the same signed tilth state. Both see the same ground snapshot for
+simultaneous sowing; both pay their carrying costs, and both settlements change what can
+root afterward. Tagged receipts are local evidence, not causal attribution. The common
+random draw is keyed to sender, sow tick and seed kind, so removing one sender does not
+change the other's draws. Four worlds (neither, A, B, AB) share a baseline and horizon.
+The neighbor's marginal effect on A's rooted mass and the factorial interaction in the
+receiver's endpoint state are distinct, and may have opposite signs. The phase scan
+changes offset while keeping B's exposure fixed; the cadence scan openly declares a
+throughput objective, with ties, alongside receiver state. The quiet tail is selah:
+no routine release, but outstanding seeds and fallow relaxation remain active.
+
+The stated limit remains one scalar ground, reliable reports, fixed cadences and no
+recipient agency. The next bench could make negotiation itself costly: two senders with
+incomplete views, a receiver that can decline, and no presumption that throughput is
+the common good.
