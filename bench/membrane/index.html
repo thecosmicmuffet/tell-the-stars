@@ -169,23 +169,32 @@ It is the calque of the cell.</p>
   <div class="rd" id="barsTEN"></div>
   <p class="cap">Thirty-two runs, one for every subset of the five loads, each against a baseline
   drinking the same water. Blue is ATP above that baseline, wine is negative, grey is the peak
-  sustained gradient as membrane tension. The loads subsidise each other on both counts.
-  Energetically: 156&nbsp;mmol added up separately, 103 delivered together, a third cheaper.
-  Mechanically, and by more: 22.4&nbsp;mN/m summed apart, 9.4 together, which is 58 per cent off.
-  They arrive with opposite osmotic signs and cancel in the water flux before the membrane feels
-  them. The combination buys both a quieter boundary and a cheaper bill.</p>
-  <p class="cap"><b>A correction.</b> This page first reported the energetic figure the other way
-  round &mdash; 67&nbsp;mmol apart against 86 together, the combination costing more. That came from
-  a partition fault, not from the biology: the drink was applied only when some load was present, so
-  the baseline was the one run that was not drinking, and summing five single-load figures subtracted
-  the drink five times. Holding the water constant across all thirty-two runs is what the scan had to
-  mean, and it reverses the sign. The tension result was never affected. The arithmetic is now
-  asserted in <a href="test.js">test.js</a>, which is where it should have been from the start.</p>
+  sustained gradient as membrane tension. The loads subsidise each other energetically:
+  156&nbsp;mmol of ATP added up separately, 103 delivered together, about a third cheaper. The
+  potassium and acid loads are the ones handing out the discount, and unlike before it does stack.</p>
+  <p class="cap">The tension figures below are <b>absolute peaks, not costs, and they do not add
+  up</b>. Each single-load run contains the same drink, so summing five of them counts the drink five
+  times; and a peak of a nonlinear trajectory does not superpose even when the baseline is handled
+  properly. Read each bar against the drink-only baseline of 6.43&nbsp;mN/m, and against each other,
+  and not as a total.</p>
+  <p class="cap"><b>Two corrections, both the same fault.</b> This page first reported the energetic
+  figure the other way round &mdash; 67&nbsp;mmol apart against 86 together, the combination costing
+  more. The drink was applied only when some load was present, so the baseline was the one run that
+  was not drinking, and summing five single-load figures subtracted the drink five times. Holding the
+  water constant across all thirty-two runs reverses the sign.</p>
+  <p class="cap">The tension claim had the identical flaw and was repaired a day late. It read
+  13.9&nbsp;mN/m apart against 7.8 together, then 22.4 against 9.4, and <b>both are withdrawn</b>:
+  each was a sum of peaks over runs that each carried the drink. There is no valid summed comparison
+  to put in their place, because peaks are not costs. What survives is stated in full below, and the
+  sentence &ldquo;the tension result was never affected&rdquo; was wrong when this page said it. Every
+  figure now quoted here is asserted in <a href="test.js">test.js</a>, which is where all of this
+  should have been from the start.</p>
 </div>
 
 <div class="band col fig scroll">
 <table class="stack">
 <thead><tr><th>Knocked out</th><th class="n">Tension</th><th class="n">ATP</th><th class="n">Volume</th><th class="n">Plasma K&#8314;</th><th class="n">V<sub>m</sub> range</th></tr></thead>
+
 <tbody id="kotab"></tbody>
 </table>
 <p class="cap">One gate removed at a time, all five loads running, ranked by the tension that results.
@@ -200,6 +209,42 @@ band, having spent no more ATP to get there.</p>
   across the cloud the two trade off at r&nbsp;=&nbsp;&minus;0.51. The intact complement, marked, lands
   better than the mean of every random draw. Mechanical calm is purchasable, and the currency is ATP.</p>
 </div>
+
+<section class="band col rd">
+<h2>What survives about the tension</h2>
+<p>Withdrawing the summed comparison turned out to be the useful part, because asking when each peak
+occurs rather than how large it is gives a cleaner answer than the claim it replaces. There are two
+different stress events in this meal, and almost everything confusing about the tension figures comes
+from runs that contain one of them and not the other.</p>
+<p><b>The first is extracellular dilution, and the drink causes it.</b> Water alone takes the peak
+from 1.62&nbsp;mN/m at rest to 6.43, about 0.6&nbsp;h in, as plasma osmolarity falls and water follows
+it into the fibre. Most of what this meal does to the boundary is done by the glass that comes with
+it.</p>
+<p><b>The salt that arrives with the water prevents that event outright.</b> Any meal here containing
+sodium &mdash; with its chloride &mdash; peaks at 1.605&nbsp;mN/m, and the peak occurs at
+<em>t&nbsp;=&nbsp;0</em>. That is not a smaller excursion. It is no excursion: the trajectory never
+rises above where it started, so the reported maximum is the resting state itself. Sodium with
+potassium, sodium with acid, sodium with both &mdash; all 1.605, to four decimals. The salt holds
+plasma osmolarity up, and the dilution transient simply does not happen. Which is, in passing, why
+oral rehydration solution is salted and plain water is not.</p>
+<p><b>The second event is intracellular accumulation, and salt does not prevent it.</b> Glucose and
+amino acids are carried <em>into</em> the cell by GLUT4 and SNAT2, raising osmolarity on the inside
+and drawing water after it. That peaks around 0.4 to 1.0&nbsp;h and is untouched by the sodium that
+suppresses the first event. The whole meal peaks at 9.38&nbsp;mN/m at 0.42&nbsp;h, above the largest
+single load (potassium, 7.10) and well above rest, and it is this second event doing it.</p>
+<p>So the loads do not spare the boundary by arriving together, and the earlier claim that they did
+was an artifact of which runs contained which event. Single-load runs mostly contain the dilution
+transient, suppressed or not; only the combination contains the accumulation. The honest summary is
+that the boundary faces two stresses with different mechanisms and different timing, one of which the
+meal's own salt cancels completely and the other of which it cannot touch.</p>
+<p>The generalisable lesson is about the arithmetic rather than the biology. ATP is extensive: with a
+consistent baseline it can be summed, and the superadditive-to-subadditive correction was a baseline
+error. Peak tension is not extensive at all &mdash; it is the maximum of a nonlinear trajectory, and
+no choice of baseline makes summing it meaningful. The first fault was in the partition. The second
+was in treating a peak as if it were a bill, and it survived a day longer because the repair to the
+first one looked as though it had covered both. Asking <em>when</em> rather than <em>how much</em> is
+what broke it open.</p>
+</section>
 
 <section class="band col rd">
 <h2>What the boundary says</h2>

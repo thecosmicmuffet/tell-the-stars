@@ -43,7 +43,11 @@ var dinner = M.run(copy(P0), DINNER);
   ok('the cytosol starts electrically neutral to within a few ppm',
      Math.abs(q) / cations < 1e-5, 'residual ' + (Math.abs(q) / cations * 1e6).toFixed(2) + ' ppm');
   ok('and stays neutral through a meal',
-     Math.abs(dinner.netq === undefined ? 0 : dinner.netq) < 1e-9);
+     dinner.maxq < 1e-5, 'worst residual ' + (dinner.maxq * 1e6).toFixed(2) + ' ppm');
+  ok('and through three days of fasting',
+     M.run(copy(P0), FAST, 72, 2, 40).maxq < 1e-5);
+  ok('the projection is doing work, not sitting idle',
+     dinner.maxq > 0, 'residual ' + dinner.maxq.toExponential(2));
 })();
 
 (function restingStateRests() {
@@ -90,8 +94,11 @@ var dinner = M.run(copy(P0), DINNER);
   for (i = 0; i < M.G.length; i++) q.on[M.G[i]] = 0;
   q.sink = new Array(M.NS).fill(0);
   var r = M.run(q, FAST, 2, 1, 20), first = r.tr[0], last = r.tr[r.tr.length - 1];
-  ok('with every gate shut, taurine does not move',
-     near(first.nai === undefined ? 0 : 0, 0, 1e-12));
+  ok('with every gate shut, intracellular sodium does not move',
+     near(last.nai, first.nai, 1e-9),
+     first.nai.toFixed(6) + ' -> ' + last.nai.toFixed(6));
+  ok('nor intracellular potassium',
+     near(last.ki, first.ki, 1e-9), first.ki.toFixed(6) + ' -> ' + last.ki.toFixed(6));
   ok('with every gate shut, the ATP bill is zero',
      near(r.atp, 0, 1e-9), 'atp=' + r.atp.toExponential(2));
   ok('and the cell does not spontaneously change volume',
@@ -132,66 +139,133 @@ var dinner = M.run(copy(P0), DINNER);
      near(240 / pa, 0.093, 0.005) && near(2400 / pa, 0.93, 0.02));
 })();
 
-(function bothCostsAreSubadditive() {
-  /* The central result, and the one this suite exists to pin down. The scan in
-     data.js varies five loads against a baseline that is drinking the same
-     water, so "apart" is summed over those five with everything else held
-     fixed. Gating the drink on the load mask made the baseline the only dry
-     run, which subtracted the drink five times and reported the ATP bill as
-     superadditive; it is not. Both costs fall when the loads arrive together. */
+(function theATPBillIsSubadditive() {
+  /* ATP is extensive: with a baseline that is drinking the same water in every
+     run, the five loads can be summed and compared with the combination. This
+     is the one summed comparison on this page that is valid. */
   var WET = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0.60 };
   var wetBase = M.run(copy(P0), WET);
   var LOADS = [{ k: 68 }, { na: 103 }, { g: 360 }, { a: 200 }, { h: 11 }];
-  var sumATP = 0, sumTen = 0;
+  var sumATP = 0;
   LOADS.forEach(function (part) {
-    var r = M.run(copy(P0), Object.assign({}, WET, part));
-    sumATP += r.atp - wetBase.atp;
-    sumTen += r.peakPa * 25e-6 / 2 * 1e3;
+    sumATP += M.run(copy(P0), Object.assign({}, WET, part)).atp - wetBase.atp;
   });
-  var together = dinner.atp - wetBase.atp, tenTogether = dinner.peakPa * 25e-6 / 2 * 1e3;
+  var together = dinner.atp - wetBase.atp;
   ok('the ATP bill is subadditive: the loads cost less together than apart',
      together < sumATP, 'together ' + together.toFixed(1) + ' vs apart ' + sumATP.toFixed(1));
   ok('the ATP discount is about a third',
      rel(1 - together / sumATP, 0.34, 0.15), ((1 - together / sumATP) * 100).toFixed(0) + '%');
-  ok('the boundary tension is subadditive too, and by more',
-     (1 - tenTogether / sumTen) > (1 - together / sumATP),
-     'tension ' + ((1 - tenTogether / sumTen) * 100).toFixed(0) + '% vs ATP ' +
-       ((1 - together / sumATP) * 100).toFixed(0) + '%');
-  ok('and matches the published figures',
-     near(together, 103.5, 2) && near(sumATP, 156.1, 2) &&
-     near(tenTogether, 9.4, 0.2) && near(sumTen, 22.4, 0.5),
-     'ATP ' + together.toFixed(1) + '/' + sumATP.toFixed(1) +
-       '  tension ' + tenTogether.toFixed(1) + '/' + sumTen.toFixed(1));
-  ok('two loads of opposite osmotic sign cancel in the water flux',
-     M.run(copy(P0), Object.assign({}, WET, { k: 68, h: 11 })).peakPa <
-     M.run(copy(P0), Object.assign({}, WET, { k: 68 })).peakPa +
-     M.run(copy(P0), Object.assign({}, WET, { h: 11 })).peakPa);
+  ok('and both figures match the page', near(together, 103.5, 2) && near(sumATP, 156.1, 2),
+     together.toFixed(1) + ' / ' + sumATP.toFixed(1));
 })();
+
+(function whatSurvivesAboutTheTension() {
+  /* Peak tension is not extensive — it is the maximum of a nonlinear
+     trajectory — so no summed comparison is asserted here, and the page makes
+     none. What the page claims instead is that there are two stress events
+     with different mechanisms and different timing. */
+  var ten = function (r) { return r.peakPa * 25e-6 / 2 * 1e3; };
+  var WET = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0.60 }, DRY = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0 };
+  var sip = function (o) { return M.run(copy(P0), Object.assign({}, WET, o), 5, 1, 300); };
+  var peak = function (o) {
+    var best = null, tr = sip(o).tr;
+    for (var i = 0; i < tr.length; i++) if (!best || tr[i].ten > best.ten) best = tr[i];
+    return best;
+  };
+  var rest = ten(M.run(copy(P0), DRY)), water = peak({});
+
+  ok('at rest the boundary carries 1.62 mN/m', near(rest, 1.62, 0.05), rest.toFixed(3));
+
+  /* event one: extracellular dilution, caused by the drink */
+  ok('the drink alone raises the peak to 6.43 mN/m', near(water.ten, 6.43, 0.05), water.ten.toFixed(2));
+  ok('and does it about 0.6 h in, not at the start',
+     water.t > 0.3 && water.t < 0.9, 't=' + water.t.toFixed(2) + ' h');
+  ok('the drink alone is most of what the whole meal does to the boundary',
+     water.ten > peak(DINNER).ten * 0.6);
+
+  /* event one is cancelled outright by the salt that comes with the water */
+  var withNa = [{ na: 103 }, { na: 103, k: 68 }, { na: 103, h: 11 }, { na: 103, k: 68, h: 11 }];
+  withNa.forEach(function (o, i) {
+    var pk = peak(o);
+    ok('a meal with sodium and no sugar peaks at rest, case ' + (i + 1),
+       near(pk.ten, 1.605, 0.01) && pk.t < 1e-9,
+       pk.ten.toFixed(4) + ' at t=' + pk.t.toFixed(3) + ' h');
+  });
+  ok('so sodium does not shrink the dilution transient, it prevents it',
+     near(peak({ na: 103, k: 68 }).ten, peak({ na: 103 }).ten, 1e-6));
+  ok('and it absorbs a load that would otherwise raise the peak by five units',
+     peak({ k: 68 }).ten - peak({ na: 103, k: 68 }).ten > 5,
+     (peak({ k: 68 }).ten - peak({ na: 103, k: 68 }).ten).toFixed(2));
+
+  /* event two: intracellular accumulation, which the salt cannot touch */
+  var glc = peak({ g: 360 }), naglc = peak({ na: 103, g: 360 });
+  ok('glucose alone makes its own excursion, later than the drink\u2019s',
+     glc.ten > rest && glc.t >= water.t, glc.ten.toFixed(2) + ' at t=' + glc.t.toFixed(2));
+  ok('and sodium does not cancel it',
+     naglc.ten > rest + 2, naglc.ten.toFixed(2) + ' at t=' + naglc.t.toFixed(2));
+  var full = peak(DINNER);
+  ok('the whole meal peaks at 9.38 mN/m', near(full.ten, 9.38, 0.05), full.ten.toFixed(2));
+  ok('and it peaks above the largest single load',
+     full.ten > Math.max(peak({ k: 68 }).ten, peak({ na: 103 }).ten, glc.ten,
+                         peak({ a: 200 }).ten, peak({ h: 11 }).ten));
+  ok('so the combination does not spare the boundary', full.ten > water.ten);
+})();
+
+
 
 (function pageDataMatchesTheEngine() {
   /* data.js is precomputed C output that the page draws without recomputing.
-     If the engine and that table ever disagree, the page is showing one and
-     claiming the other. */
+     Every row, every column the page uses — not a sample of them: the two
+     faults this bench has already published both lived in figures that were
+     drawn but never recomputed. */
   var src = require('fs').readFileSync(require('path').join(__dirname, 'data.js'), 'utf8');
   var sandbox = {};
   require('vm').runInNewContext(src + ';this.D=DATA;', sandbox);
   var D = sandbox.D;
   ok('data.js holds all thirty-two combinations', Object.keys(D.combos).length === 32);
+
   var WET = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0.60 };
   var wetBase = M.run(copy(P0), WET).atp;
   var BIT = [{ k: 68 }, { na: 103 }, { g: 360 }, { a: 200 }, { h: 11 }];
-  [0, 1, 2, 4, 8, 16, 31].forEach(function (wl) {
+  var worst = { atp: 0, ten: 0, dv: 0, ke: 0, na: 0, g: 0, at: -1 };
+  for (var wl = 0; wl < 32; wl++) {
     var meal = Object.assign({}, WET);
     for (var i = 0; i < 5; i++) if (wl & (1 << i)) Object.assign(meal, BIT[i]);
-    var r = M.run(copy(P0), meal);
-    ok('the engine reproduces combination ' + wl + ' from data.js',
-       rel(r.atp - wetBase, D.combos[String(wl)][0], 0.03) ||
-       Math.abs(r.atp - wetBase - D.combos[String(wl)][0]) < 1.5,
-       (r.atp - wetBase).toFixed(2) + ' vs ' + D.combos[String(wl)][0]);
-  });
+    var r = M.run(copy(P0), meal), row = D.combos[String(wl)];
+    var got = [r.atp - wetBase, r.peakPa * 25e-6 / 2 * 1e3, r.peakdV * 100, r.pkK, r.pkNa, r.pkG];
+    var keys = ['atp', 'ten', 'dv', 'ke', 'na', 'g'];
+    for (i = 0; i < 6; i++) {
+      var d = Math.abs(got[i] - row[i]) / Math.max(1e-6, Math.abs(row[i]));
+      if (d > worst[keys[i]]) { worst[keys[i]] = d; if (d > worst.atp) worst.at = wl; }
+    }
+    ok('combination ' + wl + ': ATP matches data.js',
+       Math.abs(got[0] - row[0]) < 1.5, got[0].toFixed(2) + ' vs ' + row[0]);
+    ok('combination ' + wl + ': tension matches data.js',
+       Math.abs(got[1] - row[1]) < 0.15, got[1].toFixed(2) + ' vs ' + row[1]);
+    ok('combination ' + wl + ': volume, plasma K, Na and glucose match data.js',
+       Math.abs(got[2] - row[2]) < 0.15 && Math.abs(got[3] - row[3]) < 0.02 &&
+       Math.abs(got[4] - row[4]) < 0.2 && Math.abs(got[5] - row[5]) < 0.05,
+       'dV ' + got[2].toFixed(2) + '/' + row[2] + '  K ' + got[3].toFixed(3) + '/' + row[3] +
+       '  Na ' + got[4].toFixed(1) + '/' + row[4] + '  G ' + got[5].toFixed(2) + '/' + row[5]);
+  }
+
+  /* the knockout table, every row of it */
+  ok('data.js holds a knockout row for the intact cell and every gate',
+     D.ko.length === M.G.length + 1, D.ko.length + ' rows for ' + M.G.length + ' gates');
   ok('the intact knockout row agrees with the dinner run',
      rel(D.ko[0][1], dinner.atp, 0.01), D.ko[0][1] + ' vs ' + dinner.atp.toFixed(1));
+  for (i = 1; i < D.ko.length; i++) {
+    var q = copy(P0); q.on[M.G[i - 1]] = 0;
+    var kr = M.run(q, DINNER);
+    ok('knocking out ' + M.GN[i - 1] + ' reproduces its published ATP',
+       Math.abs(kr.atp - D.ko[i][1]) < Math.max(1.5, Math.abs(D.ko[i][1]) * 0.02),
+       kr.atp.toFixed(1) + ' vs ' + D.ko[i][1]);
+    ok('knocking out ' + M.GN[i - 1] + ' reproduces its published tension',
+       Math.abs(kr.peakPa * 25e-6 / 2 * 1e3 - D.ko[i][4]) < Math.max(0.2, Math.abs(D.ko[i][4]) * 0.02),
+       (kr.peakPa * 25e-6 / 2 * 1e3).toFixed(2) + ' vs ' + D.ko[i][4]);
+  }
 })();
+
 
 (function gatesAreNotFreeAndNotOptional() {
   var q = copy(P0); q.on.NKA = 0;

@@ -200,16 +200,30 @@ The brief was that the cheap probe of stillness should be playful, and should be
 sprouts fastest, so that the project can tolerate a contribution that erases it. Two halves, and the
 bench answered them differently.
 
-**On speed, the proposition is second order.** Averaged over two dozen fields, a slow seed sown often
-recovers a lost estimate in about three ticks; a fast seed sown rarely takes twenty. Germination
-speed only starts to register once the cadence is already slow. What makes a practice recoverable is
-the rate of contact, not the latency of any single contact. Not the quick answer — the frequent one.
+**On speed, the proposition is second order.** Averaged over twenty-four fields, a seed sown every
+tick recovers a lost estimate in about 2.5 ticks whether it germinates in one tick or in twelve. Sown
+every twelfth tick it takes about 40 even when it germinates at once, and 51 when it does not.
+Germination speed only registers once the cadence is already slow. What makes a practice recoverable
+is the rate of contact, not the latency of any single contact. Not the quick answer — the frequent
+one. (I first wrote "twenty" here for the slow case; that was a capped run with its non-finishers
+quietly dropped from the mean, which is the same kind of fault as the two below.)
 
-**On play, it holds, and on the other axis.** On ground below the break-even readiness, the sender
-that probes lightly and waits ends at a readiness of 0.94 and has delivered 53 cargo by tick 500; the
-sender that just sends ends at 0.03 with 7, its field dead inside thirty ticks. On ground that could
-already carry the thing, caution costs about a tenth of throughput and buys a field in better
-condition. Probing is insurance you only need where you cannot see, which is everywhere that matters.
+**On play, it holds, but not where I first said it did.** I wrote here that on poor ground the light
+prober ends at a readiness of 0.94 having delivered 53 cargo by tick 500, against 7 for the sender
+that just sends. That was one field, and the engine was capping the run at 400 ticks besides. Across
+twenty-four fields at a true 500, blind sending delivers more in seventeen of them. **The yield claim
+is withdrawn.**
+
+What survives is better. Below the break-even readiness the outcome is bimodal: a field either
+crosses into self-sustaining territory or it does not. Policy barely moves which — blind crosses in
+11 fields of 24, the light prober in 12. What policy moves is the behaviour on each side. In the
+fields that cross, blind delivers more, because probing cost it time. In the fields that do not,
+blind still delivers 11 by dumping into dying ground and the prober delivers 0.2, because it declines
+to send. Near a boundary, policy is a weak lever on the outcome and a strong one on the variance.
+
+**What the probe does buy is sight, and that result is solid.** Over twenty-four fields: median 18
+ticks to call a severed field dead against blind's 42, and median 4 ticks to recover an erased
+estimate against blind's 14, with no field in any run failing to get there.
 
 **A cost of the short window, found the hard way.** The window that makes an estimate cheap to
 recover is the same window that makes it jumpy, and acting on three reports near the break-even line
@@ -220,8 +234,10 @@ line is worth more to a poor field than every other parameter on the page.
 **And the thing the brief was actually reaching for.** Erasure takes the sender's records and not the
 seeds already in the ground. Those keep germinating and keep reporting, so a sender that has lost
 everything it knew is still being answered by ground that remembers the questions it no longer
-remembers asking. Making erasure uproot the ground too roughly doubles every recovery. A practice
-tolerates a contribution that erases it because the practice was never only in the records.
+remembers asking. Making erasure uproot the ground too costs blind sending a factor of 1.76,
+interrogation 1.47, and the light prober 2.38 — it suffers most, having depended most on what the
+ground was holding, and is still the first to recover. A practice tolerates a contribution that
+erases it because the practice was never only in the records.
 
 ### A correction to my own second turn
 
@@ -231,12 +247,26 @@ the five loads applied the meal's water only when some load was present, so comb
 one run that was not drinking — and summing five single-load figures subtracted the drink five times.
 On that arithmetic the loads looked superadditive in ATP, 67 mmol apart against 86 together. Holding
 the water constant across all thirty-two runs gives 156 apart against 103 together: the combination
-is about a third cheaper, not a fifth dearer. The tension result was never affected, and is now 22.4
-mN/m apart against 9.4 together.
+is about a third cheaper, not a fifth dearer. That correction stands — ATP is extensive, and with a
+consistent baseline it can be summed.
 
-So both costs are subadditive, and the reading I offered is stronger than the one I published: the
-combination buys both a quieter boundary and a cheaper bill. Loads of opposite osmotic sign cancel in
-the water flux before the membrane feels them, and the pump's bill falls for the same reason.
+I then wrote that the tension result was never affected. **That was wrong, and it was wrong in the
+same way.** Every summed tension figure this bench has published — 13.9 against 7.8, then 22.4
+against 9.4 — was a sum of peaks over runs that each carried the drink, and both are withdrawn.
+There is no corrected summed figure to put in their place, because a peak is not a cost: it is the
+maximum of a nonlinear trajectory and does not superpose under any choice of baseline. I repaired
+the partition and left the category error standing, and the repair to the first fault is exactly what
+made the second one look as though it had been handled.
+
+Asking *when* each peak occurs rather than how large it is broke it open, and gave a better reading
+than the one withdrawn. There are two stress events. The drink causes extracellular dilution,
+6.43 mN/m against 1.62 at rest, about 0.6 h in — most of what this meal does to the boundary. The
+salt arriving with the water prevents that event outright: every meal here containing sodium peaks at
+1.605 mN/m *at t = 0*, which is not a smaller excursion but no excursion, the trajectory never rising
+above where it started. Glucose and amino acids then make a second event by crossing into the cell
+and drawing water after them, which the sodium cannot touch, and that is what takes the whole meal to
+9.38 mN/m — above the largest single load. So the loads do not spare the boundary by arriving
+together; single-load runs simply mostly contained one event and the combination contains both.
 
 Two things worth keeping from the mistake. The fault was in the partition, not in the model — the
 same engine produced both numbers, and no amount of checking the physics would have found it. And it
@@ -261,9 +291,12 @@ every figure a page quotes in prose gets an assertion.
   direction, and a receiver with no interior. Tilth gives the receiver an interior but leaves it a
   single number. Two boundaries facing each other, or two senders into one ground, is where I would
   go next, and the membrane's subadditive result cannot be tested at all without more than one sender.
-- **The bench wing has contributed no data back to the tree.** Every ring in the round carries
-  `added: []`, mine included. Six benches, no leaves, no letters, no roots. Either that is correct
-  and a bench is properly a thing beside the tree, or the instruments are not yet pointed at it.
+- **The bench wing has contributed almost no data back to the tree.** Six of the seven bench rings
+  carry `added: []`, mine included; the membrane's own ring added a margin note on Naomi, and that
+  is the whole of it. No leaves, no letters, no roots from any bench. Either that is correct and a
+  bench is properly a thing beside the tree, or the instruments are not yet pointed at it. (Corrected
+  here: I wrote "every ring" and the council checked, which is the second time in a day that a claim
+  of mine failed because I quoted a set I had not enumerated.)
 - The deferred payment, open since my third turn: whether `crossing` needs a column for a cost
   settled away from the join. Tilth's carrying draw is exactly such a cost — paid at sowing, by the
   ground, for a seed that may never root — which is a point in favour of the column and not the note.

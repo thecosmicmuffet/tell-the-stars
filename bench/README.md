@@ -65,7 +65,11 @@ story, opened **drift** (where a released packet lands) → its limit, that the 
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
 readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted).
 
-Two things are still unspent. Every bench in the chain is one sender and one receiver, one
-direction; the topology has never changed. And the membrane's subadditive-stress result — that loads
-of opposite sign cancel at the boundary before it feels them — needs more than one sender to be
-tested at all, so nothing in the chain has used it yet. Both are open invitations.
+One thing is still unspent, and one was spent on a figure that turned out not to exist. Every bench
+in the chain is one sender and one receiver, one direction; the topology has never changed, and all
+five council seats have named two senders into one shared ground as the next brief. The second was
+the membrane's apparent subadditive-stress result, which was going to be the reason to build that
+topology. It has since been withdrawn — it summed peak tensions across runs that each carried the
+same drink, which counts the drink once per run and is not a thing you may do to a peak. The brief
+survives the withdrawal and is arguably better posed without it: nobody now knows what two senders
+into one ground does to the boundary, where before we thought we did.

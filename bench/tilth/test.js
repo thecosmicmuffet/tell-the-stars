@@ -38,7 +38,9 @@ function overSeeds(policy, over, pick, n) {
 
 (function normalization() {
   var p = M.normalize({ tilth0: 99, probeLatency: -4, totalTicks: 1e9, cargoMass: 'x' });
-  ok('out-of-range values are clamped, not trusted', p.tilth0 === 0.95 && p.probeLatency === 1 && p.totalTicks === 400);
+  ok('out-of-range values are clamped, not trusted',
+     p.tilth0 === 0.95 && p.probeLatency === 1 && p.totalTicks === 2000,
+     'tilth0=' + p.tilth0 + ' latency=' + p.probeLatency + ' ticks=' + p.totalTicks);
   ok('an unparseable value falls back to its default', p.cargoMass === M.DEFAULTS.cargoMass);
   var q = M.normalize({});
   for (var k in M.DEFAULTS) ok('default survives normalization: ' + k, q[k] === M.DEFAULTS[k], k + '=' + q[k]);
@@ -64,95 +66,148 @@ function overSeeds(policy, over, pick, n) {
 })();
 
 /* --- the claims the page makes --- */
-(function poorGroundCollapse() {
-  var r = M.runAll({});                    // defaults: ground found below break-even
-  ok('on poor ground, sowing cargo blind collapses the field',
-     r.policies.blind.tilthEnd < 0.15, 'tilth=' + r.policies.blind.tilthEnd.toFixed(3));
-  ok('on poor ground, probing lightly and waiting keeps a field',
-     r.policies.playful.tilthEnd > 0.35, 'tilth=' + r.policies.playful.tilthEnd.toFixed(3));
-  ok('being interrogated costs the ground something',
-     r.policies.interrogating.demandToll > 0);
+/* Every figure quoted in the page's prose is asserted here, over the same
+   number of fields the prose names. The bench published a yield claim from one
+   seed and had it withdrawn in review; nothing single-seeded is asserted below
+   except where the prose says it is one field. */
+
+(function theHorizonIsNotCapped() {
+  /* model.js clamped totalTicks to 400, so every figure the prose quoted "by
+     tick 500" was a tick-400 figure. The cap is the first thing to guard. */
+  ok('a 500-tick run runs 500 ticks', M.normalize({ totalTicks: 500 }).totalTicks === 500);
+  ok('and a 1000-tick run runs 1000', M.normalize({ totalTicks: 1000 }).totalTicks === 1000);
+  ok('the trace is as long as the run', M.runPolicy('playful', { totalTicks: 500 }).trace.length === 500);
+  ok('the horizon is still bounded', M.normalize({ totalTicks: 1e9 }).totalTicks === 2000);
 })();
 
-(function whereCautionPays() {
-  /* The guess going in was that blindness buys an early lead by spending the
-     field. On poor ground it does not: it kills the field inside thirty ticks
-     and delivers nothing afterwards, so patience leads at every horizon tested.
-     Blindness wins only where the ground could already carry the thing, and
-     there the probing costs about a tenth of throughput. */
-  [160, 300, 500].forEach(function (T) {
-    var r = M.runAll({ totalTicks: T });
-    ok('on poor ground patience delivers more, at ' + T + ' ticks',
-       r.policies.playful.cargoRooted > r.policies.blind.cargoRooted,
-       r.policies.playful.cargoRooted + ' vs ' + r.policies.blind.cargoRooted);
+(function sightIsWhatTheProbeBuys() {
+  /* The strongest claims on the page: medians over 24 fields, no exclusions. */
+  var want = { blind: 42, interrogating: 30, playful: 18 };
+  M.POLICIES.forEach(function (pol) {
+    var r = M.sweep(pol, { tilth0: 0.70, severedAt: 60, totalTicks: 400 }, 24);
+    ok('median ticks to call a severed field dead, ' + pol + ': ' + want[pol],
+       Math.abs(r.severed.median - want[pol]) <= 2, 'median ' + r.severed.median);
+    ok('and every field gets there, ' + pol, r.severedNever === 0, r.severedNever + ' never');
   });
-  var longRun = M.runAll({ totalTicks: 500 });
-  ok('and ends holding a field rather than a ruin',
-     longRun.policies.playful.tilthEnd - longRun.policies.blind.tilthEnd > 0.5);
-  ok('blind ground stays ruined: it cannot recover while it keeps sowing',
-     longRun.policies.blind.tilthEnd < 0.1, 'tilth=' + longRun.policies.blind.tilthEnd.toFixed(3));
+  var order = M.POLICIES.map(function (p) {
+    return M.sweep(p, { tilth0: 0.70, severedAt: 60, totalTicks: 400 }, 24).severed.median;
+  });
+  ok('the light prober sees it first and blind sending last',
+     order[2] < order[1] && order[1] < order[0], order.join(' / '));
 
-  var good = M.runAll({ tilth0: 0.70, totalTicks: 500 });
-  ok('on ground that could already carry it, blindness delivers slightly more',
-     good.policies.blind.cargoRooted > good.policies.playful.cargoRooted,
-     good.policies.blind.cargoRooted + ' vs ' + good.policies.playful.cargoRooted);
-  ok('but the margin is small: caution costs roughly a tenth of throughput',
-     (good.policies.blind.cargoRooted - good.policies.playful.cargoRooted) / good.policies.blind.cargoRooted < 0.15,
-     'margin ' + ((good.policies.blind.cargoRooted - good.policies.playful.cargoRooted) /
-       good.policies.blind.cargoRooted * 100).toFixed(0) + '%');
-  ok('and it still leaves the ground in better condition',
-     good.policies.playful.tilthEnd > good.policies.blind.tilthEnd);
+  var wantRec = { blind: 14, interrogating: 8, playful: 4 };
+  M.POLICIES.forEach(function (pol) {
+    var r = M.sweep(pol, { tilth0: 0.70, erasedAt: 70, totalTicks: 400 }, 24);
+    ok('median ticks to recover an erased estimate, ' + pol + ': ' + wantRec[pol],
+       Math.abs(r.recovered.median - wantRec[pol]) <= 2, 'median ' + r.recovered.median);
+    ok('and every field recovers, ' + pol, r.recoveredNever === 0, r.recoveredNever + ' never');
+  });
 })();
 
-(function severanceDetection() {
-  var b = overSeeds('blind', { severedAt: 60, tilth0: 0.70 }, function (x) { return x.severedDetectedAt; });
-  var i = overSeeds('interrogating', { severedAt: 60, tilth0: 0.70 }, function (x) { return x.severedDetectedAt; });
-  var p = overSeeds('playful', { severedAt: 60, tilth0: 0.70 }, function (x) { return x.severedDetectedAt; });
-  ok('cheap frequent seeds detect a dead field soonest',
-     p.mean < i.mean && i.mean < b.mean,
-     'playful ' + p.mean.toFixed(1) + ' < interrogating ' + i.mean.toFixed(1) + ' < blind ' + b.mean.toFixed(1));
-  ok('a failed probe is positive evidence, so detection does happen',
-     p.missing === 0 && b.missing === 0);
+(function theYieldClaimIsWithdrawn() {
+  /* What the page now says about poor ground, and what it no longer says. */
+  var d = M.duel('blind', 'playful', { totalTicks: 500 }, 24);
+  ok('across 24 fields at 500 ticks, blind sending delivers more in 17',
+     Math.abs(d.aWins - 17) <= 2, d.aWins + '/24');
+  ok('so the withdrawn claim does not hold across fields', d.aWins > d.bWins);
+  var b = M.sweep('blind', { totalTicks: 500 }, 24), p = M.sweep('playful', { totalTicks: 500 }, 24);
+  ok('with medians of 17 cargo against 2',
+     Math.abs(b.cargo.median - 17) <= 3 && p.cargo.median <= 4,
+     b.cargo.median + ' vs ' + p.cargo.median);
+  ok('but seed 27 alone really does read 70 against 9, which is why it was quoted',
+     M.runPolicy('playful', { totalTicks: 500 }).cargoRooted > 60 &&
+     M.runPolicy('blind', { totalTicks: 500 }).cargoRooted < 15,
+     M.runPolicy('playful', { totalTicks: 500 }).cargoRooted + ' vs ' +
+     M.runPolicy('blind', { totalTicks: 500 }).cargoRooted);
 })();
 
-(function cadenceBeatsLatency() {
-  /* The claim under test: is it the seed that sprouts fastest that makes a
-     practice recoverable, or the seed that is sown most often? */
-  var fastRare = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, probeInterval: 12, probeLatency: 1 },
-    function (x) { return x.recoveredAt; });
-  var slowOften = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, probeInterval: 1, probeLatency: 12 },
-    function (x) { return x.recoveredAt; });
-  ok('a slow seed sown often beats a fast seed sown rarely',
-     slowOften.mean < fastRare.mean,
-     'often/slow ' + slowOften.mean.toFixed(1) + ' vs rare/fast ' + fastRare.mean.toFixed(1));
-  var fastOften = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, probeInterval: 1, probeLatency: 1 },
-    function (x) { return x.recoveredAt; });
-  ok('at a fast cadence, sprouting speed barely registers',
-     Math.abs(fastOften.mean - slowOften.mean) < 2.0,
-     'fast ' + fastOften.mean.toFixed(1) + ' vs slow ' + slowOften.mean.toFixed(1));
-  var slowBoth = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, probeInterval: 6, probeLatency: 12 },
-    function (x) { return x.recoveredAt; });
-  var fastSeedSlowCadence = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, probeInterval: 6, probeLatency: 1 },
-    function (x) { return x.recoveredAt; });
-  ok('once the cadence is slow, sprouting speed starts to matter',
-     fastSeedSlowCadence.mean <= slowBoth.mean + 0.5,
-     'fast ' + fastSeedSlowCadence.mean.toFixed(1) + ' vs slow ' + slowBoth.mean.toFixed(1));
+(function theOutcomeIsBimodal() {
+  /* The claim that replaced it: policy is a weak lever on which side of the
+     threshold a field lands, and a strong lever on what happens on each side. */
+  function split(pol) {
+    var hi = [], lo = [];
+    for (var k = 0; k < 24; k++) {
+      var x = M.runPolicy(pol, { seed: 27 + k * 7, totalTicks: 500 });
+      (x.tilthEnd > 0.50 ? hi : lo).push(x.cargoRooted);
+    }
+    return { hi: hi, lo: lo, hiMean: mean(hi.length ? hi : [0]), loMean: mean(lo.length ? lo : [0]) };
+  }
+  var b = split('blind'), p = split('playful');
+  ok('blind crosses the threshold in about 11 fields of 24', Math.abs(b.hi.length - 11) <= 2, b.hi.length);
+  ok('the light prober in about 12', Math.abs(p.hi.length - 12) <= 2, p.hi.length);
+  ok('so policy barely moves the odds of crossing', Math.abs(b.hi.length - p.hi.length) <= 3);
+  ok('in the fields that cross, blind delivers more',
+     b.hiMean > p.hiMean, b.hiMean.toFixed(0) + ' vs ' + p.hiMean.toFixed(0));
+  ok('and by about 66 against 51',
+     Math.abs(b.hiMean - 66) <= 8 && Math.abs(p.hiMean - 51) <= 8,
+     b.hiMean.toFixed(1) + ' / ' + p.hiMean.toFixed(1));
+  ok('in the fields that do not, blind still delivers about 11 into dying ground',
+     Math.abs(b.loMean - 11) <= 4, b.loMean.toFixed(1));
+  ok('and the light prober declines to send, delivering under one',
+     p.loMean < 1, p.loMean.toFixed(2));
+})();
+
+(function cadenceNotGerminationSpeed() {
+  function rec(interval, latency) {
+    return M.sweep('playful', {
+      tilth0: 0.70, erasedAt: 70, totalTicks: 400,
+      probeInterval: interval, probeLatency: latency
+    }, 24).recovered.mean;
+  }
+  var fastOften = rec(1, 1), slowOften = rec(1, 12);
+  var fastRare = rec(12, 1), slowRare = rec(12, 12);
+  ok('sown every tick, recovery is about 2.5 ticks however slowly it germinates',
+     Math.abs(fastOften - 2.5) < 1 && Math.abs(slowOften - 2.5) < 1.5,
+     fastOften.toFixed(1) + ' and ' + slowOften.toFixed(1));
+  ok('sown every twelfth tick it takes about 40 even when it germinates at once',
+     Math.abs(fastRare - 40) < 6, fastRare.toFixed(1));
+  ok('and about 51 when it does not', Math.abs(slowRare - 51) < 8, slowRare.toFixed(1));
+  ok('so cadence dominates germination speed by an order of magnitude',
+     fastRare / fastOften > 8, (fastRare / fastOften).toFixed(1) + 'x');
+  ok('and speed only registers once the cadence is slow',
+     (slowRare - fastRare) > (slowOften - fastOften),
+     'rare ' + (slowRare - fastRare).toFixed(1) + ' vs often ' + (slowOften - fastOften).toFixed(1));
 })();
 
 (function groundOutlivesLedger() {
-  /* Erasure takes the sender's records. Whether it takes the ground too is the
-     difference between a practice that can be regrown and one that cannot. */
+  var want = { blind: 1.76, interrogating: 1.47, playful: 2.38 };
   M.POLICIES.forEach(function (pol) {
-    var kept = overSeeds(pol, { erasedAt: 70, tilth0: 0.70, erasureUproots: 0 }, function (x) { return x.recoveredAt; });
-    var torn = overSeeds(pol, { erasedAt: 70, tilth0: 0.70, erasureUproots: 1 }, function (x) { return x.recoveredAt; });
-    ok('the ground remembers what the ledger forgot (' + pol + ')',
-       kept.mean < torn.mean,
-       'ledger only ' + kept.mean.toFixed(1) + ' vs ledger and ground ' + torn.mean.toFixed(1));
+    var kept = M.sweep(pol, { tilth0: 0.70, erasedAt: 70, erasureUproots: 0, totalTicks: 400 }, 24);
+    var torn = M.sweep(pol, { tilth0: 0.70, erasedAt: 70, erasureUproots: 1, totalTicks: 400 }, 24);
+    var ratio = torn.recovered.mean / kept.recovered.mean;
+    ok('the ground remembers what the ledger forgot (' + pol + ')', ratio > 1,
+       kept.recovered.mean.toFixed(1) + ' -> ' + torn.recovered.mean.toFixed(1));
+    ok('and uprooting costs ' + pol + ' a factor of ' + want[pol],
+       Math.abs(ratio - want[pol]) < 0.25, ratio.toFixed(2) + 'x');
   });
-  var p = overSeeds('playful', { erasedAt: 70, tilth0: 0.70, erasureUproots: 1 }, function (x) { return x.recoveredAt; });
-  var b = overSeeds('blind', { erasedAt: 70, tilth0: 0.70, erasureUproots: 1 }, function (x) { return x.recoveredAt; });
-  ok('even with the ground torn up, frequent contact regrows an estimate soonest',
-     p.mean < b.mean, 'playful ' + p.mean.toFixed(1) + ' vs blind ' + b.mean.toFixed(1));
+  var r = M.POLICIES.map(function (pol) {
+    var a = M.sweep(pol, { tilth0: 0.70, erasedAt: 70, totalTicks: 400 }, 24).recovered.mean;
+    var c = M.sweep(pol, { tilth0: 0.70, erasedAt: 70, erasureUproots: 1, totalTicks: 400 }, 24).recovered.mean;
+    return c / a;
+  });
+  ok('the light prober suffers most, having depended most on the ground',
+     r[2] > r[0] && r[2] > r[1], r.map(function (x) { return x.toFixed(2); }).join(' / '));
+  ok('and is still the fastest to recover even with the ground torn up',
+     M.sweep('playful', { tilth0: 0.70, erasedAt: 70, erasureUproots: 1, totalTicks: 400 }, 24).recovered.mean <
+     M.sweep('blind', { tilth0: 0.70, erasedAt: 70, erasureUproots: 1, totalTicks: 400 }, 24).recovered.mean);
+})();
+
+(function sweepReportsHonestly() {
+  /* The machinery the claims above rest on. A mean that silently drops its
+     non-finishers is how an earlier recovery figure read twice as good as it was. */
+  var r = M.sweep('playful', { tilth0: 0.70, severedAt: 0, erasedAt: 0, totalTicks: 100 }, 12);
+  ok('a sweep reports how many fields never reached a milestone',
+     r.severedNever === 12 && r.severed.n === 0, r.severedNever + ' never, ' + r.severed.n + ' sampled');
+  ok('and does not invent a mean for them', r.severed.mean === null);
+  ok('a sweep runs the number of fields it says it ran', r.seeds === 12);
+  var s1 = M.sweep('blind', { totalTicks: 200 }, 8), s2 = M.sweep('blind', { totalTicks: 200 }, 8);
+  ok('and is deterministic', JSON.stringify(s1) === JSON.stringify(s2));
+  var d = M.duel('blind', 'playful', { totalTicks: 200 }, 10);
+  ok('a duel pairs the policies on the same fields',
+     d.aWins + d.bWins + d.ties === 10, d.aWins + '+' + d.bWins + '+' + d.ties);
+  ok('the median of an even sample is the midpoint of the middle two',
+     M.stat([1, 2, 3, 4]).median === 2.5);
+  ok('and of an odd sample the middle one', M.stat([1, 2, 3]).median === 2);
 })();
 
 (function estimateIsHonest() {

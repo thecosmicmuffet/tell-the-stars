@@ -15,3 +15,26 @@ jobs:
           python-version: '3.12'
       - run: pip install pyyaml
       - run: python3 tools/check.py
+
+  benches:
+    # Every bench that ships a test.js runs it. A bench without one is skipped
+    # rather than failing the job: the shape is a convention, not a gate.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run every bench test suite
+        run: |
+          set -e
+          found=0
+          for t in bench/*/test.js; do
+            [ -e "$t" ] || continue
+            found=$((found+1))
+            echo "::group::$t"
+            ( cd "$(dirname "$t")" && node test.js )
+            echo "::endgroup::"
+          done
+          echo "$found bench suites ran."
+          [ "$found" -gt 0 ]

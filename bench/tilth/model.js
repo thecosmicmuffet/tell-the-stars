@@ -67,7 +67,7 @@
   };
 
   var LIMITS = {
-    totalTicks: [20, 400], seed: [0, 9999], tilth0: [0.05, 0.95],
+    totalTicks: [20, 2000], seed: [0, 9999], tilth0: [0.05, 0.95],
     fallow: [0.05, 0.95], tilthMax: [0.2, 1], drawPerMass: [0, 0.05], sowAbove: [0, 1],
     cargoMass: [1, 20], cargoLatency: [1, 40], cargoInterval: [1, 40],
     probeMass: [0.25, 10], probeLatency: [1, 30], probeInterval: [1, 40],
@@ -267,6 +267,59 @@
     };
   }
 
+  /* Run one policy over many fields and report the spread.
+     The bench published a claim from seed 27 alone and the council caught it:
+     on ground below break-even the outcome is bimodal, so a single field says
+     almost nothing. Anything the page asserts about poor ground comes through
+     here, and reports a median and a range rather than a number. Non-finishers
+     are counted, never dropped from a mean — dropping them is what made an
+     earlier recovery figure look twice as good as it was. */
+  function sweep(policy, params, seeds) {
+    var n = Math.max(1, Math.min(200, Math.round(seeds || 24)));
+    var cargo = [], tilth = [], sev = [], rec = [], dead = 0, sevNever = 0, recNever = 0;
+    for (var k = 0; k < n; k++) {
+      var p = {}; for (var key in params) p[key] = params[key];
+      p.seed = (params && params.seed !== undefined ? params.seed : DEFAULTS.seed) + k * 7;
+      var r = runPolicy(policy, p);
+      cargo.push(r.cargoRooted); tilth.push(r.tilthEnd);
+      if (r.tilthEnd < p.deadBelow || r.tilthEnd < DEFAULTS.deadBelow) dead++;
+      if (r.severedDetectedAt === null) sevNever++; else sev.push(r.severedDetectedAt);
+      if (r.recoveredAt === null) recNever++; else rec.push(r.recoveredAt);
+    }
+    return {
+      policy: policy, seeds: n,
+      cargo: stat(cargo), tilth: stat(tilth),
+      deadFields: dead,
+      severed: stat(sev), severedNever: sevNever,
+      recovered: stat(rec), recoveredNever: recNever
+    };
+  }
+
+  function stat(list) {
+    if (!list.length) return { n: 0, mean: null, median: null, min: null, max: null };
+    var s = list.slice().sort(function (a, b) { return a - b; }), sum = 0;
+    for (var i = 0; i < s.length; i++) sum += s[i];
+    var mid = s.length >> 1;
+    return {
+      n: s.length, mean: sum / s.length,
+      median: s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2,
+      min: s[0], max: s[s.length - 1]
+    };
+  }
+
+  /* How often one policy delivers more cargo than another, field by field.
+     A paired comparison: both policies get the same seed, so the same ground. */
+  function duel(a, b, params, seeds) {
+    var n = Math.max(1, Math.min(200, Math.round(seeds || 24))), aw = 0, bw = 0, tie = 0;
+    for (var k = 0; k < n; k++) {
+      var p = {}; for (var key in params) p[key] = params[key];
+      p.seed = (params && params.seed !== undefined ? params.seed : DEFAULTS.seed) + k * 7;
+      var ra = runPolicy(a, p).cargoRooted, rb = runPolicy(b, p).cargoRooted;
+      if (ra > rb) aw++; else if (rb > ra) bw++; else tie++;
+    }
+    return { a: a, b: b, seeds: n, aWins: aw, bWins: bw, ties: tie };
+  }
+
   function runAll(params) {
     var p = normalize(params);
     var out = { params: p, policies: {} };
@@ -277,6 +330,9 @@
   return {
     POLICIES: POLICIES,
     DEFAULTS: DEFAULTS,
+    sweep: sweep,
+    duel: duel,
+    stat: stat,
     LIMITS: LIMITS,
     normalize: normalize,
     breakEven: breakEven,

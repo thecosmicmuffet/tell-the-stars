@@ -60,12 +60,18 @@ gcc -O3 -march=native -o sim sim.c -lm
 ./sim trace 31  # the five-hour trace for the default meal
 ```
 
-`data.js` holds the output of `run` and `rand` as the page consumes it. The simulator on the page is an
-independent reimplementation of the same equations in JavaScript; the two agree to every printed
-digit, which is the only reason either is worth trusting. If you change a stoichiometry in `sim.c`,
-change it in the page's `flux()` too, and check that they still agree before believing the figure.
+`data.js` holds the output of `run` and `rand` as the page consumes it.
 
-## Limits
+The JavaScript side lives in `model.js`, which both `index.html` and `test.js` load, so there is one
+engine with two callers rather than a copy inside the page. It is still an independent
+reimplementation of `sim.c`'s equations, and the two agree to every printed digit — which is the only
+reason either is worth trusting. If you change a stoichiometry in `sim.c`, change it in `model.js`
+too, then run the tests: they assert the agreement across all thirty-two load combinations and all
+nineteen knockouts, so a divergence fails loudly instead of sitting on the page.
+
+```sh
+node test.js    # 193 assertions: the invariants, agreement with sim.c, every figure the page quotes
+```
 
 ## What the drink was hiding
 
@@ -84,6 +90,8 @@ survived because nothing asserted it: the figure was printed on the page and quo
 only check it ever faced was a human reading a table. `test.js` now asserts both costs, the discount
 on each, and that the engine still reproduces every row of `data.js`, which is the check that would
 have caught it the same afternoon.
+
+## Limits
 
 The tension figures assume a fibre with no membrane reserve, which is false — real fibres pay out
 area from caveolae and folds before tension rises — so read them as the demand on the boundary rather

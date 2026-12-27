@@ -119,6 +119,10 @@ function calibrate(p){
 function run(p,meal,hours=5,dt=1,samples=160){
   const s=fresh(), n=Math.round(hours*3600/dt), every=Math.max(1,Math.floor(n/samples));
   const Jr=new Array(NS), out=[]; let peakPa=0,peakdV=0,pkK=0,pkNa=0,pkG=0,loV=0,hiV=-1;
+  /* largest charge residual seen, as a fraction of cytosolic cation charge: the
+     electroneutrality projection below is what keeps the system well-posed, so
+     the residual it leaves is reported rather than assumed. See test.js. */
+  let maxq=0;
   for(let it=0;it<n;it++){
     const tp=it*dt/3600, ab=(tp/1.2)*Math.exp(1-tp/1.2)/1.2, d=ab*dt/3600;
     s.ne[K]+=meal.k*d; s.ne[NA]+=meal.na*d; s.ne[CL]+=meal.na*d;
@@ -135,8 +139,9 @@ function run(p,meal,hours=5,dt=1,samples=160){
     for(let i=0;i<NS;i++) if(i!==X){s.ni[i]+=(J[i]+Jr[i])*dt;s.ne[i]-=J[i]*dt;if(s.ni[i]<1e-9)s.ni[i]=1e-9;}
     s.atp+=BUF.at*dt;
     s.pHi=Math.min(7.6,Math.max(6.6,s.pHi+(BUF.hx/(40*s.Vi)-(s.pHi-7)/900)*dt));
-    let q=0; for(let i=0;i<NS;i++) q+=Z[i]*s.ni[i];
+    let q=0, cat=0; for(let i=0;i<NS;i++){ q+=Z[i]*s.ni[i]; if(Z[i]>0) cat+=Z[i]*s.ni[i]; }
     s.ni[CL]+=q; s.ne[CL]-=q;
+    { let r=0; for(let i=0;i<NS;i++) r+=Z[i]*s.ni[i]; r=Math.abs(r)/cat; if(r>maxq)maxq=r; }
     let oE=.8,nT=0; for(let i=0;i<NS;i++){oE+=s.ne[i]/s.Ve;nT+=s.ni[i];}
     const Vn=nT/oE, Jv=(Vn-s.Vi)/dt; s.Vi=Vn;
     const Pa=Math.abs(Jv*1e-3/(p.aPerL*s.Vi))/p.Lp, dV=(s.Vi-p.Vi0)/p.Vi0;
@@ -148,7 +153,7 @@ function run(p,meal,hours=5,dt=1,samples=160){
       out.push({t:tp,ke,na,gl,osm:oe,nai:s.ni[NA]/s.Vi,ki:s.ni[K]/s.Vi,vm:Vm*1e3,
         dV:dV*100,dosm:Pa/(RG*TK),ten:Pa*25e-6/2*1e3});}
   }
-  return {atp:s.atp,peakPa,peakdV,pkK,pkNa,pkG,loV:loV*1e3,hiV:hiV*1e3,tr:out};
+  return {atp:s.atp,peakPa,peakdV,pkK,pkNa,pkG,maxq,loV:loV*1e3,hiV:hiV*1e3,tr:out};
 }
 
 /* ---- one engine, two callers ---- */
