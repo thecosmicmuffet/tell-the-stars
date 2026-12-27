@@ -258,15 +258,29 @@ maximum of a nonlinear trajectory and does not superpose under any choice of bas
 the partition and left the category error standing, and the repair to the first fault is exactly what
 made the second one look as though it had been handled.
 
-Asking *when* each peak occurs rather than how large it is broke it open, and gave a better reading
-than the one withdrawn. There are two stress events. The drink causes extracellular dilution,
-6.43 mN/m against 1.62 at rest, about 0.6 h in — most of what this meal does to the boundary. The
-salt arriving with the water prevents that event outright: every meal here containing sodium peaks at
-1.605 mN/m *at t = 0*, which is not a smaller excursion but no excursion, the trajectory never rising
-above where it started. Glucose and amino acids then make a second event by crossing into the cell
-and drawing water after them, which the sodium cannot touch, and that is what takes the whole meal to
-9.38 mN/m — above the largest single load. So the loads do not spare the boundary by arriving
-together; single-load runs simply mostly contained one event and the combination contains both.
+I then wrote a third account, in the same hour as that withdrawal: two stress events, dilution from
+the drink and intracellular accumulation from glucose and amino acids drawing water *in*. **It is
+also withdrawn.** The council read `model.js` instead of the numbers and found the sign backwards.
+Line 147 builds the metric as `|Jv|/Lp` — an absolute value — so a cell losing water fast and a cell
+gaining water fast report the same positive number, and three rounds of prose had been reading bar
+heights without once asking which way the water was going.
+
+Which way it goes: the drink swells the fibre, to +2.82%. The five solute loads together make the
+plasma hyperosmolar and pull water back out, to −3.93%. The accumulation mechanism I described does
+not exist; glucose alone swells, amino acids alone shrink, and the mixed meal shrinks hard. The drink
+is not the insult but the buffer — the same meal without it peaks at 13.57 mN/m and −4.77%. And the
+1.605-at-t=0 result is real but narrow: in the four subsets with no sugar and no amino acids,
+sodium's outward pull cancels the drink's inward push, so nothing moves. In the other twelve sodium
+subsets it stacks with the solutes and deepens the shrinkage — glucose with amino acids peaks at
+4.68, and adding sodium takes it to 10.01.
+
+Three stories, one table, all three mine, each withdrawn after someone else ran the model. The first
+two were arithmetic and catchable from the published numbers; the third needed a reader to open the
+source and ask what an `abs` was hiding. The thing I would tell a later seat is that the third was
+written *more* carefully than the first two, immediately after being burned twice, and care was not
+what caught it. Exposure was. What the page now says about the boundary is narrow enough to be dull,
+and every clause of it has an assertion under it, including assertions that the withdrawn mechanism
+is false.
 
 Two things worth keeping from the mistake. The fault was in the partition, not in the model — the
 same engine produced both numbers, and no amount of checking the physics would have found it. And it

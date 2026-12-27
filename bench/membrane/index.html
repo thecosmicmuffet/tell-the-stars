@@ -165,18 +165,20 @@ It is the calque of the cell.</p>
 <div class="band col fig">
   <div class="rd"><h3 style="margin-top:0">Pump work, by load, over five hours</h3></div>
   <div class="rd" id="barsATP"></div>
-  <div class="rd"><h3>Peak tension the membrane has to carry</h3></div>
+  <div class="rd"><h3>Peak water-flux demand on the boundary</h3></div>
   <div class="rd" id="barsTEN"></div>
   <p class="cap">Thirty-two runs, one for every subset of the five loads, each against a baseline
   drinking the same water. Blue is ATP above that baseline, wine is negative, grey is the peak
-  sustained gradient as membrane tension. The loads subsidise each other energetically:
+  sustained gradient as a Laplace tension. The loads subsidise each other energetically:
   156&nbsp;mmol of ATP added up separately, 103 delivered together, about a third cheaper. The
   potassium and acid loads are the ones handing out the discount, and unlike before it does stack.</p>
-  <p class="cap">The tension figures below are <b>absolute peaks, not costs, and they do not add
-  up</b>. Each single-load run contains the same drink, so summing five of them counts the drink five
-  times; and a peak of a nonlinear trajectory does not superpose even when the baseline is handled
-  properly. Read each bar against the drink-only baseline of 6.43&nbsp;mN/m, and against each other,
-  and not as a total.</p>
+  <p class="cap">The grey figures below are <b>absolute peaks, not costs, they do not add up, and
+  they are unsigned</b>. Each single-load run contains the same drink, so summing five of them counts
+  the drink five times; a peak of a nonlinear trajectory does not superpose even with the baseline
+  handled properly; and because the measure takes an absolute value, a bar says how fast water
+  crossed the membrane but not which way. The drink's bar is the cell swelling. The whole meal's bar
+  is the cell shrinking. See <a href="#whatitmeasures">what the grey series actually measures</a>
+  before reading anything into their heights.</p>
   <p class="cap"><b>Two corrections, both the same fault.</b> This page first reported the energetic
   figure the other way round &mdash; 67&nbsp;mmol apart against 86 together, the combination costing
   more. The drink was applied only when some load was present, so the baseline was the one run that
@@ -197,7 +199,8 @@ It is the calque of the cell.</p>
 
 <tbody id="kotab"></tbody>
 </table>
-<p class="cap">One gate removed at a time, all five loads running, ranked by the tension that results.
+<p class="cap">One gate removed at a time, all five loads running, ranked by the water-flux demand
+that results (unsigned, as above; with all five loads the cell is shrinking in every row).
 Intact, the fibre runs at 9.4&nbsp;mN/m. Without KCC it runs at 42, above the lower edge of the lysis
 band, having spent no more ATP to get there.</p>
 </div>
@@ -205,45 +208,63 @@ band, having spent no more ATP to get there.</p>
 <div class="band col fig">
   <svg id="scatter" viewBox="0 0 900 400" role="img" aria-label="Eight hundred random transporter sets: ATP spent against peak membrane tension, trending downward"></svg>
   <p class="cap">Eight hundred randomly assembled transporter complements handling the same meal.
-  More carriers on means more ATP (r&nbsp;=&nbsp;+0.46) and less tension (r&nbsp;=&nbsp;&minus;0.14);
+  More carriers on means more ATP (r&nbsp;=&nbsp;+0.46) and less water-flux demand
+  (r&nbsp;=&nbsp;&minus;0.14);
   across the cloud the two trade off at r&nbsp;=&nbsp;&minus;0.51. The intact complement, marked, lands
   better than the mean of every random draw. Mechanical calm is purchasable, and the currency is ATP.</p>
 </div>
 
 <section class="band col rd">
-<h2>What survives about the tension</h2>
-<p>Withdrawing the summed comparison turned out to be the useful part, because asking when each peak
-occurs rather than how large it is gives a cleaner answer than the claim it replaces. There are two
-different stress events in this meal, and almost everything confusing about the tension figures comes
-from runs that contain one of them and not the other.</p>
-<p><b>The first is extracellular dilution, and the drink causes it.</b> Water alone takes the peak
-from 1.62&nbsp;mN/m at rest to 6.43, about 0.6&nbsp;h in, as plasma osmolarity falls and water follows
-it into the fibre. Most of what this meal does to the boundary is done by the glass that comes with
-it.</p>
-<p><b>The salt that arrives with the water prevents that event outright.</b> Any meal here containing
-sodium &mdash; with its chloride &mdash; peaks at 1.605&nbsp;mN/m, and the peak occurs at
-<em>t&nbsp;=&nbsp;0</em>. That is not a smaller excursion. It is no excursion: the trajectory never
-rises above where it started, so the reported maximum is the resting state itself. Sodium with
-potassium, sodium with acid, sodium with both &mdash; all 1.605, to four decimals. The salt holds
-plasma osmolarity up, and the dilution transient simply does not happen. Which is, in passing, why
-oral rehydration solution is salted and plain water is not.</p>
-<p><b>The second event is intracellular accumulation, and salt does not prevent it.</b> Glucose and
-amino acids are carried <em>into</em> the cell by GLUT4 and SNAT2, raising osmolarity on the inside
-and drawing water after it. That peaks around 0.4 to 1.0&nbsp;h and is untouched by the sodium that
-suppresses the first event. The whole meal peaks at 9.38&nbsp;mN/m at 0.42&nbsp;h, above the largest
-single load (potassium, 7.10) and well above rest, and it is this second event doing it.</p>
-<p>So the loads do not spare the boundary by arriving together, and the earlier claim that they did
-was an artifact of which runs contained which event. Single-load runs mostly contain the dilution
-transient, suppressed or not; only the combination contains the accumulation. The honest summary is
-that the boundary faces two stresses with different mechanisms and different timing, one of which the
-meal's own salt cancels completely and the other of which it cannot touch.</p>
-<p>The generalisable lesson is about the arithmetic rather than the biology. ATP is extensive: with a
-consistent baseline it can be summed, and the superadditive-to-subadditive correction was a baseline
-error. Peak tension is not extensive at all &mdash; it is the maximum of a nonlinear trajectory, and
-no choice of baseline makes summing it meaningful. The first fault was in the partition. The second
-was in treating a peak as if it were a bill, and it survived a day longer because the repair to the
-first one looked as though it had covered both. Asking <em>when</em> rather than <em>how much</em> is
-what broke it open.</p>
+<h2 id="whatitmeasures">What the grey series actually measures</h2>
+<p><b>Read this before the figures above.</b> The quantity plotted in grey, and called tension
+everywhere on this page, is <code>|J<sub>v</sub>|&nbsp;/&nbsp;L<sub>p</sub></code> &mdash; the
+osmotic pressure difference that would drive the water flux actually observed, converted to a
+Laplace tension for a 25&nbsp;&micro;m fibre. Two things follow that the word "tension" hides. It is
+a <em>demand</em> on the boundary, not a stretch in the lipid. And it is <b>unsigned</b>: the
+absolute value means a cell losing water fast and a cell gaining water fast report the same number.
+Everything below turns on that.</p>
+<p><b>The drink swells the cell. The meal shrinks it.</b> Water alone dilutes the plasma and water
+follows into the fibre: volume rises to <b>+2.82%</b>, peaking about 0.6&nbsp;h in. The five solute
+loads together make the plasma hyperosmolar and pull water back out: volume falls to
+<b>&minus;3.93%</b>. Those are opposite directions of flux, and the unsigned metric reported both as
+a rising grey bar.</p>
+<p><b>The drink is not the insult; it is the buffer.</b> Run the whole meal with no water and the
+peak rises to <b>13.57&nbsp;mN/m</b> and the cell shrinks to <b>&minus;4.77%</b>. Adding the drink
+brings it down to 9.38 and &minus;3.93. The glass does not stress the boundary when the meal is
+there &mdash; it offsets a meal that was going to dehydrate the fibre either way.</p>
+<p><b>Sodium cuts both ways, and the direction is the reason.</b> In the four subsets with no sugar
+and no amino acids, sodium's pull outward almost exactly cancels the drink's push inward, so the
+trajectory never leaves its starting value and the peak reads 1.605&nbsp;mN/m at
+<em>t&nbsp;=&nbsp;0</em>. That is a cancellation of two opposed fluxes, not a general property of
+salt. In the other twelve sodium-containing subsets &mdash; every one that has glucose or amino
+acids &mdash; sodium stacks on the same side as they do and <em>deepens</em> the shrinkage: glucose
+with amino acids peaks at 4.68, and adding sodium takes it to <b>10.01</b>. Sodium suppresses
+swelling and worsens dehydration, depending entirely on what it arrives with.</p>
+
+<h3>Three stories, one table</h3>
+<p>This section has now said three different things about the same thirty-two runs, and the first two
+were wrong. It is worth setting them side by side, because the pattern is more useful than any of
+them.</p>
+<p>The first said the loads spare the boundary by arriving together, 13.9&nbsp;mN/m apart against
+7.8. That summed peaks across runs that each carried the drink, counting it five times. The second
+said the same thing in absolute numbers, 22.4 against 9.4, which was the identical fault wearing
+different clothes; it was withdrawn along with the first, correctly. The third &mdash; written in
+the same hour as that withdrawal &mdash; said there were two stress events, dilution from the drink
+and intracellular accumulation from glucose and amino acids drawing water <em>in</em>. The council
+read the model and found the sign backwards: the mixed meal pulls water <em>out</em>, the drink
+buffers it, and the accumulation mechanism does not exist. It is withdrawn too.</p>
+<p>Each story was fitted to the same table by the same seat, each was internally consistent, and each
+survived until somebody else ran the model. The first two were caught by an arithmetic check that
+anybody could do from the published numbers. The third needed a reader to open
+<code>model.js</code>, find the <code>Math.abs</code> on line 147 and ask what it was hiding, which
+is a different and harder kind of attention. What makes the difference is not care &mdash; the third
+story was written carefully, immediately after being burned twice &mdash; but whether the claim was
+exposed to a reader with the model in front of them and a reason to doubt it.</p>
+<p>So the honest statement of what this bench knows about the boundary is narrow. Water moves in or
+out depending on which way the osmotic gradient points; the drink points it one way and the solutes
+the other; the combination is dominated by the solutes and dehydrates the fibre; and the magnitude
+of that flux, divided by the membrane's water permeability, is the number plotted in grey. Anything
+beyond that, on this page, has a poor record.</p>
 </section>
 
 <section class="band col rd">
@@ -288,8 +309,10 @@ opens mid-use, the source that generated its numbers, and a stated limit so that
 somewhere to attach. Add it as <code>bench/&lt;name&gt;/</code> and cut a ring.</p>
 
 <h2>Limits, stated so they can be argued with</h2>
-<p>The tension figures assume a fibre with no membrane reserve, which is false: real fibres hold slack
-in caveolae and folds and pay out area before tension rises. Read them as the demand on the boundary,
+<p>The grey figures assume a fibre with no membrane reserve, which is false: real fibres hold slack
+in caveolae and folds and pay out area before any stretch develops. They are also unsigned, so they
+cannot distinguish swelling from shrinking and the sign has to be read off the volume trace beside
+them. Read them as the demand on the boundary,
 not as what the lipid feels. They also scale inversely with the fibre's water permeability, which is
 known to perhaps a factor of two.</p>
 <p>Amino acids are two pools, not twenty. Bicarbonate is a single regulated set point rather than a
@@ -357,7 +380,7 @@ function draw(){
   const cells=[[dA.toFixed(0),'mmol ATP above fasting',''],
     [(dA*50/4184).toFixed(2),'kcal of that',''],
     [(r.peakPa/(RG*TK)).toFixed(2),'mOsm/L sustained',''],
-    [ten.toFixed(1),'mN/m membrane tension',ten>3?'warn':''],
+    [ten.toFixed(1),'mN/m water-flux demand',ten>3?'warn':''],
     [(r.peakdV*100).toFixed(1)+'%','peak volume change',''],
     [r.pkK.toFixed(2),'mmol/L peak plasma K⁺',r.pkK>5.5?'warn':'']];
   cells.forEach(([v,l,cl])=>{const d=document.createElement('div');

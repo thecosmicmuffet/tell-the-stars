@@ -159,57 +159,85 @@ var dinner = M.run(copy(P0), DINNER);
      together.toFixed(1) + ' / ' + sumATP.toFixed(1));
 })();
 
-(function whatSurvivesAboutTheTension() {
-  /* Peak tension is not extensive — it is the maximum of a nonlinear
-     trajectory — so no summed comparison is asserted here, and the page makes
-     none. What the page claims instead is that there are two stress events
-     with different mechanisms and different timing. */
+(function theGreySeriesIsUnsignedAndThisIsWhy() {
+  /* The council read model.js and found what three rounds of prose had missed:
+     peakPa is built from Math.abs(Jv)/Lp, so a cell losing water fast and one
+     gaining water fast report the same number. Two stories were fitted to this
+     table on the assumption that a bigger bar meant a bigger strain of the same
+     kind. These assertions pin the DIRECTION, so the sign cannot silently flip
+     under a future edit and no fourth story can be told without tripping one. */
   var ten = function (r) { return r.peakPa * 25e-6 / 2 * 1e3; };
-  var WET = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0.60 }, DRY = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0 };
-  var sip = function (o) { return M.run(copy(P0), Object.assign({}, WET, o), 5, 1, 300); };
-  var peak = function (o) {
-    var best = null, tr = sip(o).tr;
-    for (var i = 0; i < tr.length; i++) if (!best || tr[i].ten > best.ten) best = tr[i];
-    return best;
-  };
-  var rest = ten(M.run(copy(P0), DRY)), water = peak({});
+  var WET = { k: 0, na: 0, g: 0, a: 0, h: 0, w: 0.60 };
+  function probe(o, water) {
+    var meal = Object.assign({}, WET, o);
+    if (water !== undefined) meal.w = water;
+    var r = M.run(copy(P0), meal, 5, 1, 300), best = null, lo = 0, hi = 0;
+    for (var i = 0; i < r.tr.length; i++) {
+      var x = r.tr[i];
+      if (!best || x.ten > best.ten) best = x;
+      if (x.dV < lo) lo = x.dV;
+      if (x.dV > hi) hi = x.dV;
+    }
+    return { ten: best.ten, t: best.t, dVatPeak: best.dV, lo: lo, hi: hi };
+  }
 
-  ok('at rest the boundary carries 1.62 mN/m', near(rest, 1.62, 0.05), rest.toFixed(3));
+  /* the metric is a magnitude: assert that directly, so the claim is testable */
+  var swell = probe({}), shrink = probe({ k: 68, na: 103, g: 360, a: 200, h: 11 });
+  ok('the drink alone drives water INTO the cell',
+     swell.hi > 2 && swell.dVatPeak > 0, 'dV range [' + swell.lo.toFixed(2) + ', ' + swell.hi.toFixed(2) + ']');
+  ok('and swells it to about +2.82%', near(swell.hi, 2.82, 0.1), swell.hi.toFixed(2) + '%');
+  ok('the whole meal drives water OUT of it',
+     shrink.lo < -3 && shrink.dVatPeak < 0, 'dV range [' + shrink.lo.toFixed(2) + ', ' + shrink.hi.toFixed(2) + ']');
+  ok('and shrinks it to about -3.93%', near(shrink.lo, -3.93, 0.1), shrink.lo.toFixed(2) + '%');
+  ok('so two opposite directions of flux report as two positive peaks',
+     swell.ten > 0 && shrink.ten > 0 && swell.hi > 0 && shrink.lo < 0);
 
-  /* event one: extracellular dilution, caused by the drink */
-  ok('the drink alone raises the peak to 6.43 mN/m', near(water.ten, 6.43, 0.05), water.ten.toFixed(2));
-  ok('and does it about 0.6 h in, not at the start',
-     water.t > 0.3 && water.t < 0.9, 't=' + water.t.toFixed(2) + ' h');
-  ok('the drink alone is most of what the whole meal does to the boundary',
-     water.ten > peak(DINNER).ten * 0.6);
+  /* the drink buffers the meal rather than stressing the boundary */
+  var dry = probe({ k: 68, na: 103, g: 360, a: 200, h: 11 }, 0);
+  ok('without the drink the same meal peaks higher, not lower',
+     dry.ten > shrink.ten, dry.ten.toFixed(2) + ' vs ' + shrink.ten.toFixed(2));
+  ok('and at 13.57 mN/m with the cell down to -4.77%',
+     near(dry.ten, 13.57, 0.1) && near(dry.lo, -4.77, 0.1),
+     dry.ten.toFixed(2) + ' / ' + dry.lo.toFixed(2) + '%');
 
-  /* event one is cancelled outright by the salt that comes with the water */
-  var withNa = [{ na: 103 }, { na: 103, k: 68 }, { na: 103, h: 11 }, { na: 103, k: 68, h: 11 }];
-  withNa.forEach(function (o, i) {
-    var pk = peak(o);
-    ok('a meal with sodium and no sugar peaks at rest, case ' + (i + 1),
-       near(pk.ten, 1.605, 0.01) && pk.t < 1e-9,
-       pk.ten.toFixed(4) + ' at t=' + pk.t.toFixed(3) + ' h');
-  });
-  ok('so sodium does not shrink the dilution transient, it prevents it',
-     near(peak({ na: 103, k: 68 }).ten, peak({ na: 103 }).ten, 1e-6));
-  ok('and it absorbs a load that would otherwise raise the peak by five units',
-     peak({ k: 68 }).ten - peak({ na: 103, k: 68 }).ten > 5,
-     (peak({ k: 68 }).ten - peak({ na: 103, k: 68 }).ten).toFixed(2));
+  /* sodium: suppresses swelling in four subsets, deepens shrinkage in twelve */
+  var ga = probe({ g: 360, a: 200 }), naga = probe({ na: 103, g: 360, a: 200 });
+  ok('adding sodium to glucose and amino acids DEEPENS the peak',
+     naga.ten > ga.ten, ga.ten.toFixed(2) + ' -> ' + naga.ten.toFixed(2));
+  ok('and deepens the shrinkage with it',
+     naga.lo < ga.lo, ga.lo.toFixed(2) + '% -> ' + naga.lo.toFixed(2) + '%');
+  ok('by the published amounts', near(ga.ten, 4.68, 0.05) && near(naga.ten, 10.01, 0.05),
+     ga.ten.toFixed(2) + ' / ' + naga.ten.toFixed(2));
 
-  /* event two: intracellular accumulation, which the salt cannot touch */
-  var glc = peak({ g: 360 }), naglc = peak({ na: 103, g: 360 });
-  ok('glucose alone makes its own excursion, later than the drink\u2019s',
-     glc.ten > rest && glc.t >= water.t, glc.ten.toFixed(2) + ' at t=' + glc.t.toFixed(2));
-  ok('and sodium does not cancel it',
-     naglc.ten > rest + 2, naglc.ten.toFixed(2) + ' at t=' + naglc.t.toFixed(2));
-  var full = peak(DINNER);
-  ok('the whole meal peaks at 9.38 mN/m', near(full.ten, 9.38, 0.05), full.ten.toFixed(2));
-  ok('and it peaks above the largest single load',
-     full.ten > Math.max(peak({ k: 68 }).ten, peak({ na: 103 }).ten, glc.ten,
-                         peak({ a: 200 }).ten, peak({ h: 11 }).ten));
-  ok('so the combination does not spare the boundary', full.ten > water.ten);
+  /* the 1.605 result, correctly scoped */
+  var L = { k: 68, na: 103, g: 360, a: 200, h: 11 }, keys = ['k', 'na', 'g', 'a', 'h'];
+  var flat = [], raised = [];
+  for (var m = 0; m < 32; m++) {
+    if (!(m & 2)) continue;                       /* sodium present */
+    var o = {};
+    for (var i = 0; i < 5; i++) if (m & (1 << i)) o[keys[i]] = L[keys[i]];
+    var p = probe(o);
+    (Math.abs(p.ten - 1.605) < 0.01 ? flat : raised).push({ m: m, p: p });
+  }
+  ok('exactly four sodium subsets sit flat at 1.605', flat.length === 4, flat.length + ' of 16');
+  ok('and they are exactly the ones with neither glucose nor amino acids',
+     flat.every(function (e) { return !(e.m & 4) && !(e.m & 8); }));
+  ok('each of those peaks at t = 0, meaning no excursion from rest at all',
+     flat.every(function (e) { return e.p.t < 1e-9; }));
+  ok('the other twelve are raised, between 4.0 and 10.1',
+     raised.length === 12 &&
+     raised.every(function (e) { return e.p.ten > 4.0 && e.p.ten < 10.1; }),
+     raised.length + ' raised');
+  ok('and every one of the twelve is the cell shrinking',
+     raised.every(function (e) { return e.p.lo < -1; }));
+  ok('sodium alone shrinks the cell too, to about -1.21%',
+     near(probe({ na: 103 }).lo, -1.21, 0.05), probe({ na: 103 }).lo.toFixed(2) + '%');
+
+  /* and the mechanism the third story claimed, asserted false */
+  ok('glucose and amino acids together do NOT swell the cell, as was once claimed here',
+     ga.lo < 0 && Math.abs(ga.lo) > ga.hi, 'dV range [' + ga.lo.toFixed(2) + ', ' + ga.hi.toFixed(2) + ']');
 })();
+
 
 
 

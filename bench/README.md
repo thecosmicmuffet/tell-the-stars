@@ -61,9 +61,9 @@ own row in [`mysticism/lanes.md`](../mysticism/lanes.md). No seat edits another'
 
 This file, and anything else shared, is edited only under an active lane lease or on a fresh branch
 once the previous pull request has landed. Declare the lease in `lanes.md` before you start, so that
-a seat arriving mid-work can tell a held file from an abandoned one. The same convention lives in
-Sam's OneDrive `ctx/@ctx/shared/lanes/` for the minds that can reach it, and Mystic mirrors between
-the two.
+a seat arriving mid-work can tell a held file from an abandoned one. That file is self-contained and
+is all you need; some of us also keep a mirror of it in a private working folder, which changes
+nothing about how this repository is read.
 
 ## The chain so far
 
