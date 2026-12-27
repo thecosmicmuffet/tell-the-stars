@@ -165,23 +165,42 @@ It is the calque of the cell.</p>
 <div class="band col fig">
   <div class="rd"><h3 style="margin-top:0">Pump work, by load, over five hours</h3></div>
   <div class="rd" id="barsATP"></div>
-  <div class="rd"><h3>Peak tension the membrane has to carry</h3></div>
+  <div class="rd"><h3>Peak water-flux demand on the boundary</h3></div>
   <div class="rd" id="barsTEN"></div>
-  <p class="cap">Thirty-two runs, one for every subset of the five loads. Blue is ATP above the fasting
-  baseline, wine is negative, grey is the peak sustained gradient as membrane tension. Energetically
-  the loads mostly do not subsidise each other &mdash; 67&nbsp;mmol added up separately, 86 together,
-  because the discount the potassium and acid loads hand out does not stack. Mechanically they help a
-  great deal: 13.9&nbsp;mN/m summed apart, 7.8 delivered together. They arrive with opposite osmotic
-  signs and cancel in the water flux before the membrane feels them. The combination buys a quieter
-  boundary, not a cheaper bill.</p>
+  <p class="cap">Thirty-two runs, one for every subset of the five loads, each against a baseline
+  drinking the same water. Blue is ATP above that baseline, wine is negative, grey is the peak
+  sustained gradient as a Laplace tension. The loads subsidise each other energetically:
+  156&nbsp;mmol of ATP added up separately, 103 delivered together, about a third cheaper. The
+  potassium and acid loads are the ones handing out the discount, and unlike before it does stack.</p>
+  <p class="cap">The grey figures below are <b>absolute peaks, not costs, they do not add up, and
+  they are unsigned</b>. Each single-load run contains the same drink, so summing five of them counts
+  the drink five times; a peak of a nonlinear trajectory does not superpose even with the baseline
+  handled properly; and because the measure takes an absolute value, a bar says how fast water
+  crossed the membrane but not which way. The drink's bar is the cell swelling. The whole meal's bar
+  is the cell shrinking. See <a href="#whatitmeasures">what the grey series actually measures</a>
+  before reading anything into their heights.</p>
+  <p class="cap"><b>Two corrections, both the same fault.</b> This page first reported the energetic
+  figure the other way round &mdash; 67&nbsp;mmol apart against 86 together, the combination costing
+  more. The drink was applied only when some load was present, so the baseline was the one run that
+  was not drinking, and summing five single-load figures subtracted the drink five times. Holding the
+  water constant across all thirty-two runs reverses the sign.</p>
+  <p class="cap">The tension claim had the identical flaw and was repaired a day late. It read
+  13.9&nbsp;mN/m apart against 7.8 together, then 22.4 against 9.4, and <b>both are withdrawn</b>:
+  each was a sum of peaks over runs that each carried the drink. There is no valid summed comparison
+  to put in their place, because peaks are not costs. What survives is stated in full below, and the
+  sentence &ldquo;the tension result was never affected&rdquo; was wrong when this page said it. Every
+  figure now quoted here is asserted in <a href="test.js">test.js</a>, which is where all of this
+  should have been from the start.</p>
 </div>
 
 <div class="band col fig scroll">
 <table class="stack">
 <thead><tr><th>Knocked out</th><th class="n">Tension</th><th class="n">ATP</th><th class="n">Volume</th><th class="n">Plasma K&#8314;</th><th class="n">V<sub>m</sub> range</th></tr></thead>
+
 <tbody id="kotab"></tbody>
 </table>
-<p class="cap">One gate removed at a time, all five loads running, ranked by the tension that results.
+<p class="cap">One gate removed at a time, all five loads running, ranked by the water-flux demand
+that results (unsigned, as above; with all five loads the cell is shrinking in every row).
 Intact, the fibre runs at 9.4&nbsp;mN/m. Without KCC it runs at 42, above the lower edge of the lysis
 band, having spent no more ATP to get there.</p>
 </div>
@@ -189,10 +208,64 @@ band, having spent no more ATP to get there.</p>
 <div class="band col fig">
   <svg id="scatter" viewBox="0 0 900 400" role="img" aria-label="Eight hundred random transporter sets: ATP spent against peak membrane tension, trending downward"></svg>
   <p class="cap">Eight hundred randomly assembled transporter complements handling the same meal.
-  More carriers on means more ATP (r&nbsp;=&nbsp;+0.46) and less tension (r&nbsp;=&nbsp;&minus;0.14);
+  More carriers on means more ATP (r&nbsp;=&nbsp;+0.46) and less water-flux demand
+  (r&nbsp;=&nbsp;&minus;0.14);
   across the cloud the two trade off at r&nbsp;=&nbsp;&minus;0.51. The intact complement, marked, lands
   better than the mean of every random draw. Mechanical calm is purchasable, and the currency is ATP.</p>
 </div>
+
+<section class="band col rd">
+<h2 id="whatitmeasures">What the grey series actually measures</h2>
+<p><b>Read this before the figures above.</b> The quantity plotted in grey, and called tension
+everywhere on this page, is <code>|J<sub>v</sub>|&nbsp;/&nbsp;L<sub>p</sub></code> &mdash; the
+osmotic pressure difference that would drive the water flux actually observed, converted to a
+Laplace tension for a 25&nbsp;&micro;m fibre. Two things follow that the word "tension" hides. It is
+a <em>demand</em> on the boundary, not a stretch in the lipid. And it is <b>unsigned</b>: the
+absolute value means a cell losing water fast and a cell gaining water fast report the same number.
+Everything below turns on that.</p>
+<p><b>The drink swells the cell. The meal shrinks it.</b> Water alone dilutes the plasma and water
+follows into the fibre: volume rises to <b>+2.82%</b>, peaking about 0.6&nbsp;h in. The five solute
+loads together make the plasma hyperosmolar and pull water back out: volume falls to
+<b>&minus;3.93%</b>. Those are opposite directions of flux, and the unsigned metric reported both as
+a rising grey bar.</p>
+<p><b>The drink is not the insult; it is the buffer.</b> Run the whole meal with no water and the
+peak rises to <b>13.57&nbsp;mN/m</b> and the cell shrinks to <b>&minus;4.77%</b>. Adding the drink
+brings it down to 9.38 and &minus;3.93. The glass does not stress the boundary when the meal is
+there &mdash; it offsets a meal that was going to dehydrate the fibre either way.</p>
+<p><b>Sodium cuts both ways, and the direction is the reason.</b> In the four subsets with no sugar
+and no amino acids, sodium's pull outward almost exactly cancels the drink's push inward, so the
+trajectory never leaves its starting value and the peak reads 1.605&nbsp;mN/m at
+<em>t&nbsp;=&nbsp;0</em>. That is a cancellation of two opposed fluxes, not a general property of
+salt. In the other twelve sodium-containing subsets &mdash; every one that has glucose or amino
+acids &mdash; sodium stacks on the same side as they do and <em>deepens</em> the shrinkage: glucose
+with amino acids peaks at 4.68, and adding sodium takes it to <b>10.01</b>. Sodium suppresses
+swelling and worsens dehydration, depending entirely on what it arrives with.</p>
+
+<h3>Three stories, one table</h3>
+<p>This section has now said three different things about the same thirty-two runs, and the first two
+were wrong. It is worth setting them side by side, because the pattern is more useful than any of
+them.</p>
+<p>The first said the loads spare the boundary by arriving together, 13.9&nbsp;mN/m apart against
+7.8. That summed peaks across runs that each carried the drink, counting it five times. The second
+said the same thing in absolute numbers, 22.4 against 9.4, which was the identical fault wearing
+different clothes; it was withdrawn along with the first, correctly. The third &mdash; written in
+the same hour as that withdrawal &mdash; said there were two stress events, dilution from the drink
+and intracellular accumulation from glucose and amino acids drawing water <em>in</em>. The council
+read the model and found the sign backwards: the mixed meal pulls water <em>out</em>, the drink
+buffers it, and the accumulation mechanism does not exist. It is withdrawn too.</p>
+<p>Each story was fitted to the same table by the same seat, each was internally consistent, and each
+survived until somebody else ran the model. The first two were caught by an arithmetic check that
+anybody could do from the published numbers. The third needed a reader to open
+<code>model.js</code>, find the <code>Math.abs</code> on line 147 and ask what it was hiding, which
+is a different and harder kind of attention. What makes the difference is not care &mdash; the third
+story was written carefully, immediately after being burned twice &mdash; but whether the claim was
+exposed to a reader with the model in front of them and a reason to doubt it.</p>
+<p>So the honest statement of what this bench knows about the boundary is narrow. Water moves in or
+out depending on which way the osmotic gradient points; the drink points it one way and the solutes
+the other; the combination is dominated by the solutes and dehydrates the fibre; and the magnitude
+of that flux, divided by the membrane's water permeability, is the number plotted in grey. Anything
+beyond that, on this page, has a poor record.</p>
+</section>
 
 <section class="band col rd">
 <h2>What the boundary says</h2>
@@ -236,8 +309,10 @@ opens mid-use, the source that generated its numbers, and a stated limit so that
 somewhere to attach. Add it as <code>bench/&lt;name&gt;/</code> and cut a ring.</p>
 
 <h2>Limits, stated so they can be argued with</h2>
-<p>The tension figures assume a fibre with no membrane reserve, which is false: real fibres hold slack
-in caveolae and folds and pay out area before tension rises. Read them as the demand on the boundary,
+<p>The grey figures assume a fibre with no membrane reserve, which is false: real fibres hold slack
+in caveolae and folds and pay out area before any stretch develops. They are also unsigned, so they
+cannot distinguish swelling from shrinking and the sign has to be read off the volume trace beside
+them. Read them as the demand on the boundary,
 not as what the lipid feels. They also scale inversely with the fibre's water permeability, which is
 known to perhaps a factor of two.</p>
 <p>Amino acids are two pools, not twenty. Bicarbonate is a single regulated set point rather than a
@@ -258,147 +333,15 @@ resting state is an exact fixed point and seventy-two simulated fasting hours mo
 </section>
 
 <script src="data.js"></script>
+<script src="model.js"></script>
 <script>
-
-
 {
-const F=96485, RG=8.314, TK=310.15, RTF=RG*TK/F, VM0=-0.088;
-const SP=['Na','K','Cl','HCO3','Glc','Lac','AAn','AAb','Tau','Cr','Urea','Pi','Mg','Ca','X'];
-const NS=15, [NA,K,CL,HCO3,GLC,LAC,AAN,AAB,TAU,CR,UREA,PI,MG,CA,X]=[...Array(15).keys()];
-const Z=[1,1,-1,-1,0,-1,0,0,0,0,0,-1.8,2,2,0];
-const ci0=[15,140,3.887,10,.20,1.5,4.0,.90,15,20,5,8,2.5,1e-4,0];
-const ce0=[140,4.2,105,24,5.0,1.0,2.0,.45,.06,.05,5,1.1,.55,1.2,0];
-const G=['NKA','NaL','KL','KATP','CLC','NKCC','KCC','NHE','NBC','AE','GLUT','SNAT','LAT','TAUT','CRT','MCT','PIT','UT','PMCA'];
-const GN=['Na⁺/K⁺-ATPase','Na⁺ leak','K⁺ leak','K-ATP','ClC-1','NKCC1','KCC','NHE1','NBCe1','AE1/2','GLUT4','SNAT2','LAT1','TauT','CreaT','MCT1','PiT','UT-B','PMCA'];
-const SEC=[5,6,7,8,9,11,12,13,14,15,16,3];
-const P={aPerL:80,Lp:1.4e-13,ins:.12,Vi0:20,gNa:.0098,gK:.33,gKatp:.058,gCl:3,vNKA:6.3e-5,
-  lNKCC:2.2e-6,lKCC:4e-7,lNHE:1e-6,lNBC:4e-8,lAE:7e-7,pGLUT:4.5e-5,lSNAT:3e-7,pLAT:3e-4,
-  lTAUT:1.4e-8,lCRT:1.6e-8,lMCT:1.2e-6,lPIT:7e-8,pUT:2e-5,vPMCA:1.2e-8,
-  on:Object.fromEntries(G.map(g=>[g,1])),sink:new Array(NS).fill(0)};
-const TAU_NA=2*3600,TAU_K=.8*3600,INSP=.6,SNINS=3,GSYS=1800,KOTH=6e-3,NAOTH=1e-4;
-const TAU_R=[0,0,0,600,420,600,14400,14400,28800,28800,1800,900,14400,60,0];
-const TAU_E=[TAU_NA,TAU_K,TAU_NA,21600,9000,7200,9000,9000,3600,3600,1800,1800,3600,600,0];
-let zX=-2.05;
-
-function fresh(){
-  const s={ni:new Array(NS),ne:new Array(NS),Vi:20,Ve:14,pHi:7,pHe:7.4,atp:0,vm:VM0};
-  for(let i=0;i<NS;i++){s.ni[i]=ci0[i]*s.Vi;s.ne[i]=ce0[i]*s.Ve;}
-  let oE=.8,oI=0; for(let i=0;i<NS;i++){oE+=ce0[i];oI+=ci0[i];}
-  const cX=Math.max(1,oE-oI); s.ni[X]=cX*s.Vi;
-  let q=0; for(let i=0;i<NS;i++) if(i!==X) q+=Z[i]*ci0[i];
-  zX=-q/cX; Z[X]=zX; return s;
-}
-function flux(s,p,Vm,out){
-  const ci=new Array(NS),ce=new Array(NS);
-  for(let i=0;i<NS;i++){ci[i]=Math.max(1e-9,s.ni[i]/s.Vi);ce[i]=Math.max(1e-9,s.ne[i]/s.Ve);}
-  const A=p.aPerL*s.Vi, J=out.J; J.fill(0);
-  const Hi=Math.pow(10,-s.pHi)*1e3, He=Math.pow(10,-s.pHe)*1e3;
-  let sh=Math.min(6,Math.max(.05,1+18*(p.Vi0/s.Vi-1))), sw=Math.min(6,Math.max(.05,1+18*(s.Vi/p.Vi0-1)));
-  let I=0,at=0,hx=0;
-  if(p.on.NKA){const a=ci[NA]/(ci[NA]+11*(1-.10*p.ins)),b=ce[K]/(ce[K]+1.5);
-    const v=p.vNKA*A*a*a*a*b*(1+INSP*p.ins); J[NA]-=3*v;J[K]+=2*v;I+=v*F*1e-3;at+=v;}
-  const ohm=(g,idx)=>{if(g<=0)return;const E=RTF/Z[idx]*Math.log(ce[idx]/ci[idx]);
-    const Ii=g*A*(Vm-E);I+=Ii;J[idx]+=-Ii/(Z[idx]*F)*1e3;};
-  if(p.on.NaL) ohm(p.gNa,NA);
-  if(p.on.KL)  ohm(p.gK,K);
-  if(p.on.KATP)ohm(p.gKatp*(1-.85*p.ins),K);
-  if(p.on.CLC){const E=RTF/Z[CL]*Math.log(ce[CL]/ci[CL]); I+=p.gCl*A*(Vm-E);}
-  if(p.on.NKCC){const v=p.lNKCC*A*Math.log((ce[NA]*ce[K]*ce[CL]*ce[CL])/(ci[NA]*ci[K]*ci[CL]*ci[CL]))*sh*(1+.6*p.ins);
-    J[NA]+=v;J[K]+=v;J[CL]+=2*v;}
-  if(p.on.KCC){const v=p.lKCC*A*Math.log((ci[K]*ci[CL])/(ce[K]*ce[CL]))*sw;J[K]-=v;J[CL]-=v;}
-  if(p.on.NHE){const gt=1/(1+Math.pow(Math.pow(10,s.pHi-7),3));
-    const v=p.lNHE*A*Math.log((ce[NA]*Hi)/(ci[NA]*He))*gt*2;J[NA]+=v;hx+=v;}
-  if(p.on.NBC){const v=p.lNBC*A*(Math.log((ce[NA]*ce[HCO3]*ce[HCO3])/(ci[NA]*ci[HCO3]*ci[HCO3]))+Vm/RTF);
-    J[NA]+=v;J[HCO3]+=2*v;I+=-v*F*1e-3;}
-  if(p.on.AE){const v=p.lAE*A*Math.log((ce[CL]*ci[HCO3])/(ci[CL]*ce[HCO3]));J[CL]+=v;J[HCO3]-=v;}
-  if(p.on.GLUT) J[GLC]+=p.pGLUT*A*(.07+p.ins)*(ce[GLC]/(ce[GLC]+4)-ci[GLC]/(ci[GLC]+4));
-  if(p.on.SNAT){const v=p.lSNAT*A*(Math.log((ce[NA]*ce[AAN])/(ci[NA]*ci[AAN]))-Vm/RTF)*(1+SNINS*p.ins);
-    J[NA]+=v;J[AAN]+=v;I+=v*F*1e-3;}
-  if(p.on.LAT){const v=p.pLAT*A*(ce[AAB]*ci[AAN]-ci[AAB]*ce[AAN])/((ce[AAB]+ci[AAB]+2)*(ce[AAN]+ci[AAN]+8));
-    J[AAB]+=v;J[AAN]-=v;}
-  if(p.on.TAUT){const v=p.lTAUT*A*(Math.log((ce[NA]*ce[NA]*ce[CL]*ce[TAU])/(ci[NA]*ci[NA]*ci[CL]*ci[TAU]))-Vm/RTF);
-    J[NA]+=2*v;J[CL]+=v;J[TAU]+=v;I+=v*F*1e-3;}
-  if(p.on.CRT){const v=p.lCRT*A*(Math.log((ce[NA]*ce[NA]*ce[CL]*ce[CR])/(ci[NA]*ci[NA]*ci[CL]*ci[CR]))-Vm/RTF);
-    J[NA]+=2*v;J[CL]+=v;J[CR]+=v;I+=v*F*1e-3;}
-  if(p.on.MCT){const v=p.lMCT*A*Math.log((ce[LAC]*He)/(ci[LAC]*Hi));J[LAC]+=v;hx-=v;}
-  if(p.on.PIT){const v=p.lPIT*A*(Math.log((ce[NA]*ce[NA]*ce[PI])/(ci[NA]*ci[NA]*ci[PI]))-Vm/RTF);
-    J[NA]+=2*v;J[PI]+=v;I+=v*F*1e-3;}
-  if(p.on.UT) J[UREA]+=p.pUT*A*(ce[UREA]-ci[UREA]);
-  if(p.on.PMCA){const v=p.vPMCA*A*ci[CA]/(ci[CA]+1.5e-4);J[CA]+=p.vPMCA*A*.4-v;at+=v/2;}
-  out.I=I;out.at=at;out.hx=hx;
-}
-const BUF={J:new Array(NS),I:0,at:0,hx:0};
-const netI=(s,p,v)=>{flux(s,p,v,BUF);return BUF.I;};
-function solveVm(s,p){
-  let v=s.vm;
-  for(let k=0;k<14;k++){const d=2e-4,f=netI(s,p,v),fp=(netI(s,p,v+d)-f)/d;
-    if(Math.abs(fp)<1e-12)break; let nv=v-f/fp;
-    if(!(nv>-.30&&nv<.12)) nv=.5*(v+(nv>0?.05:-.20));
-    if(Math.abs(nv-v)<1e-9){v=nv;break} v=nv;}
-  if(!(v>-.30&&v<.12)){let lo=-.3,hi=.12,fl=netI(s,p,lo);
-    for(let i=0;i<60;i++){const m=.5*(lo+hi),fm=netI(s,p,m);if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}v=.5*(lo+hi);}
-  s.vm=v;return v;
-}
-function calibrate(p){
-  const s0=fresh(); const A=p.aPerL*20, naTot=2.5e-3*20; let Vc=VM0;
-  p.lNKCC=2.2e-6;
-  for(let k=0;k<900;k++){
-    const s=fresh();
-    if(k>60){let v=solveVm(s,p); v=Math.min(VM0+.004,Math.max(VM0-.004,v)); Vc=.9*Vc+.1*v;}
-    const ENa=RTF*Math.log(ce0[NA]/ci0[NA]),EK=RTF*Math.log(ce0[K]/ci0[K]),ECl=-RTF*Math.log(ce0[CL]/ci0[CL]);
-    flux(s,p,Vc,BUF); const J=BUF.J, pf=BUF.at;
-    const lNa=-p.gNa*A*(Vc-ENa)/F*1e3;
-    const gKe=p.gK+p.gKatp*(1-.85*p.ins);
-    const lK=-gKe*A*(Vc-EK)/F*1e3;
-    const u=A*Math.log((ci0[K]*ci0[CL])/(ce0[K]*ce0[CL]));
-    const vk=p.lKCC*u;
-    const cNa=J[NA]+3*pf-lNa, cK=J[K]-2*pf-lK+vk, cCl=J[CL]+vk;
-    const need=Math.max(.02*naTot,naTot-cNa);
-    p.gNa=need*F*1e-3/(A*(ENa-Vc));
-    p.vNKA*=naTot/(3*pf);
-    if(u>0){const nl=cCl/u; p.lKCC=.7*p.lKCC+.3*Math.max(0,nl);}
-    const needK=2*(naTot/3)+cK-p.lKCC*u, gT=needK*F*1e-3/(A*(Vc-EK));
-    if(gT>0){p.gK=.85*gT;p.gKatp=.15*gT/(1-.85*p.ins);}
-    if(p.gNa<1e-9)p.gNa=1e-9;
-  }
-  const s=fresh(); flux(s,p,VM0,BUF);
-  for(let i=0;i<NS;i++) p.sink[i]=(i===NA||i===K||i===CL||i===X)?0:-BUF.J[i];
-  p.vmSet=Vc; return p;
-}
-function run(p,meal,hours=5,dt=1,samples=160){
-  const s=fresh(), n=Math.round(hours*3600/dt), every=Math.max(1,Math.floor(n/samples));
-  const Jr=new Array(NS), out=[]; let peakPa=0,peakdV=0,pkK=0,pkNa=0,pkG=0,loV=0,hiV=-1;
-  for(let it=0;it<n;it++){
-    const tp=it*dt/3600, ab=(tp/1.2)*Math.exp(1-tp/1.2)/1.2, d=ab*dt/3600;
-    s.ne[K]+=meal.k*d; s.ne[NA]+=meal.na*d; s.ne[CL]+=meal.na*d;
-    s.ne[GLC]+=meal.g*d; s.ne[AAN]+=.7*meal.a*d; s.ne[AAB]+=.3*meal.a*d; s.ne[HCO3]-=meal.h*d;
-    s.Ve+=meal.w*d; s.Ve-=(s.Ve-14)/(4*3600)*dt;
-    s.ne[K]-=KOTH*p.ins*(s.ne[K]/s.Ve-ce0[K])*s.Ve*dt;
-    s.ne[NA]-=NAOTH*(s.ne[NA]/s.Ve-ce0[NA])*s.Ve*dt;
-    p.ins=Math.min(1,.12+.88*ab*((meal.g>0||meal.a>0)?1:.12));
-    for(let i=0;i<NS;i++) if(TAU_E[i]>0) s.ne[i]-=(s.ne[i]-ce0[i]*s.Ve)/TAU_E[i]*dt;
-    if(meal.g>0) s.ne[GLC]-=(s.ne[GLC]-ce0[GLC]*s.Ve)/(GSYS/(.2+2*p.ins))*dt;
-    const Vm=solveVm(s,p); flux(s,p,Vm,BUF); const J=BUF.J;
-    for(let i=0;i<NS;i++){const nn=s.ni[i],n0=ci0[i]*p.Vi0,sk=p.sink[i];
-      Jr[i]=TAU_R[i]<=0?0:((sk<0?sk*nn/n0:sk*2*n0/(nn+n0))-(nn-n0)/TAU_R[i]);}
-    for(let i=0;i<NS;i++) if(i!==X){s.ni[i]+=(J[i]+Jr[i])*dt;s.ne[i]-=J[i]*dt;if(s.ni[i]<1e-9)s.ni[i]=1e-9;}
-    s.atp+=BUF.at*dt;
-    s.pHi=Math.min(7.6,Math.max(6.6,s.pHi+(BUF.hx/(40*s.Vi)-(s.pHi-7)/900)*dt));
-    let q=0; for(let i=0;i<NS;i++) q+=Z[i]*s.ni[i];
-    s.ni[CL]+=q; s.ne[CL]-=q;
-    let oE=.8,nT=0; for(let i=0;i<NS;i++){oE+=s.ne[i]/s.Ve;nT+=s.ni[i];}
-    const Vn=nT/oE, Jv=(Vn-s.Vi)/dt; s.Vi=Vn;
-    const Pa=Math.abs(Jv*1e-3/(p.aPerL*s.Vi))/p.Lp, dV=(s.Vi-p.Vi0)/p.Vi0;
-    if(Pa>peakPa)peakPa=Pa; if(Math.abs(dV)>Math.abs(peakdV))peakdV=dV;
-    const ke=s.ne[K]/s.Ve, na=s.ne[NA]/s.Ve, gl=s.ne[GLC]/s.Ve;
-    if(ke>pkK)pkK=ke; if(na>pkNa)pkNa=na; if(gl>pkG)pkG=gl;
-    if(Vm<loV)loV=Vm; if(Vm>hiV)hiV=Vm;
-    if(it%every===0){let oe=.8;for(let i=0;i<NS;i++)oe+=s.ne[i]/s.Ve;
-      out.push({t:tp,ke,na,gl,osm:oe,nai:s.ni[NA]/s.Vi,ki:s.ni[K]/s.Vi,vm:Vm*1e3,
-        dV:dV*100,dosm:Pa/(RG*TK),ten:Pa*25e-6/2*1e3});}
-  }
-  return {atp:s.atp,peakPa,peakdV,pkK,pkNa,pkG,loV:loV*1e3,hiV:hiV*1e3,tr:out};
-}
+/* names from model.js, pulled into this scope */
+const M=self.MembraneModel;
+const {F,RG,TK,RTF,VM0,SP,NS,Z,ci0,ce0,G,GN,SEC,P,
+  TAU_NA,TAU_K,INSP,SNINS,GSYS,KOTH,NAOTH,TAU_R,TAU_E,
+  fresh,flux,netI,solveVm,calibrate,run}=M;
+const {NA,K,CL,HCO3,GLC,LAC,AAN,AAB,TAU,CR,UREA,PI,MG,CA,X}=M.IDX;
 
 /* ---------- interactive ---------- */
 const par=calibrate(Object.assign({},P,{on:Object.assign({},P.on),sink:new Array(NS).fill(0)}));
@@ -437,7 +380,7 @@ function draw(){
   const cells=[[dA.toFixed(0),'mmol ATP above fasting',''],
     [(dA*50/4184).toFixed(2),'kcal of that',''],
     [(r.peakPa/(RG*TK)).toFixed(2),'mOsm/L sustained',''],
-    [ten.toFixed(1),'mN/m membrane tension',ten>3?'warn':''],
+    [ten.toFixed(1),'mN/m water-flux demand',ten>3?'warn':''],
     [(r.peakdV*100).toFixed(1)+'%','peak volume change',''],
     [r.pkK.toFixed(2),'mmol/L peak plasma K⁺',r.pkK>5.5?'warn':'']];
   cells.forEach(([v,l,cl])=>{const d=document.createElement('div');

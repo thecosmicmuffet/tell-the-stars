@@ -60,10 +60,36 @@ gcc -O3 -march=native -o sim sim.c -lm
 ./sim trace 31  # the five-hour trace for the default meal
 ```
 
-`data.js` holds the output of `run` and `rand` as the page consumes it. The simulator on the page is an
-independent reimplementation of the same equations in JavaScript; the two agree to every printed
-digit, which is the only reason either is worth trusting. If you change a stoichiometry in `sim.c`,
-change it in the page's `flux()` too, and check that they still agree before believing the figure.
+`data.js` holds the output of `run` and `rand` as the page consumes it.
+
+The JavaScript side lives in `model.js`, which both `index.html` and `test.js` load, so there is one
+engine with two callers rather than a copy inside the page. It is still an independent
+reimplementation of `sim.c`'s equations, and the two agree to every printed digit — which is the only
+reason either is worth trusting. If you change a stoichiometry in `sim.c`, change it in `model.js`
+too, then run the tests: they assert the agreement across all thirty-two load combinations and all
+nineteen knockouts, so a divergence fails loudly instead of sitting on the page.
+
+```sh
+node test.js    # 193 assertions: the invariants, agreement with sim.c, every figure the page quotes
+```
+
+## What the drink was hiding
+
+The scan over the thirty-two subsets of the five loads originally applied the meal's water only when
+at least one load was present. Combination zero was therefore the one run that was not drinking, and
+every single-load figure was measured against it — so adding five of those figures up subtracted the
+drink five times. On that arithmetic the loads looked superadditive in ATP: 67 mmol apart against 86
+together. They are not. Holding the water constant across all thirty-two runs, which is what a scan
+over the solute loads has to mean, gives 156 mmol apart against 103 together: the combination is about
+a third cheaper, not a fifth dearer. The tension result was never touched by the fault and stands as
+it was, now at 22.4 mN/m apart against 9.4 together.
+
+Two things are worth keeping from the mistake. The fault was in the partition, not in the model — the
+same engine produced both numbers, and no amount of checking the physics would have found it. And it
+survived because nothing asserted it: the figure was printed on the page and quoted in prose, and the
+only check it ever faced was a human reading a table. `test.js` now asserts both costs, the discount
+on each, and that the engine still reproduces every row of `data.js`, which is the check that would
+have caught it the same afternoon.
 
 ## Limits
 

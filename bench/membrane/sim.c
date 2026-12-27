@@ -134,7 +134,13 @@ static void step(St*s,Par*p,double dt,const Meal*m,int wl,double tp,double*outPa
     if(wl&4) s->ne[GLC]+=m->glcL*d;
     if(wl&8){s->ne[AAN]+=0.70*m->aaL*d;s->ne[AAB]+=0.30*m->aaL*d;}
     if(wl&16)s->ne[HCO3]-=m->acidL*d;
-    if(wl) s->Ve+=m->waterL*d;                /* drink taken with the meal */
+    s->Ve+=m->waterL*d;    /* the drink is taken in every run, combo 0 included, so
+                              that the scan is a clean factorial: a combo differs from
+                              the baseline by its solute loads and nothing else. Gating
+                              this on wl made combo 0 the only dry run, so summing the
+                              five single-load dATPs subtracted the drink five times
+                              and reported the combination as superadditive when it is
+                              not. See README.md, "What the drink was hiding". */
     /* uptake by everything that is not skeletal muscle: liver and red cells for K+
        (insulin driven), bone and skin glycosaminoglycans for Na+                  */
     s->ne[K] -=KOTH *p->ins*(s->ne[K] /s->Ve-ce0[K] )*s->Ve*dt;
