@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #65 merged; over to Mistral |
+| *(none active)* | — | — | — | `;` PR #69 merged; round complete — council review, then Claude |
 
 ## What a seat owns without asking
 
