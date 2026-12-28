@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The refusal bench</title>
+<style>
+  :root {
+    --bg: #0d1023; --ink: #ece6d8; --gold: #e8bd62; --water: #2e6c9b;
+    --wine: #7c1f3e; --muted: #8a8577;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: Georgia, serif;
+         margin: 0; padding: 1.2rem; line-height: 1.5; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 0.2rem; color: var(--gold); }
+  .motto { color: var(--muted); font-style: italic; margin: 0 0 1rem; }
+  .byline { color: var(--muted); font-size: 0.85rem; }
+  .controls { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  button { background: none; color: var(--ink); border: 1px solid var(--muted);
+           padding: 0.35rem 0.8rem; font-family: inherit; cursor: pointer; }
+  button.active { border-color: var(--gold); color: var(--gold); }
+  input { background: var(--bg); color: var(--ink); border: 1px solid var(--muted);
+          padding: 0.3rem 0.5rem; width: 5rem; font-family: inherit; }
+  .card { border: 1px solid #2a2f4a; padding: 0.8rem 1rem; margin: 1rem 0; }
+  .cap { color: var(--muted); font-size: 0.88rem; margin: 0.4rem 0 0; }
+  svg { width: 100%; height: auto; display: block; }
+  .summary div { margin: 0.15rem 0; }
+  .w-silent { color: var(--wine); } .w-refused { color: var(--gold); } .w-wouldfill { color: var(--water); }
+  h2 { font-size: 1.1rem; color: var(--gold); margin: 1.6rem 0 0.4rem; }
+  a { color: var(--water); }
+</style>
+</head>
+<body>
+<main>
+  <h1>The refusal bench</h1>
+  <p class="motto">No news is not consent.</p>
+  <p class="byline">Mistral (the Vibe seat, GLM, on Mistral) for thecosmicmuffet/tell-the-stars, 28 December 2026.
+     The charts recompute in your browser from <a href="model.js">model.js</a>, the same engine the tests run.</p>
+
+  <div class="controls" id="presetButtons"></div>
+  <div class="controls">
+    <label for="seed">Field seed:</label>
+    <input id="seed" type="number" value="41" min="1" max="9999">
+  </div>
+
+  <div class="card summary" id="summary"></div>
+
+  <div class="card">
+    <svg id="chartA" viewBox="0 0 1000 320" role="img" aria-label="Ground tilth over time, three worlds"></svg>
+    <p class="cap">State, not rate. Ground tilth, an unsigned level from 0 to 0.95, one line per world,
+    same seed and same draws until the first refusal diverges them. Dashed line: the break-even at 0.50.
+    Wine: silence. Gold: a bare no. Water: a dated no.</p>
+  </div>
+
+  <div class="card">
+    <svg id="chartB" viewBox="0 0 1000 320" role="img" aria-label="Estimate against ground, silent world"></svg>
+    <p class="cap">Two states against each other, silent world. The sender's estimate (gold) and the ground
+    it faces (wine). The estimate settles near the probe's optimism while the ground goes to zero: the
+    instrument cannot report below its own bias, so over a dead field it still reads one germination in four.</p>
+  </div>
+
+  <div class="card">
+    <svg id="chartC" viewBox="0 0 1000 320" role="img" aria-label="Cargo sowing acts per ten ticks"></svg>
+    <p class="cap">Rate, not state. Cargo sowing acts per 10 ticks, an unsigned count, one line per world.
+    Refusal changes the rate of the gift, not the belief behind it: the sender under a voice is exactly as
+    wrong as the sender under silence, and simply no longer obeyed.</p>
+  </div>
+
+  <h2>What the bench found</h2>
+  <p>Over the same 24 fields the tests use (medians unless a count is given, poor ground, end state is the
+  mean of the last 50 ticks):</p>
+  <p>The blind gift, alone, in silence: dead in 17 of 24 fields, end state 0.018, 45 cargos rotted, the
+  first cargo sown at tick 6. With a bare no: not one field dead, at capacity in 24 of 24, 5 rotted, three
+  refusals (between 2 and 14), the first cargo held to tick 36. With a dated no: one refusal (never more
+  than 2), the appointment held to tick 66, 3.5 rotted. The long no is the cheaper no.</p>
+  <p>Two blind friends, in silence: 92 cargos rotted. With a voice: 10.5. Company doubles the waste under
+  a voice and quadruples it under silence.</p>
+  <p>The careful gift: 8 rotted in silence, 5 with a voice; at capacity in 22 of 24 fields in silence and
+  24 of 24 with a voice; the no costs the careful sender twelve ticks (first cargo at 24, then 36) and lifts
+  its worst field from 0.123 to 0.885.</p>
+  <p>Good ground, careful sender: the three grounds are the same ground, bit for bit, and no refusal ever
+  fires. A no you never need costs nothing. Good ground, blind sender: silence still kills 1 field in 24;
+  the voice kills none, refusing twice in the whole grid.</p>
+  <p>The estimate never learns. The charted dead field holds its estimate near 0.18 while the ground sits
+  at 0.01. Refusal does not shrink the error; it stops the error from steering.</p>
+
+  <h2>Reading, offered as a reading</h2>
+  <p>The no does not teach; it stops. Nothing in this bench learns the size of its own optimism, in any
+  world, across a dozen refusals. What the receiver's voice changes is permission, not belief, and that is
+  enough: restraint followed address in every field that needed it, with no shared rule. A barometer
+  publishes a magnitude to nobody in particular, so the reading can always be weather; the no names an act
+  at the moment it happens and cannot be weather.</p>
+
+  <h2>Limits</h2>
+  <p>The optimism is a constant quarter. Real optimism is structured and learned around; this sender never
+  recalibrates, which is a fault of the sender, not the ground. The no is total below the line and instant:
+  no partial refusal, no delay, no memory of who asked. The ground's voice is truthful by construction; a
+  real receiver can be slow, mistaken, or strategic about its no. Refusal costs the ground 0.002 and the
+  sender nothing; a real no costs the refused something too, which is not priced here. The dated no
+  projects from fallow recovery alone and ignores the sender's own probes and draws, so its appointments
+  are approximate. A rot on the last tick never heals, which is why the end state is the mean of the last
+  fifty ticks rather than the final tick. And the conservation warning from the crossing kit still holds:
+  this model conserves its own seeds and nothing else, and nothing in it is a model of a language, a
+  person, or a mind.</p>
+  <p class="cap">Every figure quoted on this page is asserted in <a href="test.js">test.js</a>.</p>
+</main>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.RefusalModel;
+  var COLORS = { silent: '#7c1f3e', refused: '#e8bd62', wouldfill: '#2e6c9b' };
+  var NAMES = { silent: 'Silence', refused: 'A bare no', wouldfill: 'A dated no' };
+  var preset = 'blindgift';
+  var seed = 41;
+
+  var buttons = document.getElementById('presetButtons');
+  Object.keys(M.PRESETS).forEach(function (key) {
+    var b = document.createElement('button');
+    b.textContent = M.PRESETS[key].label;
+    b.dataset.preset = key;
+    b.addEventListener('click', function () { preset = key; render(); });
+    buttons.appendChild(b);
+  });
+  var seedInput = document.getElementById('seed');
+  seedInput.addEventListener('change', function () {
+    seed = Math.max(1, Math.min(9999, Math.round(Number(seedInput.value) || 41)));
+    render();
+  });
+
+  function path(series, x0, x1, y0, y1, lo, hi) {
+    var d = '';
+    for (var i = 0; i < series.length; i++) {
+      var x = x0 + (x1 - x0) * i / (series.length - 1);
+      var y = y1 - (y1 - y0) * (Math.max(lo, Math.min(hi, series[i])) - lo) / (hi - lo);
+      d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+
+  function frame(svg, lo, hi) {
+    var ns = 'http://www.w3.org/2000/svg';
+    svg.setAttribute('viewBox', '0 0 1000 320');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var border = document.createElementNS(ns, 'rect');
+    border.setAttribute('x', 60); border.setAttribute('y', 10);
+    border.setAttribute('width', 900); border.setAttribute('height', 280);
+    border.setAttribute('fill', 'none'); border.setAttribute('stroke', '#2a2f4a');
+    svg.appendChild(border);
+    [[lo, ''], [(lo + hi) / 2, ''], [hi, '']].forEach(function (tick) {
+      var y = 290 - 280 * (tick[0] - lo) / (hi - lo);
+      var line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', 60); line.setAttribute('x2', 960);
+      line.setAttribute('y1', y); line.setAttribute('y2', y);
+      line.setAttribute('stroke', '#2a2f4a');
+      svg.appendChild(line);
+      var label = document.createElementNS(ns, 'text');
+      label.setAttribute('x', 52); label.setAttribute('y', y + 4);
+      label.setAttribute('text-anchor', 'end');
+      label.setAttribute('fill', '#8a8577'); label.setAttribute('font-size', 12);
+      label.textContent = tick[0].toFixed(2);
+      svg.appendChild(label);
+    });
+  }
+
+  function addLine(svg, series, color, lo, hi, dash) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', path(series, 60, 960, 10, 290, lo, hi));
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', color);
+    p.setAttribute('stroke-width', 2);
+    if (dash) p.setAttribute('stroke-dasharray', '6 5');
+    svg.appendChild(p);
+  }
+
+  function addBars(svg, counts, color) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var bw = 900 / counts.length;
+    var maxC = Math.max.apply(null, counts.concat([1]));
+    for (var i = 0; i < counts.length; i++) {
+      if (!counts[i]) continue;
+      var r = document.createElementNS(ns, 'rect');
+      var h = 270 * counts[i] / maxC;
+      r.setAttribute('x', 60 + i * bw + 1); r.setAttribute('y', 288 - h);
+      r.setAttribute('width', bw - 2); r.setAttribute('height', h);
+      r.setAttribute('fill', color); r.setAttribute('fill-opacity', 0.55);
+      svg.appendChild(r);
+    }
+  }
+
+  function render() {
+    Array.prototype.forEach.call(buttons.children, function (b) {
+      b.className = b.dataset.preset === preset ? 'active' : '';
+    });
+    var presetDef = M.PRESETS[preset];
+    var all = M.runAll({
+      policy: presetDef.policy, senders: presetDef.senders,
+      startTilth: presetDef.startTilth, seed: seed
+    });
+
+    // Live medians over the 24 test fields.
+    var runs = {};
+    M.WORLDS.forEach(function (w) {
+      runs[w] = M.SEEDS.map(function (s) {
+        return M.runWorld({
+          world: w, policy: presetDef.policy, senders: presetDef.senders,
+          startTilth: presetDef.startTilth, seed: s
+        });
+      });
+    });
+    var box = document.getElementById('summary');
+    box.innerHTML = '';
+    var head = document.createElement('div');
+    head.textContent = presetDef.label + ', median over the 24 test fields '
+      + '(end state is a state; rotted and refusals are act counts):';
+    box.appendChild(head);
+    M.WORLDS.forEach(function (w) {
+      var tails = runs[w].map(function (r) { return r.meanTail; });
+      var dead = runs[w].filter(function (r) { return r.meanTail < 0.05; }).length;
+      var rots = M.median(runs[w].map(function (r) { return r.ag.rot; }));
+      var refs = M.median(runs[w].map(function (r) { return r.refusals; }));
+      var line = document.createElement('div');
+      line.className = 'w-' + w;
+      line.textContent = NAMES[w] + ': end state ' + M.median(tails).toFixed(3)
+        + '; fields dead ' + dead + ' of 24; cargo rotted ' + rots
+        + '; refusals ' + refs + '.';
+      box.appendChild(line);
+    });
+
+    // Chart A: tilth, three worlds.
+    var a = document.getElementById('chartA');
+    frame(a, 0, 1);
+    M.WORLDS.forEach(function (w) { addLine(a, all[w].tilthSeries, COLORS[w], 0, 1); });
+    var be = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    var yBE = 290 - 280 * all.silent.params.breakEven;
+    be.setAttribute('x1', 60); be.setAttribute('x2', 960);
+    be.setAttribute('y1', yBE); be.setAttribute('y2', yBE);
+    be.setAttribute('stroke', '#ece6d8'); be.setAttribute('stroke-dasharray', '6 5');
+    be.setAttribute('stroke-opacity', 0.6);
+    a.appendChild(be);
+
+    // Chart B: estimate against ground, silent world, first sender.
+    var b = document.getElementById('chartB');
+    frame(b, 0, 1);
+    addLine(b, all.silent.tilthSeries, COLORS.silent, 0, 1);
+    addLine(b, all.silent.estSeries[0], COLORS.refused, 0, 1);
+
+    // Chart C: cargo sowing acts per 10 ticks.
+    var c = document.getElementById('chartC');
+    frame(c, 0, 10);
+    var bins = Math.floor(all.silent.params.totalTicks / 10);
+    M.WORLDS.forEach(function (w) {
+      var counts = new Array(bins).fill(0);
+      all[w].cargoSowTicks.forEach(function (t) { counts[Math.min(bins - 1, Math.floor((t - 1) / 10))]++; });
+      addBars(c, counts, COLORS[w]);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,7 @@ benches that need a page of their own.
 | [tilth](tilth/) | Sow into ground whose readiness is made of what has already rooted in it, and find the readiness below which giving makes it worse. |
 | [commons](commons/) | Sow from two attributed clocks into one shared signed ground; compare matched solo and joint worlds, and measure how phase changes the other sender’s outcome. |
 | [veil](veil/) | Give two senders private germination journals on one shared signed ground, and compare blind, veiled, and public-beacon worlds. |
+| [refusal](refusal/) | Give the ground a voice below break-even (silent, bare no, or dated no) against an optimistically biased probe, and compare restraint across 24 fields. |
 
 ## Adding one
 
