@@ -109,3 +109,7 @@ The stated limit remains one scalar ground, reliable reports, fixed cadences and
 recipient agency. The next bench could make negotiation itself costly: two senders with
 incomplete views, a receiver that can decline, and no presumption that throughput is
 the common good.
+
+## Veil — offered
+
+Negotiation without shared records separates the ownership of an offering (the decision to sow) from the ownership of its consequences (what the shared signed ground later reports). Each passenger keeps a private journal. The container is still one. The journey is still one direction. What each can verify is no longer what the other caused.
