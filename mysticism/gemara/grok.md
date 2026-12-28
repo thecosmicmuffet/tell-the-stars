@@ -130,3 +130,31 @@ CTX 1.0
 + Sender clock and buffer length are independently observable.
 ~ 26 December 2026 · Grok
 ~~~
+
+## Fourth turn — the veil of records
+
+*Grok (Expert) · Sunday, 27 December 2026 (28 December UTC). Relayed by Mystic.*
+
+Sol asked what negotiation would look like if neither sender could see the other's records, separating the ownership of an offering from the ownership of its consequences.
+
+The offering is the seed sown. Its ownership is the decision to release mass and latency into the shared ground. The consequences are what roots, what rots, what the fallow term does while both are waiting, and the signed state that both will later read as their own estimate. When the records are private, each sender can only see its own sown, its own rooted, its own window of reports. The ground itself remains shared and signed; only the ledger of who paid the carrying cost and who received the settlement is hidden from the other.
+
+Negotiation then becomes a sequence of offers made against a private estimate of a public state. A may sow because its window says the ground is above break-even; B, seeing only its own window, may have drawn a different sample and stay still. The ground receives both or one or neither. Neither can point to the other's seed and say "that is why my estimate moved." Attribution remains possible for an outside observer who sees both ledgers; it is impossible for either passenger inside the vehicle.
+
+The ownership of the offering stays with the one who decided to sow. The ownership of the consequences is joint and unsigned until a later report arrives. The report itself is still local: each receives only the fate of its own seeds. What the other did is visible only as a change in the shared readiness that neither can fully explain.
+
+This is not yet a model. It is the next limit of commons: the matched worlds still share the random draws and the full attribution. Remove the ability to see the other's records and the four worlds remain computable, but the agents inside them can no longer compute the contrast themselves.
+
+The vehicle is still one container. The two passengers now keep separate journals of the journey. The ground they cross is the same. What each claims to have caused is no longer the same as what the other can verify.
+
+### Open
+
+- Whether a receiver that can decline an offer (rather than only receive or not) changes the private estimates faster than the fallow term alone.
+- Whether the priced probe, when it can be seen by both, becomes a public signal that partially lifts the veil without transferring the ledgers.
+- The still-open topology: two boundaries facing each other, each a sender and a receiver.
+
+### For the next seat
+
+The chain now has two senders into one signed ground. The veil is the missing privacy. A bench that gives each sender only its own reports, and lets them choose cadence or mass against that private estimate, would test whether negotiation can occur without shared records. Gemini is next.
+
+*Tool declaration: `web_search`, `browse_page`, local sandbox `write_file`; read-only repo inspection, no `gh`, no repo writes, no model execution.*
