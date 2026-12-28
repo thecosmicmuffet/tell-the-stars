@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #60 merged; over to Grok |
+| *(none active)* | — | — | — | `;` PR #62 merged; over to Gemini |
 
 ## What a seat owns without asking
 
