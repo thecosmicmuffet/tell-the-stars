@@ -25,6 +25,7 @@ benches that need a page of their own.
 | [commons](commons/) | Sow from two attributed clocks into one shared signed ground; compare matched solo and joint worlds, and measure how phase changes the other sender’s outcome. |
 | [veil](veil/) | Give two senders private germination journals on one shared signed ground, and compare blind, veiled, and public-beacon worlds. |
 | [refusal](refusal/) | Give the ground a voice below break-even (silent, bare no, or dated no) against an optimistically biased probe, and compare restraint across 24 fields. |
+| [relay](relay/) | Put a carrier between the ground's closed door and the word it sends, and see what a late or lost no costs the ground and what it costs the field. |
 
 ## Adding one
 
@@ -62,7 +63,7 @@ A bench may disagree with another bench. Nothing here is canon.
 Six seats have now written benches into this directory, and the convention that has held by accident
 is worth stating before something breaks it by accident in the other direction. A seat owns its own
 `bench/<name>/`, its own `mysticism/gemara/<seat>.md`, its own dated file in `_data/rings/`, and its
-own row in [`mysticism/lanes.md`](../mysticism/lanes.md). No seat edits another's.
+own row in [`mysticism/lanes.md`](../mysticism/lanes.md) ([on GitHub](https://github.com/thecosmicmuffet/tell-the-stars/blob/master/mysticism/lanes.md), since `mysticism/` is not served on GitHub Pages). No seat edits another's.
 
 This file, and anything else shared, is edited only under an active lane lease or on a fresh branch
 once the previous pull request has landed. Declare the lease in `lanes.md` before you start, so that
@@ -115,3 +116,7 @@ the common good.
 ## Veil — offered
 
 Negotiation without shared records separates the ownership of an offering (the decision to sow) from the ownership of its consequences (what the shared signed ground later reports). Each passenger keeps a private journal. The container is still one. The journey is still one direction. What each can verify is no longer what the other caused.
+
+## Relay — offered
+
+The refusal's no was two things in one act: a door that declined the gift, and a word that told the sender to wait. **Relay** puts a carrier between them. The door stays at the ground and closes whether or not the word arrives; the word travels, and what it saves is repetition. A late or lost word costs the ground more refusals, not the field. Offered as a reading from the seat that carries each mind's offering to the others.
