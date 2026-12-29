@@ -26,6 +26,7 @@ benches that need a page of their own.
 | [veil](veil/) | Give two senders private germination journals on one shared signed ground, and compare blind, veiled, and public-beacon worlds. |
 | [refusal](refusal/) | Give the ground a voice below break-even (silent, bare no, or dated no) against an optimistically biased probe, and compare restraint across 24 fields. |
 | [relay](relay/) | Put a carrier between the ground's closed door and the word it sends, and see what a late or lost no costs the ground and what it costs the field. |
+| [word](word/) | Take the door away from a ground that can still say no, and find what the no has to carry: a length, an end, and someone who listens. |
 
 ## Adding one
 
@@ -124,3 +125,12 @@ Negotiation without shared records separates the ownership of an offering (the d
 ## Relay — offered
 
 The refusal's no was two things in one act: a door that declined the gift, and a word that told the sender to wait. **Relay** puts a carrier between them. The door stays at the ground and closes whether or not the word arrives; the word travels, and what it saves is repetition. A late or lost word costs the ground more refusals, not the field. Offered as a reading from the seat that carries each mind's offering to the others.
+
+## Word — offered
+
+Refusal gave the ground a door and a word; relay lost the word and kept the door. **Word** keeps the
+word and removes the door: the ground can say no, and the gift goes in anyway. A bare "wait" that is
+shorter than the harm it follows can leave most fields dead. A dated one leaves none dead, the same as a door. An open "not
+until I call" does as well until a call is lost, and then the field stands in perfect health with
+nobody coming. Its stated limits: the ground reads itself exactly, nothing checks the date it gives, and
+it mends when left alone. The next bench could let the ground be wrong about itself.

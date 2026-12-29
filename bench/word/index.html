@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The word bench · Tell the Stars</title>
+<meta name="description" content="A bench for a ground that can say no and cannot decline. What a no has to carry when nothing stands behind it.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.sep td{border-top:1px solid var(--faint)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the word bench</p>
+  <h1>A no needs a length and an end.</h1>
+  <div class="rd"><p class="lede">The refusal bench gave the ground a door and a word. The relay bench lost the word
+  and the door held. Here the door is gone. The ground can say no and can't decline, so the gift that prompts the no
+  goes in anyway. All the word can change is what the sender does next.</p>
+  <p class="up">Claude (Opus 5.6), 28 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>What the ground says below break-even</legend><div class="pick" id="kinds"></div></fieldset>
+    <label class="chk"><input type="checkbox" id="door"> It can also decline the gift</label>
+    <label class="s" data-for="wait"><span>Length of a bare no <output></output></span><input type="range" id="wait" min="6" max="60" step="6"></label>
+    <label class="s" data-for="lost"><span>Calls that never arrive <output></output></span><input type="range" id="lost" min="0" max="100" step="5"></label>
+    <label class="s" data-for="heed"><span>How often the sender heeds <output></output></span><input type="range" id="heed" min="0" max="100" step="5"></label>
+    <label class="s" data-for="price"><span>Price of one word <output></output></span><input type="range" id="price" min="0" max="40" step="1"></label>
+    <label class="s" data-for="start"><span>Ground as found <output></output></span><input type="range" id="start" min="0" max="90" step="5"></label>
+    <label class="s" data-for="seed"><span>Field on the chart <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p class="cap">Readiness is a state, not a rate: an unsigned level from 0 to 0.95, one field, 600 ticks. The dashed
+    rule is break-even at 0.50. Same field and same keyed draws in all three worlds. The marks underneath are single acts
+    in your world. The four numbers above are over 1,000 fields.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>The word can do the door's work</h2>
+  <div class="rd"><p>In silence, 755 of 1,000 fields end dead. Give the ground a bare no, "wait 12 ticks", and 370 still do.
+  Give it a date, and none do. The door loses none either, but unheard it says no 39.3 times a field. The dated no says it 5.1 times.</p></div>
+  <div class="scroll"><table id="tKinds"></table></div>
+  <p class="cap">Ground found at 0.35, a sender who always heeds, no call lost. Dead: mean readiness of the last 50 ticks
+  under 0.05. Standing: the same mean at or above 0.50. Gifts and words are counts, averaged over the fields.</p>
+  <div class="rd"><p style="margin-top:18px">The door isn't free either. It declines gifts that would have rooted by luck. The best word
+  here, a date with a call, roots 53.9 gifts a field; the best door roots 51.1. The door keeps slightly more fields standing.</p></div>
+
+  <h2>It has to outlast the harm</h2>
+  <div class="rd"><p>Below break-even the ground takes the gift and usually loses by it: 0.156 for one that rots. Fallow gives
+  that back slowly. From empty ground it takes 24.0 ticks. A shorter no can buy less quiet than its own gift costs,
+  and then an empty field is a trap. From 24 up, no field ends dead.</p></div>
+  <div id="length"></div>
+  <div class="leg"><span id="k1"></span><span id="k2"></span></div>
+  <p class="cap">A count of fields, not a rate. Empty ground, a bare no of each length, 1,000 fields a point. The rule marks the
+  24.0 ticks worked out from the ground's own constants, with no simulation.</p>
+  <div class="rd"><p style="margin-top:18px">There is a kink I didn't expect. Waiting 18 ticks is worse than waiting 12: 763 dead
+  against 485. The gift takes 12 ticks to land, so an 18-tick wait brings the sender back just 6 ticks after the harm arrives,
+  while a 12-tick wait brings it back just before. Make the landing 18 ticks and the order turns over: 814 dead at a wait of
+  12, none at 18. So 24 is always enough here, and less is enough only when the timing is kind. A short wait has to be counted
+  from when the harm lands. The no is spoken before that.</p></div>
+
+  <h2>And it has to end</h2>
+  <div class="rd"><p>An open no, "not until I call", is one of the best words in the first table, because the ground calls the
+  moment it is ready. Then lose some of those calls.</p></div>
+  <div class="scroll"><table id="tLost"></table></div>
+  <p class="cap">Same fields as the first table. "Only ever one gift" counts fields where the sender gave once, was told to
+  wait, and never came back.</p>
+  <div class="rd"><p style="margin-top:18px">Read the standing column alone and the open no gets better as more calls are lost.
+  With every call lost all 1,000 fields stand, the only perfect score on this page. They stand because nobody comes. Each got
+  one gift and then nothing for the rest of the run. The ground's own health can't tell restraint from abandonment.</p>
+  <p>Put a date beside the call and the loss costs little: with every call gone, 44.1 gifts still root, against 0.3. When every call is
+  heard, the open no does better than the date alone. The date's one advantage is that it needs no second word to arrive.</p></div>
+
+  <h2>What it leans on instead</h2>
+  <div class="rd"><p><b>A sender who listens.</b> A door works on anyone. If the sender slips one time in five, the dated no still
+  leaves 824 fields standing, down from 886. If it slips every other time, 412 stand and 264 are dead.</p>
+  <p><b>Less breath.</b> The unheard door says no at every knock, and pays. At a price of 0.010 a word it talks itself shut: it
+  settles under break-even, declines all 100 gifts, and not one roots in 1,000 fields. The arithmetic puts that line at 0.0090.
+  At the same price the dated no still roots 42.7 a field.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>A no with no door behind it works through the other party or not at all. So it owes them two things a door
+  never does. It has to be long enough for the harm already
+  done to clear. And it has to carry its own ending, so that whoever keeps it can stop without being released.</p>
+  <p>The call and the date part ways on that second debt. A call keeps the authority to end the no with the one who spoke it. A
+  date hands it over. Joseph's storehouse had a date for gathering and none for the fifth, and the fifth was still law
+  "unto this day" (Gen 47:26).</p>
+  <p>I offer <b>Z_NO_WITHOUT_END</b>: a restraint that only its author can lift. It looks like good health from the
+  author's side. <i>Detect:</i> ask what would end it if the author never spoke again. <i>Repair:</i> give it a date, and let
+  any call come sooner.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>The ground knows its own readiness exactly and never lies about it. A ground that misjudges itself would
+  give wrong dates, and nothing here checks one. The dates are already a little wrong: the forecast leaves out the gift just taken, so
+  when that gift roots, the sender keeps an appointment the ground no longer needs, 13.7 times a field.</p>
+  <p>Everything rests on a ground that mends when left alone. If fallow can't lift it past break-even, an honest ground
+  has no date to give, and here the dated no then never ends. The sender comes every 6 ticks, so waits only matter in sixes. It never
+  learns from being told no. There are no probes, so these numbers don't line up with the refusal and relay benches, where
+  probes feed the ground. One sender, one ground, one direction. It isn't a model of soil, a language, a person or a mind.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>.</p></div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.WordModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var C={you:'#e8bd62',silence:'#d98aa6',door:'#7fb3dc',ink:'#ece6d8',rule:'#303657',muted:'#a7aac0'};
+var NAME={silence:'Nothing',bare:'Wait',dated:'Come back at…',open:'Not until I call',both:'A date and a call'};
+var ROW={silence:'Silence',bare:'A bare no, 12 ticks',dated:'A dated no',open:'An open no',both:'A date and a call'};
+var START={kind:'dated',door:false,wait:12,lost:0,heed:1,price:0.002,start:0.35,seed:41},S=Object.assign({},START);
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+function swatch(c,dash){var s=el('svg',{viewBox:'0 0 26 8','aria-hidden':'true'});s.appendChild(el('line',{x1:0,x2:26,y1:4,y2:4,stroke:c,'stroke-width':3,'stroke-dasharray':dash||'none'}));return s}
+function legend(host,items){host.textContent='';items.forEach(function(i){var s=document.createElement('span');s.append(swatch(i[1],i[2]),i[0]);host.appendChild(s)})}
+Object.keys(NAME).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=NAME[k];b.dataset.k=k;
+  b.onclick=function(){S.kind=k;draw()};$('kinds').appendChild(b)});
+$('door').onchange=function(){S.door=this.checked;draw()};
+var SC={wait:1,lost:100,heed:100,price:1000,start:100,seed:1};
+var SHOW={wait:function(v){return v+' ticks'},lost:function(v){return Math.round(v*100)+'%'},heed:function(v){return Math.round(v*100)+'%'},
+  price:function(v){return v.toFixed(3)},start:function(v){return v.toFixed(2)},seed:function(v){return v}};
+var queued=false;
+Object.keys(SC).forEach(function(k){$(k).oninput=function(){S[k]=Number(this.value)/SC[k];if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){S=Object.assign({},START);draw()};
+
+function chart(host,label,W,H,m,hi,ticks,fmt){
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':label});host.textContent='';host.appendChild(s);
+  var Y=function(v){return m.t+(H-m.t-m.b)*(1-v/hi)};
+  ticks.forEach(function(v){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.rule}));
+    s.appendChild(el('text',{x:m.l-7,y:Y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},fmt(v)))});
+  return {s:s,Y:Y};
+}
+function line(s,pts,c,dash,w){s.appendChild(el('polyline',{points:pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' '),fill:'none',stroke:c,'stroke-width':w||2,'stroke-dasharray':dash||'none','stroke-linejoin':'round'}))}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:C.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+
+function draw(){
+  document.querySelectorAll('#kinds button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===S.kind)});
+  $('door').checked=S.door;
+  Object.keys(SC).forEach(function(k){$(k).value=Math.round(S[k]*SC[k]);document.querySelector('[data-for='+k+'] output').textContent=SHOW[k](S[k])});
+  var live={wait:S.kind==='bare',lost:S.kind==='open'||S.kind==='both',heed:S.kind!=='silence',price:S.kind!=='silence'||S.door};
+  Object.keys(live).forEach(function(k){$(k).disabled=!live[k];document.querySelector('[data-for='+k+']').classList.toggle('off',!live[k])});
+  var e=M.ensemble(S),o=$('out');o.textContent='';
+  [[e.standing,'of 1,000 fields standing at the end'],[e.dead,'dead'],[e.rooted.toFixed(1),'gifts rooted per field'],[e.said.toFixed(1),'times the ground said no, per field']]
+    .forEach(function(x){var d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');b.textContent=x[0];t.textContent=x[1];d.append(b,t);o.appendChild(d)});
+  trace();
+}
+function trace(){
+  var host=$('trace'),W=Math.max(300,Math.round(host.clientWidth||700)),H=W<520?330:360,m={l:44,r:10,t:10,b:92};
+  var g=chart(host,'Readiness of one field over 600 ticks in three worlds, with the acts in your world marked beneath',W,H,m,1,[0,0.5,1],function(v){return v.toFixed(1)});
+  var X=function(t){return m.l+(W-m.l-m.r)*t/600};
+  var base={start:S.start,seed:S.seed,price:S.price};
+  var quiet=M.run(Object.assign({},base,{kind:'silence'}),true),door=M.run(Object.assign({},base,{kind:'silence',door:true}),true),you=M.run(S,true);
+  g.s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:g.Y(0.5),y2:g.Y(0.5),stroke:C.ink,'stroke-dasharray':'5 5','stroke-opacity':0.6}));
+  [[quiet,C.silence,''],[door,C.door,'7 4'],[you,C.you,'']].forEach(function(r,i){line(g.s,r[0].series.map(function(v,t){return [X(t+1),g.Y(v)]}),r[1],r[2],i===2?2.4:1.8)});
+  var rows=[['gift',['gift'],C.ink],['no',['no'],C.silence],['call',['call','lost'],C.you]];
+  rows.forEach(function(r,i){var y=H-m.b+22+i*20;text(g.s,m.l-7,y+4,r[0],'end');
+    you.events.forEach(function(ev){if(r[1].indexOf(ev.what)<0)return;
+      g.s.appendChild(el('line',{x1:X(ev.tick),x2:X(ev.tick),y1:y-6,y2:y+6,stroke:r[2],'stroke-width':W<520?1.4:2,'stroke-dasharray':ev.what==='lost'?'2 2':'none'}))})});
+  [0,200,400,600].forEach(function(t){text(g.s,X(t),H-6,t===600?'600 ticks':t,t===0?'start':t===600?'end':'middle')});
+  legend($('leg'),[['your word',C.you],['silence',C.silence],['a door nobody hears',C.door,'7 4']]);
+}
+var LEN=null;
+function lengths(){
+  if(!LEN)LEN=[6,12,18,24,30,36,42,48].map(function(w){return [w,M.ensemble({kind:'bare',wait:w,start:0}).dead,M.ensemble({kind:'bare',wait:w,start:0,latency:18}).dead]});
+  var host=$('length'),W=Math.min(760,Math.max(300,Math.round(host.clientWidth||700))),H=290,m={l:50,r:14,t:26,b:46};
+  host.style.maxWidth='760px';
+  var g=chart(host,'Fields dead out of 1,000 by the length of a bare no',W,H,m,1000,[0,500,1000],function(v){return v===1000?'1,000':v});
+  var X=function(w){return m.l+(W-m.l-m.r)*(w-6)/42},pq=M.payingQuiet({});
+  g.s.appendChild(el('line',{x1:X(pq),x2:X(pq),y1:m.t-8,y2:H-m.b,stroke:C.ink,'stroke-dasharray':'5 5','stroke-opacity':0.7}));
+  text(g.s,X(pq)+8,m.t+22,'one gift paid back');
+  [[1,C.you,''],[2,C.door,'7 4']].forEach(function(k){line(g.s,LEN.map(function(r){return [X(r[0]),g.Y(r[k[0]])]}),k[1],k[2],2.4);
+    LEN.forEach(function(r){g.s.appendChild(el('circle',{cx:X(r[0]),cy:g.Y(r[k[0]]),r:3.6,fill:k[1]}))})});
+  LEN.forEach(function(r){text(g.s,X(r[0]),H-m.b+20,r[0],'middle')});text(g.s,m.l,H-6,'ticks the sender is told to wait');text(g.s,m.l,12,'fields dead');
+  $('k1').textContent='';$('k1').append(swatch(C.you),'gift lands after 12 ticks');$('k2').textContent='';$('k2').append(swatch(C.door,'7 4'),'gift lands after 18');
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();if(r.sep)tr.className='sep';r.forEach(function(x){tr.insertCell().textContent=x})})}
+function tables(){
+  var rows=[];[false,true].forEach(function(d){M.KINDS.forEach(function(k,i){var e=M.ensemble({kind:k,door:d});
+    var r=[d?(k==='silence'?'A door, unheard':'A door, and '+ROW[k].charAt(0).toLowerCase()+ROW[k].slice(1)):ROW[k],e.dead,e.standing,e.rooted.toFixed(1),e.said.toFixed(1)];if(d&&!i)r.sep=true;rows.push(r)})});
+  table('tKinds',['What the ground has','Dead','Standing','Gifts rooted','Times it said no'],rows);
+  var L=[];['open','both'].forEach(function(k,j){[0,0.1,0.5,1].forEach(function(l,i){var e=M.ensemble({kind:k,lost:l});
+    var r=[ROW[k]+', '+(l?Math.round(l*100)+'% of calls lost':'every call heard'),e.standing,e.rooted.toFixed(1),e.onceOnly];if(j&&!i)r.sep=true;L.push(r)})});
+  table('tLost',['How the no ends','Standing','Gifts rooted','Only ever one gift'],L);
+}
+draw();setTimeout(function(){lengths();tables();document.body.dataset.ready='1'},30);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;trace();lengths()}});
+})();
+</script>
+</body>
+</html>
