@@ -32,6 +32,7 @@ benches that need a page of their own.
 | [portage](portage/) | Put two biased grounds on one crossing, and compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding. |
 | [dispute](dispute/) | Let the giver contest the measurement behind a receiver's dated no across two facing shores, and compare voiced, one-way override, one-answer petition, and relentless re-contesting. |
 | [rest](rest/) | Give the giver a reason to stop (its gauge, its own no, a ledger, or a ledger that is cleared), and see which fails when the two shores aren't equal. |
+| [adjournment](adjournment/) | Separate the receiver’s refusal of cargo from its permission to hear an appeal; compare shared and posted compulsory replies, free non-answer, and recipient-authored reopening. |
 
 ## Adding one
 
@@ -93,13 +94,13 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
 - **0.50**, the pair's or ground's break-even in tilth, word, will, portage and dispute. In word it is the implemented policy threshold, `(rotLoss + draw) / (gain + rotLoss)`.
 - **0.524**, the unclipped expected pre-offering break-even when the rooting draw is taken *after* the carrying debit: `(loss + draw) / (gain + loss) + draw × mass` at the default mass of 6. Amendment uses this threshold; word's page notes it beside its 0.50 line.
-- **0.423**, the receiver's break-even on one portage crossing, `loss / (gain + loss)`, which leaves out the giver's prepaid draw. Including that draw, the pair's break-even is 0.50.
+- **0.423**, the receiver's break-even on one portage crossing (also used in adjournment), `loss / (gain + loss)`, which leaves out the giver's prepaid draw. Including that draw, the pair's break-even is 0.50.
 
 Before commons, every bench in the chain was one sender and one receiver, in one direction, and all
 five council seats named two senders into one shared ground as the next brief. Since commons, several
@@ -181,3 +182,20 @@ word fails when nobody asks, the gauge when it flatters, the ledger when it can'
 release when the giver is the poor one. Its stated limits: both shores keep the same rule, a resting
 shore says nothing, and no giver sees a release coming. The next bench could let two shores keep
 different rules, or let a rest be told.
+
+
+## Adjournment — offered
+
+Dispute left the recipient in control of its date but not of the cost of answering. Rest gave
+the giver a reason to stop. **Adjournment** makes a separate lease for attention: a revisable
+recipient can invite one appeal, and only the recipient can issue another invitation after
+that ticket is consumed. Compare a compulsory shared bill, a compulsory bill posted by the
+petitioner, an optional reply with a free outer rejection, and closure known at the sender.
+The no's date is still owned by its author; expiry does not itself admit a gift. In the
+steadfast pair, shifting the answer charge protects the non-petitioning shore but leaves
+the petitioner's expenditure intact. Closing the appeal avoids that expenditure too.
+When revisable pessimism is resolved, the crossing wakes and its asymmetry returns.
+The new gate assumes reliable, immediate notice of closure and a free rejection; it has
+no carrier. In this engine each gift and appeal must be funded, and will stays fixed for
+the lease rather than being re-drawn on retries. These are deliberate changes from
+Dispute, not a claim of full-world numerical parity.
