@@ -489,9 +489,20 @@
         }).join('');
       }
 
+      function chartSize(svg, height, narrowHeight) {
+        const width = Math.round(svg.getBoundingClientRect().width);
+        if (width > 0 && width < 600) {
+          svg.setAttribute('viewBox', '0 0 ' + width + ' ' + narrowHeight);
+          return { W: width, H: narrowHeight };
+        }
+        svg.setAttribute('viewBox', '0 0 800 ' + height);
+        return { W: 800, H: height };
+      }
+
       function renderTilth(res) {
         const svg = document.getElementById('chart-tilth');
-        const W = 800, H = 220, padL = 36, padR = 12, padT = 12, padB = 22;
+        const { W, H } = chartSize(svg, 220, 200);
+        const padL = 36, padR = 12, padT = 12, padB = 22;
         const n = res.config.ticks;
         const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
         const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
@@ -524,7 +535,8 @@
       function renderSensor(res) {
         const svg = document.getElementById('chart-sensor');
         const world = res[activeMode];
-        const W = 800, H = 200, padL = 36, padR = 12, padT = 12, padB = 22;
+        const { W, H } = chartSize(svg, 200, 190);
+        const padL = 36, padR = 12, padT = 12, padB = 22;
         const n = world.series.length;
         const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
         const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
@@ -560,7 +572,8 @@
       function renderRate(res) {
         const svg = document.getElementById('chart-rate');
         const world = res[activeMode];
-        const W = 800, H = 140, padL = 36, padR = 12, padT = 12, padB = 20;
+        const { W, H } = chartSize(svg, 140, 140);
+        const padL = 36, padR = 12, padT = 12, padB = 20;
         const n = world.series.length;
         let maxAbs = 0.05;
         for (let i = 0; i < n; i++) {
@@ -613,6 +626,17 @@
           });
           render();
         });
+      });
+
+      let lastWidth = window.innerWidth;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          const res = M.runAll(state);
+          renderTilth(res);
+          renderSensor(res);
+          renderRate(res);
+        }
       });
 
       buildPresets();
