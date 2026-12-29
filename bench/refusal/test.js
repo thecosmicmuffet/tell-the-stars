@@ -123,4 +123,88 @@ SEEDS.forEach(function (seed) {
 assert.ok(gSilDead >= 1, 'good ground should kill at least one silent blind field (' + gSilDead + '/24)');
 assert.strictEqual(gRefDead, 0, 'a voice should save every good-ground blind field');
 
+// 10. Exact figures quoted in the refusal page's prose.
+function quoted(rs, f) { return median(rs.map(f)); }
+function countDead(rs) { return rs.filter(function (r) { return r.meanTail < 0.05; }).length; }
+function worst(rs) { return Math.min.apply(null, rs.map(function (r) { return r.meanTail; })); }
+function field(world, policy, startTilth, senders) {
+  return SEEDS.map(function (seed) {
+    return model.runWorld({ world: world, policy: policy, startTilth: startTilth, senders: senders || 1, seed: seed });
+  });
+}
+var rot = function (r) { return r.ag.rot; };
+var refusalsOf = function (r) { return r.refusals; };
+var firstOf = function (r) { return r.firstAccepted; };
+var tailOf = function (r) { return r.meanTail; };
+
+assert.strictEqual(SEEDS.length, 24);
+assert.strictEqual(silDead, 17, 'silent blind gift: 17 of 24 dead');
+assert.strictEqual(quoted(sil, tailOf).toFixed(3), '0.018', 'silent blind gift: end state');
+assert.strictEqual(quoted(sil, rot), 45, 'silent blind gift: 45 cargos rotted');
+assert.strictEqual(quoted(sil, firstOf), 6, 'silent blind gift: first cargo at tick 6');
+assert.strictEqual(quoted(ref, rot), 5, 'bare no: 5 rotted');
+assert.strictEqual(quoted(ref, refusalsOf), 3, 'bare no: 3 refusals');
+assert.strictEqual(Math.min.apply(null, ref.map(refusalsOf)), 2, 'bare no: at least 2 refusals');
+assert.strictEqual(Math.max.apply(null, ref.map(refusalsOf)), 14, 'bare no: at most 14 refusals');
+assert.strictEqual(quoted(ref, firstOf), 36, 'bare no: first cargo at tick 36');
+assert.strictEqual(quoted(wld, refusalsOf), 1, 'dated no: 1 refusal');
+assert.strictEqual(Math.max.apply(null, wld.map(refusalsOf)), 2, 'dated no: never more than 2 refusals');
+assert.strictEqual(quoted(wld, firstOf), 66, 'dated no: first cargo at tick 66');
+assert.strictEqual(quoted(wld, rot), 3.5, 'dated no: 3.5 rotted');
+
+var pairSil = field('silent', 'blind', 0.35, 2);
+var pairRef = field('refused', 'blind', 0.35, 2);
+assert.strictEqual(quoted(pairSil, rot), 92, 'two blind friends, silence: 92 rotted');
+assert.strictEqual(quoted(pairRef, rot), 10.5, 'two blind friends, bare no: 10.5 rotted');
+assert.strictEqual(Math.round(quoted(pairSil, rot) / quoted(sil, rot)), 2, 'company roughly doubles silent waste');
+assert.strictEqual(Math.round(quoted(pairRef, rot) / quoted(ref, rot)), 2, 'company roughly doubles waste under a bare no');
+
+assert.strictEqual(quoted(pSil, rot), 8, 'careful, silence: 8 rotted');
+assert.strictEqual(quoted(pRef, rot), 5, 'careful, bare no: 5 rotted');
+assert.strictEqual(pSilCap, 22, 'careful, silence: 22 of 24 at capacity');
+assert.strictEqual(pRefCap, 24, 'careful, bare no: 24 of 24 at capacity');
+assert.strictEqual(quoted(pSil, firstOf), 24, 'careful, silence: first cargo at tick 24');
+assert.strictEqual(quoted(pRef, firstOf), 36, 'careful, bare no: first cargo at tick 36');
+assert.strictEqual(quoted(pRef, firstOf) - quoted(pSil, firstOf), 12, 'the no costs the careful sender twelve ticks');
+assert.strictEqual(worst(pSil).toFixed(3), '0.123', 'careful, silence: worst field');
+assert.strictEqual(worst(pRef).toFixed(3), '0.885', 'careful, bare no: worst field');
+
+assert.strictEqual(gSilDead, 1, 'good ground, blind, silence: 1 of 24 dead');
+['refused', 'wouldfill'].forEach(function (world) {
+  var spoken = field(world, 'blind', 0.70).filter(function (r) { return r.refusals > 0; });
+  assert.deepStrictEqual(spoken.map(function (r) { return r.params.seed; }), [139, 265],
+    world + ': good ground speaks in two fields');
+  assert.strictEqual(spoken.reduce(function (sum, r) { return sum + r.refusals; }, 0),
+    world === 'refused' ? 14 : 3, world + ': total refusals on good ground');
+});
+
+assert.strictEqual(estMean.toFixed(2), '0.18', 'seed 41: the estimate stays near 0.18');
+assert.strictEqual(dead.meanTail.toFixed(2), '0.01', 'seed 41: the ground sits at 0.01');
+
+// 11. Parameters and exceptions stated on the page.
+assert.strictEqual(model.DEFAULTS.breakEven, 0.50);
+assert.strictEqual(model.DEFAULTS.maxTilth, 0.95);
+assert.strictEqual(model.DEFAULTS.refusalCost, 0.002);
+assert.strictEqual(model.DEFAULTS.probeBias, 0.25);
+assert.strictEqual(model.DEFAULTS.probeMass, 1);
+grid.forEach(function (r) {
+  assert.strictEqual(r.ag.psown, 100 * r.params.senders, 'every probe is admitted, including below break-even');
+});
+
+// With no cargo, a probe still takes its carrying cost and then changes the ground.
+// Use a playful sender: it sends no cargo before six germination reports.
+var probeOnly = model.runWorld({
+  world: 'refused', policy: 'playful', senders: 1, startTilth: 0.35,
+  fallowRate: 0, totalTicks: 10, seed: 27
+});
+assert.strictEqual(probeOnly.ag.sown, 0);
+assert.strictEqual(probeOnly.tilthSeries[1], 0.35);
+assert.ok(Math.abs(probeOnly.tilthSeries[2] - (0.35 - 0.004 * model.DEFAULTS.probeMass)) < 1e-12,
+  'a probe pays its carrying cost');
+
+assert.strictEqual(model.dateFromTilth(0.35, model.normalize({ fallow: 0.40 })), 300,
+  'nonfinite recovery falls back to the length of the run');
+assert.strictEqual(model.dateFromTilth(0.35, model.normalize({ fallowRate: 0 })), 300,
+  'no fallow recovery also falls back to the length of the run');
+
 console.log('bench/refusal/test.js: all assertions passed.');

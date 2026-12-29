@@ -21,10 +21,15 @@
  *   - a dated no names a tick of the ground's own clock, so a late copy keeps
  *     that appointment, and a copy that arrives after it has nothing to add.
  * A word that arrives after the ground is back at or above break-even is
- * counted as stale; by default it is still obeyed.
+ * counted as stale; by default it is still obeyed. The optional
+ * obeyStale: false is an omniscient experimental control: it reads the ground's
+ * actual readiness on arrival, which the sender cannot ordinarily observe.
  *
- * The ground, the seeds, the optimistic probe and the keyed draws are the
- * refusal bench's, unchanged.
+ * The ground, the seeds, the optimistic probe and the sequential random draws
+ * are the refusal bench's, unchanged. Each world starts one mulberry32 stream
+ * from its seed and consumes the next draw whenever a probe or cargo is sown.
+ * The draws are not keyed to events: after a refusal, the worlds can
+ * desynchronise, so the same event need not receive the same draw.
  */
 
 (function (root, factory) {
@@ -89,6 +94,12 @@
     };
   }
 
+  // The dated no: the first tick offset at which fallow recovery alone would
+  // lift the ground back to the break-even.
+  // If the computed recovery time is not finite (for example, fallow recovery
+  // cannot reach break-even), fall back to an offset of cfg.totalTicks. Added
+  // to the current tick, this puts the appointment beyond the end of the run;
+  // the fallback is a sentinel, not a predicted recovery date.
   function dateFromTilth(tilth, cfg) {
     var ratio = (cfg.breakEven - cfg.fallow) / (tilth - cfg.fallow);
     var steps = Math.ceil(Math.log(ratio) / Math.log(1 - cfg.fallowRate));
@@ -141,6 +152,8 @@
     }
 
     var tilth = cfg.startTilth;
+    // delivered counts both same-tick deliveries in the heard world and carried
+    // deliveries on arrival, including stale words that are not obeyed.
     var refusals = 0, delivered = 0, lost = 0, stale = 0, inFlightAtEnd = 0;
     var refusalTilths = [];
     var refusalTicks = [];

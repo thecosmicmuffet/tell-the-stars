@@ -166,4 +166,75 @@ SEEDS.forEach(function (seed) {
 });
 assert.strictEqual(ident, 24, 'good ground: all four worlds identical with no refusal, got ' + ident);
 
+// 11. Message conservation: every refusal becomes a delivered, lost, or still travelling word.
+var lossy = [];
+model.VOICES.forEach(function (voice) {
+  [true, false].forEach(function (obeyStale) {
+    [0.5, 1].forEach(function (loss) {
+      lossy = lossy.concat(ensemble({
+        world: 'carried', voice: voice, obeyStale: obeyStale, loss: loss,
+        policy: 'blind', senders: 2, startTilth: 0.35, lag: 24
+      }));
+    });
+  });
+});
+// End a short run while its first carried word is still travelling.
+var interrupted = model.runWorld({
+  world: 'carried', voice: 'bare', policy: 'blind', senders: 1,
+  startTilth: 0.35, seed: 27, lag: 24, totalTicks: 10
+});
+assert.strictEqual(interrupted.inFlightAtEnd, 1, 'short run ends with one word in flight');
+lossy.push(interrupted);
+
+var totals = { lost: 0, inFlight: 0 };
+grid.concat(lossy).forEach(function (r) {
+  var label = r.world + '/' + r.voice + '/seed' + r.params.seed;
+  assert.strictEqual(r.refusals, r.delivered + r.lost + r.inFlightAtEnd, label + ': messages not conserved');
+  assert.strictEqual(r.delivered, r.deliveryTicks.length, label + ': delivered counter');
+  if (r.world === 'heard') assert.strictEqual(r.delivered, r.refusals, label + ': same-tick words count as delivered');
+});
+grid.concat(lossy).forEach(function (r) {
+  totals.lost += r.lost;
+  totals.inFlight += r.inFlightAtEnd;
+});
+assert.ok(totals.lost > 0 && totals.inFlight > 0, 'the conservation checks include both lost and in-flight words');
+
+// 12. The dated voice also reaches capacity in every field at each quoted lag.
+dscan.forEach(function (row) {
+  assert.strictEqual(row.cap, 24, 'dated lag ' + row.lag + ': 24 at capacity');
+});
+
+function outcome(r) {
+  var copy = Object.assign({}, r);
+  delete copy.params;
+  return copy;
+}
+// 13. obeyStale: false is an experimental control that discards stale words.
+var staleYes = ensemble(Object.assign({}, base, { world: 'carried', obeyStale: true }));
+var staleNo = ensemble(Object.assign({}, base, { world: 'carried', obeyStale: false }));
+var bareChanged = 0;
+staleYes.forEach(function (r, i) {
+  if (JSON.stringify(r.tilthSeries) !== JSON.stringify(staleNo[i].tilthSeries)) bareChanged++;
+  if (r.stale === 0) {
+    assert.deepStrictEqual(outcome(staleNo[i]), outcome(r), 'no stale words: obeyStale changes nothing, seed ' + SEEDS[i]);
+  }
+});
+assert.strictEqual(bareChanged, 9, 'discarding stale bare words changes 9 of 24 fields');
+assert.strictEqual(med(staleYes, function (r) { return r.refusals; }), 2.5);
+assert.strictEqual(med(staleNo, function (r) { return r.refusals; }), 3);
+assert.strictEqual(dead(staleNo), 0, 'the door still holds when stale words are discarded');
+assert.strictEqual(cap(staleNo), 24);
+
+// A dated copy delayed well beyond its appointment has nothing to add,
+// whether or not the experimental control discards stale words.
+SEEDS.forEach(function (seed) {
+  var o = { world: 'carried', voice: 'dated', policy: 'blind', senders: 1, startTilth: 0.35, seed: seed, lag: 120 };
+  assert.deepStrictEqual(outcome(model.runWorld(o)), outcome(model.runWorld(Object.assign({}, o, { obeyStale: false }))),
+    'expired dated words change nothing, seed ' + seed);
+});
+
+// 14. Documented fallback for a dated return time that cannot be computed.
+assert.strictEqual(model.dateFromTilth(0.35, model.normalize({ fallow: 0.40 })), 300);
+assert.strictEqual(model.dateFromTilth(0.35, model.normalize({ fallowRate: 0 })), 300);
+
 console.log('bench/relay/test.js: all assertions passed.');

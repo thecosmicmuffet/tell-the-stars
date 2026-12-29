@@ -8,6 +8,7 @@
   :root {
     --bg: #0d1023; --ink: #ece6d8; --gold: #e8bd62; --water: #2e6c9b;
     --wine: #7c1f3e; --muted: #8a8577;
+    --water-stroke: #7fb3dc; --wine-stroke: #d98aa6;
   }
   body { background: var(--bg); color: var(--ink); font-family: Georgia, serif;
          margin: 0; padding: 1.2rem; line-height: 1.5; }
@@ -25,9 +26,9 @@
   .cap { color: var(--muted); font-size: 0.88rem; margin: 0.4rem 0 0; }
   svg { width: 100%; height: auto; display: block; }
   .summary div { margin: 0.15rem 0; }
-  .w-silent { color: var(--wine); } .w-refused { color: var(--gold); } .w-wouldfill { color: var(--water); }
+  .w-silent { color: var(--wine-stroke); } .w-refused { color: var(--gold); } .w-wouldfill { color: var(--water-stroke); }
   h2 { font-size: 1.1rem; color: var(--gold); margin: 1.6rem 0 0.4rem; }
-  a { color: var(--water); }
+  a { color: var(--water-stroke); }
 </style>
 </head>
 <body>
@@ -49,19 +50,20 @@
     <svg id="chartA" viewBox="0 0 1000 320" role="img" aria-label="Ground tilth over time, three worlds"></svg>
     <p class="cap">State, not rate. Ground tilth, an unsigned level from 0 to 0.95, one line per world,
     same seed and same draws until the first refusal diverges them. Dashed line: the break-even at 0.50.
-    Wine: silence. Gold: a bare no. Water: a dated no.</p>
+    Rose: silence. Gold: a bare no. Blue, dashed: a dated no.</p>
   </div>
 
   <div class="card">
     <svg id="chartB" viewBox="0 0 1000 320" role="img" aria-label="Estimate against ground, silent world"></svg>
     <p class="cap">Two states against each other, silent world. The sender's estimate (gold) and the ground
-    it faces (wine). The estimate settles near the probe's optimism while the ground goes to zero: the
+    it faces (rose). The estimate settles near the probe's optimism while the ground goes to zero: the
     instrument cannot report below its own bias, so over a dead field it still reads one germination in four.</p>
   </div>
 
   <div class="card">
     <svg id="chartC" viewBox="0 0 1000 320" role="img" aria-label="Cargo sowing acts per ten ticks"></svg>
-    <p class="cap">Rate, not state. Cargo sowing acts per 10 ticks, an unsigned count, one line per world.
+    <p class="cap">Rate, not state. Cargo sowing acts per 10 ticks, an unsigned count, overlapping translucent bars on the
+    fixed 0–10 axis. Rose: silence. Gold: a bare no. Blue: a dated no.
     Refusal changes the rate of the gift, not the belief behind it: the sender under a voice is exactly as
     wrong as the sender under silence, and simply no longer obeyed.</p>
   </div>
@@ -74,13 +76,14 @@
   refusals (between 2 and 14), the first cargo held to tick 36. With a dated no: one refusal (never more
   than 2), the appointment held to tick 66, 3.5 rotted. The long no is the cheaper no.</p>
   <p>Two blind friends, in silence: 92 cargos rotted. With a voice: 10.5. Company doubles the waste under
-  a voice and quadruples it under silence.</p>
+  a voice and also doubles it under silence (45 to 92).</p>
   <p>The careful gift: 8 rotted in silence, 5 with a voice; at capacity in 22 of 24 fields in silence and
   24 of 24 with a voice; the no costs the careful sender twelve ticks (first cargo at 24, then 36) and lifts
   its worst field from 0.123 to 0.885.</p>
   <p>Good ground, careful sender: the three grounds are the same ground, bit for bit, and no refusal ever
   fires. A no you never need costs nothing. Good ground, blind sender: silence still kills 1 field in 24;
-  the voice kills none, refusing twice in the whole grid.</p>
+  the voice kills none, refusing in two fields (139 and 265):
+  14 bare refusals or 3 dated ones in all.</p>
   <p>The estimate never learns. The charted dead field holds its estimate near 0.18 while the ground sits
   at 0.01. Refusal does not shrink the error; it stops the error from steering.</p>
 
@@ -90,8 +93,18 @@
   enough: restraint followed address in every field that needed it, with no shared rule. A barometer
   publishes a magnitude to nobody in particular, so the reading can always be weather; the no names an act
   at the moment it happens and cannot be weather.</p>
+  <p class="cap">Council note: every spoken no in this bench is addressed; there is no broadcast arm, so
+  this bench does not compare addressed refusal with broadcast. The door itself is what closes on the
+  cargo, as the relay bench separates out.</p>
 
   <h2>Limits</h2>
+  <p>Probes are never refused: the door can decline only cargo. A probe nevertheless has mass 1 by
+  default, pays the carrying cost, and changes the ground when it roots or rots. Its bonus of a quarter
+  is a real increase in its chance of rooting, so probes tend to feed the ground. The dated no's return
+  time falls back to an offset equal to the whole run (300 ticks by default) whenever the calculated
+  recovery time is not finite, for example when fallow recovery alone cannot reach break-even. That offset
+  is added to the current tick, so the appointment lies beyond the end of the run; it is not a predicted
+  recovery date.</p>
   <p>The optimism is a constant quarter. Real optimism is structured and learned around; this sender never
   recalibrates, which is a fault of the sender, not the ground. The no is total below the line and instant:
   no partial refusal, no delay, no memory of who asked. The ground's voice is truthful by construction; a
@@ -110,7 +123,12 @@
 (function () {
   'use strict';
   var M = window.RefusalModel;
-  var COLORS = { silent: '#7c1f3e', refused: '#e8bd62', wouldfill: '#2e6c9b' };
+  var css = getComputedStyle(document.documentElement);
+    var COLORS = {
+      silent: css.getPropertyValue('--wine-stroke').trim(),
+      refused: css.getPropertyValue('--gold').trim(),
+      wouldfill: css.getPropertyValue('--water-stroke').trim()
+    };
   var NAMES = { silent: 'Silence', refused: 'A bare no', wouldfill: 'A dated no' };
   var preset = 'blindgift';
   var seed = 41;
@@ -177,14 +195,14 @@
   function addBars(svg, counts, color) {
     var ns = 'http://www.w3.org/2000/svg';
     var bw = 900 / counts.length;
-    var maxC = Math.max.apply(null, counts.concat([1]));
+    var maxC = 10; // the fixed axis drawn by frame(c, 0, 10)
     for (var i = 0; i < counts.length; i++) {
       if (!counts[i]) continue;
       var r = document.createElementNS(ns, 'rect');
-      var h = 270 * counts[i] / maxC;
-      r.setAttribute('x', 60 + i * bw + 1); r.setAttribute('y', 288 - h);
+      var h = 280 * counts[i] / maxC;
+      r.setAttribute('x', 60 + i * bw + 1); r.setAttribute('y', 290 - h);
       r.setAttribute('width', bw - 2); r.setAttribute('height', h);
-      r.setAttribute('fill', color); r.setAttribute('fill-opacity', 0.55);
+      r.setAttribute('fill', color); r.setAttribute('fill-opacity', 0.8);
       svg.appendChild(r);
     }
   }
@@ -231,7 +249,7 @@
     // Chart A: tilth, three worlds.
     var a = document.getElementById('chartA');
     frame(a, 0, 1);
-    M.WORLDS.forEach(function (w) { addLine(a, all[w].tilthSeries, COLORS[w], 0, 1); });
+    M.WORLDS.forEach(function (w) { addLine(a, all[w].tilthSeries, COLORS[w], 0, 1, w === 'wouldfill'); });
     var be = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     var yBE = 290 - 280 * all.silent.params.breakEven;
     be.setAttribute('x1', 60); be.setAttribute('x2', 960);

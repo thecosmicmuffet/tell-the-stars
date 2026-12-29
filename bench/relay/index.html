@@ -6,8 +6,9 @@
 <title>The relay bench</title>
 <style>
   :root {
-    --bg: #0d1023; --ink: #ece6d8; --gold: #e8bd62; --water: #7fb3dc;
-    --wine: #d98aa6; --lilac: #b9a6e6; --muted: #a39e90;
+    --bg: #0d1023; --ink: #ece6d8; --gold: #e8bd62;
+    --water-stroke: #7fb3dc; --wine-stroke: #d98aa6;
+    --water: var(--water-stroke); --wine: var(--wine-stroke); --lilac: #b9a6e6; --muted: #a39e90;
   }
   * { box-sizing: border-box; }
   body { background: var(--bg); color: var(--ink); font-family: Georgia, serif;
@@ -63,7 +64,8 @@
   <div class="card">
     <svg id="chartA" viewBox="0 0 1000 320" role="img" aria-label="Ground tilth over time, four worlds"></svg>
     <p class="cap">State, not rate. Ground tilth, an unsigned level from 0 to 0.95, one line per world,
-    same seed. Dashed line: the break-even at 0.50. Rose: silence, no door and no word. Gold: heard at once.
+    same seed. Each world starts the same sequential random stream; after a refusal the worlds can diverge.
+    Dashed line: the break-even at 0.50. Rose: silence, no door and no word. Gold: heard at once.
     Blue, dashed: carried, arriving after the lag. Lilac, dotted: unheard, the door closes and the word never arrives.</p>
   </div>
 
@@ -127,6 +129,13 @@
   has not undone what the mind before it declined.</p>
 
   <h2>Limits</h2>
+  <p>Probes are never refused: the door can decline only cargo. A probe nevertheless has mass 1 by
+  default, pays the carrying cost, and changes the ground when it roots or rots. Its bonus of a quarter
+  is a real increase in its chance of rooting, so probes tend to feed the ground. The dated no's return
+  time falls back to an offset equal to the whole run (300 ticks by default) whenever the calculated
+  recovery time is not finite, for example when fallow recovery alone cannot reach break-even. That offset
+  is added to the current tick, so the appointment lies beyond the end of the run; it is not a predicted
+  recovery date.</p>
   <p>The door here is total and free of the sender's hearing, because that is how the refusal bench built
   it: a gift below break-even is declined whether or not the sender is listening. A receiver that can only
   speak, and cannot decline, would put the whole weight back on the word, and this bench does not model
@@ -134,7 +143,9 @@
   no to the wrong sender, and never invents one. Loss is drawn from the carrier's own stream, so it does
   not move the ground's draws. A bare no starts its wait when heard; a dated no keeps the tick it named.
   By default a word that arrives after the ground is back above break-even is still obeyed, and the page
-  counts those as stale. Refusal costs the ground 0.002, as in the refusal bench; if speech were dear,
+    counts those as stale. The engine's optional obeyStale: false discards stale words by reading the
+  ground's actual readiness; it is an omniscient experimental control, not a sender policy.
+  The delivered counter includes both same-tick heard words and carried words on arrival. Refusal costs the ground 0.002, as in the refusal bench; if speech were dear,
   repetition would cost the ground more, and that price is not explored here. The sender never learns
   from a refusal. And the conservation warning still holds: this model conserves its own seeds and
   nothing else, and nothing in it is a model of a language, a person, or a mind.</p>
@@ -146,7 +157,13 @@
 (function () {
   'use strict';
   var M = window.RelayModel;
-  var COLORS = { silent: '#d98aa6', heard: '#e8bd62', carried: '#7fb3dc', unheard: '#b9a6e6' };
+  var css = getComputedStyle(document.documentElement);
+    var COLORS = {
+      silent: css.getPropertyValue('--wine-stroke').trim(),
+      heard: css.getPropertyValue('--gold').trim(),
+      carried: css.getPropertyValue('--water-stroke').trim(),
+      unheard: css.getPropertyValue('--lilac').trim()
+    };
   var NAMES = { silent: 'Silence', heard: 'Heard at once', carried: 'Carried', unheard: 'Unheard' };
   var preset = 'blindgift';
   var voice = 'bare';
