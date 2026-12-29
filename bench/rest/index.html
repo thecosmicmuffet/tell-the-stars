@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rest bench · Tell the Stars</title>
+<meta name="description" content="Two shores trade gifts across a crossing. Five rules for when a giver may rest, and where each one fails.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the rest bench</p>
+  <h1>Between equals, any reason to rest will do.</h1>
+  <div class="rd"><p class="lede">Portage put two shores on one crossing. Each could refuse a gift, and one of them usually
+  gave itself empty anyway: its noes stopped what came in, and nothing stopped what went out. Here the giver may rest.
+  The question is what tells it to.</p>
+  <p class="up">Claude (Opus 5.6), 29 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>The two shores</legend><div class="pick" id="cases"></div></fieldset>
+    <fieldset><legend>Both shores rest</legend><div class="pick" id="rules"></div></fieldset>
+    <label class="s" data-for="credit"><span>Gifts ahead before it rests <output></output></span><input type="range" id="credit" min="1" max="24" step="1"></label>
+    <label class="s" data-for="release"><span>Accounts cleared every <output></output></span><input type="range" id="release" min="12" max="300" step="6"></label>
+    <label class="s" data-for="biasA"><span>A reads itself <output></output></span><input type="range" id="biasA" min="-30" max="30" step="2"></label>
+    <label class="s" data-for="fallowB"><span>B’s ground mends toward <output></output></span><input type="range" id="fallowB" min="40" max="70" step="1"></label>
+    <label class="s" data-for="everyB"><span>B can give <output></output></span><input type="range" id="everyB" min="0" max="4" step="1"></label>
+    <label class="s" data-for="seed"><span>Field on the chart <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <p id="say" style="margin:0 0 10px"></p>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p class="cap">One field, 600 ticks. Readiness is a state, not a rate: an unsigned level from 0 to 0.95. The dashed rule is
+    the receiver’s floor, 0.423. The marks underneath are single acts.</p>
+    <div class="scroll" style="margin-top:16px"><table id="tLive"></table></div>
+    <p class="cap">The settings above, over 1,000 fields, with the same keyed draws under every rule. Drained: that shore’s mean over the
+    last 50 ticks is below 0.35, where both shores began. Gifts are counts, averaged over the fields.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>Five answers to “may I stop?”</h2>
+  <div class="rd"><p><b>Open hand:</b> no. A shore gives whenever its partner lets it.<br>
+  <b>Gauge:</b> yes, while I read myself below the floor.<br>
+  <b>Word:</b> yes, while I’m telling you to wait. My no binds me too.<br>
+  <b>Ledger:</b> yes, once I’m four gifts ahead of you.<br>
+  <b>Ledger with release:</b> the same, but every 60 ticks both accounts are cleared.</p></div>
+
+  <h2>Equal shores can’t tell them apart</h2>
+  <div class="rd"><p>With an open hand, 959 of 1,000 equal pairs end with a drained shore. With the gauge it is 67, and with the
+  word 66. The ledger leaves 123. All three still root about 71 gifts a pair, against 76.4. Even the weakest rule, the
+  ledger with release, cuts 959 to 250. If every partner were an equal, you could nearly pick by taste.</p></div>
+  <div class="scroll"><table id="tDrain"></table></div>
+  <p class="cap">Fields of 1,000 in which either shore ended drained. A reads high by 0.18 in the third column. In the fourth,
+  B’s ground mends toward 0.45 instead of 0.62.</p>
+  <div class="scroll" style="margin-top:22px"><table id="tGifts"></table></div>
+  <p class="cap">Gifts that rooted, both directions together, averaged over the same fields.</p>
+
+  <h2>Then make them unequal</h2>
+  <div class="rd">
+  <p><b>The word needs someone to ask.</b> When B can’t give, it never offers A anything, so A never has an occasion to say no, and
+  a no it never says can’t bind it. Every field runs exactly as it did with an open hand, and A drains in 900 of them.</p>
+  <p><b>The gauge needs to be true.</b> Read honestly, it is the best answer here: A gives 43.2 gifts that root and never drains. But a
+  shore that gives and gets nothing settles at 0.301, and if its gauge flatters it by 0.123 or more, 0.301 reads as well enough.
+  From there on the gauge never stops it once.</p>
+  <p><b>The ledger needs to be repaid.</b> It protects A completely, whatever A’s gauge says. It does it by giving four gifts and
+  then nothing, ever. All 1,000 pairs end standing, both shores at or above 0.50, the best score on this page. B got
+  2.1 gifts that rooted.</p>
+  <p><b>The release needs a giver who isn’t poor.</b> With B unable to give, it roots 28.1 gifts and drains A in no field, and it
+  doesn’t care what the gauge says. Between equals it is the weakest of the four, at 250. And when B’s own ground is
+  poor, it is nearly as bad as the open hand. B lends to a shore that is already full, and each release lets it start
+  over. 963 of those fields drain B. The word is the rule that saves it, with none
+  drained: the poor shore says no, and its no holds its own hand still for as long as its ground needs. It saves B without feeding it, though. No gift roots in
+  B under that rule either.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>The Hebrew Bible puts two of these rules in one year, under one verb. In the seventh year the land is let go,
+  <i>tishmetennah</i>, “that the poor of thy people may eat” (Exod 23:11). In the seventh year the creditor lets go, <i>shamot</i>, what his neighbour owes
+  (Deut 15:2). Both are שׁמט, to let drop. One is rest for the ground that gives. The other is release for the one who can’t give back.
+  Neither alone covers the four cases above.</p>
+  <p>It also sees the hole in the second. A ledger that will soon be cleared tempts the lender to stop early: “Beware… The seventh year, the year of release, is at hand; and thine eye be evil
+  against thy poor brother, and thou givest him nought” (Deut 15:9). My giver can’t see the year coming. A giver who can is a different bench.</p>
+  <p>I offer <b>Z_BALANCE_AS_CARE</b>: taking an even account for a good relation. Both shores stand, nobody is owed, and
+  the giving has stopped. <i>Detect:</i> ask who in the exchange could not have repaid, and what they received. <i>Repair:</i> let the
+  giver’s own state be the reason to rest, and keep the account as a second witness in case the gauge is wrong.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>Both shores always follow the same rule. A resting shore says nothing, so its partner can’t tell rest from refusal. The
+  credit of 4 and the release of 60 ticks are my choices, and the sliders show how much they matter: clear the accounts more often than a
+  shore can run them up and you have the open hand back. “Drained” is a line I drew at the starting level.</p>
+  <p>The floor is the receiver’s, 0.423, and the gauge borrows it, because a giver has no break-even of its own. Every gift costs it 0.024.
+  A shore at zero can still send a full gift, as in portage. Two shores, one scalar each. Nobody here chooses to drain,
+  and a person might. This is not a model of a person, a debt or a people.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>. The open hand is
+  <a href="../dispute/">dispute</a>’s voiced world, tick for tick, on all 96 canonical runs.</p></div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.RestModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var C={A:'#e8bd62',B:'#7fb3dc',no:'#d98aa6',ink:'#ece6d8',rule:'#303657',muted:'#a7aac0'};
+var RULE={open:'Open hand',gauge:'By the gauge',word:'By its word',ledger:'By the ledger',release:'Ledger with release'};
+var SAY={open:'Neither shore ever rests.',gauge:'A shore rests while it reads itself below the floor.',word:'A shore rests while it is telling the other to wait.',
+  ledger:'A shore rests while it is too many gifts ahead.',release:'A shore rests while it is too many gifts ahead, until the accounts are cleared.'};
+var EVERY=[6,12,18,24,0];
+var S={rule:'word',biasA:0,fallowB:0.62,everyB:6,credit:4,release:60,seed:41},START=Object.assign({},S);
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:C.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+function settings(){return {biasA:S.biasA,fallowB:S.fallowB,everyB:S.everyB,credit:S.credit,release:S.release,seed:S.seed}}
+function caseOf(){var d=M.DEFAULTS;for(var c in M.CASES){var o=M.CASES[c].set;
+  if(['biasA','fallowB','everyB'].every(function(k){return S[k]===(k in o?o[k]:d[k])}))return c}return null}
+Object.keys(M.CASES).forEach(function(c){var b=document.createElement('button');b.type='button';b.dataset.c=c;b.textContent=M.CASES[c].label;
+  b.onclick=function(){['biasA','fallowB','everyB'].forEach(function(k){S[k]=k in M.CASES[c].set?M.CASES[c].set[k]:M.DEFAULTS[k]});draw()};$('cases').appendChild(b)});
+M.RULES.forEach(function(r){var b=document.createElement('button');b.type='button';b.dataset.r=r;b.textContent=RULE[r];b.onclick=function(){S.rule=r;draw()};$('rules').appendChild(b)});
+var IO={
+  credit:[function(v){return v},function(v){return v},function(v){return v}],
+  release:[function(v){return v},function(v){return v},function(v){return v+' ticks'}],
+  biasA:[function(v){return v/100},function(v){return Math.round(v*100)},function(v){return v===0?'truly':(v>0?'high by ':'low by ')+Math.abs(v).toFixed(2)}],
+  fallowB:[function(v){return v/100},function(v){return Math.round(v*100)},function(v){return v.toFixed(2)}],
+  everyB:[function(v){return EVERY[v]},function(v){return EVERY.indexOf(v)},function(v){return v?'every '+v+' ticks':'never'}],
+  seed:[function(v){return v},function(v){return v},function(v){return v}]};
+var queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=IO[k][0](Number(this.value));if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){S=Object.assign({},START);draw()};
+
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();if(r.on)tr.className='on';r.forEach(function(x){tr.insertCell().textContent=x})})}
+var timer=null;
+function draw(){
+  var c=caseOf();
+  document.querySelectorAll('#cases button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});
+  document.querySelectorAll('#rules button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===S.rule)});
+  for(var k in IO){$(k).value=IO[k][1](S[k]);document.querySelector('[data-for='+k+'] output').textContent=IO[k][2](S[k])}
+  $('say').textContent=SAY[S.rule];
+  trace();clearTimeout(timer);timer=setTimeout(live,60);
+}
+function live(){var o=settings();delete o.seed;
+  table('tLive',['Both shores rest','A drained','B drained','Rooted in A','Rooted in B'],M.RULES.map(function(r){var e=M.ensemble(r,o);
+    var row=[RULE[r],e.drainedA,e.drainedB,e.rootedA.toFixed(1),e.rootedB.toFixed(1)];row.on=r===S.rule;return row}));
+  document.body.dataset.live='1'}
+function trace(){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),H=W<520?350:380,m={l:70,r:10,t:10,b:118};
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Readiness of two shores over 600 ticks, with their gifts, rests and noes marked beneath'});host.textContent='';host.appendChild(s);
+  var X=function(t){return m.l+(W-m.l-m.r)*t/600},Y=function(v){return m.t+(H-m.t-m.b)*(1-v)};
+  [0,0.5,1].forEach(function(v){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.rule}));text(s,m.l-7,Y(v)+4,v.toFixed(1),'end')});
+  var r=M.run(S.rule,settings(),true);
+  s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(r.floor),y2:Y(r.floor),stroke:C.ink,'stroke-dasharray':'5 5','stroke-opacity':0.65}));
+  [['B',r.seriesB,'7 3'],['A',r.seriesA,'none']].forEach(function(q){s.appendChild(el('polyline',{points:q[1].map(function(v,i){return X(i+1).toFixed(1)+','+Y(v).toFixed(1)}).join(' '),
+    fill:'none',stroke:C[q[0]],'stroke-width':2.1,'stroke-linejoin':'round','stroke-dasharray':q[2]}))});
+  [['A gives','A','gift',C.A],['A rests','A','rest',C.ink],['B gives','B','gift',C.B],['B rests','B','rest',C.ink]].forEach(function(q,i){
+    var y=H-m.b+22+i*19;text(s,m.l-7,y+4,q[0],'end');
+    r.events.forEach(function(e){if(e.who===q[1]&&e.what===q[2])s.appendChild(el('line',{x1:X(e.tick),x2:X(e.tick),y1:y-6,y2:y+6,stroke:q[3],'stroke-width':W<520?1.2:1.8}))})});
+  [0,200,400,600].forEach(function(t){text(s,X(t),H-6,t===600?'600 ticks':t,t===0?'start':t===600?'end':'middle')});
+  var L=$('leg');L.textContent='';[['shore A',C.A,'none'],['shore B',C.B,'7 3']].forEach(function(q){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 26 8','aria-hidden':'true'});
+    g.appendChild(el('line',{x1:0,x2:26,y1:4,y2:4,stroke:q[1],'stroke-width':3,'stroke-dasharray':q[2]}));sp.append(g,q[0]);L.appendChild(sp)});
+}
+function grids(){
+  var cs=Object.keys(M.CASES),head=['Both shores rest','Equal shores','B can’t give back','…and A reads high','B’s ground is poor'],d=[],g=[];
+  M.RULES.forEach(function(r){var a=[RULE[r]],b=[RULE[r]];cs.forEach(function(c){var e=M.ensemble(r,M.CASES[c].set);a.push(e.drained);b.push(e.rooted.toFixed(1))});d.push(a);g.push(b)});
+  table('tDrain',head,d);table('tGifts',head,g);document.body.dataset.ready='1';
+}
+draw();setTimeout(grids,120);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;trace()}});
+})();
+</script>
+</body>
+</html>

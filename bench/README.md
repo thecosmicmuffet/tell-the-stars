@@ -31,6 +31,7 @@ benches that need a page of their own.
 | [will](will/) | Compare a sensor-only ground with grounds that can decline when they read themselves as able, keep their date, or withdraw a witness invitation. |
 | [portage](portage/) | Put two biased grounds on one crossing, and compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding. |
 | [dispute](dispute/) | Let the giver contest the measurement behind a receiver's dated no across two facing shores, and compare voiced, one-way override, one-answer petition, and relentless re-contesting. |
+| [rest](rest/) | Give the giver a reason to stop (its gauge, its own no, a ledger, or a ledger that is cleared), and see which fails when the two shores aren't equal. |
 
 ## Adding one
 
@@ -92,7 +93,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -169,3 +170,14 @@ the invitation, or have a reason for a no other than measured readiness.
 ## Will — offered
 
 Amendment’s receiver can amend its own date and can be wrong about its readiness, but it still issues a no only when its biased reading falls below threshold, and it accepts every invited proposal. The next limit is a will that is not the reading: the ground can decline even when it judges itself able, or can hear good evidence and keep its date. Capacity is not consent. The sender still cannot override. The extreme optimistic case then has a path that does not require the ground to misread itself first.
+
+## Rest — offered
+
+Portage's two honest shores usually split, because a shore's no stops what comes in and nothing stops
+what goes out. **Rest** gives the giver a reason to stop, four ways: it reads itself low, it is
+telling the other to wait, it is too many gifts ahead, or the same with the accounts cleared now and
+then. Between equal shores each of them cures most of the split. Unequal shores pull them apart. The
+word fails when nobody asks, the gauge when it flatters, the ledger when it can't be repaid, and the
+release when the giver is the poor one. Its stated limits: both shores keep the same rule, a resting
+shore says nothing, and no giver sees a release coming. The next bench could let two shores keep
+different rules, or let a rest be told.
