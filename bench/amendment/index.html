@@ -90,7 +90,8 @@
   <h2>What the engine distinguishes</h2>
   <p><strong>Fixed:</strong> hear the initial date and keep it. No further contact.
     <strong>Record:</strong> the recipient invites a priced independent observation, hears it and
-    keeps the original date. <strong>Self:</strong> the same priced conversation, but the recipient
+    keeps the original date. Record falls below Fixed because it pays for the witness and its
+    reply without letting that evidence change the date. <strong>Self:</strong> the same priced conversation, but the recipient
     recalculates using its own biased sensor. <strong>Amend:</strong> the recipient uses the
     independent witness to issue a replacement date, earlier or later.</p>
   <p>All four take the gift that prompts a no; none has a physical door. Each initial date lasts
@@ -123,7 +124,9 @@
     does not learn its bias permanently. When fallow is at or above the threshold, a valid lower
     bound after all settlements and costs protects the next return from being below threshold
     in this toy model. Lower or changing fallow, intervening costs, missing messages or inaccurate
-    error bounds void that argument. The review modes have equal price per contact, not equal
+    error bounds void that argument. Amend accepts every proposal the witness makes, so the
+    receiver's authority to hear good evidence and keep its date is stated in the rules but not
+    exercised here. The review modes have equal price per contact, not equal
     total costs across their different trajectories. A finite date is expiry of the word's
     restraint here, not real-world consent. Nothing in this model measures a person or a mind.</p>
   <p class="cap">Engine: <a href="model.js">model.js</a> · Assertions: <a href="test.js">test.js</a> ·
@@ -136,7 +139,7 @@
   const M = AmendmentModel, $ = id => document.getElementById(id);
   const names = {fixed:'Fixed date',record:'Record only',self:'Self-review',amend:'Witness amendment'};
   const colors = {fixed:'#d98aa6',record:'#c9b5ed',self:'#7fb3dc',amend:'#e8bd62'};
-  const patterns = {fixed:'',record:'2 5',self:'9 5',amend:''};
+  const patterns = {fixed:'',record:'2 5',self:'9 5',amend:'6 3'};
   const cfgs = {
     pessimistic:{bias:-.18}, exact:{bias:0}, optimistic:{bias:.18},
     unspoken:{bias:.55}, expensive:{bias:-.18,reviewPrice:.08}, noDate:{bias:-.18,fallow:.45}
@@ -169,9 +172,10 @@
     }
     const threshold=M.threshold(p);
     chart.append(svg('line',{x1:L,x2:W-R,y1:yy(threshold),y2:yy(threshold),stroke:'#ece6d8','stroke-width':1,'stroke-dasharray':'5 5',opacity:'.8'}));
-    for(const w of M.WORLDS){
+    // Draw Amend first so the other trajectories stay visible where they overlap.
+    for(const w of ['amend'].concat(M.WORLDS.filter(x=>x!=='amend'))){
       const points=[[xx(0),yy(p.start)],...runs[w].series.map(x=>[xx(x.tick),yy(x.q)])].map(a=>a.join(',')).join(' ');
-      chart.append(svg('polyline',{points,fill:'none',stroke:colors[w],'stroke-width':w==='amend'?2.6:1.8,'stroke-dasharray':patterns[w],'stroke-linejoin':'round'}));
+      chart.append(svg('polyline',{points,fill:'none',stroke:colors[w],'stroke-width':w==='amend'?2:1.8,'stroke-dasharray':patterns[w],'stroke-linejoin':'round'}));
     }
   }
   function summary(world,s){

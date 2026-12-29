@@ -289,6 +289,10 @@
         <b>Reading</b>: sensor-only; adopts witness date. <b>Sovereign</b>: sensor + unreasoned no;
         adopts witness date. <b>Steadfast</b>: hears witness, keeps original date against earlier
         proposals. <b>Withdraw</b>: cancels pending invitation before review tick, saving the fee.
+        Like Sovereign, both Steadfast and Withdraw also make the random unreasoned refusal above
+        the reading threshold (probability <code>willRate</code>). Keeping the date in Steadfast
+        happens with probability <code>keepRate</code>, and cancelling in Withdraw with probability
+        <code>withdrawRate</code>, so neither is deterministic unless its rate is 1.
       </p>
     </section>
 

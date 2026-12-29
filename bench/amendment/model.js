@@ -170,7 +170,8 @@
     const s = { fields: n, dead: 0, standing: 0, once: 0, rooted: 0, taken: 0, noes: 0,
       reviews: 0, earlier: 0, later: 0, unchanged: 0, heldReady: 0, belowOffers: 0,
       missedNo: 0, returns: 0, belowReturns: 0, paid: 0, nominalPaid: 0 };
-    const totals = Object.keys(s).slice(4);
+    const totals = ['rooted', 'taken', 'noes', 'reviews', 'earlier', 'later', 'unchanged',
+      'heldReady', 'belowOffers', 'missedNo', 'returns', 'belowReturns', 'paid', 'nominalPaid'];
     for (let seed = 1; seed <= n; seed++) {
       const r = run(world, { ...input, seed });
       if (r.tail < 0.05) s.dead++;

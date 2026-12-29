@@ -6,8 +6,8 @@
 
   // The portage bench: two full tilth grounds facing each other across one crossing.
   // Each shore gives on its own clock and pays the draw before the outcome is known,
-  // so the crossing has its own break-even floor, loss/(gain+loss), and the floor
-  // belongs to the giver, not the receiver.
+  // so the crossing has its own break-even floor, loss/(gain+loss). That floor is
+  // the receiver's break-even; including the giver's draw, the pair's break-even is 0.5.
   //
   // Worlds:
   //   open    - no words; both shores give into whatever they find.
@@ -33,7 +33,7 @@
     poorpair:   { label: 'Two empty shores',      startA: 0.35, startB: 0.35, biasA: 0.18, biasB: 0.18 },
     honestpair: { label: 'Two honest shores',     startA: 0.35, startB: 0.35, biasA: 0,    biasB: 0 },
     patron:     { label: 'The patron and the shore', startA: 0.70, startB: 0.35, biasA: 0.18, biasB: 0.18 },
-    goodpair:   { label: 'Two full stores',       startA: 0.70, startB: 0.70, biasA: 0.18, biasB: 0.18 }
+    goodpair:   { label: 'Two well-stocked stores',       startA: 0.70, startB: 0.70, biasA: 0.18, biasB: 0.18 }
   };
 
   // The canonical 24 fields, shared with the refusal, relay, and will benches.

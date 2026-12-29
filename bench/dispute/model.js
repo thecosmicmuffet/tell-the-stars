@@ -27,8 +27,12 @@
   //                is closed to further dispute until it expires.
   //   relentless - same jurisdiction and will as petition, but without the
   //                termination test: while held under a dated no, the giver
-  //                re-contests on every clock tick, forcing the receiver to
-  //                answer again and again.
+  //                re-contests at each of its own scheduled offering occasions
+  //                (every `every` ticks), forcing the receiver to answer again
+  //                and again. At most one dispute is charged per offering
+  //                occasion: if an appeal brings the date forward to the current
+  //                tick and the fresh offer meets a new no, that no stands
+  //                uncontested until the giver's next occasion.
 
   var WORLDS = ['voiced', 'override', 'petition', 'relentless'];
 
@@ -197,10 +201,12 @@
         var X = shores[s], Y = shores[1 - s];
         var isAB = X.name === 'A';
         if ((t + X.phase) % p.every !== 0) continue;
+        var disputedThisOccasion = false;
 
         if (t < X.waitUntil) {
           if (world === 'relentless') {
             payDispute(X, Y);
+            disputedThisOccasion = true;
             var wHold = witnessReading(Y, t);
             if (willKeep(Y, t)) {
               r.keptDate++;
@@ -239,7 +245,7 @@
           X.waitUntil = t + Math.max(1, steps);
           log(t, 'no', { from: X.name, to: Y.name, measured: Number(mY.toFixed(4)), until: X.waitUntil });
 
-          if (world !== 'voiced') {
+          if (world !== 'voiced' && !disputedThisOccasion) {
             payDispute(X, Y);
             var wY = witnessReading(Y, t);
             if (world === 'override') {

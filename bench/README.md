@@ -92,7 +92,13 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → amendment (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no).
+
+The benches do not all use the same break-even, and each line fits its own bench:
+
+- **0.50**, the pair's or ground's break-even in tilth, word, will, portage and dispute. In word it is the implemented policy threshold, `(rotLoss + draw) / (gain + rotLoss)`.
+- **0.524**, the unclipped expected pre-offering break-even when the rooting draw is taken *after* the carrying debit: `(loss + draw) / (gain + loss) + draw × mass` at the default mass of 6. Amendment uses this threshold; word's page notes it beside its 0.50 line.
+- **0.423**, the receiver's break-even on one portage crossing, `loss / (gain + loss)`, which leaves out the giver's prepaid draw. Including that draw, the pair's break-even is 0.50.
 
 Before commons, every bench in the chain was one sender and one receiver, in one direction, and all
 five council seats named two senders into one shared ground as the next brief. Since commons, several
