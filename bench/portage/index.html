@@ -32,6 +32,7 @@
   th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
   th:first-child, td:first-child { text-align: left; }
   tr.cur td { color: var(--gold); }
+  #tbl { max-width: 100%; overflow-x: auto; }
   .foot { color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
@@ -71,7 +72,7 @@
   var medCache = {};
 
   function params() {
-    return Object.assign({}, M.PRESETS[state.preset], { biasA: state.biasA, biasB: state.biasB });
+    return M.normalize(Object.assign({}, M.PRESETS[state.preset], { biasA: state.biasA, biasB: state.biasB }));
   }
   function sgn(x) { return (x >= 0 ? '+' : '') + Number(x).toFixed(2); }
 
@@ -86,18 +87,26 @@
     });
   }
 
-  function svgChart(mount, series) {
-    var W = 640, H = 210, L = 34, R = 6, T = 6, B = 18;
+  function svgChart(mount, series, cumulative) {
+    var width = Math.round(mount.getBoundingClientRect().width);
+    var narrow = width > 0 && width < 600;
+    var W = narrow ? width : 640, H = narrow ? 200 : 210, L = 34, R = 6, T = 6, B = 18;
     var n = 0;
     series.forEach(function (s) { if (s.vals.length > n) n = s.vals.length; });
     function x(i) { return L + (W - L - R) * (n <= 1 ? 0 : i / (n - 1)); }
-    function y(v) { return T + (H - T - B) * (1 - v); }
+    function y(v) { return T + (H - T - B) * (1 - v / scale); }
+    var scale = 1;
+    if (cumulative) {
+      var peak = 0;
+      series.forEach(function (s) { s.vals.forEach(function (v) { if (v > peak) peak = v; }); });
+      scale = Math.max(4, Math.ceil(peak / 4) * 4);
+    }
     var parts = [];
     [0, 0.25, 0.5, 0.75, 1].forEach(function (g) {
-      parts.push('<line x1="' + L + '" y1="' + y(g) + '" x2="' + (W - R) + '" y2="' + y(g) +
+      parts.push('<line x1="' + L + '" y1="' + y(g * scale) + '" x2="' + (W - R) + '" y2="' + y(g * scale) +
         '" stroke="' + C.line + '" stroke-width="1" opacity="0.6"/>');
-      parts.push('<text x="' + (L - 5) + '" y="' + (y(g) + 4) + '" fill="' + C.muted +
-        '" font-size="10" text-anchor="end">' + g + '</text>');
+      parts.push('<text x="' + (L - 5) + '" y="' + (y(g * scale) + 4) + '" fill="' + C.muted +
+        '" font-size="10" text-anchor="end">' + (g * scale) + '</text>');
     });
     parts.push('<text x="' + L + '" y="' + (H - 4) + '" fill="' + C.muted + '" font-size="10">0</text>');
     parts.push('<text x="' + (W - R) + '" y="' + (H - 4) + '" fill="' + C.muted +
@@ -136,7 +145,13 @@
     buttonGroup(document.getElementById('presets'),
       Object.keys(M.PRESETS).map(function (k) { return { label: M.PRESETS[k].label, value: k }; }),
       function () { return state.preset; },
-      function (v) { state.preset = v; });
+      function (v) {
+          state.preset = v;
+          state.biasA = M.PRESETS[v].biasA;
+          state.biasB = M.PRESETS[v].biasB;
+          document.getElementById('biasA').value = state.biasA;
+          document.getElementById('biasB').value = state.biasB;
+        });
     buttonGroup(document.getElementById('worlds'),
       M.WORLDS.map(function (w) {
         return { label: w.charAt(0).toUpperCase() + w.slice(1), value: w };
@@ -181,7 +196,7 @@
     }
     svgChart(document.getElementById('c2'), [
       { vals: cumAB, color: C.gold }, { vals: cumBA, color: C.water }
-    ]);
+    ], true);
     legend(document.getElementById('leg2'), [
       { label: 'rooted A to B (' + accAB + ')', color: C.gold },
       { label: 'rooted B to A (' + accBA + ')', color: C.water }
@@ -191,7 +206,7 @@
       { vals: cumulative(r.events, function (e) { return e.kind === 'no'; }, T), color: C.wine },
       { vals: cumulative(r.events, function (e) { return e.kind === 'withheld'; }, T), color: C.muted, dash: '2 4' },
       { vals: cumulative(r.events, function (e) { return e.kind === 'close'; }, T), color: C.lilac }
-    ]);
+    ], true);
     legend(document.getElementById('leg3'), [
       { label: 'noes spoken (' + r.noes + ')', color: C.wine },
       { label: 'withheld (' + r.withheld + ')', color: C.muted },
@@ -214,7 +229,25 @@
         '<td>' + (e.deadA + e.deadB) + '</td><td>' + e.rooted + '</td><td>' + e.rotted + '</td>' +
         '<td>' + e.noes + '</td><td>' + e.closures + '</td><td>' + e.withheld + '</td></tr>';
     });
-    document.getElementById('tbl').innerHTML = rows + '</table>';
+    var tbl = document.getElementById('tbl');
+    tbl.innerHTML = rows + '</table>';
+    if (window.innerWidth < 600) {
+      var table = tbl.querySelector('table');
+      var cells = Array.prototype.map.call(table.rows, function (row) {
+        return Array.prototype.map.call(row.cells, function (c) { return c.textContent; });
+      });
+      var turned = document.createElement('table');
+      cells[0].forEach(function (label, col) {
+        var tr = turned.insertRow();
+        cells.forEach(function (row, ri) {
+          var cell = document.createElement(col === 0 ? 'th' : 'td');
+          cell.textContent = row[col];
+          if (ri > 0 && M.WORLDS[ri - 1] === state.world) cell.style.color = 'var(--gold)';
+          tr.appendChild(cell);
+        });
+      });
+      tbl.replaceChildren(turned);
+    }
 
     var eq = prm.fallow - (prm.draw * prm.mass) / (prm.every * prm.fallowRate);
     document.getElementById('facts').innerHTML =
@@ -238,6 +271,8 @@
   document.getElementById('biasB').addEventListener('input', function () {
     state.biasB = Number(this.value); render();
   });
+
+  window.addEventListener('resize', function () { render(); });
 
   render();
 })();
