@@ -592,9 +592,21 @@
         }).join('');
       }
 
+      // Below 600px, draw charts at their actual width so axis labels stay readable.
+      function chartSize(svg, height, narrowHeight) {
+        const width = Math.round(svg.getBoundingClientRect().width);
+        if (width > 0 && width < 600) {
+          svg.setAttribute('viewBox', '0 0 ' + width + ' ' + narrowHeight);
+          return { W: width, H: narrowHeight };
+        }
+        svg.setAttribute('viewBox', '0 0 720 ' + height);
+        return { W: 720, H: height };
+      }
+
       function renderStore(res) {
         const svg = document.getElementById('chart-store');
-        const W = 720, H = 220, padL = 42, padR = 12, padT = 12, padB = 24;
+        const { W, H } = chartSize(svg, 220, 200);
+        const padL = 42, padR = 12, padT = 12, padB = 24;
         const n = res.config.ticks;
         const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
         const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
@@ -628,7 +640,8 @@
       function renderSeam(res) {
         const svg = document.getElementById('chart-seam');
         const world = res[activeMode];
-        const W = 720, H = 120, padL = 74, padR = 12, padT = 14, padB = 24;
+        const { W, H } = chartSize(svg, 120, 120);
+        const padL = 74, padR = 12, padT = 14, padB = 24;
         const n = world.series.length;
         const stepW = (W - padL - padR) / Math.max(1, n);
         const doorKey = activeShore === 'A' ? 'doorA' : 'doorB';
@@ -661,7 +674,8 @@
       function renderRate(res) {
         const svg = document.getElementById('chart-rate');
         const world = res[activeMode];
-        const W = 720, H = 140, padL = 42, padR = 12, padT = 12, padB = 24;
+        const { W, H } = chartSize(svg, 140, 140);
+        const padL = 42, padR = 12, padT = 12, padB = 24;
         const n = world.series.length;
         const key = activeShore === 'A' ? 'rateA' : 'rateB';
 
@@ -728,6 +742,14 @@
           });
           render();
         });
+      });
+
+      let lastWidth = window.innerWidth;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          render();
+        }
       });
 
       buildPresets();
