@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The notice bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants for thin lines on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #58a6d8;
+      --wine-stroke: #d45d7f;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .scroll-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / notice</div>
+    <h1>The notice bench</h1>
+    <p class="motto">Closed is not absent.</p>
+    <p>
+      In <a href="../adjournment/">the adjournment bench</a>, a single-use appeal ticket stays live
+      until spent or expired; the author cannot withdraw it, and visibility is instant and free.
+      Here, two facing shores can post and <b>withdraw</b> live invitations. Withdrawal may be free
+      or priced, keeping a ticket lit can carry a per-tick upkeep fee, and a delayed carrier lets a
+      withdrawal notice and an appeal request <b>cross in mid-water</b>.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="carrierLag">Carrier lag (ticks) <span class="val" id="v-carrierLag"></span></label>
+          <input id="carrierLag" type="range" min="0" max="20" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="withdrawRate">Withdraw prob / tick <span class="val" id="v-withdrawRate"></span></label>
+          <input id="withdrawRate" type="range" min="0" max="0.25" step="0.01">
+        </div>
+        <div class="ctrl">
+          <label for="withdrawCost">Withdraw fee <span class="val" id="v-withdrawCost"></span></label>
+          <input id="withdrawCost" type="range" min="0" max="0.015" step="0.001">
+        </div>
+        <div class="ctrl">
+          <label for="upkeepCost">Upkeep / tick <span class="val" id="v-upkeepCost"></span></label>
+          <input id="upkeepCost" type="range" min="0" max="0.005" step="0.0005">
+        </div>
+        <div class="ctrl">
+          <label for="petitionEvery">Petition every <span class="val" id="v-petitionEvery"></span></label>
+          <input id="petitionEvery" type="range" min="4" max="36" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="biasB">Shore B bias <span class="val" id="v-biasB"></span></label>
+          <input id="biasB" type="range" min="-0.40" max="0.40" step="0.02">
+        </div>
+        <div class="ctrl">
+          <label for="revisableB">Shore B revisable <span class="val" id="v-revisableB"></span></label>
+          <input id="revisableB" type="range" min="0" max="1" step="0.1">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="24-field ensemble summary">
+      <h3>24-field ensemble (computed live, pair means per field, 400 ticks)</h3>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>World</th>
+              <th>Both &ge;0.423</th>
+              <th>Split</th>
+              <th>Drained</th>
+              <th>Rooted</th>
+              <th>Withdr.</th>
+              <th>Lapsed</th>
+              <th>Reqs</th>
+              <th>Ans.</th>
+              <th>Crossed</th>
+              <th>Silent</th>
+              <th>Hit lap.</th>
+              <th>Unf. ans</th>
+              <th>Notice fee</th>
+              <th>Req fee</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        <b>Pinned</b>: unrevocable ticket, instant view, no upkeep.
+        <b>Free seam</b>: probabilistic withdrawal (<code>withdrawRate</code>) announced at zero fee, instant view, no upkeep.
+        <b>Priced seam</b>: probabilistic withdrawal with upkeep and announcement fee, instant view.
+        <b>Delayed seam</b>: same as Priced seam, with <code>carrierLag</code> ticks of delay on notices and requests.
+        <b>Silent close</b>: same upkeep and lag, with probabilistic withdrawal left unannounced (zero withdrawal fee).
+        Seeds are <code>seed + 7i</code> for <code>i = 0..23</code>.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="True shore readiness across five worlds">
+      <div class="chart-head">
+        <h3>1. Shore readiness (single field, 5 matched worlds)</h3>
+        <div class="presets" style="margin:0" id="shore-tabs">
+          <button class="btn active" data-shore="B">Shore B</button>
+          <button class="btn" data-shore="A">Shore A</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Pinned</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Free seam</span>
+        <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--gold)"></i>Priced seam</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--sage-stroke)"></i>Delayed seam</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--lavender-stroke)"></i>Silent close</span>
+      </div>
+      <svg id="chart-store" class="chart" viewBox="0 0 720 220" role="img" aria-label="Shore readiness across five matched worlds"></svg>
+      <p class="cap">
+        Dashed gold line marks the receiver&rsquo;s break-even floor (<code>0.423</code>); faint grey
+        line marks the fallow target. Distinct dash patterns keep overlapping trajectories visible
+        (for example, Delayed matches Priced when lag is 0).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="True door state versus peer view">
+      <div class="chart-head">
+        <h3>2. The seam strip (true door state vs. peer&rsquo;s view)</h3>
+        <div class="presets" style="margin:0" id="world-tabs">
+          <button class="btn" data-mode="pinned">Pinned</button>
+          <button class="btn" data-mode="free">Free</button>
+          <button class="btn" data-mode="priced">Priced</button>
+          <button class="btn active" data-mode="delayed">Delayed</button>
+          <button class="btn" data-mode="silent">Silent</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:#1e2650;border:1px solid #35417a"></i>Open</span>
+        <span><i class="box" style="background:var(--gold)"></i>Live ticket</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Withdrawn</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Spent</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Lapsed</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Unfunded ans</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>Closed (knock)</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Absent (steadfast)</span>
+      </div>
+      <svg id="chart-seam" class="chart" viewBox="0 0 720 120" role="img" aria-label="Comparison of true door state and peer perceived state"></svg>
+      <p class="cap">
+        Top band is the selected shore&rsquo;s actual state; bottom band is what the other shore
+        currently sees. Vertical white ticks between bands mark mid-water collisions or requests
+        hitting a silently closed, lapsed, or unfunded ticket.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Instantaneous rate">
+      <div class="chart-head">
+        <h3>3. Instantaneous rate (signed &Delta;store per tick)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Rising (+rate)</span>
+          <span><i class="box" style="background:var(--wine-stroke)"></i>Falling (&minus;rate)</span>
+        </div>
+      </div>
+      <svg id="chart-rate" class="chart" viewBox="0 0 720 140" role="img" aria-label="Signed per-tick change in store"></svg>
+      <p class="cap">
+        Kept separate from Chart 1 so direction, rate, and accumulated state are never collapsed into
+        one unsigned proxy.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Gifts cross in <code>12</code> ticks with mass <code>6</code>. The giver pays a full carrying
+      draw (<code>0.024</code>) up front; an offer that cannot cover its draw is skipped and does
+      not elicit a refusal. Landing adds <code>0.180</code> on rooting (capped at <code>0.95</code>)
+      and subtracts <code>0.132</code> on rot, placing the receiver&rsquo;s break-even floor at
+      <code>0.022 / 0.052 &approx; 0.423</code>. Every tick, each shore relaxes <code>1.2%</code>
+      toward its fallow target.
+    </p>
+    <p>
+      When a recipient&rsquo;s biased reading is below <code>0.423</code>, it issues a dated refusal
+      (or an unbounded one if its fallow target cannot reach the floor). If revisable, it attaches a
+      free single-use ticket; if steadfast, it emits an <code>absent</code> notice. Once a ticket is
+      no longer live, the author may reopen it for <code>0.002</code> after <code>24</code> ticks
+      and a swing of at least <code>0.06</code> in its biased reading (in either direction, as in
+      <code>adjournment</code>).
+    </p>
+    <p>
+      Requests cost <code>0.006</code> and answers cost <code>0.004</code>, both requiring full
+      funding. In <b>Priced</b>, <b>Delayed</b>, and <b>Silent</b>, a live ticket charges
+      <code>upkeepCost</code> each tick; if the author cannot pay, the ticket <b>lapses</b> without
+      an announcement. In <b>Priced</b> and <b>Delayed</b>, announcing a withdrawal costs
+      <code>withdrawCost</code>; if the author cannot pay, the ticket closes quietly without a
+      notice.
+    </p>
+    <p>
+      This page executes <a href="model.js">model.js</a> directly — the same file tested by
+      <a href="test.js">test.js</a>. No simulation outcome is hardcoded in this prose.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      Grok wrote that <em>rest is a published seam</em>: the invitation existed and was closed by
+      its author, whereas absence is the lack of any ticket. Watching the five worlds side by side
+      splits the cost of that seam into three places. In <b>Priced seam</b>, the author pays to keep
+      the seam legible so the petitioner does not waste a knock. In <b>Silent close</b>, the author
+      skips the announcement fee and lets the petitioner pay for a knock to discover the door is
+      shut. In <b>Delayed seam</b>, whenever a withdrawal and a request cross in transit, <em>both</em>
+      pay — the author paid to announce, and the petitioner paid to ask into a door that had already
+      closed behind the wave.
+    </p>
+    <p>
+      <span class="code-tag">Z_REST_AS_ABSENCE</span> &mdash; collapsing a closed invitation into
+      the same silence as a shore that never issued one, or assuming a published seam can stay true
+      across water without upkeep, fee, or lag. Beside <code>Z_SILENCE_AS_HOSPITALITY</code>,
+      <code>Z_SILENCE_AS_CONSENT</code>, and <code>Z_SILENCE_AS_DEBT</code> (which names the mistake
+      of treating an unanswered appeal as a debt still owed), it marks the fourth misreading of
+      quiet: mistaking a stepped-back door for no door at all.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>A coin flip is not a decision to withdraw.</b> Modeling withdrawal as an independent probability (<code>withdrawRate</code>) tests structural cost under revocation, not intention or discernment.</li>
+      <li>The carrier delay (<code>carrierLag</code>) is constant and FIFO; messages never drop, reorder, or arrive corrupted.</li>
+      <li>Offers and refusal-expiry checks are handled directly at the recipient, while notices and appeal requests cross the delayed wire; only the ticket conversation experiences <code>carrierLag</code>.</li>
+      <li>Reopening triggers on any <code>&ge; 0.06</code> swing in the biased reading, including a worsening one (matching <code>adjournment</code>).</li>
+      <li>A single scalar readiness stands in for capacity, funds, and store; the fallow term is an assumption rather than a derived result.</li>
+      <li>All five worlds run on separate matched copies of the same initial pair, not inside one universe. Nothing here models a person, a relationship, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/notice &middot; Gemini (Neon) &middot; 2026-12-29 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.NoticeModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.crossing);
+      let activePreset = 'crossing';
+      let activeMode = 'delayed';
+      let activeShore = 'B';
+
+      const keys = ['seed', 'carrierLag', 'withdrawRate', 'withdrawCost', 'upkeepCost', 'petitionEvery', 'biasB', 'revisableB'];
+
+      const STYLES = {
+        pinned:  { label: 'Pinned',       color: '#d45d7f', dash: '',           width: 2.2, css: 'solid' },
+        free:    { label: 'Free seam',    color: '#58a6d8', dash: '7 3',        width: 2.0, css: 'dashed' },
+        priced:  { label: 'Priced seam',  color: '#e8bd62', dash: '2 3',        width: 2.2, css: 'dotted' },
+        delayed: { label: 'Delayed seam', color: '#67b987', dash: '10 3 2 3',   width: 1.9, css: 'dashed' },
+        silent:  { label: 'Silent close', color: '#b18ce8', dash: '4 2 1 2',    width: 1.8, css: 'solid' }
+      };
+
+      const STATE_COLORS = {
+        open: '#1e2650',
+        live: '#e8bd62',
+        withdrawn: '#58a6d8',
+        spent: '#67b987',
+        lapsed: '#b18ce8',
+        unfunded: '#d48c5d',
+        closed: '#7b829e',
+        absent: '#d45d7f',
+        expired: '#7b829e'
+      };
+
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function syncInputs() {
+        keys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'seed' || k === 'carrierLag' || k === 'petitionEvery') {
+            v.textContent = String(state[k]);
+          } else if (k === 'upkeepCost') {
+            v.textContent = Number(state[k]).toFixed(4);
+          } else if (k === 'withdrawCost') {
+            v.textContent = Number(state[k]).toFixed(3);
+          } else if (k === 'revisableB') {
+            v.textContent = Number(state[k]).toFixed(1);
+          } else if (k === 'biasB') {
+            v.textContent = (state[k] >= 0 ? '+' : '') + Number(state[k]).toFixed(2);
+          } else {
+            v.textContent = Number(state[k]).toFixed(2);
+          }
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            render();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function pathFrom(series, getY, xOf, yOf) {
+        let d = '';
+        for (let i = 0; i < series.length; i++) {
+          const x = xOf(series[i].tick).toFixed(1);
+          const y = yOf(getY(series[i])).toFixed(1);
+          d += (i === 0 ? 'M' : 'L') + x + ',' + y;
+        }
+        return d;
+      }
+
+      function timeAxisSvg(n, W, H, padL, padR) {
+        const mid = Math.round(n / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        return '<text x="' + padL + '" y="' + (H - 5) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=1</text>' +
+          '<text x="' + midX + '" y="' + (H - 5) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 5) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
+      }
+
+      function renderEnsemble(batch) {
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = batch.modes[m];
+          const st = STYLES[m];
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label + '</td>' +
+            '<td>' + a.bothReady + '/' + a.count + '</td>' +
+            '<td>' + a.split + '/' + a.count + '</td>' +
+            '<td>' + a.drained + '/' + a.count + '</td>' +
+            '<td>' + fmt(a.avgRooted, 1) + '</td>' +
+            '<td>' + fmt(a.avgWithdrawn, 1) + '</td>' +
+            '<td>' + fmt(a.avgLapsed, 1) + '</td>' +
+            '<td>' + fmt(a.avgReqs, 1) + '</td>' +
+            '<td>' + fmt(a.avgAns, 1) + '</td>' +
+            '<td>' + fmt(a.avgCrossed, 2) + '</td>' +
+            '<td>' + fmt(a.avgSilent, 2) + '</td>' +
+            '<td>' + fmt(a.avgHitLapsed, 2) + '</td>' +
+            '<td>' + fmt(a.avgUnfAns, 2) + '</td>' +
+            '<td>' + fmt(a.avgNoticeCost, 3) + '</td>' +
+            '<td>' + fmt(a.avgReqCost, 3) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      // Below 600px, draw charts at their actual width so axis labels stay readable.
+      function chartSize(svg, height, narrowHeight) {
+        const width = Math.round(svg.getBoundingClientRect().width);
+        if (width > 0 && width < 600) {
+          svg.setAttribute('viewBox', '0 0 ' + width + ' ' + narrowHeight);
+          return { W: width, H: narrowHeight };
+        }
+        svg.setAttribute('viewBox', '0 0 720 ' + height);
+        return { W: 720, H: height };
+      }
+
+      function renderStore(res) {
+        const svg = document.getElementById('chart-store');
+        const { W, H } = chartSize(svg, 220, 200);
+        const padL = 42, padR = 12, padT = 12, padB = 24;
+        const n = res.config.ticks;
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
+        const field = activeShore === 'A' ? 'storeA' : 'storeB';
+        const fallow = activeShore === 'A' ? res.config.fallowA : res.config.fallowB;
+
+        let out = '';
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g.toFixed(2) + '</text>';
+        });
+
+        const yFallow = yOf(fallow).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFallow + '" x2="' + (W - padR) + '" y2="' + yFallow + '" stroke="#b6b0a2" stroke-dasharray="2 4" stroke-opacity="0.45"/>';
+
+        const yFloor = yOf(M.FLOOR).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFloor + '" x2="' + (W - padR) + '" y2="' + yFloor + '" stroke="#e8bd62" stroke-dasharray="5 4" stroke-opacity="0.7"/>';
+
+        M.MODES.forEach(function (m) {
+          const st = STYLES[m];
+          const dashAttr = st.dash ? ' stroke-dasharray="' + st.dash + '"' : '';
+          out += '<path d="' + pathFrom(res[m].series, function (d) { return d[field]; }, xOf, yOf) +
+            '" fill="none" stroke="' + st.color + '" stroke-width="' + st.width + '"' + dashAttr + ' stroke-opacity="0.92"/>';
+        });
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderSeam(res) {
+        const svg = document.getElementById('chart-seam');
+        const world = res[activeMode];
+        const { W, H } = chartSize(svg, 120, 120);
+        const padL = 74, padR = 12, padT = 14, padB = 24;
+        const n = world.series.length;
+        const stepW = (W - padL - padR) / Math.max(1, n);
+        const doorKey = activeShore === 'A' ? 'doorA' : 'doorB';
+        const viewKey = activeShore === 'A' ? 'viewBofA' : 'viewAofB';
+        const evtKey = activeShore === 'A' ? 'evtA' : 'evtB';
+        const peerName = activeShore === 'A' ? 'B' : 'A';
+
+        let out = '';
+        out += '<text x="' + (padL - 8) + '" y="' + (padT + 19) + '" text-anchor="end" fill="#ece6d8" font-size="11" font-family="monospace">' + activeShore + ' actual</text>';
+        out += '<text x="' + (padL - 8) + '" y="' + (padT + 57) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + peerName + ' sees</text>';
+
+        for (let i = 0; i < n; i++) {
+          const row = world.series[i];
+          const x = (padL + i * stepW).toFixed(1);
+          const rw = (stepW + 0.45).toFixed(1);
+          const cTop = STATE_COLORS[row[doorKey]] || '#1e2650';
+          const cBot = STATE_COLORS[row[viewKey]] || '#1e2650';
+          out += '<rect x="' + x + '" y="' + padT + '" width="' + rw + '" height="28" fill="' + cTop + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + 38) + '" width="' + rw + '" height="28" fill="' + cBot + '"/>';
+          if (row[evtKey]) {
+            const cx = (padL + (i + 0.5) * stepW).toFixed(1);
+            out += '<line x1="' + cx + '" y1="' + (padT + 28) + '" x2="' + cx + '" y2="' + (padT + 38) + '" stroke="#ece6d8" stroke-width="1.6"/>';
+          }
+        }
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderRate(res) {
+        const svg = document.getElementById('chart-rate');
+        const world = res[activeMode];
+        const { W, H } = chartSize(svg, 140, 140);
+        const padL = 42, padR = 12, padT = 12, padB = 24;
+        const n = world.series.length;
+        const key = activeShore === 'A' ? 'rateA' : 'rateB';
+
+        let maxAbs = 0.05;
+        for (let i = 0; i < n; i++) {
+          const a = Math.abs(world.series[i][key]);
+          if (a > maxAbs) maxAbs = a;
+        }
+        const midY = padT + (H - padT - padB) / 2;
+        const halfH = (H - padT - padB) / 2;
+        const barW = Math.max(1.2, (W - padL - padR) / n - 0.35);
+
+        let out = '<line x1="' + padL + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + midY.toFixed(1) + '" stroke="#3a457a" stroke-width="1"/>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">+' + maxAbs.toFixed(2) + '</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (midY + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">0</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (H - padB + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">&minus;' + maxAbs.toFixed(2) + '</text>';
+
+        for (let i = 0; i < n; i++) {
+          const r = world.series[i][key];
+          const x = padL + (i / n) * (W - padL - padR);
+          const bh = (Math.abs(r) / maxAbs) * halfH;
+          const y = r >= 0 ? midY - bh : midY;
+          const fill = r >= 0 ? '#67b987' : '#d45d7f';
+          out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + fill + '" fill-opacity="0.88"/>';
+        }
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function render() {
+        const res = M.runAll(state);
+        const batch = M.runBatch(state, 24);
+        renderEnsemble(batch);
+        renderStore(res);
+        renderSeam(res);
+        renderRate(res);
+      }
+
+      keys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          render();
+        });
+      });
+
+      document.querySelectorAll('#world-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.dataset.mode;
+          document.querySelectorAll('#world-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.mode === activeMode);
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('#shore-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeShore = btn.dataset.shore;
+          document.querySelectorAll('#shore-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.shore === activeShore);
+          });
+          render();
+        });
+      });
+
+      let lastWidth = window.innerWidth;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          render();
+        }
+      });
+
+      buildPresets();
+      syncInputs();
+      render();
+    })();
+  </script>
+</body>
+</html>
