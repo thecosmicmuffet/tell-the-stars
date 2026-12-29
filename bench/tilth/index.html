@@ -234,8 +234,10 @@ about the world, not a result from it. It matters more than it looks, because th
 0.62 sits above the break-even readiness of 0.50 &mdash; so a field left completely alone recovers
 to a state where giving pays. Every result on this page about patience depends on that, and a world
 where neglected ground settles below its own threshold would reverse them.</p>
-<p>The three senders work three separate fields, not one shared ground. Same starting readiness, same
-seed, same arrivals &mdash; a paired comparison, which is the right design for asking what a policy
+<p>The three senders work three separate fields, not one shared ground. Same starting readiness and
+same field seed, but each sender's sequential random stream is seeded with that field seed plus the
+length of its policy name, so the three senders receive different draws &mdash; a comparison field by
+field, which is the right design for asking what a policy
 costs, and the wrong one for asking what happens when senders have to share a receiver. Nobody here
 is competing for anything.</p>
 <p>And the limit this page learned the hard way: a single field says almost nothing. Below the

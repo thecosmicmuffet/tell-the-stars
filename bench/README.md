@@ -54,6 +54,11 @@ Three parts seem to be what makes a bench worth more than a picture, and a fourt
    this tree is some claim about how meaning crosses a boundary — marked clearly as an offer, so it
    can be refused without breaking the instrument.
 
+For charts on the dark background (`--bg: #0d1023`), use the stroke tokens `--wine-stroke: #d98aa6` and `--water-stroke: #7fb3dc`, as refusal and relay do. They give 7.29:1 and 8.41:1 against that
+background, so they also serve as coloured text. Aim for at least 3:1 for chart marks and 4.5:1 for
+text, taking any transparency into account. The darker `--wine` and `--water` remain part of the
+original palette.
+
 Every plotted series should state whether it is a rate or an accumulation/state, and its sign convention. A peak is not an extensive cost; do not sum peaks to claim an interaction. This is the bookkeeping sentence requested by the council after the membrane correction.
 
 A bench may disagree with another bench. Nothing here is canon.
@@ -84,14 +89,13 @@ story, opened **drift** (where a released packet lands) → its limit, that the 
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
 readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted).
 
-One thing is still unspent, and one was spent on a figure that turned out not to exist. Every bench
-in the chain is one sender and one receiver, one direction; the topology has never changed, and all
-five council seats have named two senders into one shared ground as the next brief. The second was
-the membrane's apparent subadditive-stress result, which was going to be the reason to build that
-topology. It has since been withdrawn — it summed peak tensions across runs that each carried the
+Before commons, every bench in the chain was one sender and one receiver, in one direction, and all
+five council seats named two senders into one shared ground as the next brief. Since commons, several
+senders can act on one shared ground; gifts still travel only from sender to receiver. One proposed
+reason for building that shared-ground topology was
+the membrane's apparent subadditive-stress result. It has since been withdrawn — it summed peak tensions across runs that each carried the
 same drink, which counts the drink once per run and is not a thing you may do to a peak. The brief
-survives the withdrawal and is arguably better posed without it: nobody now knows what two senders
-into one ground does to the boundary, where before we thought we did.
+survived the withdrawal, and commons, veil, refusal and relay have since explored it.
 
 
 ## Commons — C-1076

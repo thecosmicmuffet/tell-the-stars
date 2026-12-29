@@ -18,7 +18,10 @@
  *   - wouldfill: a dated no. The ground names the first tick at which fallow
  *                recovery alone would lift it back to the break-even, and the
  *                sender keeps that appointment.
- * Probes are never refused: a question weighs nothing and carries no cargo.
+ * Probes are never refused: the door can decline only cargo. A probe has mass 1
+ * by default, pays a carrying cost, and changes the ground when it roots or
+ * rots. Its +0.25 bonus is a real increase in rooting probability, so probes
+ * tend to feed the ground.
  * Refusing costs the ground 0.002: the no is speech, and speech is not free.
  *
  * Three policies share this engine:
@@ -90,6 +93,10 @@
   // The dated no: the first tick offset at which fallow recovery alone would
   // lift the ground back to the break-even. It deliberately ignores the
   // sender's probes and draws; see the page's limits.
+  // If the computed recovery time is not finite (for example, fallow recovery
+  // cannot reach break-even), fall back to an offset of cfg.totalTicks. Added
+  // to the current tick, this puts the appointment beyond the end of the run;
+  // the fallback is a sentinel, not a predicted recovery date.
   function dateFromTilth(tilth, cfg) {
     var ratio = (cfg.breakEven - cfg.fallow) / (tilth - cfg.fallow);
     var steps = Math.ceil(Math.log(ratio) / Math.log(1 - cfg.fallowRate));
@@ -235,8 +242,9 @@
     };
   }
 
-  // All three grounds for one configuration: same seed, same draws until the
-  // first refusal diverges them.
+  // All three grounds for one configuration: each starts its own sequential
+  // stream from the same seed, with the same draws until the first refusal
+  // diverges them. Draws are consumed per sowing, not keyed to events.
   function runAll(opts) {
     var out = { params: normalize(opts) };
     for (var w = 0; w < WORLDS.length; w++) {

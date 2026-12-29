@@ -308,7 +308,10 @@
   }
 
   /* How often one policy delivers more cargo than another, field by field.
-     A paired comparison: both policies get the same seed, so the same ground. */
+     A comparison field by field: both policies get the same field seeds and
+     starting conditions. Each policy's sequential random stream is seeded with
+     p.seed + policy.length, so policies with different name lengths use
+     different streams; their draws are not shared or keyed to events. */
   function duel(a, b, params, seeds) {
     var n = Math.max(1, Math.min(200, Math.round(seeds || 24))), aw = 0, bw = 0, tie = 0;
     for (var k = 0; k < n; k++) {
