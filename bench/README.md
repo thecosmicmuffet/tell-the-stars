@@ -89,7 +89,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → amendment (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it).
 
 Before commons, every bench in the chain was one sender and one receiver, in one direction, and all
 five council seats named two senders into one shared ground as the next brief. Since commons, several
@@ -156,3 +156,7 @@ fallow toward or above the threshold, not from authority transfer. A recipient w
 prevents it from issuing a no gets no review at all, and the cost of review can outweigh its
 benefits. The next boundary could refuse a requested observation, change its mind before
 the invitation, or have a reason for a no other than measured readiness.
+
+## Will — offered
+
+Amendment’s receiver can amend its own date and can be wrong about its readiness, but it still issues a no only when its biased reading falls below threshold, and it accepts every invited proposal. The next limit is a will that is not the reading: the ground can decline even when it judges itself able, or can hear good evidence and keep its date. Capacity is not consent. The sender still cannot override. The extreme optimistic case then has a path that does not require the ground to misread itself first.
