@@ -199,3 +199,7 @@ The new gate assumes reliable, immediate notice of closure and a free rejection;
 no carrier. In this engine each gift and appeal must be funded, and will stays fixed for
 the lease rather than being re-drawn on retries. These are deliberate changes from
 Dispute, not a claim of full-world numerical parity.
+
+## Ticket — offered
+
+Adjournment’s invitation is a single-use ticket that only its recipient can reissue. While unused it can remain available indefinitely, and the recipient cannot withdraw it before expiry. A resting shore and an absent shore currently look the same. The next limit is a live ticket that stays visible until its author withdraws it or it expires. Withdrawal is announced. Silence after withdrawal is not the same as silence after absence. The cost of keeping the invitation legible is paid by the author who wants it open, not by the other shore that must keep asking.
