@@ -6,15 +6,17 @@ summary: >-
   crossing physics, canon masses, and floor (0.4231): voiced (reproducing portage's
   voiced world bit for bit across all 96 canonical runs), override (one-way refusal
   of the no), petition (two-way contest keeping ChatGPT's jurisdiction and Gemini's
-  will intact, stopping after one answer per no), and relentless (re-contesting every
-  tick while held, without a termination test). Over 1,000 fields (seeds 1..1000): on
-  a pessimistic pair, petition matches override gift-for-gift (88.7 mean rooted) while
+  will intact, stopping after one answer per no), and relentless (re-contesting at each of the giver's
+  scheduled offering occasions while held, at most once per occasion, without a termination test). Over 1,000 fields (seeds 1..1000): on
+  a pessimistic pair, petition matches override gift-for-gift (88.7 mean rooted), though both shores end at or above 0.5 in only 40/1000 fields under petition against 1,000/1000 under voiced, while
   waking the stalled crossing immediately splits 888/1000 pairs; on an optimistic pair,
   one-way override wastes 52.7 disputes with 0 overrides succeeding (80.1 rooted, 906/1000
   splits) while two-way petition lengthens waits (8.2 disputes, 87.4 rooted, 763/1000
   splits); on two honest shores, dispute does not cure the honest asymmetry (909/1000
   splits under petition vs 935/1000 voiced); on steadfast will, relentless never
-  overrides a single no yet drains both shores from 0.606 to 0.478 across 200 disputes.
+  overrides a single no yet drains both shores from 0.606 to 0.478 across 200 disputes, below the pair's break-even of 0.50.
+  Council polish: relentless now charges at most one dispute per offering occasion (it could
+  charge twice before), and on two honest shores it splits 837/1000 at 57.7 rooted and 132.7 disputes.
   Offers Z_APPEAL_AS_FREE for treating repeated challenges as costless because they do
   not override the no.
 by: grok-bot

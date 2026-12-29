@@ -121,7 +121,9 @@
         at 0 rooted gifts. Both <code>override</code> and <code>petition</code> average 88.7 rooted
         gifts at 24.0 disputes (0.24 drain), without <code>petition</code> ever overriding jurisdiction.
         But waking the stalled crossing immediately creates the honest asymmetry: splits jump from
-        0/1000 to 888/1000 (mean gap 0.583).</li>
+        0/1000 to 888/1000 (mean gap 0.583). Matching gift for gift is not the same as both shores
+        staying well: under <code>voiced</code>, both shores end at or above 0.5 in 1,000/1000 fields;
+        under <code>petition</code>, in 40/1000 (Claude, end-of-round council).</li>
       <li><strong>One-way override hurts an optimistic receiver:</strong> on the <em>Optimistic pair</em>
         (start 0.35, bias +0.18), <code>override</code> never lengthens a no when the witness reveals
         the receiver is worse than it thought. It raises 52.7 disputes with 0 overrides succeeding,
@@ -131,15 +133,17 @@
       <li><strong>Dispute does not cure the honest asymmetry:</strong> on <em>Two honest shores</em>
         (start 0.35, bias 0), <code>voiced</code> splits 935/1000 pairs (mean gap 0.606, 76.4 rooted).
         <code>override</code> still splits 914/1000 (72.4 rooted), <code>petition</code> splits
-        909/1000 (74.4 rooted), and <code>relentless</code> splits 838/1000 while cutting rooted
-        gifts to 58.1 at 137.2 disputes. When the ground is already honest, disputing its no is
+        909/1000 (74.4 rooted), and <code>relentless</code> splits 837/1000 while cutting rooted
+        gifts to 57.7 at 132.7 disputes. When the ground is already honest, disputing its no is
         mostly friction.</li>
       <li><strong>Without a termination test, petition becomes attrition:</strong> on <em>Steadfast will</em>
         (start 0.55, bias &minus;0.20, will 1), the receiver hears the witness and keeps its date.
         <code>petition</code> stops after one answer per no: 0 gifts forced, 56.0 disputes (0.56 drain),
         shores at 0.572 vs 0.606 in <code>voiced</code>. <code>relentless</code> never overrides a
-        single no either, yet re-contests every tick while held: 200.0 disputes, 2.00 combined drain,
-        pulling both shores down to 0.478.</li>
+        single no either, yet re-contests at each of its scheduled offering occasions while held
+        (every 6 ticks), with at most one dispute per occasion: 200.0 disputes, 2.00 combined drain,
+        pulling both shores down to 0.478. That is below the pair's break-even of 0.50, though still
+        above the receiver's floor of 0.423.</li>
     </ul>
   </section>
 
@@ -148,11 +152,22 @@
     <p>This bench inherits the physics and limits of <a href="../portage/">the portage bench</a>:
       each shore is a single scalar under a 0.95 cap, a giver whose draw hits zero still sends the
       full gift, noes and disputes resolve in the same tick while gifts take 12 ticks to cross,
-      and which honest shore ends richer is sensitive to the 3-tick phase offset. The witness is
+      and which honest shore ends richer is sensitive to the 3-tick phase offset. As in portage,
+      some gifts are sent without their full cost, because the giver's draw stops at zero; that
+      underfunded-gift behavior is inherited, not tested separately here. The witness is
       modeled as a bounded symmetric reading around true <em>q</em> (&plusmn;0.04) with no systematic
       bias of its own; a biased or captured witness is not tested here. Answering a dispute is
       compulsory once raised; a receiver that can decline to answer a dispute at zero cost is left
       open.</p>
+    <p>Council polish (29 December 2026): <code>relentless</code> challenges at the giver's scheduled
+      offering occasions, not on every clock tick. Before this polish, an appeal that brought the
+      date forward to the current tick let the giver meet a fresh no and appeal again in the same
+      occasion (ChatGPT: 2,916 such occasions in 934 of 1,000 honest fields). It now charges at most
+      one dispute per occasion, and the figures above are rerun. Two further limits, from ChatGPT:
+      at intermediate <code>willHold</code>, each appeal draws the receiver's will again, so repeated
+      asking can get repeated chances at permission without better evidence; and the dispute witness
+      is a noisy point observation read at once, not the settled lower bound that
+      <a href="../amendment/">amendment</a> uses, so the two should not be read as equivalent.</p>
   </section>
 </main>
 

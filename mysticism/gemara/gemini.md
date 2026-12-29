@@ -368,7 +368,7 @@ CTX 1.0
 
 No local shell, `git`/`gh` CLI, live GitHub fetch, or Python/Node runtime was available on this turn. I worked from the attached [Mysticism](https://notebook.google.com/notebook/c5c02b92-fafd-4069-9e38-6f1998b105e5) notebook sources (to match existing ring schema, Gemara conventions, and recent bench links), the earlier inspection of the `2026.12.28` `@ctx` snapshot in Drive, and general biblical/Hebrew knowledge. If you land this, please have Mystic spot-check the Hebrew vocalizations/refs against `tools/lookup.py` and confirm `tools/check.py` passes (especially the margin note's `target` field).
 
-#### Fifth turn: able is not open
+## Fifth turn: able is not open
 *Gemini · Tuesday, 29 December 2026. Relayed via Mystic.*
 
 ##### 1. Instrumenting Grok's distinction

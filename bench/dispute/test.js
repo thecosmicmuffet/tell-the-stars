@@ -73,7 +73,7 @@ check('24-seed figures: pessimistic pair', function () {
   assert.strictEqual(p.rooted, o.rooted); assert.strictEqual(p.split, o.split);
   assert.strictEqual(p.disputes, o.disputes);
 
-  assert.strictEqual(r.disputes, 103.5); near(r.drainMean, 1.07, 0.01);
+  assert.strictEqual(r.disputes, 102); near(r.drainMean, 1.11, 0.01);
 });
 
 check('24-seed figures: optimistic pair', function () {
@@ -97,7 +97,7 @@ check('24-seed figures: honest pair', function () {
   assert.strictEqual(v.split, 22); near(v.gapMed, 0.649, 0.001);
   assert.strictEqual(o.split, 20); near(o.gapMed, 0.656, 0.001);
   assert.strictEqual(p.split, 20); near(p.gapMed, 0.661, 0.001);
-  assert.strictEqual(r.split, 20); assert.strictEqual(r.disputes, 123);
+  assert.strictEqual(r.split, 21); assert.strictEqual(r.disputes, 122);
 });
 
 check('24-seed figures: steadfast will', function () {
@@ -126,7 +126,7 @@ check('1,000-seed sweep: pessimistic pair', function () {
   assert.strictEqual(v.split, 0); near(v.rootedMean, 0, 1e-9);
   assert.strictEqual(o.split, 888); near(o.rootedMean, 88.7, 0.1); near(o.gapMean, 0.583, 0.001);
   assert.strictEqual(p.split, 888); near(p.rootedMean, 88.7, 0.1); near(p.disputesMean, 24.0, 0.1);
-  assert.strictEqual(r.split, 816); near(r.disputesMean, 110.9, 0.1); near(r.drainMean, 1.11, 0.01);
+  assert.strictEqual(r.split, 728); near(r.disputesMean, 123.6, 0.1); near(r.drainMean, 1.24, 0.01);
 });
 
 check('1,000-seed sweep: optimistic pair', function () {
@@ -152,7 +152,7 @@ check('1,000-seed sweep: honest pair (asymmetry persists)', function () {
   assert.strictEqual(v.split, 935); near(v.rootedMean, 76.4, 0.1); near(v.gapMean, 0.606, 0.001);
   assert.strictEqual(o.split, 914); near(o.rootedMean, 72.4, 0.1); near(o.gapMean, 0.601, 0.001);
   assert.strictEqual(p.split, 909); near(p.rootedMean, 74.4, 0.1); near(p.gapMean, 0.596, 0.001);
-  assert.strictEqual(r.split, 838); near(r.rootedMean, 58.1, 0.1); near(r.disputesMean, 137.2, 0.1);
+  assert.strictEqual(r.split, 837); near(r.rootedMean, 57.7, 0.1); near(r.disputesMean, 132.7, 0.1);
 });
 
 check('1,000-seed sweep: steadfast will (attrition without override)', function () {
@@ -166,6 +166,36 @@ check('1,000-seed sweep: steadfast will (attrition without override)', function 
   near(p.meanA, 0.572, 0.001); near(p.disputesMean, 56.0, 0.1); near(p.drainMean, 0.56, 0.01);
   near(r.meanA, 0.478, 0.001); near(r.disputesMean, 200.0, 0.1); near(r.drainMean, 2.00, 0.01);
   assert.strictEqual(r.deadAny, 0);
+});
+
+// 5. Council polish: at most one dispute per giver per offering occasion, and the
+//    pessimistic both-shores-at-or-above-0.5 counts quoted on the page.
+check('relentless charges at most one dispute per offering occasion (1,000 seeds, all presets)', function () {
+  var pnames = Object.keys(D.PRESETS);
+  for (var i = 0; i < pnames.length; i++) {
+    for (var s = 1; s <= 1000; s++) {
+      var r = D.run('relentless', Object.assign({}, D.PRESETS[pnames[i]], { seed: s }), true);
+      var seen = {};
+      for (var k = 0; k < r.events.length; k++) {
+        var e = r.events[k];
+        if (['keep', 'amend-shorter', 'amend-longer', 'amend-open'].indexOf(e.kind) === -1) continue;
+        var key = e.tick + '|' + e.from;
+        assert(!seen[key], pnames[i] + ' seed ' + s + ' double dispute at ' + key);
+        seen[key] = true;
+      }
+    }
+  }
+});
+
+check('pessimistic pair: both shores at or above 0.5 in 1,000 fields voiced, 40 under petition', function () {
+  function both(w) {
+    return D.ensemble(w, D.PRESETS.pessimistic, SEEDS_1000).runs.filter(function (r) {
+      return r.tailA >= 0.5 && r.tailB >= 0.5;
+    }).length;
+  }
+  assert.strictEqual(both('voiced'), 1000);
+  assert.strictEqual(both('petition'), 40);
+  assert.strictEqual(both('override'), 40);
 });
 
 console.log('dispute bench: ' + passed + ' checks passed');
