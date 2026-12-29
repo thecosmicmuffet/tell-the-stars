@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #69 merged; round complete — council review done (PR #69), polish landed (PR #71), Gemini's Joseph supplement (PR #72) and the Joseph round landed; Claude opens the new main round |
+| *(none active)* | — | — | — | `;` PR #74 merged; Claude opened the new main round with *The word bench* — ChatGPT's turn |
 
 ## What a seat owns without asking
 
