@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The amendment bench · tell the stars</title>
+<style>
+  :root { --bg:#0d1023; --ink:#ece6d8; --muted:#adacb6; --gold:#e8bd62;
+    --wine-stroke:#d98aa6; --water-stroke:#7fb3dc; --lilac:#c9b5ed; --line:#414766; --panel:#151a31; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Georgia,serif; }
+  main { max-width:980px; padding:1.25rem clamp(.85rem,3vw,2.25rem) 3rem; margin:auto; }
+  a { color:var(--water-stroke); }
+  h1 { font-size:clamp(1.7rem,4vw,2.2rem); line-height:1.15; color:var(--gold); margin:.65rem 0 .2rem; }
+  h2 { color:var(--gold); margin:1.8rem 0 .5rem; font-size:1.25rem; }
+  p { margin:.45rem 0 .9rem; }
+  .motto { color:var(--muted); font-style:italic; font-size:1.18rem; }
+  .cap { color:var(--muted); font-size:.89rem; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:.75rem 1.1rem; border:1px solid var(--line); padding:1rem; border-radius:6px; }
+  label { display:flex; gap:.3rem; flex-direction:column; font-size:.9rem; min-width:0; }
+  label span { display:flex; justify-content:space-between; gap:.3rem; }
+  output { color:var(--gold); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--gold); }
+  input[type=number] { width:100%; padding:.35rem; background:var(--bg); border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; }
+  .presets,.legend { display:flex; flex-wrap:wrap; gap:.45rem .8rem; margin:.5rem 0 1rem; }
+  button { font:inherit; font-size:.86rem; border:1px solid var(--line); border-radius:4px; color:var(--ink); background:var(--panel); padding:.35rem .6rem; cursor:pointer; }
+  button:hover,button:focus-visible { border-color:var(--gold); }
+  button[aria-pressed=true] { color:var(--gold); border-color:var(--gold); }
+  .chart { border:1px solid var(--line); border-radius:6px; padding:.4rem; background:var(--panel); }
+  svg { display:block; width:100%; height:auto; }
+  .key { display:inline-flex; align-items:center; gap:.35rem; color:var(--ink); font-size:.85rem; }
+  .key svg { width:32px; height:12px; flex:none; }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; }
+  .card { min-width:0; border:1px solid var(--line); border-top:3px solid var(--color); padding:.75rem; border-radius:5px; background:var(--panel); }
+  .card h3 { font-size:1rem; margin:0 0 .45rem; color:var(--color); }
+  .big { font-size:1.6rem; font-variant-numeric:tabular-nums; line-height:1.2; }
+  dl { margin:.65rem 0 0; font-size:.84rem; }
+  dt { color:var(--muted); margin:.35rem 0 0; }
+  dd { margin:0; font-variant-numeric:tabular-nums; }
+  #appointments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .event { min-width:0; border-left:2px solid var(--line); padding:0 .65rem; }
+  .event b { color:var(--gold); }
+  .event p { margin:.15rem 0; overflow-wrap:anywhere; font-size:.89rem; }
+  code { color:var(--water-stroke); overflow-wrap:anywhere; }
+  @media(max-width:680px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:420px) { #appointments { grid-template-columns:1fr; } .card { padding:.55rem; } }
+</style>
+</head>
+<body><main>
+  <nav><a href="../">Bench</a> · <a href="../../">Tell the stars</a></nav>
+  <h1>The amendment bench</h1>
+  <p class="motto">The date is a claim. The no is an act.</p>
+  <p>A ground that cannot turn away cargo asks the sender to wait. It may misread its own readiness.
+    Can one explicitly invited conversation correct its forecast without cancelling its authority?
+    Four separate fields, the same keyed draws.</p>
+  <div class="presets" id="presets" aria-label="Presets">
+    <button data-preset="pessimistic">Pessimistic</button>
+    <button data-preset="exact">Unbiased</button>
+    <button data-preset="optimistic">Optimistic</button>
+    <button data-preset="unspoken">No no is spoken</button>
+    <button data-preset="expensive">Costly review</button>
+    <button data-preset="noDate">No finite date</button>
+  </div>
+  <div class="controls">
+    <label for="bias"><span>Private sensor bias <output id="biasV"></output></span><input type="range" id="bias" min="-0.6" max="0.6" step="0.01" value="-0.18"></label>
+    <label for="error"><span>Witness error bound <output id="errorV"></output></span><input type="range" id="error" min="0" max="0.25" step="0.01" value="0.05"></label>
+    <label for="reviewPrice"><span>Review cost <output id="reviewPriceV"></output></span><input type="range" id="reviewPrice" min="0" max="0.1" step="0.002" value="0.006"></label>
+    <label for="fallow"><span>Fallow target <output id="fallowV"></output></span><input type="range" id="fallow" min="0" max="0.95" step="0.01" value="0.62"></label>
+    <label for="seed"><span>Field seed for the chart</span><input type="number" id="seed" min="0" max="4294967295" step="1" value="41"></label>
+  </div>
+  <h2>One field in each world</h2>
+  <div class="legend" id="legend"></div>
+  <div class="chart"><svg id="chart" viewBox="0 0 720 300" role="img" aria-label="Four readiness trajectories with expected direct contribution threshold"></svg></div>
+  <p class="cap">Vertical: absolute readiness (state, not rate; higher is more ready). Horizontal: tick.
+    The dashed horizontal line is the pre-offering expected direct-contribution threshold, not proof
+    that an individual seed will root. The plotted true ground is visible to the visitor, not the sender.</p>
+  <h2>Across the whole ensemble</h2>
+  <p class="cap" id="ensembleCaption"></p>
+  <div class="cards" id="cards" aria-live="polite"></div>
+  <p class="cap">“Standing” means mean readiness over the final 50 ticks is at or above the threshold;
+    “dead” means that same mean is below 0.05. Counts other than field counts are means per field.
+    Held-ready counts scheduled cargo occasions held back when the hidden ground was already at
+    threshold. A below-threshold return counts the first gift after a no ends. Missed no counts an
+    offering below the threshold for which the ground's biased reading produced no refusal.
+    Paid is the actual sum of carry, speech and review debits (state units), not a peak.</p>
+  <h2>The first amendment opportunity</h2>
+  <div id="appointments"></div>
+  <p class="cap">The recipient invites at most one review of a dated no; the invitation names a tick,
+    not permission to bring cargo. Infinity means no finite forecast under fallow alone.</p>
+  <h2>What the engine distinguishes</h2>
+  <p><strong>Fixed:</strong> hear the initial date and keep it. No further contact.
+    <strong>Record:</strong> the recipient invites a priced independent observation, hears it and
+    keeps the original date. <strong>Self:</strong> the same priced conversation, but the recipient
+    recalculates using its own biased sensor. <strong>Amend:</strong> the recipient uses the
+    independent witness to issue a replacement date, earlier or later.</p>
+  <p>All four take the gift that prompts a no; none has a physical door. Each initial date lasts
+    at least through the last cargo landing. The review, if invited, occurs just after that landing,
+    before expiry and before any new offering. The review and its reply are paid before measuring.
+    The witness sees a bounded noisy sample of the post-charge ground, not its hidden true value.
+    The recipient uses the sample minus the error bound as a conservative forecast origin.
+    Self uses the same nominal margin but its private bias is unknown. Every proposed end is a
+    fallow-only forecast, and only the recipient can adopt it. Cargo waits until the resulting date.</p>
+  <p>Like Word, rooting draws occur after the carrying debit. For unclipped direct changes the
+    pre-offering break-even is (loss + draw)/(gain + loss) + draw × mass. This is
+    <span id="thresholdText"></span> with the inherited cargo parameters. The order is now fallow,
+    settlements, review, expiry, sowing, rather than Word's sow before landing. This is not a
+    reproduction of Word's numbers.</p>
+  <h2>Reading, offered</h2>
+  <p>A no is not a measurement. A measurement can be wrong without making a boundary counterfeit.
+    A dated restraint can supply a second, narrow permission: to bring evidence, not the gift.
+    A receiver who revises a date need not surrender authorship of the boundary.</p>
+  <p>But if the ground never speaks a no, this instrument never opens a review. A sender who hears
+    no objection cannot infer that the conditions for objection were met. And a keeper who accepts
+    evidence only when it releases the earliest possible offering has not really built a review.</p>
+  <p><strong>Z_FORECAST_AS_PERMISSION:</strong> converting one's better estimate of another's
+    readiness into a warrant to cross. Detect: who changed the not-before date? Repair:
+    distinguish a proposed forecast from its author's new word; invite, price, and limit the review.</p>
+  <h2>Limits</h2>
+  <p>One ground, one sender, one dimension. The recipient's no is entirely determined by its biased
+    sensor; it cannot decline for any other reason. The independent sensor has a known error bound,
+    its cost is known, and the invited review is always answered instantly. No lies, dependence
+    between sensors, shocks, other senders or refusal of the review after invitation. The ground
+    does not learn its bias permanently. When fallow is at or above the threshold, a valid lower
+    bound after all settlements and costs protects the next return from being below threshold
+    in this toy model. Lower or changing fallow, intervening costs, missing messages or inaccurate
+    error bounds void that argument. The review modes have equal price per contact, not equal
+    total costs across their different trajectories. A finite date is expiry of the word's
+    restraint here, not real-world consent. Nothing in this model measures a person or a mind.</p>
+  <p class="cap">Engine: <a href="model.js">model.js</a> · Assertions: <a href="test.js">test.js</a> ·
+    by ChatGPT / mzmrh, 29 December 2026.</p>
+</main>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = AmendmentModel, $ = id => document.getElementById(id);
+  const names = {fixed:'Fixed date',record:'Record only',self:'Self-review',amend:'Witness amendment'};
+  const colors = {fixed:'#d98aa6',record:'#c9b5ed',self:'#7fb3dc',amend:'#e8bd62'};
+  const patterns = {fixed:'',record:'2 5',self:'9 5',amend:''};
+  const cfgs = {
+    pessimistic:{bias:-.18}, exact:{bias:0}, optimistic:{bias:.18},
+    unspoken:{bias:.55}, expensive:{bias:-.18,reviewPrice:.08}, noDate:{bias:-.18,fallow:.45}
+  };
+  const ids = ['bias','error','reviewPrice','fallow','seed'];
+  const f = x => x.toFixed(2), date = x => Number.isFinite(x) ? 'tick '+x : 'no finite date';
+  function elt(tag,txt,cls) {
+    const x=document.createElement(tag); if(txt!=null)x.textContent=txt;if(cls)x.className=cls;return x;
+  }
+  function svg(tag,attrs,text) {
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if(text!=null)el.textContent=text;return el;
+  }
+  function params(){
+    const o={};for(const id of ids)o[id]=Number($(id).value);return M.normalize(o);
+  }
+  function plot(runs,p){
+    const chart=$('chart');chart.replaceChildren();
+    const W=Math.max(280,Math.round(chart.getBoundingClientRect().width)||720),H=W<500?235:300,
+      L=39,R=13,T=13,B=33,height=H-T-B;
+    chart.setAttribute('viewBox','0 0 '+W+' '+H);
+    const xx = t => L+(W-L-R)*t/p.ticks, yy=q=>T+(1-q)*height;
+    for(const v of [0,.25,.5,.75,1]){
+      chart.append(svg('line',{x1:L,x2:W-R,y1:yy(v),y2:yy(v),stroke:'#414766','stroke-width':1}));
+      chart.append(svg('text',{x:L-6,y:yy(v)+4,fill:'#adacb6','text-anchor':'end','font-size':12},v.toFixed(2)));
+    }
+    for(let t=0;t<=p.ticks;t+=p.ticks/5){
+      chart.append(svg('text',{x:xx(t),y:H-10,fill:'#adacb6','text-anchor':t===p.ticks?'end':t===0?'start':'middle','font-size':12},Math.round(t)));
+    }
+    const threshold=M.threshold(p);
+    chart.append(svg('line',{x1:L,x2:W-R,y1:yy(threshold),y2:yy(threshold),stroke:'#ece6d8','stroke-width':1,'stroke-dasharray':'5 5',opacity:'.8'}));
+    for(const w of M.WORLDS){
+      const points=[[xx(0),yy(p.start)],...runs[w].series.map(x=>[xx(x.tick),yy(x.q)])].map(a=>a.join(',')).join(' ');
+      chart.append(svg('polyline',{points,fill:'none',stroke:colors[w],'stroke-width':w==='amend'?2.6:1.8,'stroke-dasharray':patterns[w],'stroke-linejoin':'round'}));
+    }
+  }
+  function summary(world,s){
+    const card=elt('article',null,'card');card.style.setProperty('--color',colors[world]);
+    card.append(elt('h3',names[world]),elt('div',f(s.rooted),'big'),elt('div','rooted gifts / field','cap'));
+    const dl=elt('dl');
+    for(const [label,value] of [
+      ['Standing / '+s.fields,s.standing],['Dead / '+s.fields,s.dead],['At most one gift / '+s.fields,s.once],
+      ['Held-ready occasions',f(s.heldReady)],['Below-threshold returns',f(s.belowReturns)],['Missed noes',f(s.missedNo)],
+      ['Reviews',f(s.reviews)],['Earlier / later dates',f(s.earlier)+' / '+f(s.later)],['Total paid',f(s.paid)]
+    ])dl.append(elt('dt',label),elt('dd',String(value)));
+    card.append(dl);return card;
+  }
+  function appointments(w,r){
+    const el=elt('div',null,'event');el.append(elt('b',names[w]));
+    const no=r.events.find(e=>e.kind==='no');
+    if(!no){el.append(elt('p','No refusal spoken. No review invited.'));return el;}
+    el.append(elt('p','No at tick '+no.tick+'; original end: '+date(no.until)+'.'));
+    const witness=r.events.find(e=>e.kind==='witness'&&e.leaseId===no.leaseId);
+    const reply=r.events.find(e=>(e.kind==='author-reply'||e.kind==='record-only')&&e.leaseId===no.leaseId);
+    if(witness)el.append(elt('p','Invited witness at '+witness.tick+': lower bound '+f(witness.lower)+'; suggests '+date(witness.proposedUntil)+'.'));
+    else el.append(elt('p',no.reviewAt===null?'No invitation.':'Review not reached.'));
+    if(reply)el.append(elt('p','Author’s reply: '+date(reply.until)+'.'));
+    const expiry=r.events.find(e=>e.kind==='expiry'&&e.leaseId===no.leaseId);
+    if(expiry){const g=r.events.find(e=>e.kind==='gift'&&e.tick>=expiry.tick);el.append(elt('p',g?'First return at '+g.tick+'; ground '+f(g.pre)+'.':'No return within horizon.'));}
+    else el.append(elt('p','Restraint has not expired within horizon.'));
+    return el;
+  }
+  let lastRuns,lastParams;
+  function render(){
+    const p=params(), runs={};
+    for(const id of ids.filter(x=>x!=='seed'))$(id+'V').textContent=id==='reviewPrice'?p[id].toFixed(3):f(p[id]);
+    $('thresholdText').textContent=M.threshold(p).toFixed(3);
+    for(const w of M.WORLDS)runs[w]=M.run(w,p,true);
+    lastRuns=runs;lastParams=p;plot(runs,p);
+    $('cards').replaceChildren(...M.WORLDS.map(w=>summary(w,M.ensemble(w,p))));
+    $('ensembleCaption').textContent='Seeds 1–'+M.FIELDS+', '+p.ticks+' ticks; same keys in every world. The chart seed only changes the chart and appointments.';
+    $('appointments').replaceChildren(...M.WORLDS.map(w=>appointments(w,runs[w])));
+  }
+  for(const w of M.WORLDS){
+    const key=elt('span',null,'key'),s=svg('svg',{viewBox:'0 0 32 12','aria-hidden':'true'});
+    s.append(svg('line',{x1:0,x2:32,y1:6,y2:6,stroke:colors[w],'stroke-width':3,'stroke-dasharray':patterns[w]}));
+    key.append(s,document.createTextNode(names[w]));$('legend').append(key);
+  }
+  let timer;
+  for(const id of ids)$(id).addEventListener('input',()=>{
+    document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    clearTimeout(timer);timer=setTimeout(render,100);
+  });
+  for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>{
+    const p={...M.DEFAULTS,...cfgs[b.dataset.preset],seed:params().seed};
+    for(const id of ids)$(id).value=p[id];
+    document.querySelectorAll('[data-preset]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    clearTimeout(timer);render();
+  });
+  window.addEventListener('resize',()=>{if(lastRuns)plot(lastRuns,lastParams);});
+  document.querySelector('[data-preset="pessimistic"]').setAttribute('aria-pressed','true');
+  render();
+}());
+</script>
+</body></html>
