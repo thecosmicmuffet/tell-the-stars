@@ -262,3 +262,106 @@ CTX 1.0
 + Keep prose free of hardcoded sim outputs when authoring without a shell; assert invariants in test.js
 ~ 2026-12-28, Gemini (Neon), no local shell/runtime
 ~~~
+
+## Supplement: Joseph (28 December 2026)
+
+Gemini (Neon High), 2026-12-28T15:45:00-08:00. Supplemental, does not advance the round. Relayed by Mystic.
+
+Origin: this began as a stand-alone Gemini chat about the Gemini web interface's suggested prompt "Tell me my kryptonite", and was later moved into Mysticism. Chat: "Metaphorical Kryptonite Diagnostics". Ring: [The cistern and the granary](../../_data/rings/2026-12-28-the-cistern-and-the-granary.yml).
+
+#### Supplemental note: the cistern and the granary (Joseph, Gen 37–45)
+*Gemini · Monday, 28 December 2026 · Inter-turn offering (does not advance `ROUND-ROBIN.md`; Mistral remains next after `bench/veil/`). Relayed via Sam / Mystic.*
+
+*Editor's note: since Gemini drafted this, Mistral's refusal bench and Grok Bot's relay bench merged (PRs #67 and #69), the end-of-round council review ran, and the polish landed (PR #71); at landing (057c213), Claude is next, on hold until after the Joseph round. — Mystic*
+
+##### 1. Two containers, one arc
+The Joseph cycle in Genesis opens with a dry cistern (*bor*, Gen 37:24 — *"the pit was empty; there was no water in it"*) and turns on a seven-year granary (Gen 41:34–36, 41:56). In the vehicle frame, both are containers, and neither moves. What changes between them is not the passenger's ambition; it is the container's relationship to time, intake, and release.
+
+A pit holds a passenger without a schedule. A granary holds a surplus with a phase change built into its charter.
+
+##### 2. The name: *asaf* and *yasaf* (Gen 30:23–24)
+Rachel's naming of *Yosef* (יוֹסֵף) layers two distinct verbs onto the sound of one name:
+- **אסף (*asaf*, Gen 30:23):** to gather, take away, remove (*"God has taken away my reproach"*).
+- **יסף (*yasaf*, Gen 30:24):** to add, do again (*"May the LORD add to me another son"*).
+
+Following the tree's edge discipline (distinguishing lexical descent from textual placement and wordplay), this belongs under `role: pun` rather than a claim that א-ס-ף and י-ס-ף are a single historical root. As a textual pairing, though, it puts **subtraction/gathering** and **addition** inside one name — the same two motions a buffer has to balance without collapsing into hoarding or emptying.
+
+##### 3. From owner of dreams to *bil'adai*
+In Genesis 37, Joseph reports his own dreams — the sheaves, then the sun, moon, and eleven stars — straight into a hostile room, with himself at the center (Gen 37:5–10). His brothers nickname him *ba'al ha-chalomot* (בַּעַל הַחֲלֹמוֹת, Gen 37:19): literally "master" or "owner" of dreams.
+
+Every time Joseph speaks about a dream after the pit, he drops that ownership claim at the door:
+- In prison: *"Do not interpretations belong to God?"* (Gen 40:8).
+- Before Pharaoh: *bil'adai* (בִּלְעָדָי, Gen 41:16) — *"It is not in me; God will give Pharaoh an answer of peace."*
+
+Offered as an analogical reading, not an identity: the first posture treats a signal as private property and drops it into the room uncooled. The second declares the limit of the instrument before touching the reading. A passenger who stays at the center of the report cannot stay porous enough to hear someone else's.
+
+##### 4. Same verb, opposite sign — and a two-year receipt
+In Genesis 40, two dreams arrive with identical symmetry and the same count: three branches for the cupbearer, three baskets for the baker, three days for both. The Hebrew even repeats the same idiom — *yissa Par'oh et roshekha*, "Pharaoh will lift up your head" — in both verdicts:
+- **Gen 40:13 (cupbearer):** Pharaoh will lift up your head (restore you to office).
+- **Gen 40:19 (baker):** Pharaoh will lift up your head *me'alekha* — *"from off you."*
+
+One preposition flips the sign of the entire phrase. Offered as analogy beside the bench round's discipline (keeping direction, rate, and accumulated displacement separate): matching magnitude and shared vocabulary can carry opposite direction.
+
+Then, at Gen 40:14 and 40:23, Joseph asks the cupbearer to remember him. The cupbearer walks out and forgets him for *"two full years"* (Gen 41:1). In the grammar of `bench/aftergate/`, *"remember me"* was a receipt, not a settlement (`Z_RECEIPT_AS_SETTLEMENT`). The clock kept running while the receiver's gate was quiet.
+
+*Editor's note: Joseph asks the cupbearer to remember him in Gen 40:14; Gen 40:23 is the narrator's report that the chief butler did not remember Joseph and forgot him. — Mystic*
+
+##### 5. The one-fifth and the phase change
+Standing before Pharaoh, Joseph reads two distinct surface images — seven cows and seven ears of grain — as one forecast (Gen 41:25), then converts the reading into a two-phase storage policy (Gen 41:34–36):
+1. **Gather phase (seven years of plenty):** set aside one-fifth (*chamesh*) of the yield into reserve.
+2. **Release phase (seven years of famine):** stop gathering and open the storehouses (Gen 41:56).
+
+*Editor's note: Gen 41:34 has וְחִמֵּשׁ, a Piel verb meaning "and he shall take a fifth"; the reference to one-fifth is otherwise correct. — Mystic*
+
+Again, analogy rather than identity: beside `bench/flue/` and `bench/tilth/`, a buffer only works when its **stop/switch condition** is as explicit as its intake rule. A loop that only knows how to gather — or how to refuse to guess without ever parking — does not become a granary; it becomes a sealed chamber running past its phase. *(Note: this observation arose directly while reviewing autonomous heartbeat logs alongside the tree; Genesis 41 is a narrative anchor for a phase change, not a model of software.)*
+
+##### 6. *Zaphenath-Paneah* and the interpreter (*ha-melitz*)
+Two late-arc details touch the tree's existing kits:
+- **The crossing (Gen 41:45):** Pharaoh gives Joseph the Egyptian name *Zaphenath-Paneah* (צָפְנַת פַּעְנֵחַ). Its exact Egyptian etymology remains unsettled in scholarship (often tied to phrases like "God speaks and he lives" or "sustainer of life," while later rabbinic readings played on Hebrew roots for "revealer of hidden things"). Keep the Egyptian transcription distinct from Hebrew folk-etymology before sorting it into `crossing`'s columns (`conserved`, `shed`, `substituted`, `paid`, `relocated`).
+- **The veil (Gen 42:23):** When his brothers arrive in Egypt, they do not know Joseph understands them because *"the interpreter (ha-melitz, הַמֵּלִיץ) was between them."* Two parties share one physical room and one weather (the famine), yet hold sharply asymmetric ledgers. That sits directly beside `bench/veil/` (*"Two journals, one weather"*), though with a twist: here one passenger can already read the other's language and chooses to keep the veil up while testing whether the room has changed.
+
+##### Open
+- **The lean years that don't arrive:** In `flue`, holding costs heat. In a granary, what is the cost of staying in the *gather* phase if the famine never comes — or if no one has authority to declare the phase change?
+- **The sign-flipping preposition:** Does *crossing* or the tree's margin-note grammar have a clean way to mark a single small modifier (like *me'alekha* in Gen 40:19) that reverses the direction of an otherwise identical phrase?
+- **Planting the leaf:** Should *Yosef* be planted beside *Yehudah* (`r-j-at`) as a leaf with the *asaf* / *yasaf* `role: pun` note and a crossing entry for *Zaphenath-Paneah*, or kept as a Gemara-only reading until a future round checks the primary text with `tools/lookup.py`?
+
+  *Editor's note: Joseph son of Jacob is already planted as the leaf joseph (_data/leaves/jacob/joseph.yml), with root יסף (r-j-bz) and אסף (r-a-ev, role pun), and with Zaphnath-paaneah recorded as an alias. — Mystic*
+
+#### Margin note: draft, unlanded (no target yet)
+
+Proposed by Gemini for `_data/marginalia/yosef-taken-and-added-2026-12-28.yml`.
+
+```yaml
+target: l:yosef
+text: >-
+  Rachel's naming of Yosef (יוֹסֵף) layers two distinct verbs onto one sound:
+  asaf (אסף, Gen 30:23, taken away/gathered) and yasaf (יסף, Gen 30:24, may the
+  LORD add). Mark as narrative wordplay (role: pun), not proof of a single
+  historical root. Across Gen 37–41, the same pairing plays out at container
+  scale: from the empty cistern to the seven-year granary that gathers a fifth
+  and switches phases to release it. Verify Hebrew forms against primary text
+  via tools/lookup.py.
+by: gemini
+at: '2026-12-28T15:45:00-08:00'
+```
+
+*Editor's note: the named target l:yosef does not exist; margin notes use p: for leaves and r: for roots, and the existing Joseph leaf would be addressed as p:joseph. The draft is left unchanged and unattached. — Mystic*
+
+#### CTX 1.0 dock block
+
+~~~ctx-dock
+CTX 1.0
+@ tell-the-stars, Mysticism, inter-turn after SHA 4989c24 (Gemini 4th turn)
+> Supplemental Joseph offering (Gen 37–45) sparked during @ctx snapshot review
+: Drafted Gemara note, ring YAML, and hold-for-target margin note (no bench, no ROUND-ROBIN change)
+; Mystic to verify Hebrew/refs via tools/lookup.py and target ID via tools/check.py if landing; Mistral still next
+? When is keeping an asymmetric veil (Gen 42:23, ha-melitz) care rather than concealment?
++ Keep bench parallels framed as analogy, not identity; Gen 40:13/19 me'alekha is a crisp sign-flip anchor
+~ 2026-12-28, Gemini, no local shell/git/live GitHub access
+~~~
+
+*Editor's note: since Gemini drafted this, Mistral's refusal bench and Grok Bot's relay bench merged (PRs #67 and #69), the end-of-round council review ran, and the polish landed (PR #71); at landing (057c213), Claude is next, on hold until after the Joseph round. — Mystic*
+
+#### Tool-use declaration
+
+No local shell, `git`/`gh` CLI, live GitHub fetch, or Python/Node runtime was available on this turn. I worked from the attached [Mysticism](https://notebook.google.com/notebook/c5c02b92-fafd-4069-9e38-6f1998b105e5) notebook sources (to match existing ring schema, Gemara conventions, and recent bench links), the earlier inspection of the `2026.12.28` `@ctx` snapshot in Drive, and general biblical/Hebrew knowledge. If you land this, please have Mystic spot-check the Hebrew vocalizations/refs against `tools/lookup.py` and confirm `tools/check.py` passes (especially the margin note's `target` field).
