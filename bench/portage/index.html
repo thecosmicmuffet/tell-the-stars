@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The portage bench</title>
+<style>
+  :root {
+    --bg: #0d1023; --panel: #151936; --ink: #ece6d8; --muted: #b8b3a6;
+    --gold: #e8bd62; --water: #7fb3dc; --wine: #d98aa6; --lilac: #b9a6e6;
+    --line: #2a2f55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 8px 0 2px; }
+  .thesis { color: var(--muted); margin: 2px 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  button, input { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 10px; font: inherit; }
+  button.active { border-color: var(--gold); color: var(--gold); }
+  .slider { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  input[type="range"] { width: 120px; padding: 0; }
+  input[type="number"] { width: 90px; }
+  .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    margin: 10px 0; padding: 8px; }
+  .chart h2 { font-size: 13px; margin: 2px 4px 6px; color: var(--muted); font-weight: 500; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 2px 4px 6px; font-size: 12px; color: var(--muted); }
+  .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  tr.cur td { color: var(--gold); }
+  #tbl { max-width: 100%; overflow-x: auto; }
+  .foot { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The portage bench</h1>
+  <p class="thesis">Two grounds, one crossing. Each shore gives on its own clock and pays
+  before it knows; the crossing has its own floor, and the floor belongs to the receiver;
+  including the giver's draw, the pair's break-even is 0.5 at canon masses.
+  Compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding.</p>
+
+  <div class="controls" id="presets"></div>
+  <div class="controls" id="worlds"></div>
+  <div class="controls">
+    <label class="slider">seed <input id="seed" type="number" min="0" step="1" value="27"></label>
+    <label class="slider">bias A <input id="biasA" type="range" min="-0.6" max="0.6" step="0.01" value="0.18"><span id="biasAv">+0.18</span></label>
+    <label class="slider">bias B <input id="biasB" type="range" min="-0.6" max="0.6" step="0.01" value="0.18"><span id="biasBv">+0.18</span></label>
+  </div>
+
+  <div class="chart"><h2>States of the two shores</h2><div class="legend" id="leg1"></div><div id="c1"></div></div>
+  <div class="chart"><h2>Crossing outcomes, cumulative</h2><div class="legend" id="leg2"></div><div id="c2"></div></div>
+  <div class="chart"><h2>Words and silences, cumulative</h2><div class="legend" id="leg3"></div><div id="c3"></div></div>
+
+  <div class="chart"><h2>24-field medians for this preset</h2><div id="tbl"></div>
+    <p class="foot">Medians over the 24 canonical seeds. States and tails are means of the
+    last 50 ticks. Dead means tail below 0.05.</p></div>
+
+  <p class="foot" id="facts"></p>
+  <section class="chart foot" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <p><em>Council corrections, applied by Mystic on Mistral's behalf (Mistral rate-limited until 3 Jan); Mistral may amend.</em></p>
+    <p>The table uses 24 fields, whose outcomes can split and be hidden by medians.
+    The well-stocked preset starts both shores at 0.70 under a 0.95 cap, and each shore
+    is a single value. Its open-world collapse comes from the cap, the prepaid draw,
+    and the gift size acting together. Some gifts are sent without their full cost,
+    because the giver's draw stops at zero. Noes are instantaneous, while gifts take
+    time to cross. Which shore ends richer is sensitive to the timing of the two
+    shores. Per Claude, the shores are near-independent in the open world.</p>
+  </section>
+
+</main>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  var M = window.PortageModel;
+  var C = { gold: '#e8bd62', water: '#7fb3dc', wine: '#d98aa6', lilac: '#b9a6e6',
+            muted: '#b8b3a6', ink: '#ece6d8', line: '#2a2f55' };
+  var state = { preset: 'poorpair', world: 'voiced', seed: 27, biasA: 0.18, biasB: 0.18 };
+  var medCache = {};
+
+  function params() {
+    return M.normalize(Object.assign({}, M.PRESETS[state.preset], { biasA: state.biasA, biasB: state.biasB }));
+  }
+  function sgn(x) { return (x >= 0 ? '+' : '') + Number(x).toFixed(2); }
+
+  function buttonGroup(mount, entries, get, set) {
+    mount.innerHTML = '';
+    entries.forEach(function (e) {
+      var b = document.createElement('button');
+      b.textContent = e.label;
+      if (get() === e.value) b.className = 'active';
+      b.addEventListener('click', function () { set(e.value); render(); });
+      mount.appendChild(b);
+    });
+  }
+
+  function svgChart(mount, series, cumulative) {
+    var width = Math.round(mount.getBoundingClientRect().width);
+    var narrow = width > 0 && width < 600;
+    var W = narrow ? width : 640, H = narrow ? 200 : 210, L = 34, R = 6, T = 6, B = 18;
+    var n = 0;
+    series.forEach(function (s) { if (s.vals.length > n) n = s.vals.length; });
+    function x(i) { return L + (W - L - R) * (n <= 1 ? 0 : i / (n - 1)); }
+    function y(v) { return T + (H - T - B) * (1 - v / scale); }
+    var scale = 1;
+    if (cumulative) {
+      var peak = 0;
+      series.forEach(function (s) { s.vals.forEach(function (v) { if (v > peak) peak = v; }); });
+      scale = Math.max(4, Math.ceil(peak / 4) * 4);
+    }
+    var parts = [];
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (g) {
+      parts.push('<line x1="' + L + '" y1="' + y(g * scale) + '" x2="' + (W - R) + '" y2="' + y(g * scale) +
+        '" stroke="' + C.line + '" stroke-width="1" opacity="0.6"/>');
+      parts.push('<text x="' + (L - 5) + '" y="' + (y(g * scale) + 4) + '" fill="' + C.muted +
+        '" font-size="10" text-anchor="end">' + (g * scale) + '</text>');
+    });
+    parts.push('<text x="' + L + '" y="' + (H - 4) + '" fill="' + C.muted + '" font-size="10">0</text>');
+    parts.push('<text x="' + (W - R) + '" y="' + (H - 4) + '" fill="' + C.muted +
+      '" font-size="10" text-anchor="end">' + n + '</text>');
+    series.forEach(function (s) {
+      var step = Math.max(1, Math.floor(n / 640));
+      var d = '';
+      for (var i = 0; i < s.vals.length; i += step) {
+        d += (d ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.vals[i]).toFixed(1) + ' ';
+      }
+      if (s.vals.length) {
+        var li = s.vals.length - 1;
+        d += 'L' + x(li).toFixed(1) + ' ' + y(s.vals[li]).toFixed(1);
+      }
+      parts.push('<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="1.6"' +
+        (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + ' opacity="0.95"/>');
+    });
+    mount.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">' + parts.join('') + '</svg>';
+  }
+
+  function legend(mount, items) {
+    mount.innerHTML = items.map(function (it) {
+      return '<span><span class="sw" style="background:' + it.color + '"></span>' + it.label + '</span>';
+    }).join('');
+  }
+
+  function cumulative(events, pred, ticks) {
+    var out = new Array(ticks), c = 0;
+    var marks = {};
+    events.forEach(function (e) { if (pred(e)) marks[e.tick] = (marks[e.tick] || 0) + 1; });
+    for (var t = 1; t <= ticks; t++) { c += marks[t] || 0; out[t - 1] = c; }
+    return out;
+  }
+
+  function render() {
+    buttonGroup(document.getElementById('presets'),
+      Object.keys(M.PRESETS).map(function (k) { return { label: k === 'goodpair' ? 'Two well-stocked stores' : M.PRESETS[k].label, value: k }; }),
+      function () { return state.preset; },
+      function (v) {
+          state.preset = v;
+          state.biasA = M.PRESETS[v].biasA;
+          state.biasB = M.PRESETS[v].biasB;
+          document.getElementById('biasA').value = state.biasA;
+          document.getElementById('biasB').value = state.biasB;
+        });
+    buttonGroup(document.getElementById('worlds'),
+      M.WORLDS.map(function (w) {
+        return { label: w.charAt(0).toUpperCase() + w.slice(1), value: w };
+      }),
+      function () { return state.world; },
+      function (v) { state.world = v; });
+    document.getElementById('biasAv').textContent = sgn(state.biasA);
+    document.getElementById('biasBv').textContent = sgn(state.biasB);
+
+    var prm = params();
+    var r = M.run(state.world, Object.assign({}, prm, { seed: state.seed }), true);
+    var T = r.p.ticks;
+
+    var flat = function (v) {
+      var a = new Array(T);
+      for (var i = 0; i < T; i++) a[i] = v;
+      return a;
+    };
+    svgChart(document.getElementById('c1'), [
+      { vals: r.seriesA, color: C.gold },
+      { vals: r.seriesB, color: C.water },
+      { vals: flat(r.floor), color: C.ink, dash: '5 4' },
+      { vals: flat(prm.fallow), color: C.muted, dash: '2 4' }
+    ]);
+    legend(document.getElementById('leg1'), [
+      { label: 'shore A', color: C.gold }, { label: 'shore B', color: C.water },
+      { label: 'receiver\'s floor ' + r.floor.toFixed(3), color: C.ink },
+      { label: 'fallow ' + prm.fallow, color: C.muted }
+    ]);
+
+    var cumAB = [], cumBA = [], accAB = 0, accBA = 0;
+    var marksAB = {}, marksBA = {};
+    r.events.forEach(function (e) {
+      if (e.kind === 'land' && e.rooted) {
+        if (e.from === 'A') marksAB[e.tick] = (marksAB[e.tick] || 0) + 1;
+        else marksBA[e.tick] = (marksBA[e.tick] || 0) + 1;
+      }
+    });
+    for (var t = 1; t <= T; t++) {
+      accAB += marksAB[t] || 0; accBA += marksBA[t] || 0;
+      cumAB.push(accAB); cumBA.push(accBA);
+    }
+    svgChart(document.getElementById('c2'), [
+      { vals: cumAB, color: C.gold }, { vals: cumBA, color: C.water }
+    ], true);
+    legend(document.getElementById('leg2'), [
+      { label: 'rooted A to B (' + accAB + ')', color: C.gold },
+      { label: 'rooted B to A (' + accBA + ')', color: C.water }
+    ]);
+
+    svgChart(document.getElementById('c3'), [
+      { vals: cumulative(r.events, function (e) { return e.kind === 'no'; }, T), color: C.wine },
+      { vals: cumulative(r.events, function (e) { return e.kind === 'withheld'; }, T), color: C.muted, dash: '2 4' },
+      { vals: cumulative(r.events, function (e) { return e.kind === 'close'; }, T), color: C.lilac }
+    ], true);
+    legend(document.getElementById('leg3'), [
+      { label: 'noes spoken (' + r.noes + ')', color: C.wine },
+      { label: 'withheld (' + r.withheld + ')', color: C.muted },
+      { label: 'closures (' + r.closures + ')', color: C.lilac }
+    ]);
+
+    var key = state.preset + '|' + state.biasA + '|' + state.biasB;
+    var meds = medCache[key];
+    if (!meds) {
+      meds = {};
+      M.WORLDS.forEach(function (w) { meds[w] = M.ensemble(w, prm); });
+      medCache[key] = meds;
+    }
+    var rows = '<table><tr><th>world</th><th>tail A</th><th>tail B</th><th>dead shores A+B, out of 48</th>' +
+      '<th>rooted</th><th>rotted</th><th>noes</th><th>closures</th><th>withheld</th></tr>';
+    M.WORLDS.forEach(function (w) {
+      var e = meds[w];
+      rows += '<tr' + (w === state.world ? ' class="cur"' : '') + '><td>' + w + '</td>' +
+        '<td>' + e.tailA.toFixed(3) + '</td><td>' + e.tailB.toFixed(3) + '</td>' +
+        '<td>' + (e.deadA + e.deadB) + '</td><td>' + e.rooted + '</td><td>' + e.rotted + '</td>' +
+        '<td>' + e.noes + '</td><td>' + e.closures + '</td><td>' + e.withheld + '</td></tr>';
+    });
+    var tbl = document.getElementById('tbl');
+    tbl.innerHTML = rows + '</table>';
+    if (window.innerWidth < 600) {
+      var table = tbl.querySelector('table');
+      var cells = Array.prototype.map.call(table.rows, function (row) {
+        return Array.prototype.map.call(row.cells, function (c) { return c.textContent; });
+      });
+      var turned = document.createElement('table');
+      cells[0].forEach(function (label, col) {
+        var tr = turned.insertRow();
+        cells.forEach(function (row, ri) {
+          var cell = document.createElement(col === 0 ? 'th' : 'td');
+          cell.textContent = row[col];
+          if (ri > 0 && M.WORLDS[ri - 1] === state.world) cell.style.color = 'var(--gold)';
+          tr.appendChild(cell);
+        });
+      });
+      tbl.replaceChildren(turned);
+    }
+
+    var eq = prm.fallow - (prm.draw * prm.mass) / (prm.every * prm.fallowRate);
+    document.getElementById('facts').innerHTML =
+      'Crossing floor loss/(gain+loss) = ' + r.floor.toFixed(6) +
+      ", the receiver's break-even; including the giver's draw, the pair's break-even is " +
+      ((prm.loss + prm.draw) / (prm.gain + prm.loss)).toFixed(3) +
+      '. A shore that gives every cycle and receives nothing ' +
+      'settles at fallow minus draw*mass/(every*fallowRate) = ' + eq.toFixed(4) +
+      '. Forecast from measured to floor: 0.35 takes 27 ticks, 0.40 takes 10, 0.42 takes 2. ' +
+      'At bias +0.55 no measured value can fall below the floor, so no word and no ' +
+      'withholding ever fires. Open and voiced are identical up to the first refusal.';
+  }
+
+  document.getElementById('seed').addEventListener('change', function () {
+    var v = Math.round(Number(this.value));
+    state.seed = Number.isFinite(v) && v >= 0 ? v : 27;
+    this.value = state.seed;
+    render();
+  });
+  document.getElementById('biasA').addEventListener('input', function () {
+    state.biasA = Number(this.value); render();
+  });
+  document.getElementById('biasB').addEventListener('input', function () {
+    state.biasB = Number(this.value); render();
+  });
+
+  window.addEventListener('resize', function () { render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
