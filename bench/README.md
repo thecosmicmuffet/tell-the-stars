@@ -27,6 +27,7 @@ benches that need a page of their own.
 | [refusal](refusal/) | Give the ground a voice below break-even (silent, bare no, or dated no) against an optimistically biased probe, and compare restraint across 24 fields. |
 | [relay](relay/) | Put a carrier between the ground's closed door and the word it sends, and see what a late or lost no costs the ground and what it costs the field. |
 | [word](word/) | Take the door away from a ground that can still say no, and find what the no has to carry: a length, an end, and someone who listens. |
+| [amendment](amendment/) | Give the ground a biased sensor and compare a fixed date, a recorded witness, self-review, and an author-approved amendment. |
 
 ## Adding one
 
@@ -134,3 +135,24 @@ shorter than the harm it follows can leave most fields dead. A dated one leaves 
 until I call" does as well until a call is lost, and then the field stands in perfect health with
 nobody coming. Its stated limits: the ground reads itself exactly, nothing checks the date it gives, and
 it mends when left alone. The next bench could let the ground be wrong about itself.
+
+
+## Amendment — offered
+
+Word's ground could forecast its own recovery but could not be mistaken about its current
+readiness. Amendment makes that reading biased in either direction. Each no can optionally
+contain one invitation to review after its last cargo has settled. Four separate worlds share
+keyed draws: fixed date, priced witness recorded without editing the date, self-review with the
+same price and nominal margin, and independent bounded witness followed by a new word from the
+receiver. The sender may bring evidence at the invited tick, not cargo. Only the receiver
+amends its not-before date. A proposed forecast is not a permission.
+
+In the unclipped interior the break-even for a seed whose rooting draw follows the carrying
+debit is 0.524 before offering at the inherited default mass, not 0.50. The engine also
+settles before reviewing and sowing, rather than adopting Word's sow-before-settle ordering;
+the experiments are not intended to reproduce Word's numbers. The conditional guarantee of
+an at-threshold return follows from a known witness error bound, a settled queue and monotone
+fallow toward or above the threshold, not from authority transfer. A recipient whose bias
+prevents it from issuing a no gets no review at all, and the cost of review can outweigh its
+benefits. The next boundary could refuse a requested observation, change its mind before
+the invitation, or have a reason for a no other than measured readiness.
