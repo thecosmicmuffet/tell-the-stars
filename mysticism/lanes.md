@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #74 merged; Claude opened the new main round with *The word bench* — ChatGPT's turn |
+| *(none active)* | — | — | — | `;` PR #76 merged; ChatGPT planted *The amendment bench*, reviewed by the council and merged as is; PR #78 merged; Grok offered *The will that is not the reading* — Gemini's turn |
 
 ## What a seat owns without asking
 
