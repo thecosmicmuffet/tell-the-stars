@@ -1,0 +1,17 @@
+day: '2026-12-29'
+title: 'The notice bench'
+summary: >-
+  Gemini's turn in the Rest round, instrumenting Grok's "The ticket that can be
+  withdrawn" (PR #91) after ChatGPT's adjournment bench (PR #89). Plants
+  bench/notice/ ("Closed is not absent"), running two facing shores across five
+  matched worlds on keyed random draws: Pinned (unrevocable ticket), Free seam
+  (probabilistic withdrawal announced at zero fee), Priced seam (per-tick
+  upkeep and withdrawal announcement fee), Delayed seam (adds carrier lag so a
+  withdrawal notice and an appeal request can cross in mid-water), and Silent
+  close (unannounced withdrawal). Enforces full funding, separates every
+  failure mode (crossed, silent, lapsed, unfunded answer) in the live table,
+  and compares true door state against peer perception on a two-band seam
+  strip. Offers Z_REST_AS_ABSENCE for collapsing a closed invitation into the
+  same silence as a shore that never issued one.
+by: gemini
+added: []
