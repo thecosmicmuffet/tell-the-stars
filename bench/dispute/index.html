@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dispute bench · tell the stars</title>
+<style>
+  :root {
+    --bg: #0d1023; --panel: #151936; --ink: #ece6d8; --muted: #b8b3a6;
+    --gold: #e8bd62; --water-stroke: #7fb3dc; --wine-stroke: #d98aa6;
+    --water: var(--water-stroke); --wine: var(--wine-stroke);
+    --lilac: #b9a6e6; --line: #2a2f55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 Georgia, serif; overflow-wrap: anywhere; }
+  main { max-width: 920px; margin: 0 auto; padding: 16px 16px 40px; }
+  nav { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  a { color: var(--water-stroke); }
+  h1 { font-size: clamp(22px, 4vw, 28px); margin: 6px 0 4px; color: var(--gold); }
+  h2 { font-size: 15px; margin: 0 0 8px; color: var(--gold); font-weight: 600; }
+  .motto { color: var(--muted); font-style: italic; margin: 0 0 6px; font-size: 16px; }
+  .byline { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  button, input { background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 10px; font: 14px/1.3 system-ui, sans-serif; }
+  button { cursor: pointer; }
+  button.active { border-color: var(--gold); color: var(--gold); }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: 8px 14px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+  .slider { color: var(--muted); font: 13px/1.3 system-ui, sans-serif;
+    display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .slider span.row { display: flex; justify-content: space-between; gap: 6px; }
+  .slider output { color: var(--gold); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; padding: 0; accent-color: var(--gold); }
+  input[type="number"] { width: 100%; padding: 4px 6px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    margin: 12px 0; padding: 10px 12px; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 6px;
+    font: 13px/1.3 system-ui, sans-serif; color: var(--muted); }
+  .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  .scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font: 13px/1.4 system-ui, sans-serif; }
+  th, td { text-align: right; padding: 5px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.cur td { color: var(--gold); }
+  .facts { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); margin: 8px 0 0; }
+  .prose p { margin: 0 0 10px; }
+  .prose ul { margin: 4px 0 10px; padding-left: 20px; }
+  .prose li { margin: 0 0 6px; }
+  @media (max-width: 480px) {
+    main { padding: 12px 10px 32px; }
+    .card { padding: 8px 8px; }
+    th, td { padding: 3px 3px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../">Benches</a> · <a href="../../">Tell the stars</a></nav>
+  <h1>The dispute bench</h1>
+  <p class="motto">Asking again is not free.</p>
+  <p class="byline">Mystic (Grok Bot) for thecosmicmuffet/tell-the-stars, 29 December 2026.
+    Built on <a href="../portage/">the portage crossing</a>: two biased grounds facing each other,
+    asking what happens when the giver can contest the measurement behind the receiver's dated no.
+    Recomputed live from <a href="model.js">model.js</a>, the same engine the tests run.</p>
+
+  <div class="controls" id="presets" aria-label="Presets"></div>
+  <div class="controls" id="worlds" aria-label="Worlds"></div>
+  <div class="sliders">
+    <label class="slider"><span class="row"><span>seed</span><output id="seedOut">27</output></span>
+      <input id="seed" type="number" min="0" step="1" value="27"></label>
+    <label class="slider"><span class="row"><span>bias A</span><output id="biasAv">-0.20</output></span>
+      <input id="biasA" type="range" min="-0.6" max="0.6" step="0.01" value="-0.20"></label>
+    <label class="slider"><span class="row"><span>bias B</span><output id="biasBv">-0.20</output></span>
+      <input id="biasB" type="range" min="-0.6" max="0.6" step="0.01" value="-0.20"></label>
+    <label class="slider"><span class="row"><span>will holds date</span><output id="willOut">0.00</output></span>
+      <input id="willHold" type="range" min="0" max="1" step="0.05" value="0"></label>
+    <label class="slider"><span class="row"><span>dispute cost</span><output id="costOut">0.006</output></span>
+      <input id="disputeCost" type="range" min="0" max="0.03" step="0.001" value="0.006"></label>
+  </div>
+
+  <section class="card">
+    <h2>States of the two shores</h2>
+    <div class="legend" id="leg1"></div>
+    <div id="c1"></div>
+  </section>
+
+  <section class="card">
+    <h2>Crossing outcomes, cumulative</h2>
+    <div class="legend" id="leg2"></div>
+    <div id="c2"></div>
+  </section>
+
+  <section class="card">
+    <h2>Noes and disputes, cumulative</h2>
+    <div class="legend" id="leg3"></div>
+    <div id="c3"></div>
+    <p class="facts" id="facts"></p>
+  </section>
+
+  <section class="card">
+    <h2>24-field summary for current settings</h2>
+    <div class="scroll" id="tbl"></div>
+    <p class="facts">Canonical 24 seeds shared with refusal, relay, will, and portage.
+      Medians of last-50-tick tails; <strong>Split</strong> counts pairs with |tail A &minus; tail B| &gt; 0.40;
+      <strong>Drain</strong> is mean combined ground spent on dispute and answer costs.</p>
+  </section>
+
+  <section class="card prose">
+    <h2>What the 1,000-field sweep finds</h2>
+    <p>Medians over 24 fields can hide how pairs split, so every preset was also run over 1,000
+      seeds (1..1000, all asserted in <a href="test.js">test.js</a>). The baseline <code>voiced</code>
+      world reproduces <a href="../portage/">portage</a>'s <code>voiced</code> world bit for bit
+      across all 96 canonical runs (4 portage presets &times; 24 seeds).</p>
+    <ul>
+      <li><strong>Petition matches override when the receiver is willing to amend:</strong> on the
+        <em>Pessimistic pair</em> (start 0.55, bias &minus;0.20, will 0), <code>voiced</code> stalls
+        at 0 rooted gifts. Both <code>override</code> and <code>petition</code> average 88.7 rooted
+        gifts at 24.0 disputes (0.24 drain), without <code>petition</code> ever overriding jurisdiction.
+        But waking the stalled crossing immediately creates the honest asymmetry: splits jump from
+        0/1000 to 888/1000 (mean gap 0.583).</li>
+      <li><strong>One-way override hurts an optimistic receiver:</strong> on the <em>Optimistic pair</em>
+        (start 0.35, bias +0.18), <code>override</code> never lengthens a no when the witness reveals
+        the receiver is worse than it thought. It raises 52.7 disputes with 0 overrides succeeding,
+        drains 0.53, cuts rooted gifts from 87.4 to 80.1, and pushes splits from 786/1000 to 906/1000.
+        Two-way <code>petition</code> raises 8.2 disputes that lengthen the receiver's wait, keeping
+        rooted gifts at 87.4 and trimming splits to 763/1000.</li>
+      <li><strong>Dispute does not cure the honest asymmetry:</strong> on <em>Two honest shores</em>
+        (start 0.35, bias 0), <code>voiced</code> splits 935/1000 pairs (mean gap 0.606, 76.4 rooted).
+        <code>override</code> still splits 914/1000 (72.4 rooted), <code>petition</code> splits
+        909/1000 (74.4 rooted), and <code>relentless</code> splits 838/1000 while cutting rooted
+        gifts to 58.1 at 137.2 disputes. When the ground is already honest, disputing its no is
+        mostly friction.</li>
+      <li><strong>Without a termination test, petition becomes attrition:</strong> on <em>Steadfast will</em>
+        (start 0.55, bias &minus;0.20, will 1), the receiver hears the witness and keeps its date.
+        <code>petition</code> stops after one answer per no: 0 gifts forced, 56.0 disputes (0.56 drain),
+        shores at 0.572 vs 0.606 in <code>voiced</code>. <code>relentless</code> never overrides a
+        single no either, yet re-contests every tick while held: 200.0 disputes, 2.00 combined drain,
+        pulling both shores down to 0.478.</li>
+    </ul>
+  </section>
+
+  <section class="card prose">
+    <h2>Limits</h2>
+    <p>This bench inherits the physics and limits of <a href="../portage/">the portage bench</a>:
+      each shore is a single scalar under a 0.95 cap, a giver whose draw hits zero still sends the
+      full gift, noes and disputes resolve in the same tick while gifts take 12 ticks to cross,
+      and which honest shore ends richer is sensitive to the 3-tick phase offset. The witness is
+      modeled as a bounded symmetric reading around true <em>q</em> (&plusmn;0.04) with no systematic
+      bias of its own; a biased or captured witness is not tested here. Answering a dispute is
+      compulsory once raised; a receiver that can decline to answer a dispute at zero cost is left
+      open.</p>
+  </section>
+</main>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  var M = window.DisputeModel;
+  var C = {
+    gold: '#e8bd62', water: '#7fb3dc', wine: '#d98aa6',
+    lilac: '#b9a6e6', muted: '#b8b3a6', line: '#2a2f55'
+  };
+  var WLABELS = {
+    voiced: 'Voiced (no dispute)',
+    override: 'Override (refuse no)',
+    petition: 'Petition (1 answer)',
+    relentless: 'Relentless (no stop)'
+  };
+  var state = {
+    preset: 'pessimistic', world: 'petition', seed: 27,
+    biasA: -0.20, biasB: -0.20, willHold: 0, disputeCost: 0.006
+  };
+
+  function params() {
+    var base = M.PRESETS[state.preset];
+    return M.normalize(Object.assign({}, base, {
+      biasA: state.biasA, biasB: state.biasB,
+      willHold: state.willHold, disputeCost: state.disputeCost,
+      seed: state.seed
+    }));
+  }
+  function sgn(x) { return (x >= 0 ? '+' : '') + Number(x).toFixed(2); }
+
+  function svgPlot(seriesList, opts) {
+    var W = 480, H = 188, padL = 42, padR = 12, padT = 12, padB = 26;
+    var pw = W - padL - padR, ph = H - padT - padB;
+    var ymax = opts.ymax || 1;
+    var ticks = opts.ticks || 600;
+    function sx(t) { return padL + (t / ticks) * pw; }
+    function sy(v) { return padT + ph - (Math.min(ymax, Math.max(0, v)) / ymax) * ph; }
+
+    var parts = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + opts.aria + '">'];
+    var ysteps = opts.ysteps || [0, ymax / 2, ymax];
+    for (var i = 0; i < ysteps.length; i++) {
+      var yv = ysteps[i], yy = sy(yv);
+      parts.push('<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="' + C.line + '" stroke-width="1"/>');
+      parts.push('<text x="' + (padL - 6) + '" y="' + (yy + 4).toFixed(1) + '" fill="' + C.muted + '" font-size="12" text-anchor="end">' + opts.yfmt(yv) + '</text>');
+    }
+    var xsteps = [0, 200, 400, ticks];
+    for (var j = 0; j < xsteps.length; j++) {
+      var xv = xsteps[j], xx = sx(xv);
+      parts.push('<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" fill="' + C.muted + '" font-size="12" text-anchor="middle">' + xv + '</text>');
+    }
+    if (opts.refLine != null) {
+      var ry = sy(opts.refLine);
+      parts.push('<line x1="' + padL + '" y1="' + ry.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ry.toFixed(1) + '" stroke="' + C.gold + '" stroke-width="1.2" stroke-dasharray="5 4"/>');
+    }
+    for (var k = 0; k < seriesList.length; k++) {
+      var s = seriesList[k], pts = [];
+      for (var t = 0; t < s.data.length; t += 2) {
+        pts.push(sx(t + 1).toFixed(1) + ',' + sy(s.data[t]).toFixed(1));
+      }
+      var last = s.data.length - 1;
+      if (last >= 0 && last % 2 !== 0) pts.push(sx(last + 1).toFixed(1) + ',' + sy(s.data[last]).toFixed(1));
+      parts.push('<polyline fill="none" stroke="' + s.color + '" stroke-width="2"' + (s.dashed ? ' stroke-dasharray="6 4"' : '') + ' points="' + pts.join(' ') + '"/>');
+    }
+    parts.push('</svg>');
+    return parts.join('');
+  }
+
+  function legend(items) {
+    return items.map(function (x) {
+      var style = 'background:' + x.color + (x.dashed ? ';border-top:2px dashed ' + x.color + ';background:none;height:0' : '');
+      return '<span><i class="sw" style="' + style + '"></i>' + x.label + '</span>';
+    }).join('');
+  }
+
+  function render() {
+    var p = params();
+    var r = M.run(state.world, p, false);
+
+    document.getElementById('leg1').innerHTML = legend([
+      { color: C.water, label: 'Shore A (tail ' + r.tailA.toFixed(3) + ')' },
+      { color: C.wine, label: 'Shore B (tail ' + r.tailB.toFixed(3) + ')' },
+      { color: C.gold, label: 'Floor (' + r.floor.toFixed(3) + ')', dashed: true }
+    ]);
+    document.getElementById('c1').innerHTML = svgPlot([
+      { color: C.water, data: r.seriesA },
+      { color: C.wine, data: r.seriesB }
+    ], { ymax: 1, ticks: p.ticks, refLine: r.floor, ysteps: [0, 0.5, 1],
+         yfmt: function (v) { return v.toFixed(1); }, aria: 'States of shores A and B over time' });
+
+    var maxOut = Math.max(10, r.rooted, r.rotted);
+    document.getElementById('leg2').innerHTML = legend([
+      { color: C.gold, label: 'Rooted (' + r.rooted + ')' },
+      { color: C.wine, label: 'Rotted (' + r.rotted + ')' }
+    ]);
+    document.getElementById('c2').innerHTML = svgPlot([
+      { color: C.gold, data: r.series.map(function (x) { return x.rooted; }) },
+      { color: C.wine, data: r.series.map(function (x) { return x.rotted; }) }
+    ], { ymax: maxOut, ticks: p.ticks, ysteps: [0, Math.round(maxOut / 2), maxOut],
+         yfmt: function (v) { return String(Math.round(v)); }, aria: 'Cumulative rooted and rotted gifts' });
+
+    var maxW = Math.max(10, r.noes, r.disputes);
+    document.getElementById('leg3').innerHTML = legend([
+      { color: C.lilac, label: 'Noes (' + r.noes + ')' },
+      { color: C.water, label: 'Disputes (' + r.disputes + ')', dashed: true }
+    ]);
+    document.getElementById('c3').innerHTML = svgPlot([
+      { color: C.lilac, data: r.series.map(function (x) { return x.noes; }) },
+      { color: C.water, data: r.series.map(function (x) { return x.disputes; }), dashed: true }
+    ], { ymax: maxW, ticks: p.ticks, ysteps: [0, Math.round(maxW / 2), maxW],
+         yfmt: function (v) { return String(Math.round(v)); }, aria: 'Cumulative noes and disputes' });
+
+    document.getElementById('facts').textContent =
+      'Seed ' + p.seed + ' (' + state.world + '): ' +
+      'shorter=' + r.amendedShorter + ', longer=' + r.amendedLonger +
+      ', kept=' + r.keptDate + ', overrides=' + r.overrides +
+      ', dispute drain=' + r.disputeDrain.toFixed(3) +
+      ' (challenger ' + r.disputeDrainX.toFixed(3) + ', receiver ' + r.disputeDrainY.toFixed(3) + ').';
+
+    var rows = ['<table><thead><tr>' +
+      '<th>World</th><th>A</th><th>B</th><th>Split</th>' +
+      '<th>Root</th><th>Noes</th><th>Disp</th><th>Drain</th>' +
+      '</tr></thead><tbody>'];
+    for (var i = 0; i < M.WORLDS.length; i++) {
+      var w = M.WORLDS[i];
+      var e = M.ensemble(w, p, M.SEEDS);
+      rows.push('<tr' + (w === state.world ? ' class="cur"' : '') + '>' +
+        '<td>' + w + '</td>' +
+        '<td>' + e.tailA.toFixed(3) + '</td>' +
+        '<td>' + e.tailB.toFixed(3) + '</td>' +
+        '<td>' + e.split + '/24</td>' +
+        '<td>' + e.rooted + '</td>' +
+        '<td>' + e.noes + '</td>' +
+        '<td>' + e.disputes + '</td>' +
+        '<td>' + e.drainMean.toFixed(2) + '</td>' +
+        '</tr>');
+    }
+    rows.push('</tbody></table>');
+    document.getElementById('tbl').innerHTML = rows.join('');
+  }
+
+  function syncControls() {
+    document.getElementById('seed').value = state.seed;
+    document.getElementById('seedOut').textContent = state.seed;
+    document.getElementById('biasA').value = state.biasA;
+    document.getElementById('biasAv').textContent = sgn(state.biasA);
+    document.getElementById('biasB').value = state.biasB;
+    document.getElementById('biasBv').textContent = sgn(state.biasB);
+    document.getElementById('willHold').value = state.willHold;
+    document.getElementById('willOut').textContent = Number(state.willHold).toFixed(2);
+    document.getElementById('disputeCost').value = state.disputeCost;
+    document.getElementById('costOut').textContent = Number(state.disputeCost).toFixed(3);
+    var pbtns = document.querySelectorAll('#presets button');
+    for (var i = 0; i < pbtns.length; i++) pbtns[i].classList.toggle('active', pbtns[i].dataset.key === state.preset);
+    var wbtns = document.querySelectorAll('#worlds button');
+    for (var j = 0; j < wbtns.length; j++) wbtns[j].classList.toggle('active', wbtns[j].dataset.key === state.world);
+  }
+
+  var pEl = document.getElementById('presets');
+  Object.keys(M.PRESETS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.textContent = M.PRESETS[k].label;
+    b.dataset.key = k;
+    b.addEventListener('click', function () {
+      state.preset = k;
+      state.biasA = M.PRESETS[k].biasA;
+      state.biasB = M.PRESETS[k].biasB;
+      state.willHold = M.PRESETS[k].willHold;
+      syncControls(); render();
+    });
+    pEl.appendChild(b);
+  });
+
+  var wEl = document.getElementById('worlds');
+  M.WORLDS.forEach(function (w) {
+    var b = document.createElement('button');
+    b.textContent = WLABELS[w];
+    b.dataset.key = w;
+    b.addEventListener('click', function () {
+      state.world = w; syncControls(); render();
+    });
+    wEl.appendChild(b);
+  });
+
+  document.getElementById('seed').addEventListener('input', function (e) {
+    state.seed = Math.max(0, Math.round(Number(e.target.value) || 0));
+    syncControls(); render();
+  });
+  document.getElementById('biasA').addEventListener('input', function (e) {
+    state.biasA = Number(e.target.value); syncControls(); render();
+  });
+  document.getElementById('biasB').addEventListener('input', function (e) {
+    state.biasB = Number(e.target.value); syncControls(); render();
+  });
+  document.getElementById('willHold').addEventListener('input', function (e) {
+    state.willHold = Number(e.target.value); syncControls(); render();
+  });
+  document.getElementById('disputeCost').addEventListener('input', function (e) {
+    state.disputeCost = Number(e.target.value); syncControls(); render();
+  });
+
+  syncControls();
+  render();
+})();
+</script>
+</body>
+</html>
