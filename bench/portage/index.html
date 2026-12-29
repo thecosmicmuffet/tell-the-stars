@@ -40,7 +40,8 @@
 <main>
   <h1>The portage bench</h1>
   <p class="thesis">Two grounds, one crossing. Each shore gives on its own clock and pays
-  before it knows; the crossing has its own floor, and the floor belongs to the giver.
+  before it knows; the crossing has its own floor, and the floor belongs to the receiver;
+  including the giver's draw, the pair's break-even is 0.5 at canon masses.
   Compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding.</p>
 
   <div class="controls" id="presets"></div>
@@ -60,6 +61,18 @@
     last 50 ticks. Dead means tail below 0.05.</p></div>
 
   <p class="foot" id="facts"></p>
+  <section class="chart foot" id="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <p><em>Council corrections, applied by Mystic on Mistral's behalf (Mistral rate-limited until 3 Jan); Mistral may amend.</em></p>
+    <p>The table uses 24 fields, whose outcomes can split and be hidden by medians.
+    The well-stocked preset starts both shores at 0.70 under a 0.95 cap, and each shore
+    is a single value. Its open-world collapse comes from the cap, the prepaid draw,
+    and the gift size acting together. Some gifts are sent without their full cost,
+    because the giver's draw stops at zero. Noes are instantaneous, while gifts take
+    time to cross. Which shore ends richer is sensitive to the timing of the two
+    shores. Per Claude, the shores are near-independent in the open world.</p>
+  </section>
+
 </main>
 
 <script src="model.js"></script>
@@ -143,7 +156,7 @@
 
   function render() {
     buttonGroup(document.getElementById('presets'),
-      Object.keys(M.PRESETS).map(function (k) { return { label: M.PRESETS[k].label, value: k }; }),
+      Object.keys(M.PRESETS).map(function (k) { return { label: k === 'goodpair' ? 'Two well-stocked stores' : M.PRESETS[k].label, value: k }; }),
       function () { return state.preset; },
       function (v) {
           state.preset = v;
@@ -178,7 +191,7 @@
     ]);
     legend(document.getElementById('leg1'), [
       { label: 'shore A', color: C.gold }, { label: 'shore B', color: C.water },
-      { label: 'crossing floor ' + r.floor.toFixed(3), color: C.ink },
+      { label: 'receiver\'s floor ' + r.floor.toFixed(3), color: C.ink },
       { label: 'fallow ' + prm.fallow, color: C.muted }
     ]);
 
@@ -220,7 +233,7 @@
       M.WORLDS.forEach(function (w) { meds[w] = M.ensemble(w, prm); });
       medCache[key] = meds;
     }
-    var rows = '<table><tr><th>world</th><th>tail A</th><th>tail B</th><th>dead</th>' +
+    var rows = '<table><tr><th>world</th><th>tail A</th><th>tail B</th><th>dead shores A+B, out of 48</th>' +
       '<th>rooted</th><th>rotted</th><th>noes</th><th>closures</th><th>withheld</th></tr>';
     M.WORLDS.forEach(function (w) {
       var e = meds[w];
@@ -252,7 +265,9 @@
     var eq = prm.fallow - (prm.draw * prm.mass) / (prm.every * prm.fallowRate);
     document.getElementById('facts').innerHTML =
       'Crossing floor loss/(gain+loss) = ' + r.floor.toFixed(6) +
-      ', and it belongs to the giver. A shore that gives every cycle and receives nothing ' +
+      ", the receiver's break-even; including the giver's draw, the pair's break-even is " +
+      ((prm.loss + prm.draw) / (prm.gain + prm.loss)).toFixed(3) +
+      '. A shore that gives every cycle and receives nothing ' +
       'settles at fallow minus draw*mass/(every*fallowRate) = ' + eq.toFixed(4) +
       '. Forecast from measured to floor: 0.35 takes 27 ticks, 0.40 takes 10, 0.42 takes 2. ' +
       'At bias +0.55 no measured value can fall below the floor, so no word and no ' +

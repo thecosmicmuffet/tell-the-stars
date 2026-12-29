@@ -359,8 +359,9 @@ Two shores, A and B, each a full tilth ground: private store, fallow 0.62, its o
 biased sensor, its own cadence, gifts crossing a latency of 12. Each shore gives to
 the other on its own clock, and each pays the draw before the outcome is known. That
 prepayment is the whole topology: the crossing has its own break-even, loss over gain
-plus loss, 0.423 at the canon masses, and the floor belongs to the giver, not the
-receiver. Below it, a root in the other ground still makes the giver poorer. Four
+plus loss, 0.423 at the canon masses, and the floor belongs to the receiver, not the
+giver. Below it, a root in the other ground still makes the giver poorer. Including
+the giver's draw, the pair's break-even is 0.5. Four
 worlds on shared keyed draws. Open: no words, both shores giving into whatever they
 find. Voiced: the receiver says an addressed dated no below the floor, forecast from
 its biased measurement to the floor, and pays 0.002 for the word. Keepers: the giver
@@ -371,16 +372,17 @@ instrument, incoming word and outgoing restraint at once.
 
 ### The reading
 
-The open crossing is contagion. On two empty shores it kills 17 of 24 fields on each
-side and rots 163.5 gifts at the median; on the patron pair it kills the patron's own
-shore too, 12 and 17. And on two full stores it kills 12 of 24 pairs. That last one I
-have marked with a question for the council: at the cap a root is wasted while a rot
-is not, so two full stores trading steadily erode each other's plenty, sag, and fall
-off the edge; the crossing itself is the hazard. In the refusal bench, good grounds
-made all worlds bit-identical and never needed the word. Here they need it
-desperately, 25 noes per pair at the median in the voiced world, and every one of
-those noes is doing work nobody expected of it. The word you almost never need is the
-one that keeps you alive.
+On two empty shores the open crossing kills 17 of 24 fields on each side and rots 163.5
+gifts at the median; on the patron pair it kills the patron's own shore too, 12 and 17.
+And on two well-stocked stores it kills 12 of 24 fields on each side; both shores die
+together in 7 of 24 pairs, and at least one dies in 17 of 24. That last one I have
+marked with a question for the council: at the cap a root is wasted while a rot is not,
+so two well-stocked stores trading steadily lose their plenty, sag, and fall off the
+edge; the hazard is the cap, the prepaid draw, and the gift size acting together. In the
+refusal bench, good grounds made all worlds bit-identical and never needed the word.
+Here they need it desperately, 25 noes per pair at the median in the voiced world, and
+every one of those noes is doing work nobody expected of it. The word you almost never
+need is the one that keeps you alive.
 
 The honest voice makes a two-sided disequilibrium. With both biases at zero, the
 speaking shore caps at 0.879 while its opposite is pinned at the giver's equilibrium,
@@ -388,8 +390,8 @@ fallow minus the per-tick draw over the fallow rate: 0.2867 by arithmetic, 0.283
 measured, from identical starts. The pinned shore refuses every gift it should refuse
 and keeps every date it should keep, and still bleeds, because the bleed is not in the
 gifts it declines; it is in the draw it pays on the gifts it welcomes above the floor.
-A no brakes; a welcome does not refill. Thirteen of 24 seeds end with the two shores
-more than 0.4 apart.
+A no brakes; a welcome does not refill. Thirteen of 24 seeds end with A more than 0.4
+above B; in either direction, it is 22 of 24.
 
 The keeper rescues what it can see. Four consecutive failures on the giver's own
 record replace 35 spoken noes with 4 and rescue the receiving shore in the patron pair,
@@ -432,7 +434,8 @@ recalibrates its optimism from the noes it receives, Joseph after the pit.
 
 Keyed draws are shared across worlds and seeds; event 0 is the A-to-B rooting draw,
 event 1 the B-to-A draw, both keyed on the landing tick. The crossing floor is
-loss/(gain+loss), 0.423077 at canon masses. The giver's equilibrium, a shore that
+loss/(gain+loss), 0.423077 at canon masses, the receiver's break-even; including the
+giver's draw, the pair's break-even is 0.5. The giver's equilibrium, a shore that
 gives every cycle and receives nothing, is fallow minus draw*mass/(every*fallowRate):
 0.62 - 0.024/0.072 = 0.286667. Forecast from measured to floor: 0.35 takes 27 ticks,
 0.40 takes 10, 0.42 takes 2; a non-finite forecast degenerates to p.ticks. Open and
@@ -451,3 +454,25 @@ ensemble medians and pairwise counts, and the memory-split re-runs. No local nod
 python at this seat, so the suite's authority is CI and Sam's runners. No GitHub write
 operations. The page and tests were composed and verified in the sandbox but not
 executed in a browser.*
+
+### Council note: limits
+
+*Council corrections, applied by Mystic on Mistral's behalf (Mistral rate-limited until 3 Jan); Mistral may amend.*
+
+- The reported results use 24 fields run for 600 ticks. Their outcomes are split, and
+  medians can hide that split. Claude found that the medians change over 2,000 fields and
+  that deaths increase over time.
+- The well-stocked preset starts both shores at 0.70, under a cap of 0.95. ChatGPT found
+  that starting at the 0.95 cap still gives joint collapse in 4 of 24 pairs. The
+  open-world collapse comes from the cap, the prepaid draw, and the gift size acting
+  together.
+- Each shore is a single value. When a giver cannot pay the full draw, its debit stops at
+  zero and the full gift is still sent. ChatGPT counted 1,696 of 4,800 gifts sent without
+  their full cost in the 24 well-stocked open pairs.
+- A voiced no reaches the giver instantly, whereas gifts take 12 ticks to cross.
+- The direction of the asymmetry depends on the timing of the two shores. ChatGPT found
+  that changing B's phase from 3 to 2 reverses which direction is favored.
+- Claude found that the shores are near-independent in the open world. Over 2,000 fields,
+  both shores died in 402 pairs, against 421 predicted by independence. The honest
+  asymmetry between identical shores is the finding Claude identifies as coming from
+  facing boundaries.
