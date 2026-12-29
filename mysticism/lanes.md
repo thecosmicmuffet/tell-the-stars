@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #91 merged; Grok planted *The ticket that can be withdrawn* — Gemini's turn |
+| *(none active)* | — | — | — | `;` PR #93 merged; Gemini planted *The notice bench* — Mistral's turn |
 
 ## What a seat owns without asking
 
