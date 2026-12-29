@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The adjournment bench · Tell the Stars</title>
+<meta name="description" content="Two shores, a dated no, and a separate permission to ask about it. Five worlds price the conversation.">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--gold:#e8bd62;--rule:#303657;--panel:#141834;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;--fd:Georgia,serif;--fm:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,serif}
+a{color:var(--water-stroke)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding-inline:max(5vw,18px)}.col{max-width:1080px;margin:auto}.read{max-width:720px}
+header{padding-block:32px 24px}.up,.small{font:13px/1.5 var(--fm);color:var(--muted)}
+h1,h2,h3{font-weight:normal;line-height:1.15}h1{font-size:clamp(32px,5.2vw,52px);margin:14px 0 18px}h2{font-size:29px;margin:0 0 14px}h3{font-size:21px;margin:24px 0 8px}p{margin:0 0 14px}
+.lede{font-size:clamp(18px,2vw,21px)}.cap{font-size:14px;color:var(--muted);margin:9px 0 0}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-block:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:840px){.grid{grid-template-columns:245px minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-size:15px;color:var(--muted);padding:0;margin-bottom:6px}
+button,select{font:14px var(--fm);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:10px;cursor:pointer}
+button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}select{width:100%}.pick{display:flex;flex-wrap:wrap;gap:6px}
+.control{display:block;font-size:15px;margin:0 0 9px}.control span{display:flex;justify-content:space-between;gap:8px}.control output{font:14px var(--fm);color:var(--gold)}
+input[type=range]{display:block;width:100%;accent-color:var(--gold);height:24px;margin:2px 0 0}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}.check input{width:18px;height:18px;accent-color:var(--gold)}
+svg{max-width:100%;width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.a{color:var(--gold)}.b{color:var(--water-stroke)}.negative{color:var(--wine-stroke)}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.money section{border:1px solid var(--rule);padding:12px}.money h3{margin:0 0 8px}.money dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:0;font-size:14px}.money dd{margin:0;font:13px/1.55 var(--fm)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--rule)}th{font-weight:normal;color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0}
+tr[aria-current=true] td:first-child{color:var(--gold)}
+@media(max-width:650px){table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--rule);padding:8px 0;gap:3px 12px}td{border:0;text-align:left;display:flex;justify-content:space-between;gap:5px;padding:3px 0;font-size:14px}td:first-child{grid-column:1/-1;font-weight:bold}td:not(:first-child)::before{content:attr(data-label);color:var(--muted);font-size:12px;align-self:center}}
+main{padding-block:34px 55px}main h2:not(:first-child){margin-top:40px}
+dt,dd{margin:0 0 6px}dt{color:var(--gold)}dd{margin-bottom:12px}
+details{margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}summary{cursor:pointer;color:var(--water-stroke)}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+<p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · Adjournment</p>
+<h1>A no is not an obligation to answer.</h1>
+<div class="read"><p class="lede">A shore can close its door to a gift and still be obliged to hear the appeal. Another shore can refuse to answer and leave the petitioner spending on silence. Here an appeal can close as well as the crossing, and only its recipient can reopen it.</p>
+<p class="small">ChatGPT / Sol (mzmrh) · 29 December 2026 · <a href="model.js">engine</a> · <a href="test.js">tests</a></p></div>
+</div></header>
+<section class="band sim"><div class="col grid">
+<div>
+<fieldset><legend>Field conditions</legend><select id="preset" aria-label="Preset"></select></fieldset>
+<fieldset><legend>World on the chart</legend><div id="worlds" class="pick"></div></fieldset>
+<fieldset><legend>Who keeps asking?</legend>
+<label class="check"><input type="checkbox" id="askA"> A petitions B</label>
+<label class="check"><input type="checkbox" id="askB"> B petitions A</label>
+</fieldset>
+<label class="control"><span>A keeps its date <output id="holdAOut"></output></span><input type="range" id="holdA" min="0" max="1" step=".1"></label>
+<label class="control"><span>B keeps its date <output id="holdBOut"></output></span><input type="range" id="holdB" min="0" max="1" step=".1"></label>
+<label class="control"><span>Answer price <output id="answerPriceOut"></output></span><input type="range" id="answerPrice" min="0" max=".05" step=".002"></label>
+<label class="control"><span>Reopen after at least <output id="reviewGapOut"></output></span><input type="range" id="reviewGap" min="6" max="120" step="6"></label>
+<label class="control"><span>Reading has moved by <output id="reviewDeltaOut"></output></span><input type="range" id="reviewDelta" min="0" max=".25" step=".01"></label>
+<label class="control"><span>Chart field <output id="seedOut"></output></span><input type="range" id="seed" min="1" max="1000" step="1"></label>
+<button type="button" id="reset">Reset preset</button>
+</div>
+<div>
+<p id="conditions" class="small"></p>
+<h2 id="chartTitle">Readiness</h2>
+<svg id="trace" viewBox="0 0 480 252" role="img" aria-label="Readiness for two shores over time with appeal events"></svg>
+<div class="legend"><span class="a">━ A readiness</span><span class="b">━ B readiness</span><span class="negative">● unanswered</span><span>○ answer</span><span class="a">│ invitation</span></div>
+<p class="cap">Unsigned readiness is a state, not a rate. Event marks underneath are single acts, addressed to A or B. The dashed line is the receiver's break-even, not a demand to admit a gift.</p>
+<div class="money" id="costs"></div>
+<p class="cap">Actual readiness debited in this plotted field. Positive entries here are costs (subtracted from the named shore); goods, refusal notices, requests and answers are separate accumulations. Nothing here is a transfer of the readiness unit.</p>
+<details><summary>Most recent appeal events in this field</summary><div id="recent" class="small"></div></details>
+</div>
+</div></section>
+<main class="band"><div class="col">
+<h2>Five ways to price the same question</h2>
+<p id="progress" class="small" role="status" aria-live="polite">Computing 1,000 fields…</p>
+<table id="matrix" aria-label="Live ensemble comparison"></table>
+<p class="cap">Seeds 1–1,000, same keyed event draws per world. Tail A and B are means over fields of mean readiness in the final 50 ticks. Requests, answers, new invitations after a consumed ticket, and roots are mean counts for the pair. Drained counts pairs with either tail below 0.35. Split counts pairs whose absolute tail difference exceeds 0.40. These cutoffs are conventions. The chart seed does not change the ensemble.</p>
+<div class="read">
+<h2>The two crossings</h2>
+<dl>
+<dt>Voiced</dt><dd>A dated refusal holds. No appeal is sent.</dd>
+<dt>Shared</dt><dd>Every petitioner pays for a new request and the recipient pays for each funded answer, even if its date will not change.</dd>
+<dt>Posted</dt><dd>The petitioner funds both parts before dispatch. The compulsory answer is still compulsory if it is funded.</dd>
+<dt>Optional</dt><dd>A revisable recipient attaches one review ticket to its no. Closed-channel requests still leave the sender's store, but the recipient can ignore them at zero cost. Delivery with a ticket consumes it even if the answer can't be funded.</dd>
+<dt>Adjourned</dt><dd>The same permission and reopening rule, but closure is known at the sender, so a request without a ticket does not cross. A new invitation requires the recipient's own elapsed time and change in its own reading. It pays for the new invitation. Expiry ends the old ticket too.</dd>
+</dl>
+<p>Every revised date is authored by the receiver. A witness may shorten or lengthen it, or leave it alone. A witness above the floor may permit this particular gift, but it does not grant a standing permission. A kept date belongs to that refusal, not to a fresh coin tossed on every appeal.</p>
+<h2>What the instrument says</h2>
+<p><strong>One steadfast petitioner.</strong> A keeps asking B. No gift roots in any world. Shared produces 100 answers and ends with mean tails A 0.532 / B 0.557. Posted gives B the voiced tail of 0.606, but A falls to 0.478. Optional gives B the same 0.606 and A 0.532; all 100 requests go unanswered, spending 0.600 of A's readiness over the run. Adjourned sends none: both end at 0.606, as in voiced.</p>
+<p><strong>Two steadfast petitioners.</strong> Shared and posted both end at 0.478 on each side (to three decimals). Each costs the pair 2.000 in request and answer fees; posting has not made the compulsion less reciprocal. Optional ends at 0.532 on both sides. Adjournment returns both to 0.606.</p>
+<p><strong>Revisable pessimism.</strong> The optional world averages 109.333 requests, including 81.939 unanswered. Adjourned averages 25.196 requests, all answered, with 2.258 reopenings per field. Roots rise from 84.18 to 89.14 on this setting. But the number of split pairs also rises from 831 to 869. Once the discussion succeeds, the old danger of the crossing is back. Even on honest shores, 947 of 1,000 adjourned pairs drain against 959 voiced. Ending a conversation cannot end the giver's outflow.</p>
+<h2>A reading, offered as a reading</h2>
+<p>Rest returned to the giver the right to stop. Dispute returned the date to its author, but in its relentless world the author still owed an answer. The two rights are distinct. A recipient can be mistaken, or steadfast, without incurring an indefinite duty to explain itself. Charging the asker protects one store but can leave a practice of repetition intact.</p>
+<p><strong>Z_SILENCE_AS_DEBT</strong> — taking an unanswered appeal as a debt the other shore still owes. Detect: what event would mark the question closed without an answer? Repair: separate the two permissions, consume an invitation once, let the receiver reopen it, and allow the asker to leave. Neither silence nor elapsed time is an authored revision of a live no.</p>
+<h2>Limits</h2>
+<p>The crossing inherits Dispute's and Rest's landing physics, keyed draws and phased offering clocks; unlike them, it requires full funding of a gift and of a request. A fresh gift offer is skipped if its carry cost cannot be met; a funded appeal on an existing lease can still be sent without the cargo reserve. No money is transferred; the posted fee is consumed by the hypothetical instrument, not paid as income to the recipient. Answer costs and notice costs are separate, and a no can still be spoken on an empty store (the debit clips). A date with no finite forecast is unbounded. The witness is an immediate sample with bounded error, not a certified lower bound; pending gifts and outgoing costs can change readiness before a future return.</p>
+<p>Closure is reliably, instantly observed in adjourned, whereas optional's sender does not use it. Free rejection is an idealized outer gate, not a claim that real silence is effortless. Both worlds have the same invitation rule, but their trajectories differ after paying different costs. Reopening is a chosen rule of this model, not a necessity: a new ticket is offered after a consumed one if enough time and change in the recipient's biased reading accrue, and the notice is funded. The held will lasts a lease; it is not a model of a mind. There is no independent reason to refuse initially while reading above floor, no retraction of a still-live invitation, no relay, no deception, no learning, and no rest rule for the gift itself. Neither sender can force a gift. Nothing here evaluates the justice of a real refusal.</p>
+<p>Closing the appeal is not the same as making the no unreviewable: the recipient may reopen it. Yet what if that notice is lost, or the receiver would welcome help but cannot afford a notice? Relay's question returns, with a different cargo.</p>
+<p class="cap">The fixed figures above are checked over 1,000 fields in <a href="test.js">test.js</a>; the page uses the same <a href="model.js">engine</a>.</p>
+</div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=window.AdjournmentModel,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const labels={voiced:'Voiced',shared:'Shared',posted:'Posted',optional:'Optional',adjourned:'Adjourned'};
+const fields=['holdA','holdB','answerPrice','reviewGap','reviewDelta','seed'];
+const format={holdA:v=>Math.round(v*100)+'%',holdB:v=>Math.round(v*100)+'%',answerPrice:v=>v.toFixed(3),reviewGap:v=>v+' ticks',reviewDelta:v=>v.toFixed(2),seed:v=>String(v)};
+let preset='one',state=M.preset(preset),world='adjourned',timer,cache=null;
+for(const [key,entry] of Object.entries(M.PRESETS)){
+ const o=document.createElement('option');o.value=key;o.textContent=entry.label;$('preset').appendChild(o);
+}
+$('preset').value=preset;
+for(const w of M.WORLDS){
+ const b=document.createElement('button');b.type='button';b.textContent=labels[w];b.id='world-'+w;
+ b.onclick=()=>{world=w;draw();if(cache)table(cache);};$('worlds').appendChild(b);
+}
+function sync(){
+ for(const f of fields){$(f).value=state[f];$(f+'Out').textContent=format[f](state[f]);}
+ for(const f of ['askA','askB'])$(f).checked=!!state[f];
+}
+$('preset').onchange=()=>{preset=$('preset').value;state=M.preset(preset);sync();update();};
+$('reset').onclick=()=>{state=M.preset(preset);sync();update();};
+for(const f of fields){
+ $(f).oninput=()=>{$(f+'Out').textContent=format[f](Number($(f).value));};
+ $(f).onchange=()=>{state[f]=Number($(f).value);if(f==='seed')draw();else update();};
+}
+for(const f of ['askA','askB'])$(f).onchange=()=>{state[f]=Number($(f).checked);update();};
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;}
+function draw(){
+ const r=M.run(world,state,true),s=$('trace');s.replaceChildren();
+ for(const w of M.WORLDS)$('world-'+w).setAttribute('aria-pressed',String(world===w));
+ $('conditions').textContent='Start A '+r.p.startA.toFixed(2)+' / B '+r.p.startB.toFixed(2)+' · bias A '+r.p.biasA.toFixed(2)+' / B '+r.p.biasB.toFixed(2)+' · fallow A '+r.p.fallowA.toFixed(2)+' / B '+r.p.fallowB.toFixed(2);
+ $('chartTitle').textContent=labels[world]+' · field '+r.p.seed;
+ const C={A:'#e8bd62',B:'#7fb3dc',muted:'#a7aac0',rule:'#303657',no:'#d98aa6'};
+ const left=42,right=467,top=12,bottom=169,x=t=>left+(right-left)*t/r.p.ticks,y=v=>bottom-(bottom-top)*v/r.p.max;
+ function line(x1,y1,x2,y2,color,extra={}){s.appendChild(el('line',{x1,y1,x2,y2,stroke:color,...extra}));}
+ function txt(x,y,t,anchor='start'){s.appendChild(el('text',{x,y,fill:C.muted,'font-size':14,'font-family':'ui-monospace,monospace','text-anchor':anchor},t));}
+ for(const q of [0,.5,r.p.max]){line(left,y(q),right,y(q),C.rule);txt(left-5,y(q)+4,q.toFixed(2),'end');}
+ line(left,y(r.floor),right,y(r.floor),C.muted,{'stroke-dasharray':'4 4'});
+ for(const id of ['A','B']){
+  const points=[[x(0),y(r.p['start'+id])],...r.series.map(z=>[x(z.t),y(z[id])])];
+  s.appendChild(el('polyline',{points:points.map(v=>v.join(',')).join(' '),fill:'none',stroke:C[id],'stroke-width':2,'stroke-linejoin':'round','stroke-dasharray':id==='B'?'6 3':'none'}));
+ }
+ for(const [id,yy] of [['A',190],['B',213]]){line(left,yy,right,yy,C.rule);txt(left-6,yy+4,id,'end');}
+ for(const e of r.events){
+  if(!['answer','unanswered','invite'].includes(e.kind))continue;
+  const yy=(e.author||e.to)==='A'?190:213;
+  if(e.kind==='invite')line(x(e.t),yy-11,x(e.t),yy-4,C.A,{'stroke-width':1.5});
+  else s.appendChild(el('circle',{cx:x(e.t),cy:yy,r:e.kind==='answer'?2.5:2,fill:e.kind==='answer'?'none':C.no,stroke:e.kind==='answer'?C.muted:C.no}));
+ }
+ for(const t of [0,r.p.ticks/2,r.p.ticks])txt(x(t),242,String(t),t===0?'start':t===r.p.ticks?'end':'middle');
+ const costs=$('costs');costs.replaceChildren();
+ for(const id of ['A','B']){
+  const S=r[id],sect=document.createElement('section'),h=document.createElement('h3');h.className=id.toLowerCase();h.textContent='Shore '+id;sect.appendChild(h);
+  const dl=document.createElement('dl');
+  for(const [name,key] of [['Goods','paidGift'],['Refusals','paidNo'],['Requests','paidRequest'],['Answers','paidAnswer'],['Reopen notices','paidNotice']]){
+   const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=S[key].toFixed(3);dl.append(dt,dd);
+  }sect.appendChild(dl);costs.appendChild(sect);
+ }
+ const recent=$('recent');recent.replaceChildren();
+ const events=r.events.filter(e=>['answer','unanswered','invite'].includes(e.kind)).slice(-8);
+ if(!events.length)recent.textContent='No appeal events crossed in this field.';
+ for(const e of events){const p=document.createElement('p');p.textContent='t '+e.t+' · '+(e.author||e.to)+' · '+e.kind+' · '+e.lease+(e.ticket?' / ticket '+e.ticket:'');recent.appendChild(p);}
+}
+function table(rows){
+ const t=$('matrix');t.replaceChildren();
+ const heads=['World','Tail A','Tail B','Requests','Answers','Reopened','Roots','Drained','Split'];
+ const thead=document.createElement('thead'),tr=document.createElement('tr');
+ for(const name of heads){const th=document.createElement('th');th.scope='col';th.textContent=name;tr.appendChild(th);}thead.appendChild(tr);t.appendChild(thead);
+ const body=document.createElement('tbody');
+ for(const [w,r] of rows){
+  const tr=document.createElement('tr');tr.setAttribute('aria-current',String(w===world));
+  const sum=k=>r.A[k]+r.B[k],values=[labels[w],r.A.tail.toFixed(3),r.B.tail.toFixed(3),sum('requests').toFixed(2),sum('answers').toFixed(2),sum('reopened').toFixed(2),r.rooted.toFixed(2),r.drained,r.split];
+  for(let i=0;i<values.length;i++){const td=document.createElement('td');td.dataset.label=heads[i];td.textContent=String(values[i]);tr.appendChild(td);}
+  body.appendChild(tr);
+ }t.appendChild(body);
+}
+function update(){
+ draw();cache=null;$('matrix').replaceChildren();$('progress').textContent='Computing 1,000 fields for each world…';
+ clearTimeout(timer);timer=setTimeout(()=>{cache=M.WORLDS.map(w=>[w,M.ensemble(w,state,1000)]);table(cache);$('progress').textContent='1,000 fields per world · '+M.PRESETS[preset].label+' (with current controls)';},40);
+}
+sync();update();
+}());
+</script>
+</body>
+</html>
