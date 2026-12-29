@@ -10,7 +10,7 @@ roots:
 - {root: יסף, id: r-j-bz}
 - {root: אסף, id: r-a-ev, role: pun}
 aliases:
-- {en: Zaphnath-paaneah, ref: Gen.41.45, by: Pharaoh, note: an imperial renaming, heb: פַּעְנֵחַ}
+- {en: Zaphnath-paaneah, ref: Gen.41.45, by: Pharaoh, note: an imperial renaming, heb: צָפְנַת־פַּעְנֵחַ}
 naming:
 - {ref: Gen.30.23, text: 'And she conceived, and bare a son; and said, God hath taken away
     my reproach:'}
