@@ -301,14 +301,17 @@
       acksDropped: 0,
       ackCostPaid: 0,
       silenceTimeouts: 0,
+      waitsClearedByKnownClosure: 0,
       falseRefusalsAnswered: 0,
       falseRefusalsDroppedReq: 0,
       falseRefusalsSlowReply: 0,
       silentTrueRefusals: 0,
+      falseRefusalsRetryAfterAnswer: 0,
       noticesDelivered: 0,
       noticesDup: 0,
       noticesOvertaken: 0,
       withdrawalsOvertookOpen: 0,
+      closuresOvertookOpen: 0,
       sum50: 0
     };
   }
@@ -368,6 +371,9 @@
     const ackQueue = [];
     const pendingAckMap = Object.create(null); // msgId -> { notice, due }
     const seenNoticeIds = Object.create(null);
+    const appealAnswered = Object.create(null);
+    const answerNotices = Object.create(null);
+    const leaseWithdrawnSeen = Object.create(null);
     const leaseOrderSeen = Object.create(null); // leaseId -> highest kind rank seen
     const win50 = Math.min(50, cfg.ticks);
     const start50 = cfg.ticks - win50 + 1;
@@ -377,6 +383,7 @@
     let nextMsgId = 0;
     let nextTxSeq = 0;
     let maxMsgIdDelivered = 0;
+    let now = 0;
 
     function kindRank(kind) {
       if (kind === 'open') return 1;
@@ -453,6 +460,8 @@
       }
       seenNoticeIds[n.msgId] = true;
       p.noticesDelivered++;
+      if (n.isAnswer && answerNotices[n.msgId]) answerNotices[n.msgId].delivered = true;
+      if (n.kind === 'withdrawn') leaseWithdrawnSeen[n.leaseId] = true;
 
       // Track genuine carrier overtaking: a notice emitted earlier (smaller msgId)
       // arriving after a notice emitted later (larger msgId).
@@ -460,7 +469,10 @@
       const curRank = kindRank(n.kind);
       if (n.msgId < maxMsgIdDelivered) {
         p.noticesOvertaken++;
-        if (n.kind === 'open' && prevRank >= 2) p.withdrawalsOvertookOpen++;
+        if (n.kind === 'open' && prevRank >= 2) {
+          p.closuresOvertookOpen++;
+          if (leaseWithdrawnSeen[n.leaseId]) p.withdrawalsOvertookOpen++;
+        }
       } else {
         maxMsgIdDelivered = n.msgId;
       }
@@ -492,6 +504,11 @@
       if (n.ticketId > v.ticketId) {
         v.ticketId = n.ticketId;
         v.state = perceivedState(n.kind);
+        if ((n.kind === 'withdrawn' || n.kind === 'absent') &&
+            v.pendingReqLeaseId === n.leaseId && v.pendingReqTicketId === n.ticketId) {
+          A.waitsClearedByKnownClosure++;
+          clearPendingReq(v);
+        }
         if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
         adaptCadence(p, n.kind, tick);
         return;
@@ -503,6 +520,11 @@
           if (v.pendingReqLeaseId === n.leaseId && v.pendingReqTicketId === n.ticketId) {
             clearPendingReq(v);
           }
+        }
+        if ((n.kind === 'withdrawn' || n.kind === 'absent') &&
+            v.pendingReqLeaseId === n.leaseId && v.pendingReqTicketId === n.ticketId) {
+          A.waitsClearedByKnownClosure++;
+          clearPendingReq(v);
         }
         if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
         adaptCadence(p, n.kind, tick);
@@ -535,16 +557,24 @@
         leaseId: baseNotice.leaseId,
         ticketId: baseNotice.ticketId,
         kind: baseNotice.kind,
+        isAnswer: baseNotice.isAnswer,
         tick: sendTick,
         due: due
       };
-      if (due === sendTick) applyNotice(copy, sendTick);
+      if (due === now) applyNotice(copy, now);
       else noticeQueue.push(copy);
     }
 
-    function emitNotice(toId, fromId, leaseId, ticketId, kind, tick) {
+    function emitNotice(toId, fromId, leaseId, ticketId, kind, tick, isAnswer) {
       const msgId = ++nextMsgId;
-      const base = { msgId: msgId, to: toId, from: fromId, leaseId: leaseId, ticketId: ticketId, kind: kind };
+      const base = { msgId: msgId, to: toId, from: fromId, leaseId: leaseId, ticketId: ticketId, kind: kind, isAnswer: !!isAnswer };
+      if (isAnswer) answerNotices[msgId] = { delivered: false };
+      if (flags.acked) {
+        // Install the pending entry before transmitting, so an ACK delivered
+        // synchronously (lag 0) finds it and cancels the retry.
+        const ackWait = Math.max(2, 2 * flags.lag + 2);
+        pendingAckMap[msgId] = { base: base, due: tick + ackWait };
+      }
       transmitNoticeCopy(base, tick, false);
 
       if (flags.blindResend) {
@@ -556,16 +586,13 @@
         } else {
           B.resendsUnfunded++;
         }
-      } else if (flags.acked) {
-        // Schedule single retry if ACK is not received in time.
-        const ackWait = Math.max(2, 2 * flags.lag + 2);
-        pendingAckMap[msgId] = { base: base, due: tick + ackWait };
       }
     }
 
     function handleRequest(req, tick) {
       const r = shores[req.to];
       const p = shores[req.from];
+      const akey = req.leaseId + ':' + req.ticketId;
 
       if (!r.lease || r.lease.id !== req.leaseId || tick > r.lease.until) {
         req.actualOutcome = 'closed';
@@ -616,6 +643,7 @@
       }
 
       req.actualOutcome = 'answered';
+      appealAnswered[akey] = true;
       r.store = clamp(r.store - cfg.ansCost, 0, MAX_STORE);
       r.ansCostPaid += cfg.ansCost;
       r.answersGiven++;
@@ -632,11 +660,11 @@
       if (needed === 0) {
         r.lease = null;
         r.appealsOpened++;
-        emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'lease_end', tick);
+        emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'lease_end', tick, true);
       } else {
         r.lease.until = needed === Infinity ? Infinity : tick + needed;
         r.appealsAmended++;
-        emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'spent', tick);
+        emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'spent', tick, true);
       }
     }
 
@@ -727,7 +755,11 @@
       const ref = v.pendingReqRef;
       A.silenceTimeouts++;
       if (ref) {
-        if (ref.actualOutcome === 'answered') A.falseRefusalsAnswered++;
+        const akey = ref.leaseId + ':' + ref.ticketId;
+        if (ref.actualOutcome === 'answered' || (ref.actualOutcome === 'closed' && appealAnswered[akey])) {
+          A.falseRefusalsAnswered++;
+          if (ref.actualOutcome === 'closed') A.falseRefusalsRetryAfterAnswer++;
+        }
         else if (ref.actualOutcome === 'req-dropped') A.falseRefusalsDroppedReq++;
         else if (ref.actualOutcome === 'in-flight') A.falseRefusalsSlowReply++;
         else if (ref.actualOutcome === 'closed') A.silentTrueRefusals++;
@@ -739,6 +771,7 @@
     }
 
     for (let tick = 1; tick <= cfg.ticks; tick++) {
+      now = tick;
       const prevA = A.store;
       const prevB = B.store;
       if (keepSeries) tickEvt = [null, null];
@@ -803,10 +836,7 @@
         }
       }
 
-      // 2c. Check petitioner silence timeout on unanswered requests.
-      checkSilenceTimeout(tick);
-
-      // 3. Expire elapsed refusal leases.
+      // 2c. Expire elapsed refusal leases.
       if (B.lease && tick > B.lease.until) {
         const tid = B.lease.ticket ? B.lease.ticket.id : 0;
         if (B.lease.ticket && B.lease.ticket.state === 'live') {
@@ -817,7 +847,10 @@
         B.lease = null;
       }
 
-      // 4. Deliver due appeal requests.
+      // 2d. Deliver due appeal requests. Requests due on this tick are
+      //     handled before silence is declared, as due notices already are.
+      //     (Council review of #98: checking silence first turned requests that
+      //     arrived on their deadline tick into 'slow reply' false refusals.)
       w = 0;
       for (let i = 0; i < requestQueue.length; i++) {
         const req = requestQueue[i];
@@ -825,6 +858,9 @@
         else requestQueue[w++] = req;
       }
       requestQueue.length = w;
+
+      // 2e. Check petitioner silence timeout on unanswered requests.
+      checkSilenceTimeout(tick);
 
       // 5. Upkeep and withdrawal of the author's live ticket.
       if (B.lease && B.lease.ticket && B.lease.ticket.state === 'live') {
@@ -973,6 +1009,9 @@
         noticesInFlight: noticesInFlight,
         noticesOvertaken: A.noticesOvertaken,
         withdrawalsOvertookOpen: A.withdrawalsOvertookOpen,
+        closuresOvertookOpen: A.closuresOvertookOpen,
+        answersDelivered: Object.keys(answerNotices).filter(function (k) { return answerNotices[k].delivered; }).length,
+        answersUndelivered: Object.keys(answerNotices).filter(function (k) { return !answerNotices[k].delivered; }).length,
         opensDropped: B.opensDropped,
         withdrawalsDropped: B.withdrawalsDropped,
         answersDropped: B.answersDropped,
@@ -998,11 +1037,13 @@
         reqsMissedExpired: A.reqsMissedExpired,
         reqsMissedClosed: A.reqsMissedClosed,
         silenceTimeouts: A.silenceTimeouts,
+        waitsClearedByKnownClosure: A.waitsClearedByKnownClosure,
         falseRefusals: falseRefusals,
         falseRefusalsAnswered: A.falseRefusalsAnswered,
         falseRefusalsDroppedReq: A.falseRefusalsDroppedReq,
         falseRefusalsSlowReply: A.falseRefusalsSlowReply,
         silentTrueRefusals: A.silentTrueRefusals,
+        falseRefusalsRetryAfterAnswer: A.falseRefusalsRetryAfterAnswer,
         answersGiven: B.answersGiven,
         answersUnfunded: B.answersUnfunded,
         appealsOpened: B.appealsOpened,
@@ -1062,6 +1103,11 @@
         noticesDropped: 0,
         noticesOvertaken: 0,
         withdrawalsOvertookOpen: 0,
+        closuresOvertookOpen: 0,
+        answersDelivered: 0,
+        answersUndelivered: 0,
+        waitsClearedByKnownClosure: 0,
+        falseRefusalsRetryAfterAnswer: 0,
         opensDropped: 0,
         withdrawalsDropped: 0,
         answersDropped: 0,
@@ -1112,6 +1158,11 @@
         a.noticesDropped += s.noticesDropped;
         a.noticesOvertaken += s.noticesOvertaken;
         a.withdrawalsOvertookOpen += s.withdrawalsOvertookOpen;
+        a.closuresOvertookOpen += s.closuresOvertookOpen;
+        a.answersDelivered += s.answersDelivered;
+        a.answersUndelivered += s.answersUndelivered;
+        a.waitsClearedByKnownClosure += s.waitsClearedByKnownClosure;
+        a.falseRefusalsRetryAfterAnswer += s.falseRefusalsRetryAfterAnswer;
         a.opensDropped += s.opensDropped;
         a.withdrawalsDropped += s.withdrawalsDropped;
         a.answersDropped += s.answersDropped;

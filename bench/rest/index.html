@@ -102,7 +102,7 @@ main{padding-bottom:56px}
   <h2>Then make them unequal</h2>
   <div class="rd">
   <p><b>The word needs someone to ask.</b> When B can’t give, it never offers A anything, so A never has an occasion to say no, and
-  a no it never says can’t bind it. Every field runs exactly as it did with an open hand, and A drains in 900 of them.</p>
+  a no it never says can’t bind it. Every field runs exactly as it did with an open hand, and A drains in 900 of them (912 if either shore counts).</p>
   <p><b>The gauge needs to be true.</b> Read honestly, it is the best answer here: A gives 43.2 gifts that root and never drains. But a
   shore that gives and gets nothing settles at 0.301, and if its gauge flatters it by 0.123 or more, 0.301 reads as well enough.
   From there on the gauge never stops it once.</p>
@@ -112,7 +112,7 @@ main{padding-bottom:56px}
   <p><b>The release needs a giver who isn’t poor.</b> With B unable to give, it roots 28.1 gifts and drains A in no field, and it
   doesn’t care what the gauge says. Between equals it is the weakest of the four, at 250. And when B’s own ground is
   poor, it is nearly as bad as the open hand. B lends to a shore that is already full, and each release lets it start
-  over. 963 of those fields drain B. The word is the rule that saves it, with none
+  over. 963 of those fields drain B (973 if either shore counts). The word is the rule that saves it, with none
   drained: the poor shore says no, and its no holds its own hand still for as long as its ground needs. It saves B without feeding it, though. No gift roots in
   B under that rule either.</p></div>
 
@@ -184,7 +184,7 @@ function live(){var o=settings();delete o.seed;
   document.body.dataset.live='1'}
 function trace(){
   var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),H=W<520?350:380,m={l:70,r:10,t:10,b:118};
-  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Readiness of two shores over 600 ticks, with their gifts, rests and noes marked beneath'});host.textContent='';host.appendChild(s);
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Readiness of two shores over 600 ticks, with their gifts and rests marked beneath'});host.textContent='';host.appendChild(s);
   var X=function(t){return m.l+(W-m.l-m.r)*t/600},Y=function(v){return m.t+(H-m.t-m.b)*(1-v)};
   [0,0.5,1].forEach(function(v){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:C.rule}));text(s,m.l-7,Y(v)+4,v.toFixed(1),'end')});
   var r=M.run(S.rule,settings(),true);

@@ -220,8 +220,10 @@
             <th>Avg B</th>
             <th>Rooted</th>
             <th>Reqs</th>
-            <th>Ans.</th>
+            <th>Ans. given</th>
+            <th>Ans. delivered</th>
             <th>Ovtk</th>
+            <th>C&gt;Open</th>
             <th>W&gt;Open</th>
             <th>Tout</th>
             <th>False</th>
@@ -235,11 +237,14 @@
       </table>
     </div>
     <p class="note" style="margin-top:8px;">
-      <b>Reliable</b> matches <code>bench/cadence</code> backoff bit-for-bit.
+      <b>Reliable</b> matches <code>bench/cadence</code> backoff bit-for-bit (the announced-withdrawal backoff on the crossing preset).
       <b>Reordered</b> has 0% loss and adds <code>+reorderDelay</code> with probability <code>reorderRate</code>.
       <b>Lossy</b> drops notices and requests at <code>dropRate</code>; A reads unanswered silence after <code>silenceTimeout</code> as closure and doubles its wait.
       <b>Blind resend</b> has B pay <code>resendCost</code> to send a second copy of every notice.
       <b>Acked + retry</b> has A pay <code>ackCost</code> to acknowledge notices, B retry un-acked notices once, and A retry an unanswered request once before backing off.
+      <b>Ans. given</b> counts answers B paid for; <b>Ans. delivered</b> counts those whose answer notice reached A.
+      <b>C&gt;Open</b> counts openings that arrived after a later-state notice for the same lease (<code>withdrawn</code>, <code>spent</code>, <code>closed</code>, <code>lease_end</code> and others); <b>W&gt;Open</b> counts only those where a <code>withdrawn</code> notice for that lease had already arrived.
+      A request due on a tick is delivered before silence is declared, and a pending wait is cleared when A receives the matching withdrawal.
     </p>
   </section>
 
@@ -247,7 +252,7 @@
     <h2>False refusals &amp; who pays for repair (active ensemble)</h2>
     <svg id="chart-bars" class="chart" role="img" aria-label="False refusals and repair cost by world"></svg>
     <div class="legend">
-      <span><span class="sw" style="background:var(--wine)"></span>False refusals (answered lost / req dropped / slow reply)</span>
+      <span><span class="sw" style="background:var(--wine)"></span>False refusals (answer not received / req dropped / slow reply)</span>
       <span><span class="sw" style="background:var(--water)"></span>A repair bill (ACKs + retried knocks)</span>
       <span><span class="sw" style="background:var(--amber)"></span>B repair bill (notice resends)</span>
     </div>
@@ -284,29 +289,32 @@
   <section class="panel" aria-label="Findings">
     <h2>What the bench shows</h2>
     <ul>
-      <li><strong>Cargo welfare barely moves, even as the conversation breaks.</strong> Over 1,000 mid-water crossing fields (25% loss), <code>reliable</code> roots 33,853 gifts (132 both &ge;0.423, avg B 0.878) and <code>lossy</code> roots 33,851 (125 both &ge;0.423, avg B 0.878). Fallow recovery and cargo physics dominate final stores; what loss destroys is the petitioner's ability to read the door.</li>
-      <li><strong>Silence on a lossy wire is mostly not refusal.</strong> Over 1,000 crossing fields at 25% loss, delivered answers nearly halve (398 &rarr; 208), and A hits 300 silence timeouts — <strong>215 (71.7%) are false refusals</strong> (58 times B actually answered and paid <code>ansCost</code> yet the reply dropped; 157 times the request dropped before B heard it). At 50% loss (heavy storm), answers collapse 398 &rarr; 99 with 473 false refusals out of 590 timeouts (80.2%).</li>
-      <li><strong>Reordering alone manufactures false refusals.</strong> With 0% loss and 35% <code>+7</code>-tick jitter (1,000 crossing fields), answers still fall 398 &rarr; 274. 2,128 notices arrive out of order — including <strong>749 withdrawals overtaking their own open invitation</strong> — and A suffers 334 silence timeouts with 278 false refusals (70 answered, 208 still in flight).</li>
-      <li><strong>Blind redundancy drains the speaker.</strong> Having B blindly send a second copy of every notice cuts lost-answer false refusals from 58 &rarr; 9 (1,000 crossing fields), but cannot catch dropped requests (160). Worse, B pays 31.250 in resend fees (nearly doubling B's total bill from 36.997 to 72.505), which lowers B's store enough to cost the crossing <strong>1,699 rooted gifts</strong> (33,853 &rarr; 32,154).</li>
-      <li><strong>Shared acknowledgement cuts false refusals in half, but retries reintroduce overtaking.</strong> In <code>acked</code> (1,000 crossing fields), A pays 10.580 (ACKs + retried knocks) and B pays 11.430 (selective retries) — combined repair 22.010 vs. 31.250 for blind resend — cutting false refusals 215 &rarr; 102 (only 3 lost answers) while preserving 33,614 rooted gifts. Yet retrying un-acked notices 12 ticks later causes <strong>1,807 overtaken notices</strong> (666 withdrawals overtaking retransmitted opens) even with <code>reorderRate = 0</code>.</li>
-      <li><strong>When closure is unannounced, request retry carries the repair.</strong> Over 1,000 silent-closure fields at 25% loss, <code>acked</code> cuts false refusals from 440 &rarr; 76 (83% reduction) and timeouts from 681 &rarr; 119.</li>
+      <li><strong>Cargo rooting barely moves under loss, and a no-petition control explains why.</strong> Over 1,000 mid-water crossing fields (25% loss), <code>reliable</code> roots 33,853 gifts (132 both &ge;0.423, avg B 0.878) and <code>lossy</code> roots 33,851 (125 both &ge;0.423, avg B 0.878). With petitions switched off entirely, the same fields root <strong>33,900</strong>. Asking with carried backoff roots no more than not asking at all (across five sets of 1,000 fields it is ahead in two and behind in three), while Cadence's fixed clock roots 35,340. So loss costs the cargo little because the appeal channel it interrupts was adding little. The limit matters too: cargo travels on its own fixed 12-tick schedule and never crosses the lossy wire.</li>
+      <li><strong>Silence on a lossy wire is mostly not refusal.</strong> Over 1,000 crossing fields at 25% loss, B gives nearly half as many answers (398 &rarr; 208), and only <strong>150</strong> of those 208 reach A. A hits 236 silence timeouts — <strong>178 (75.4%) are false refusals</strong> (58 times B answered and paid <code>ansCost</code> but A had not received the reply; 120 times the request dropped before B heard it). Another 148 pending waits were cleared because A had already received the matching withdrawal, so they are not counted as timeouts. At 50% loss (heavy storm), B gives 99 answers (54 delivered) with 434 false refusals out of 544 timeouts (79.8%). A dropped request counts as a false refusal because loss, not B, caused the silence; of those 120, only 34 still had the appealed ticket live at B when the timeout fired.</li>
+      <li><strong>Delay past a tight silence window, not reordering itself, produces false refusals on a lossless wire.</strong> With 0% loss and 35% <code>+7</code>-tick jitter (1,000 crossing fields), answers given fall 398 &rarr; 274, all delivered. 2,128 notices arrive out of order, including 749 openings that arrived after a later-state notice for their lease, of which <strong>346 followed an actual withdrawal</strong>. A hits 186 silence timeouts with 139 false refusals (74.7%), all of them answers still in flight past the deadline. A round trip takes 10 ticks and up to 24 with jitter, while A waits 12. With <code>silenceTimeout = 24</code>, reordered false refusals fall to <strong>0</strong> while 2,136 notices still arrive out of order. (The first version of this bench checked silence before delivering requests due on the same tick, which counted 208 deadline ties as slow replies.)</li>
+      <li><strong>Blind redundancy drains the speaker.</strong> Having B blindly send a second copy of every notice leaves 9 answers undelivered instead of 58 (1,000 crossing fields), but cannot catch dropped requests (100). Worse, B pays 31.265 in resend fees (nearly doubling B's total bill from 36.997 to 72.530), which lowers B's store enough to cost the crossing <strong>1,710 rooted gifts</strong> (33,853 &rarr; 32,143).</li>
+      <li><strong>Shared acknowledgement cuts false refusals sharply, but retries reintroduce overtaking.</strong> In <code>acked</code> (1,000 crossing fields), A pays 10.609 (ACKs + retried knocks) and B pays 11.462 (selective retries) — combined repair 22.071 vs. 31.265 for blind resend — cutting false refusals 178 &rarr; 25 (86%) while keeping 33,565 rooted gifts, 288 fewer than reliable. Yet retrying un-acked notices 12 ticks later causes <strong>1,813 overtaken notices</strong> (668 openings after a later-state notice, 337 of them after an actual withdrawal) even with <code>reorderRate = 0</code>. Two of its answered-appeal false refusals are retries that B refused because the ticket was already spent.</li>
+      <li><strong>When closure is unannounced, request retry carries the repair.</strong> Over 1,000 silent-closure fields at 25% loss, <code>acked</code> cuts false refusals from 440 &rarr; 78 and timeouts from 681 &rarr; 120.</li>
+      <li><strong>Sample size.</strong> Over 24 fields the rooted ranking is blind resend 936 &gt; reliable 812 &gt; acked 678; over 1,000 fields it is reliable 33,853 &gt; acked 33,565 &gt; blind resend 32,143. The claims above use the 1,000-field figures.</li>
     </ul>
     <div class="offering">
       <strong><code>Z_LOSS_AS_REFUSAL</code></strong> — reading an unanswered or slow-wire silence as a deliberate refusal
       and doubling restraint on it, when the petitioner cannot tell a dropped request, a dropped answer, or a delayed
-      reply from a closed door. Detect it by checking whether the carrier guarantees delivery and order inside the
+      reply from a closed door. Detect it by checking whether the carrier guarantees delivery, and delivery inside the
       silence window. Repair it by splitting carrier silence from author refusal through bounded retry and selective
-      acknowledgement — and guarding retransmissions with sequence order, since retries on a lossy FIFO wire recreate
-      overtaking.
+      acknowledgement, and by waiting longer than the wire can take. Retries on a lossy FIFO wire do recreate
+      overtaking, but ignoring stale retransmitted openings changed no field's rooted gifts or request count.
     </div>
   </section>
 
   <section class="panel" aria-label="Stated limits">
     <h2>Stated limits</h2>
     <ul>
-      <li>This is a one-way A to B instrument built directly on <code>bench/cadence/model.js</code> (exact bit-for-bit parity between <code>reliable</code> and cadence's <code>backoff</code> on 24 crossing and 24 silent seeds). B never offers cargo.</li>
-      <li>Drop and reorder probabilities are i.i.d. per transmission, not bursty outages or correlated congestion. Cargo still arrives on a fixed 12-tick schedule; only the conversational carrier (notices, requests, ACKs) loses or reorders packets.</li>
+      <li>This is a one-way A to B instrument built directly on <code>bench/cadence/model.js</code> (exact bit-for-bit parity between <code>reliable</code> and cadence's <code>backoff</code> on 24 crossing and 24 silent seeds). B never offers cargo. The engine tells A when B closes, so B's no itself never crosses the wire.</li>
+      <li>Drop and reorder probabilities are i.i.d. per transmission, not bursty outages or correlated congestion. Cargo still arrives on a fixed 12-tick schedule; only the conversational carrier (notices, requests, ACKs) loses or reorders packets. No world combines loss and reordering.</li>
       <li><code>acked</code> allows at most one notice retransmission and one request retry, and ACKs travel over the same lossy wire. Deeper retry ladders would trade higher repair bills and more overtaking for fewer timeouts.</li>
+      <li>An answer that ends the lease is sent as <code>lease_end</code>, which carries the learned wait rather than resetting it, as in Cadence. Only an answer sent as <code>spent</code> resets it.</li>
+      <li>A stale retransmitted <code>open</code> can still postpone A's next petition while its view stays withdrawn; ignoring such stale openings changed no field's rooted gifts or request count over 1,000 crossing fields.</li>
       <li>The default ensemble table computes 24 fields live for responsiveness; run <code>CARRIER_LONG=1 node bench/carrier/test.js</code> to verify all 1,000-field figures cited above.</li>
     </ul>
   </section>
@@ -479,7 +487,9 @@
         '<td>' + a.cargoRooted + '</td>' +
         '<td>' + a.reqsSent + '</td>' +
         '<td>' + a.answersGiven + '</td>' +
+        '<td>' + a.answersDelivered + '</td>' +
         '<td>' + a.noticesOvertaken + '</td>' +
+        '<td>' + a.closuresOvertookOpen + '</td>' +
         '<td>' + a.withdrawalsOvertookOpen + '</td>' +
         '<td>' + a.silenceTimeouts + '</td>' +
         '<td>' + a.falseRefusals + '</td>' +
@@ -645,9 +655,9 @@
     document.getElementById('focus-stats').innerHTML =
       '<span>World: <b>' + LABELS[focusMode] + '</b></span>' +
       '<span>Reqs: <b>' + s.reqsSent + '</b> (dropped ' + s.reqsDropped + ')</span>' +
-      '<span>Answers: <b>' + s.answersGiven + '</b></span>' +
+      '<span>Answers: <b>' + s.answersGiven + '</b> given, ' + s.answersDelivered + ' delivered</span>' +
       '<span>Notices dropped: <b>' + s.noticesDropped + '</b></span>' +
-      '<span>Overtaken: <b>' + s.noticesOvertaken + '</b> (W&gt;Open ' + s.withdrawalsOvertookOpen + ')</span>' +
+      '<span>Overtaken: <b>' + s.noticesOvertaken + '</b> (C&gt;Open ' + s.closuresOvertookOpen + ', W&gt;Open ' + s.withdrawalsOvertookOpen + ')</span>' +
       '<span>Timeouts: <b>' + s.silenceTimeouts + '</b> (false ' + s.falseRefusals + ')</span>' +
       '<span>End cadence: <b>' + s.endCadenceA + '</b></span>';
   }
