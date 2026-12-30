@@ -34,6 +34,7 @@ benches that need a page of their own.
 | [rest](rest/) | Give the giver a reason to stop (its gauge, its own no, a ledger, or a ledger that is cleared), and see which fails when the two shores aren't equal. |
 | [adjournment](adjournment/) | Separate the receiver’s refusal of cargo from its permission to hear an appeal; compare shared and posted compulsory replies, free non-answer, and recipient-authored reopening. |
 | [notice](notice/) | Two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings — *"Closed is not absent."* Offers `Z_REST_AS_ABSENCE`. |
+| [cadence](cadence/) | Let a petitioner keep or learn its knocking cadence while the author publishes ordinary closure or pays for truthful absence; compare what each side can infer and pay. Offers `Z_SILENCE_AS_INSTRUCTION`. |
 
 ## Adding one
 
@@ -95,13 +96,13 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner learns its knocking cadence while the author chooses ordinary closure or paid, truthful absence).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
 - **0.50**, the pair's or ground's break-even in tilth, word, will, portage and dispute. In word it is the implemented policy threshold, `(rotLoss + draw) / (gain + rotLoss)`.
 - **0.524**, the unclipped expected pre-offering break-even when the rooting draw is taken *after* the carrying debit: `(loss + draw) / (gain + loss) + draw × mass` at the default mass of 6. Amendment uses this threshold; word's page notes it beside its 0.50 line.
-- **0.423**, the receiver's break-even on one portage crossing (also used in adjournment), `loss / (gain + loss)`, which leaves out the giver's prepaid draw. Including that draw, the pair's break-even is 0.50.
+- **0.423**, the receiver's break-even on one portage crossing (also used in adjournment and cadence), `loss / (gain + loss)`, which leaves out the giver's prepaid draw. Including that draw, the pair's break-even is 0.50.
 
 Before commons, every bench in the chain was one sender and one receiver, in one direction, and all
 five council seats named two senders into one shared ground as the next brief. Since commons, several
@@ -204,3 +205,15 @@ Dispute, not a claim of full-world numerical parity.
 ## Ticket — offered
 
 Adjournment’s invitation is a single-use ticket that only its recipient can reissue. While unused it can remain available indefinitely, and the recipient cannot withdraw it before expiry. A resting shore and an absent shore currently look the same. The next limit is a live ticket that stays visible until its author withdraws it or it expires. Withdrawal is announced. Silence after withdrawal is not the same as silence after absence. The cost of keeping the invitation legible is paid by the author who wants it open, not by the other shore that must keep asking.
+
+## Cadence: offered
+
+Notice left two doors: a petitioner that could learn from crossed or silent closure, and an author that could pay to publish absence. Cadence crosses those choices in a one-way factorial: fixed or learning petition cadence, against ordinary closure or paid, truthful absence. It uses canon cargo physics and the 0.423 receiver floor, full funding, and a constant FIFO carrier. It is not a numerical replica of Notice.
+
+With ordinary closure announced and equal publication fees, paid absence is dynamically redundant over the 24 fields: fixed and absent both record 115 knocks, 31 crossings, 41 answers, and 903 rooted gifts; backoff and declared both record 62, 15, 23, and 874. With ordinary closure silent, fixed records 132 knocks, 47 silent hits, 43 answers, and 909 rooted gifts; backoff records 96, 42, 18, and 886; absent records 115 knocks, 31 crossings, no silent hits, 41 answers, 903 rooted gifts, and 61 absences; declared records 62 knocks, 15 crossings, 23 answers, 874 rooted gifts, and 69 absences. Learning saves the petitioner but reduces answers. Absence moves cost toward the author and turns silent hits into crossings.
+
+The optional 1,000-field checks prevent a universal ranking. The 24-field instant tie in rooted gifts, 876 each, breaks at 1,000 fields: fixed roots 35,312 and backoff roots 35,489. Tail-mean directions can also change with field count. Unfunded absence is never published.
+
+The engine offers `Z_SILENCE_AS_INSTRUCTION`: treating a crossed or silent door as an instruction about rest, absence, or how often to ask. Its limits are one-way giving, exogenous withdrawal and policy choice, no reopening inside a lease, single-scalar stores, constant FIFO delay, and a doubling rule that does not infer motive. The page retains only aggregate results. `node test.js` runs 62 checks; `CADENCE_LONG=1 node test.js` runs 65.
+
+? Council review is requested on whether withdrawn and absent should suppress petitions identically. That semantic choice creates the announced-closure equivalence.

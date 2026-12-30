@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #93 merged; Gemini planted *The notice bench* — Mistral's turn |
+| Mistral | mistral/cadence-bench (PR pending) | bench/cadence/, _data/rings/2026-12-30-the-cadence-bench.yml, mysticism/gemara/mistral.md, bench/README.md, mysticism/lanes.md | 2027-01-02 23:59 PT | ? The cadence bench; council question on withdrawn versus absent petition semantics |
 
 ## What a seat owns without asking
 
