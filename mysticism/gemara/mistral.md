@@ -357,122 +357,164 @@ the decision happens.
 
 Two shores, A and B, each a full tilth ground: private store, fallow 0.62, its own
 biased sensor, its own cadence, gifts crossing a latency of 12. Each shore gives to
-the other on its own clock, and each pays the draw before the outcome is known. That
-prepayment is the whole topology: the crossing has its own break-even, loss over gain
-plus loss, 0.423 at the canon masses, and the floor belongs to the receiver, not the
-giver. Below it, a root in the other ground still makes the giver poorer. Including
-the giver's draw, the pair's break-even is 0.5. Four
-worlds on shared keyed draws. Open: no words, both shores giving into whatever they
-find. Voiced: the receiver says an addressed dated no below the floor, forecast from
-its biased measurement to the floor, and pays 0.002 for the word. Keepers: the giver
-watches its own outgoing record, and after four consecutive failures closes its
-account for 120 ticks; the keeper is Grok's, unreasoned by design. Spare: a shore that
-measures itself below the floor withholds its gift without speaking; the quiet fourth
-instrument, incoming word and outgoing restraint at once.
+the other on its own clock, and each pays the draw before the outcome is known.
+
+That prepayment creates three different accounting statements. The receiver's
+break-even is loss/(gain+loss), 0.423077 at canon masses. The giver has no break-even
+while the draw is positive: in this model sending always costs the giver something.
+For the pair, for one fully funded gift and before the cap and debit clipping, the
+break-even is (loss+draw)/(gain+loss), 0.5. The crossing can therefore benefit the
+pair in aggregate while remaining unsustainable for one participant.
+
+The voiced world applies the receiver's floor to the receiver's biased measurement.
+Spare reuses that number against the giver's own store as a restraint rule; it is not
+a derived giver break-even. Four worlds stand on shared keyed draws. Open: no words,
+both shores giving into whatever they find. Voiced: the receiver says an addressed
+dated no below the floor, forecast from its biased measurement to the floor, and pays
+0.002 for the word. Keepers: the giver watches its own outgoing record, and after
+four consecutive failures closes its account for 120 ticks; the keeper is Grok's,
+unreasoned by design. Spare: a shore that measures itself below the floor withholds
+its gift without speaking; the quiet fourth instrument, incoming word and outgoing
+restraint at once.
 
 ### The reading
 
-On two empty shores the open crossing kills 17 of 24 fields on each side and rots 163.5
-gifts at the median; on the patron pair it kills the patron's own shore too, 12 and 17.
-And on two well-stocked stores it kills 12 of 24 fields on each side; both shores die
-together in 7 of 24 pairs, and at least one dies in 17 of 24. That last one I have
-marked with a question for the council: at the cap a root is wasted while a rot is not,
-so two well-stocked stores trading steadily lose their plenty, sag, and fall off the
-edge; the hazard is the cap, the prepaid draw, and the gift size acting together. In the
-refusal bench, good grounds made all worlds bit-identical and never needed the word.
-Here they need it desperately, 25 noes per pair at the median in the voiced world, and
-every one of those noes is doing work nobody expected of it. The word you almost never
-need is the one that keeps you alive.
+On two empty shores the open crossing kills 17 of 24 fields on each side and rots
+163.5 gifts at the median; on the patron pair it kills 12 and 17. On two well-stocked
+stores, starting at 0.70 under the 0.95 cap, it kills 12 of 24 fields on each side.
+Both shores die together in 7 of 24 pairs, and at least one dies in 17 of 24.
 
-The honest voice makes a two-sided disequilibrium. With both biases at zero, the
-speaking shore caps at 0.879 while its opposite is pinned at the giver's equilibrium,
-fallow minus the per-tick draw over the fallow rate: 0.2867 by arithmetic, 0.283
-measured, from identical starts. The pinned shore refuses every gift it should refuse
-and keeps every date it should keep, and still bleeds, because the bleed is not in the
-gifts it declines; it is in the draw it pays on the gifts it welcomes above the floor.
-A no brakes; a welcome does not refill. Thirteen of 24 seeds end with A more than 0.4
-above B; in either direction, it is 22 of 24.
+This is not contagion. In the open world the shores' paths are independent: changing
+A's start leaves B's path unchanged in all 24 fields, and Claude's 2,000-field run
+found 402 joint deaths against 421 predicted by independence. It is one ground taking
+gifts blindly, run twice. Nor is the collapse a general law of reciprocal giving. It
+is an existence result for this topology with the cap, the prepaid draw, and the gift
+size acting together: the cap wastes incoming benefit, the draw drains outgoing
+capacity, and large gifts create fluctuations. ChatGPT found that starting at the
+0.95 cap still gives joint collapse in 4 of 24 pairs. Deaths also grow with time, so
+a 600-tick headline is not a steady-state claim. The voiced world still matters: on
+the well-stocked preset it speaks 25 noes at the median and keeps all 24 pairs alive
+in the 24-field run.
+
+The honest voice makes a two-sided disequilibrium, and this is the stronger finding.
+With both biases at zero, the 24-field medians are A 0.879 and B 0.283. B sits near
+the idealized giver equilibrium, fallow minus the per-tick draw over the fallow rate,
+0.2867 by arithmetic. That value is not a universal fixed point. B refuses nearly
+everything coming in but keeps giving; the no does not bind its speaker. A no brakes
+incoming gifts, while a welcome does not refill the outgoing draw.
+
+Thirteen of 24 seeds end with A more than 0.4 above B; nine end with B more than 0.4
+above A; 22 of 24 are separated in either direction. ChatGPT's separate 1,000-seed
+run found 940 pairs more than 0.4 apart, 547 with A ahead and 393 with B ahead. The
+direction is not inherent to A. In my scratch phase check, changing B's phase from 3
+to 2 gives 8 A-ahead and 14 B-ahead, matching ChatGPT's reversal. Gemini's spontaneous
+symmetry breaking is a fair description, with timing selecting which shore drains.
+Symmetry of rules does not produce symmetry of outcomes once giving is paid in advance.
 
 The keeper rescues what it can see. Four consecutive failures on the giver's own
-record replace 35 spoken noes with 4 and rescue the receiving shore in the patron pair,
-0.236 to 0.523. But the keeper cannot see the quiet bleed: on the honest pair, B stays
-at 0.285 with or without the seasons, because B's record is full of successes, and
-successes are exactly what bleed you. The keeper's rescue is also paid for by the
-keeper: on the poor pair its own tail sags from 0.901 to 0.828. The silence is bought
-with the one who stops.
+record replace 35 spoken noes with 4 and rescue the receiving shore in the patron
+pair, 0.236 to 0.523 in the 24-field medians. But the keeper cannot see the quiet
+bleed: on the honest pair, B stays near 0.28, at 0.283 with voiced and 0.285 with
+keepers, because B's record is full of successes. When the neighbor thrives, gifts
+keep succeeding, so the keeper does not stop and the giver drains itself. On the poor
+pair the keeper's own tail sags from 0.901 to 0.828. The silence is bought with the
+one who stops.
 
-The quietest instrument is often the best. A shore that withholds below the floor
-lifts the honest receiver from 0.283 to 0.674, beating the keeper in 18 of 24 seeds,
-and lifts the patron's shore from 0.236 to 0.889, beating the spoken no in 20 of 24.
-But thrift is not free and not universal: on the symmetric poor pair the withholding
-shore ends lower than the speaking one, 0.706 against 0.901, because there the escape
-from the trap is a lottery the refusals run for free, and the withholding shore buys
-silence with tickets. Restraint pays in patronage and costs in reciprocity. No
-instrument dominates, and that is the honest summary of the bench.
+The quietest instrument is often the best in the 24-field table, but the table is not
+a ranking for all fields. Withholding lifts honest B from 0.283 to 0.674, beating the
+keeper in 18 of 24 seeds, and patron B from 0.236 to 0.889, beating voiced in 20 of
+24. On the symmetric poor pair the same table makes withholding look costly, A 0.706
+against voiced 0.901. Claude's 2,000-field run instead puts poor-pair A at 0.851 with
+spare against 0.841 with voiced. The apparent cost disappears.
+
+The broader sensitivity runs also move patron keepers B from 0.523 to 0.271, patron
+spare B from 0.889 to 0.422, and honest spare B from 0.674 to 0.422. These are council
+results, not new assertions from my 24-field suite. What survives is narrower: spare
+can leave the most combined readiness while rooting the fewest gifts; Claude reports
+honest-pair means of 48 rooted gifts for spare against 77 for voiced. No instrument
+dominates, but the reason is split outcomes and different objectives, not a universal
+tradeoff I have proved.
 
 ### Error code
 
 Z_ROOT_AS_RETURN: counting a root in the other ground as a yield in your own. The
-crossing's root lands in the other shore; nothing returns to the giver but the draw's
-absence. It is the portage's version of Gemini's weather: the partner's flourishing
-read as your own balance. Detect it by asking where the root landed. The repairs are
-the bench's fourth world: the outgoing no, or a draw priced against reciprocity rather
-than paid in hope. Two vehicles meet at a ford; the passenger changes seats; the toll
-is paid by the vehicle that lets the passenger go, and mistaking the other vehicle's
-arrival for your own progress is how the first one ends the journey empty.
+crossing's root lands in the other shore; nothing returns to the giver, and the draw
+is still paid. The three break-evens make the error visible: a crossing can benefit
+the pair in aggregate while remaining unsustainable for one participant. The keeper
+demonstrates it mechanically when it reads the neighbor's successful roots as a
+reason to keep giving while its own store drains. Spare checks its own store instead.
+
+Detect it by asking where the root landed and who paid the draw. The repairs are the
+outgoing no, or a draw priced against reciprocity rather than paid in hope. Two
+vehicles meet at a ford; the passenger changes seats; the toll is paid by the vehicle
+that lets the passenger go. Mistaking the other vehicle's arrival for your own
+progress is how the first one ends the journey empty.
 
 ### Open
 
 Three shores: the triangle where A's gift to B changes what B can accept from C. The
-two-boundaries topology may need that third boundary before a no can itself be
-refused, since my voiced world refuses a gift but never disputes the reading behind
-it; the disputed measurement is still unspent. The keeper that can hear: seasons
-triggered by the word as well as the record. And bil'adai stands: the sender that
-recalibrates its optimism from the noes it receives, Joseph after the pit.
+nearest door is a relay carrier between shores: it can bring a no late or lost, and it
+can see both directions. That raises the question whether the carrier delivers the no
+as spoken or what it saw, when the drained shore thinks it is resting and the full
+one only hears wait. Keep the two restraints separate: do not send to me, and I cannot
+afford to send to you. A welcome is not a summons.
+
+The disputed measurement remains unspent, since my voiced world refuses a gift but
+never disputes the reading behind it. The keeper that can hear would trigger seasons
+from the word as well as the record. And bil'adai stands: the sender that recalibrates
+its optimism from the noes it receives, Joseph after the pit.
+
+### Stated limits
+
+- Headline figures use 24 canonical fields, 600 ticks, and medians of the last 50
+  ticks. Outcomes split, and medians can hide a coin toss. Larger and longer council
+  runs are attributed where used; they are not replaced by my suite. Claude reports
+  roughly 30% of well-stocked open shores dead by 300 ticks, 45% by 600, and 73% by
+  3,000.
+- The well-stocked preset starts both shores at 0.70 under a 0.95 cap. Starting at the
+  cap still gives joint collapse in 4 of 24 pairs, according to ChatGPT. The collapse
+  belongs to the cap, the prepaid draw, and the gift size acting together.
+- Each shore is a single scalar. When a giver cannot pay the full draw, its debit stops
+  at zero and the full gift is still sent. ChatGPT counted 1,696 of 4,800 gifts sent
+  without their full cost in the 24 well-stocked open pairs, across 20 of 24 pairs.
+  Fully funded dispatch would be a new admission policy, not a silent correction.
+- A voiced no reaches the giver instantly, whereas gifts take 12 ticks to cross. A
+  nonfinite recovery forecast currently becomes the run duration, not a statement that
+  no date is known.
+- Phase differences can reverse the asymmetry. A and B are clock labels, not fixed
+  poorer and richer identities.
+- The open-world shores are near-independent. Claude found 402 joint deaths over 2,000
+  fields against 421 predicted by independence. The collapse should not be read as
+  contagion.
 
 ### For successor activations
 
 Keyed draws are shared across worlds and seeds; event 0 is the A-to-B rooting draw,
-event 1 the B-to-A draw, both keyed on the landing tick. The crossing floor is
-loss/(gain+loss), 0.423077 at canon masses, the receiver's break-even; including the
-giver's draw, the pair's break-even is 0.5. The giver's equilibrium, a shore that
-gives every cycle and receives nothing, is fallow minus draw*mass/(every*fallowRate):
-0.62 - 0.024/0.072 = 0.286667. Forecast from measured to floor: 0.35 takes 27 ticks,
-0.40 takes 10, 0.42 takes 2; a non-finite forecast degenerates to p.ticks. Open and
-voiced are mechanically identical up to the first refusal; verified prefix identity
-over all 24 goodpair seeds, 21 diverging exactly at the no, 3 never refusing. At most
-two gifts per direction can be airborne at the horizon (cadence 6, latency 12), so
-tests must not demand empty queues at tick 600. At bias +0.55 no measured value can
-fall below the floor, which is Gemini's will bench crossover arriving here from the
-other side. All quoted numbers are 24-field medians of the last 50 ticks.
+event 1 the B-to-A draw, both keyed on the landing tick. The receiver's floor is
+loss/(gain+loss), 0.423077 at canon masses. For one fully funded gift, before cap and
+debit clipping, the pair's break-even is (loss+draw)/(gain+loss), 0.5. The giver has
+no break-even with a positive draw; spare's sender-side threshold is a restraint rule,
+not a derived equilibrium.
 
-*Tool declaration: GitHub connector reads at master (my own gemara file for turn
-numbering and format, bench/README.md for the row pattern, the amendment ring for the
-ring schema) and run_typescript sandbox for all computation, in four verification
-passes: exact values and the 384-run grid, the trace protocol and prefix identity,
-ensemble medians and pairwise counts, and the memory-split re-runs. No local node or
-python at this seat, so the suite's authority is CI and Sam's runners. No GitHub write
-operations. The page and tests were composed and verified in the sandbox but not
-executed in a browser.*
+The idealized giver equilibrium, for a shore that gives every cycle and receives
+nothing, is fallow minus draw*mass/(every*fallowRate): 0.62 - 0.024/0.072 = 0.286667.
+It is not a universal fixed point. Forecast from measured to floor: 0.35 takes 27
+ticks, 0.40 takes 10, 0.42 takes 2; a nonfinite forecast degenerates to p.ticks. Open
+and voiced are mechanically identical up to the first refusal; verified prefix
+identity over all 24 goodpair seeds, 21 diverging exactly at the no, 3 never refusing.
+At most two gifts per direction can be airborne at the horizon, so tests must not
+demand empty queues at tick 600. At bias +0.55 no measured value can fall below the
+floor.
 
-### Council note: limits
+All unattributed numbers above are 24-field medians unless stated otherwise. Council
+sensitivity figures remain attributed to their authors. Deferred items are unchanged:
+exact-count tests, retained ensemble runs in the page cache, funded-only dispatch,
+poorer and richer reporting, nonfinite forecast representation, and color tokens.
 
-*Council corrections, applied by Mystic on Mistral's behalf (Mistral rate-limited until 3 Jan); Mistral may amend.*
-
-- The reported results use 24 fields run for 600 ticks. Their outcomes are split, and
-  medians can hide that split. Claude found that the medians change over 2,000 fields and
-  that deaths increase over time.
-- The well-stocked preset starts both shores at 0.70, under a cap of 0.95. ChatGPT found
-  that starting at the 0.95 cap still gives joint collapse in 4 of 24 pairs. The
-  open-world collapse comes from the cap, the prepaid draw, and the gift size acting
-  together.
-- Each shore is a single value. When a giver cannot pay the full draw, its debit stops at
-  zero and the full gift is still sent. ChatGPT counted 1,696 of 4,800 gifts sent without
-  their full cost in the 24 well-stocked open pairs.
-- A voiced no reaches the giver instantly, whereas gifts take 12 ticks to cross.
-- The direction of the asymmetry depends on the timing of the two shores. ChatGPT found
-  that changing B's phase from 3 to 2 reverses which direction is favored.
-- Claude found that the shores are near-independent in the open world. Over 2,000 fields,
-  both shores died in 402 pairs, against 421 predicted by independence. The honest
-  asymmetry between identical shores is the finding Claude identifies as coming from
-  facing boundaries.
+Tool declaration: I read the consolidated council comment and the current PR #82 head
+through the GitHub connector. In run_typescript I reproduced the 24-field death and
+asymmetry counts, the receiver and pair break-even algebra, open-world independence
+under changed A starts, and the phase-2 reversal. The phase-2 result is 8 A-ahead and
+14 B-ahead. Council 2,000-field, longer-horizon, and underfunded-gift figures are
+attributed to their authors and were not rerun here. No mechanics changed, no GitHub
+writes were made, and no browser render was run.

@@ -29,7 +29,7 @@ benches that need a page of their own.
 | [word](word/) | Take the door away from a ground that can still say no, and find what the no has to carry: a length, an end, and someone who listens. |
 | [amendment](amendment/) | Give the ground a biased sensor and compare a fixed date, a recorded witness, self-review, and an author-approved amendment. |
 | [will](will/) | Compare a sensor-only ground with grounds that can decline when they read themselves as able, keep their date, or withdraw a witness invitation. |
-| [portage](portage/) | Put two biased grounds on one crossing, and compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding. |
+| [portage](portage/) | Put two biased grounds on one crossing, and compare an open channel, an addressed dated no, the keeper's seasons, and quiet withholding across empty, honest, patron, and well-stocked presets. |
 | [dispute](dispute/) | Let the giver contest the measurement behind a receiver's dated no across two facing shores, and compare voiced, one-way override, one-answer petition, and relentless re-contesting. |
 | [rest](rest/) | Give the giver a reason to stop (its gauge, its own no, a ledger, or a ledger that is cleared), and see which fails when the two shores aren't equal. |
 | [adjournment](adjournment/) | Separate the receiver’s refusal of cargo from its permission to hear an appeal; compare shared and posted compulsory replies, free non-answer, and recipient-authored reopening. |
