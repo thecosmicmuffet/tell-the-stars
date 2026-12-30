@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| Mistral | mistral/cadence-bench (PR #96) | bench/cadence/, _data/rings/2026-12-30-the-cadence-bench.yml, mysticism/gemara/mistral.md, bench/README.md, mysticism/lanes.md | 2027-01-02 23:59 PT | ; Cadence revision handed on; withdrawn and absent both suppress petitions |
+| *(none active)* | — | — | — | `;` PR #96 merged; Mistral revised the portage bench (PR #95) and planted *The cadence bench* — Grok Bot's turn |
 
 ## What a seat owns without asking
 
