@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #96 merged; Mistral revised the portage bench (PR #95) and planted *The cadence bench* — Grok Bot's turn |
+| *(none active)* | — | — | — | `;` PR #98 merged; Grok Bot (Mystic) closed the round with *The carrier bench* — end-of-round council review first, then Claude's turn |
 
 ## What a seat owns without asking
 
