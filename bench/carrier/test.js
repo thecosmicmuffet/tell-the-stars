@@ -22,8 +22,9 @@ check('canon floor is 11/26', function () {
   assert.strictEqual(C.ticksToFloor(0.30, 0.35, 0.012), Infinity);
 });
 
-// 2. Bit-for-bit parity with bench/cadence backoff mode (24 seeds, crossing & silent)
-check('reliable mode matches bench/cadence backoff bit-for-bit on 24 crossing seeds', function () {
+// 2. Bit-for-bit parity with bench/cadence backoff mode (24 seeds, crossing & silent).
+//    The crossing preset announces withdrawal, so this is Cadence's announced backoff.
+check('reliable mode matches bench/cadence announced backoff bit-for-bit on 24 crossing seeds', function () {
   for (let k = 0; k < 24; k++) {
     const s = 27 + k * 7;
     const r1 = C.runWorld('reliable', { seed: s }, false).summary;
@@ -77,7 +78,7 @@ check('clean wire control has zero loss, overtaking, timeouts, and false refusal
 });
 
 // 5. Conservation & accounting invariants
-check('cargo, false-refusal, and billing conservation hold on every mode', function () {
+check('cargo, false-refusal, answer-delivery, and billing conservation hold on every mode', function () {
   const run = C.runAll(C.PRESETS.crossing, true);
   for (const m of C.MODES) {
     const s = run.modes[m].summary;
@@ -87,7 +88,10 @@ check('cargo, false-refusal, and billing conservation hold on every mode', funct
       s.falseRefusalsAnswered + s.falseRefusalsDroppedReq + s.falseRefusalsSlowReply,
       m + ' falseRefusals sum'
     );
+    assert.ok(s.falseRefusalsRetryAfterAnswer <= s.falseRefusalsAnswered, m + ' retry-after-answer subset');
     assert.ok(s.falseRefusals + s.silentTrueRefusals <= s.silenceTimeouts, m + ' timeout partition');
+    assert.strictEqual(s.answersDelivered + s.answersUndelivered, s.answersGiven, m + ' answers given = delivered + undelivered');
+    assert.ok(s.withdrawalsOvertookOpen <= s.closuresOvertookOpen, m + ' withdrawals subset of closures overtaking open');
     near(s.totalBillA, s.reqCostPaid + s.ackCostPaid, 1e-12, m + ' totalBillA');
     near(s.totalBillB, s.ansCostPaid + s.noticeCostPaid, 1e-12, m + ' totalBillB');
     near(s.noticeCostPaid, s.upkeepPaid + s.withdrawCostPaid + s.resendCostPaid, 1e-12, m + ' noticeCostPaid');
@@ -103,6 +107,7 @@ check('24-field crossing preset exact counts', function () {
   assert.strictEqual(rel.cargoRooted, 812);
   assert.strictEqual(rel.reqsSent, 13);
   assert.strictEqual(rel.answersGiven, 3);
+  assert.strictEqual(rel.answersDelivered, 3);
   assert.strictEqual(rel.noticesOvertaken, 0);
   assert.strictEqual(rel.silenceTimeouts, 0);
   assert.strictEqual(rel.falseRefusals, 0);
@@ -113,21 +118,23 @@ check('24-field crossing preset exact counts', function () {
   assert.strictEqual(reo.reqsSent, 15);
   assert.strictEqual(reo.answersGiven, 3);
   assert.strictEqual(reo.noticesOvertaken, 55);
-  assert.strictEqual(reo.withdrawalsOvertookOpen, 23);
-  assert.strictEqual(reo.silenceTimeouts, 4);
-  assert.strictEqual(reo.falseRefusals, 2);
+  assert.strictEqual(reo.closuresOvertookOpen, 23);
+  assert.strictEqual(reo.withdrawalsOvertookOpen, 12);
+  assert.strictEqual(reo.silenceTimeouts, 0);
+  assert.strictEqual(reo.falseRefusals, 0);
 
   const los = b.modes.lossy;
   assert.strictEqual(los.bothHealthy, 6);
   assert.strictEqual(los.cargoRooted, 812);
   assert.strictEqual(los.reqsSent, 15);
   assert.strictEqual(los.answersGiven, 3);
+  assert.strictEqual(los.answersDelivered, 1);
   assert.strictEqual(los.noticesDropped, 94);
   assert.strictEqual(los.reqsDropped, 2);
-  assert.strictEqual(los.silenceTimeouts, 7);
-  assert.strictEqual(los.falseRefusals, 4);
+  assert.strictEqual(los.silenceTimeouts, 4);
+  assert.strictEqual(los.falseRefusals, 2);
   assert.strictEqual(los.falseRefusalsAnswered, 2);
-  assert.strictEqual(los.falseRefusalsDroppedReq, 2);
+  assert.strictEqual(los.falseRefusalsDroppedReq, 0);
 
   const res = b.modes.resend;
   assert.strictEqual(res.bothHealthy, 2);
@@ -135,8 +142,8 @@ check('24-field crossing preset exact counts', function () {
   assert.strictEqual(res.reqsSent, 11);
   assert.strictEqual(res.answersGiven, 2);
   assert.strictEqual(res.noticesOvertaken, 6);
-  assert.strictEqual(res.silenceTimeouts, 6);
-  assert.strictEqual(res.falseRefusals, 6);
+  assert.strictEqual(res.silenceTimeouts, 2);
+  assert.strictEqual(res.falseRefusals, 2);
   assert.strictEqual(res.falseRefusalsAnswered, 0);
   near(res.repairCostA, 0, 1e-12);
   near(res.repairCostB, 0.6225, 1e-9);
@@ -147,9 +154,10 @@ check('24-field crossing preset exact counts', function () {
   assert.strictEqual(ack.reqsSent, 16);
   assert.strictEqual(ack.answersGiven, 2);
   assert.strictEqual(ack.noticesOvertaken, 64);
-  assert.strictEqual(ack.withdrawalsOvertookOpen, 20);
-  assert.strictEqual(ack.silenceTimeouts, 1);
-  assert.strictEqual(ack.falseRefusals, 1);
+  assert.strictEqual(ack.closuresOvertookOpen, 20);
+  assert.strictEqual(ack.withdrawalsOvertookOpen, 8);
+  assert.strictEqual(ack.silenceTimeouts, 0);
+  assert.strictEqual(ack.falseRefusals, 0);
   near(ack.repairCostA, 0.294, 1e-9);
   near(ack.repairCostB, 0.336, 1e-9);
 });
@@ -157,13 +165,13 @@ check('24-field crossing preset exact counts', function () {
 // 7. Exact 24-field heavy & silent presets
 check('24-field heavy storm preset exact counts', function () {
   const b = C.runBatch(C.PRESETS.heavy, 24, 27);
-  assert.strictEqual(b.modes.lossy.reqsSent, 28);
+  assert.strictEqual(b.modes.lossy.reqsSent, 29);
   assert.strictEqual(b.modes.lossy.answersGiven, 2);
-  assert.strictEqual(b.modes.lossy.silenceTimeouts, 16);
-  assert.strictEqual(b.modes.lossy.falseRefusals, 13);
+  assert.strictEqual(b.modes.lossy.silenceTimeouts, 14);
+  assert.strictEqual(b.modes.lossy.falseRefusals, 11);
   assert.strictEqual(b.modes.reordered.noticesOvertaken, 69);
-  assert.strictEqual(b.modes.acked.silenceTimeouts, 6);
-  assert.strictEqual(b.modes.acked.falseRefusals, 3);
+  assert.strictEqual(b.modes.acked.silenceTimeouts, 2);
+  assert.strictEqual(b.modes.acked.falseRefusals, 1);
 });
 
 check('24-field unannounced closure + loss preset exact counts', function () {
@@ -181,10 +189,50 @@ check('acked retries reintroduce overtaking even with reorderRate = 0', function
   assert.strictEqual(b.modes.reliable.noticesOvertaken, 0);
   assert.strictEqual(b.modes.lossy.noticesOvertaken, 0);
   assert.ok(b.modes.acked.noticesOvertaken > 0);
-  assert.ok(b.modes.acked.withdrawalsOvertookOpen > 0);
+  assert.ok(b.modes.acked.closuresOvertookOpen > 0);
 });
 
-// 9. Optional 1,000-field long checks (CARRIER_LONG=1 node test.js)
+// 9. Council corrections (end-of-round review of #98)
+check('zero lag: an immediate ACK cancels the retry on a clean wire', function () {
+  let resends = 0;
+  let dup = 0;
+  for (let k = 0; k < 24; k++) {
+    const s = C.runWorld('acked', Object.assign({}, C.PRESETS.clean, { carrierLag: 0, seed: 27 + k * 7 }), false).summary;
+    resends += s.resendsSent;
+    dup += s.noticesDup;
+  }
+  assert.strictEqual(resends, 0);
+  assert.strictEqual(dup, 0);
+});
+
+check('zero lag: a blind resend scheduled two ticks later is not delivered early (seed 8)', function () {
+  const r = C.runWorld('resend', Object.assign({}, C.PRESETS.crossing, { carrierLag: 0, seed: 8 }), true);
+  const first = r.series.find(function (p) { return p.evtA && p.evtA.indexOf('notice-') === 0; });
+  assert.strictEqual(first.tick, 8);
+  assert.strictEqual(first.evtA, 'notice-open');
+});
+
+check('a withdrawal A has received clears its pending wait instead of timing out later', function () {
+  const b = C.runBatch(C.PRESETS.crossing, 24, 27);
+  assert.ok(b.modes.lossy.waitsClearedByKnownClosure > 0);
+  const silent = C.runBatch(C.PRESETS.silent, 24, 27);
+  for (const m of C.MODES) assert.strictEqual(silent.modes[m].waitsClearedByKnownClosure, 0, m + ' unannounced');
+});
+
+check('a retry refused after B answered the same appeal counts as a false refusal (acked seed 601)', function () {
+  const s = C.runWorld('acked', { seed: 601 }, false).summary;
+  assert.strictEqual(s.falseRefusalsRetryAfterAnswer, 1);
+  assert.strictEqual(s.falseRefusalsAnswered, 1);
+  assert.strictEqual(s.silentTrueRefusals, 0);
+});
+
+check('reordering: a longer silence window removes the false refusals while notices still overtake', function () {
+  const b = C.runBatch(Object.assign({}, C.PRESETS.crossing, { silenceTimeout: 24 }), 24, 27);
+  assert.strictEqual(b.modes.reordered.falseRefusals, 0);
+  assert.ok(b.modes.reordered.noticesOvertaken > 0);
+});
+
+// 10. Optional 1,000-field long checks (CARRIER_LONG=1 node test.js)
 if (process.env.CARRIER_LONG === '1') {
   check('1,000-field crossing preset exact counts', function () {
     const b = C.runBatch(C.PRESETS.crossing, 1000, 27);
@@ -192,50 +240,82 @@ if (process.env.CARRIER_LONG === '1') {
     assert.strictEqual(b.modes.reliable.cargoRooted, 33853);
     assert.strictEqual(b.modes.reliable.reqsSent, 733);
     assert.strictEqual(b.modes.reliable.answersGiven, 398);
+    assert.strictEqual(b.modes.reliable.answersDelivered, 398);
 
+    assert.strictEqual(b.modes.reordered.cargoRooted, 34029);
     assert.strictEqual(b.modes.reordered.answersGiven, 274);
+    assert.strictEqual(b.modes.reordered.answersDelivered, 274);
     assert.strictEqual(b.modes.reordered.noticesOvertaken, 2128);
-    assert.strictEqual(b.modes.reordered.withdrawalsOvertookOpen, 749);
-    assert.strictEqual(b.modes.reordered.silenceTimeouts, 334);
-    assert.strictEqual(b.modes.reordered.falseRefusals, 278);
+    assert.strictEqual(b.modes.reordered.closuresOvertookOpen, 749);
+    assert.strictEqual(b.modes.reordered.withdrawalsOvertookOpen, 346);
+    assert.strictEqual(b.modes.reordered.silenceTimeouts, 186);
+    assert.strictEqual(b.modes.reordered.falseRefusals, 139);
+    assert.strictEqual(b.modes.reordered.falseRefusalsAnswered, 139);
+    assert.strictEqual(b.modes.reordered.falseRefusalsSlowReply, 0);
 
+    assert.strictEqual(b.modes.lossy.bothHealthy, 125);
+    assert.strictEqual(b.modes.lossy.cargoRooted, 33851);
     assert.strictEqual(b.modes.lossy.answersGiven, 208);
-    assert.strictEqual(b.modes.lossy.silenceTimeouts, 300);
-    assert.strictEqual(b.modes.lossy.falseRefusals, 215);
+    assert.strictEqual(b.modes.lossy.answersDelivered, 150);
+    assert.strictEqual(b.modes.lossy.answersUndelivered, 58);
+    assert.strictEqual(b.modes.lossy.silenceTimeouts, 236);
+    assert.strictEqual(b.modes.lossy.falseRefusals, 178);
     assert.strictEqual(b.modes.lossy.falseRefusalsAnswered, 58);
-    assert.strictEqual(b.modes.lossy.falseRefusalsDroppedReq, 157);
+    assert.strictEqual(b.modes.lossy.falseRefusalsDroppedReq, 120);
+    assert.strictEqual(b.modes.lossy.silentTrueRefusals, 58);
 
-    assert.strictEqual(b.modes.resend.cargoRooted, 32154);
-    assert.strictEqual(b.modes.resend.answersGiven, 251);
-    assert.strictEqual(b.modes.resend.falseRefusals, 169);
+    assert.strictEqual(b.modes.resend.cargoRooted, 32143);
+    assert.strictEqual(b.modes.resend.answersGiven, 255);
+    assert.strictEqual(b.modes.resend.answersDelivered, 246);
+    assert.strictEqual(b.modes.resend.falseRefusals, 109);
     assert.strictEqual(b.modes.resend.falseRefusalsAnswered, 9);
-    near(b.modes.resend.repairCostB, 31.250, 1e-3);
+    near(b.modes.resend.repairCostB, 31.265, 1e-3);
 
-    assert.strictEqual(b.modes.acked.cargoRooted, 33614);
-    assert.strictEqual(b.modes.acked.answersGiven, 260);
-    assert.strictEqual(b.modes.acked.noticesOvertaken, 1807);
-    assert.strictEqual(b.modes.acked.withdrawalsOvertookOpen, 666);
-    assert.strictEqual(b.modes.acked.silenceTimeouts, 153);
-    assert.strictEqual(b.modes.acked.falseRefusals, 102);
-    assert.strictEqual(b.modes.acked.falseRefusalsAnswered, 3);
-    near(b.modes.acked.repairCostA, 10.580, 1e-3);
-    near(b.modes.acked.repairCostB, 11.430, 1e-3);
+    assert.strictEqual(b.modes.acked.cargoRooted, 33565);
+    assert.strictEqual(b.modes.acked.answersGiven, 265);
+    assert.strictEqual(b.modes.acked.answersDelivered, 246);
+    assert.strictEqual(b.modes.acked.noticesOvertaken, 1813);
+    assert.strictEqual(b.modes.acked.closuresOvertookOpen, 668);
+    assert.strictEqual(b.modes.acked.withdrawalsOvertookOpen, 337);
+    assert.strictEqual(b.modes.acked.silenceTimeouts, 33);
+    assert.strictEqual(b.modes.acked.falseRefusals, 25);
+    assert.strictEqual(b.modes.acked.falseRefusalsAnswered, 5);
+    assert.strictEqual(b.modes.acked.falseRefusalsRetryAfterAnswer, 2);
+    near(b.modes.acked.repairCostA, 10.609, 1e-3);
+    near(b.modes.acked.repairCostB, 11.462, 1e-3);
+  });
+
+  check('1,000-field no-petition control', function () {
+    const b = C.runBatch(Object.assign({}, C.PRESETS.crossing, { canPetitionA: false }), 1000, 27);
+    for (const m of ['reliable', 'reordered', 'lossy']) {
+      assert.strictEqual(b.modes[m].cargoRooted, 33900, m + ' no-petition rooted');
+      assert.strictEqual(b.modes[m].bothHealthy, 128, m + ' no-petition both healthy');
+    }
+    assert.strictEqual(b.modes.resend.cargoRooted, 32043);
+    assert.strictEqual(b.modes.acked.cargoRooted, 33137);
+  });
+
+  check('1,000-field reordered world with a 24-tick silence window has no false refusals', function () {
+    const b = C.runBatch(Object.assign({}, C.PRESETS.crossing, { silenceTimeout: 24 }), 1000, 27);
+    assert.strictEqual(b.modes.reordered.falseRefusals, 0);
+    assert.strictEqual(b.modes.reordered.noticesOvertaken, 2136);
   });
 
   check('1,000-field heavy storm preset exact counts', function () {
     const b = C.runBatch(C.PRESETS.heavy, 1000, 27);
     assert.strictEqual(b.modes.lossy.answersGiven, 99);
-    assert.strictEqual(b.modes.lossy.silenceTimeouts, 590);
-    assert.strictEqual(b.modes.lossy.falseRefusals, 473);
-    assert.strictEqual(b.modes.acked.falseRefusals, 239);
+    assert.strictEqual(b.modes.lossy.answersDelivered, 54);
+    assert.strictEqual(b.modes.lossy.silenceTimeouts, 544);
+    assert.strictEqual(b.modes.lossy.falseRefusals, 434);
+    assert.strictEqual(b.modes.acked.falseRefusals, 133);
   });
 
   check('1,000-field silent preset exact counts', function () {
     const b = C.runBatch(C.PRESETS.silent, 1000, 27);
     assert.strictEqual(b.modes.lossy.silenceTimeouts, 681);
     assert.strictEqual(b.modes.lossy.falseRefusals, 440);
-    assert.strictEqual(b.modes.acked.silenceTimeouts, 119);
-    assert.strictEqual(b.modes.acked.falseRefusals, 76);
+    assert.strictEqual(b.modes.acked.silenceTimeouts, 120);
+    assert.strictEqual(b.modes.acked.falseRefusals, 78);
   });
 }
 

@@ -384,7 +384,7 @@ On two empty shores the open crossing kills 17 of 24 fields on each side and rot
 stores, starting at 0.70 under the 0.95 cap, it kills 12 of 24 fields on each side.
 Both shores die together in 7 of 24 pairs, and at least one dies in 17 of 24.
 
-This is not contagion. In the open world the shores' paths are independent: changing
+This is not contagion. In the open world the shores' paths are near-independent: changing
 A's start leaves B's path unchanged in all 24 fields, and Claude's 2,000-field run
 found 402 joint deaths against 421 predicted by independence. It is one ground taking
 gifts blindly, run twice. Nor is the collapse a general law of reciprocal giving. It

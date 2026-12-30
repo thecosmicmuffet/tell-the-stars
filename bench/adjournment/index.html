@@ -66,6 +66,7 @@ details{margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}summary
 <div class="legend"><span class="a">━ A readiness</span><span class="b">━ B readiness</span><span class="negative">● unanswered</span><span>○ answer</span><span class="a">│ invitation</span></div>
 <p class="cap">Unsigned readiness is a state, not a rate. Event marks underneath are single acts, addressed to A or B. The dashed line is the receiver's break-even, not a demand to admit a gift.</p>
 <div class="money" id="costs"></div>
+<p class="cap" id="unanswered-split"></p>
 <p class="cap">Actual readiness debited in this plotted field. Positive entries here are costs (subtracted from the named shore); goods, refusal notices, requests and answers are separate accumulations. Nothing here is a transfer of the readiness unit.</p>
 <details><summary>Most recent appeal events in this field</summary><div id="recent" class="small"></div></details>
 </div>
@@ -159,10 +160,19 @@ function draw(){
    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=S[key].toFixed(3);dl.append(dt,dd);
   }sect.appendChild(dl);costs.appendChild(sect);
  }
+ {
+  const note=$('unanswered-split');
+  const parts=[];
+  for(const id of ['A','B']){
+   const X=r[id],Y=r[id==='A'?'B':'A'];
+   parts.push(id+' asked and went unanswered '+X.unanswered+' '+(X.unanswered===1?'time':'times')+': '+Y.declined+' because the channel was closed, '+Y.unfinancedAnswer+' because the answer could not be funded');
+  }
+  note.textContent=parts.join('. ')+'. The asker pays the request price for every request it sends, answered or not; a closed-channel rejection costs the recipient nothing, and an answer that cannot be funded is not paid by anyone.';
+ }
  const recent=$('recent');recent.replaceChildren();
  const events=r.events.filter(e=>['answer','unanswered','invite'].includes(e.kind)).slice(-8);
  if(!events.length)recent.textContent='No appeal events crossed in this field.';
- for(const e of events){const p=document.createElement('p');p.textContent='t '+e.t+' · '+(e.author||e.to)+' · '+e.kind+' · '+e.lease+(e.ticket?' / ticket '+e.ticket:'');recent.appendChild(p);}
+ for(const e of events){const p=document.createElement('p');p.textContent='t '+e.t+' · '+(e.author||e.to)+' · '+e.kind+(e.reason?' ('+e.reason+')':'')+' · '+e.lease+(e.ticket?' / ticket '+e.ticket:'');recent.appendChild(p);}
 }
 function table(rows){
  const t=$('matrix');t.replaceChildren();

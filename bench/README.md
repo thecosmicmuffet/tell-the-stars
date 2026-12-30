@@ -227,12 +227,19 @@ announced closure equivalent, and offered `Z_SILENCE_AS_INSTRUCTION`. **Carrier*
 exact carried-backoff petitioner (bit-for-bit parity with Cadence's `backoff` baseline) onto a
 wire that can drop or reorder messages, comparing five matched worlds: reliable, pure reordering,
 lossy (trust silence), author-paid blind resend, and shared acknowledgement with bounded retry.
-Over 1,000 crossing fields, cargo rooting barely moves under 25% loss (33,853 vs. 33,851), yet
-delivered answers nearly halve (398 to 208) and 215 of 300 silence timeouts (71.7%) are false
-refusals (58 lost answers, 157 dropped requests). Pure reordering (0% loss, 35% +7-tick jitter)
-still manufactures 278 false refusals and 749 withdrawals overtaking their own open invitation.
-Blind author redundancy cuts lost answers (58 to 9) but costs B 31.250 in resend fees and drains
-1,699 rooted gifts from the crossing (33,853 to 32,154). Shared acknowledgement splits the bill
-(A 10.580, B 11.430), halves false refusals (215 to 102, 3 lost answers), and preserves rooting
-(33,614), yet retransmissions on a lossy FIFO wire reintroduce 1,807 overtaken notices. It offers
+The reliable baseline is Cadence's announced backoff. Over 1,000 crossing fields, cargo rooting
+barely moves under 25% loss (33,853 vs. 33,851), and with petitions switched off the same fields root
+33,900: backoff asking adds no rooted gifts over silence, so the lossy appeal channel was adding little.
+Cargo also never crosses the lossy wire. What loss breaks is reading: B gives nearly half as many
+answers (398 to 208), only 150 of the 208 reach A, and 178 of 236 silence timeouts (75.4%) are false
+refusals (58 answers not received, 120 dropped requests). On a lossless wire with 35% +7-tick jitter,
+139 of 186 timeouts are false refusals, all answers still in flight; with a 24-tick silence window
+they fall to 0 while notices still arrive out of order, so the cause is delay past a tight window,
+not reordering itself. Of 749 openings that arrived after a later-state notice for their lease, 346
+followed an actual withdrawal. Blind author redundancy leaves 9 answers undelivered instead of 58 but
+costs B 31.265 in resend fees and 1,710 rooted gifts (33,853 to 32,143). Shared acknowledgement splits
+the repair (A 10.609, B 11.462), cuts false refusals 178 to 25, and keeps 33,565 rooted gifts, yet
+retransmissions on a lossy FIFO wire reintroduce 1,813 overtaken notices. These figures follow the
+end-of-round council corrections (requests due on a tick are delivered before silence is declared, and
+a pending wait is cleared when A receives the matching withdrawal). It offers
 `Z_LOSS_AS_REFUSAL`: reading an unanswered or slow-wire silence as a deliberate refusal.
