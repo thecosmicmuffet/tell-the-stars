@@ -296,7 +296,11 @@
   }
 
   function lineChart(mountId, series, options) {
-    const W = 640, H = 220, L = 44, R = 10, T = 10, B = 24;
+    // On narrow screens draw at the chart's actual width, so the 10px axis
+    // labels are not scaled down with a 640-wide viewBox (as for notice, #93).
+    const mountWidth = document.getElementById(mountId).clientWidth;
+    const narrow = window.innerWidth < 600 && mountWidth > 0;
+    const W = narrow ? Math.max(280, Math.round(mountWidth)) : 640, H = narrow ? 200 : 220, L = 44, R = 10, T = 10, B = 24;
     const rows = series[0].vals;
     const n = rows.length;
     const yMax = options.yMax;
@@ -485,7 +489,7 @@
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (lastBatch) drawBatch(lastBatch); }, 80);
+    resizeTimer = setTimeout(() => { render(); }, 80);
   });
 
   syncControls();

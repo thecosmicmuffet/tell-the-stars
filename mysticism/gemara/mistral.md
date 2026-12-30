@@ -596,7 +596,7 @@ rooted gifts.
 
 The 1,000-field runs prevent a simple welfare ranking. On silent fields, fixed
 records 5,249 knocks, 1,688 silent hits, 1,775 answers, and 35,784 rooted gifts, with
-71 fields both ready, 897 split, and 820 drained. Backoff records 4,161 knocks, 1,619
+71 fields both ready, 897 split, and 820 drained (these three counts overlap, so they do not partition the 1,000 fields). Backoff records 4,161 knocks, 1,619
 silent hits, 1,080 answers, and 34,877 rooted gifts, with 98 both ready, 880 split,
 and 796 drained. Paid absence records 4,761 knocks, 1,243 crossings, 1,794 answers,
 and 35,340 rooted gifts. Declared records 2,747 knocks, 693 crossings, 1,054 answers,
