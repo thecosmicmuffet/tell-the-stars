@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The cadence bench: Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --ink: #ece6d8;
+      --muted: #b6b0a2;
+      --gold: #e8bd62;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 56px; }
+    a { color: var(--gold); }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.85rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin: 12px 0 6px; }
+    p { margin: 0 0 10px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 7px; }
+    code { color: var(--water-stroke); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+
+    .eyebrow, .note, .control label, .seam-row, .legend, table, button.btn, select, input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .motto { color: var(--gold); font-size: 1.1rem; margin-bottom: 12px; }
+    .note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      margin: 14px 0;
+    }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    button.btn, select, input {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+    button.btn { cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { border-color: var(--gold); color: var(--gold); background: rgba(232, 189, 98, 0.12); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 14px;
+      align-items: end;
+    }
+    .control label { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.72rem; margin-bottom: 4px; }
+    .control input[type="range"], .control input[type="number"], .control select { width: 100%; }
+    .control input[type="checkbox"] { width: auto; margin: 0; }
+    .check { display: flex; align-items: center; gap: 8px; min-height: 34px; color: var(--muted); font-size: 0.75rem; }
+    .val { color: var(--ink); }
+
+    svg.chart { display: block; width: 100%; height: auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 13px; color: var(--muted); font-size: 0.68rem; margin-top: 7px; }
+    .sw { display: inline-block; width: 13px; height: 8px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+    .line-sw { height: 3px; }
+
+    .seam-row {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.7rem;
+      margin: 7px 0;
+    }
+    .seam-row svg { display: block; width: 100%; height: 24px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+    caption { color: var(--muted); text-align: left; padding-bottom: 7px; line-height: 1.45; }
+    th, td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    tr.current td { color: var(--gold); }
+
+    .offering { border-left: 3px solid var(--wine-stroke); padding-left: 10px; }
+    .fee-warning { color: var(--amber-stroke); }
+
+    @media (max-width: 600px) {
+      main { padding: 14px 8px 40px; }
+      .panel { padding: 10px; margin: 10px 0; }
+      .controls { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
+      .seam-row { grid-template-columns: 78px 1fr; font-size: 0.62rem; gap: 5px; }
+      table { font-size: 0.66rem; }
+      th, td { padding: 4px 5px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Tell the Stars · bench/cadence</div>
+    <h1>The cadence bench</h1>
+    <p class="motto">A knock is evidence, not an instruction.</p>
+    <p>One petitioner, one ticket author, and two independent choices. The petitioner keeps a fixed clock or carries a doubled wait across later invitations. The author announces an ordinary closure or pays to publish <code>absent</code> for the current lease. Both labels suppress new petitions. The seam between the true door, request outcomes at B, and the petitioner's later knowledge stays visible.</p>
+  </header>
+
+  <section class="panel" aria-label="Bench controls">
+    <div class="presets" id="presets"></div>
+    <div class="presets" id="modes"></div>
+    <div class="controls">
+      <div class="control">
+        <label for="seed">Seed <span class="val" id="v-seed"></span></label>
+        <input id="seed" type="number" min="0" step="1">
+      </div>
+      <div class="control">
+        <label for="carrierLag">Carrier lag, ticks <span class="val" id="v-carrierLag"></span></label>
+        <input id="carrierLag" type="range" min="0" max="20" step="1">
+      </div>
+      <div class="control">
+        <label for="petitionEvery">Base petition interval <span class="val" id="v-petitionEvery"></span></label>
+        <input id="petitionEvery" type="range" min="2" max="40" step="1">
+      </div>
+      <div class="control">
+        <label for="withdrawRate">Withdrawal rate / tick <span class="val" id="v-withdrawRate"></span></label>
+        <input id="withdrawRate" type="range" min="0" max="0.2" step="0.01">
+      </div>
+      <div class="control">
+        <label for="absenceCost">Absence publication fee <span class="val" id="v-absenceCost"></span></label>
+        <input id="absenceCost" type="range" min="0" max="0.02" step="0.001">
+      </div>
+      <div class="control">
+        <label for="upkeepCost">Live-ticket upkeep / tick <span class="val" id="v-upkeepCost"></span></label>
+        <input id="upkeepCost" type="range" min="0" max="0.005" step="0.0005">
+      </div>
+      <div class="control">
+        <label for="biasB">Author's reading bias <span class="val" id="v-biasB"></span></label>
+        <input id="biasB" type="range" min="-0.3" max="0.2" step="0.01">
+      </div>
+      <div class="control">
+        <span class="check"><input id="announceWithdraw" type="checkbox"> Announce ordinary closure</span>
+      </div>
+    </div>
+    <p class="note" id="modeNote"></p>
+    <p class="note" id="feeNote"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Store levels</h2>
+    <p class="note">State, not a rate. Each line is a store from 0 to 0.95. The dashed line is the receiver's break-even floor, 11/26 ≈ 0.423. Cargo adds 0.180 on rooting and subtracts 0.132 on rot.</p>
+    <div id="storesChart"></div>
+    <div class="legend">
+      <span><span class="sw line-sw" style="background:var(--gold)"></span>Petitioner A</span>
+      <span><span class="sw line-sw" style="background:var(--water-stroke)"></span>Author B</span>
+      <span><span class="sw line-sw" style="background:var(--ink)"></span>Receiver floor</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>True door and perceived door</h2>
+    <p class="note">Categorical state over the same ticks. The author can be truly <code>withdrawn</code> while the petitioner sees <code>absent</code>. On B's band, light marks are withdrawal, lapse, answers, and request outcomes when the request reaches B, including a silent hit. On A's band, light marks are notices only when they arrive at A. A silent hit at B is not presented as A's knowledge; A may still see <code>live</code> until the reliable <code>closed</code> response arrives.</p>
+    <div class="seam-row"><span>B's true door</span><div id="trueSeam"></div></div>
+    <div class="seam-row"><span>A's view of B</span><div id="viewSeam"></div></div>
+    <div class="legend" id="seamLegend"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Petition interval</h2>
+    <p class="note">State in ticks between petition opportunities, not a request rate. Every adaptive wait starts when its notice arrives at A, and a due opportunity fires on the first tick at or after its schedule. Fixed worlds hold the base interval. Learning worlds double after closed, withdrawn, absent, unfunded, or crossed-absent evidence. Open invitations and lease ends carry that restraint into later leases; only an answer resets it. Thus doubling changes real knock times. Both withdrawn and absent suppress petitions and have the same cadence effect.</p>
+    <div id="cadenceChart"></div>
+    <div class="legend"><span><span class="sw line-sw" style="background:var(--wine-stroke)"></span>Current interval for this world</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Field aggregates</h2>
+    <div class="control" style="max-width:220px;margin-bottom:10px">
+      <label for="fieldCount">Fields per world <span class="val" id="v-fieldCount"></span></label>
+      <select id="fieldCount">
+        <option value="24">24</option>
+        <option value="100">100</option>
+        <option value="1000">1000</option>
+      </select>
+    </div>
+    <div class="table-wrap" id="batchTable"></div>
+    <p class="note">All values except split and drained are means per field. Tail A and tail B are means of each field's last 50 ticks. “Silent” and “missed” are outcomes when requests reach B, not A's knowledge at that tick. A pays request costs; B pays answer and notice costs. Seeds are 27 + 7i. Only aggregates are retained; complete trajectories are not cached.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Reading at 24 fields</h2>
+    <ul>
+      <li>With ordinary closure announced and equal publication fees, paid absence is dynamically redundant under the shared suppression and cadence rule. Fixed and absent both record 115 knocks, 31 crossed requests, 41 answers, and 903 rooted gifts. Backoff and declared both record 13 knocks, 9 crossed requests, 3 answers, and 812 rooted gifts. Complete store, clock, knock, and event-timing trajectories agree; the label and cost decomposition change.</li>
+      <li>The learned wait now changes behavior. Capping the interval at its base value disables doubling and gives the receipt-clock control 41 knocks, 14 crossed requests, 13 answers, and 835 rooted gifts in either adaptive world. Carried doubling gives 13, 9, 3, and 812. In the seed-34 trace, learned knocks occur at tick 23 only; the no-doubling control knocks at 23, 71, 113, 167, and 323.</li>
+      <li>With ordinary closure silent, fixed records 132 knocks, 47 silent hits at B, 43 answers, and 909 rooted gifts. Backoff records 42 knocks, 37 silent hits, 3 answers, and 809 rooted gifts. Paid absence records 115 knocks, 31 crossed requests, no silent hits, 41 answers, 903 rooted gifts, and 61 absences. Declared records 13 knocks, 9 crossed requests, 3 answers, 812 rooted gifts, and 91 absences. Silent closure means no proactive withdrawal notice; a knock still receives a reliable <code>closed</code> response.</li>
+      <li>Over those 24 silent fields, request-cost, answer-cost, and notice-cost totals are 0.792 + 0.172 + 0.494 for fixed, 0.252 + 0.012 + 0.664 for backoff, 0.690 + 0.164 + 0.601 for absent, and 0.078 + 0.012 + 0.8765 for declared. Combined bills are 1.458, 0.928, 1.455, and 0.9665. A pays request costs; B pays answer and notice costs. Lower request expenditure is not by itself higher welfare.</li>
+      <li>At 1,000 silent fields, fixed records 5,249 knocks, 1,688 silent hits, 1,775 answers, and 35,784 rooted gifts. Backoff records 2,042, 1,356, 481, and 33,975. Paid absence records 4,761 knocks, 1,243 crossings, 1,794 answers, and 35,340 rooted gifts. Declared records 733 knocks, 248 crossings, 398 answers, and 33,853 rooted gifts. No policy wins every measure.</li>
+    </ul>
+    <p class="note">Suppression choice: withdrawal revokes permission to ask for the current ticket, and paid <code>absent</code> suppresses petitions in the same way. There is no reopening inside a lease. The announced-closure equivalence depends on that shared rule, on the same cadence response to both labels, on ordinary announcement, and on <code>absenceCost = withdrawCost</code>. Allowing knocks on withdrawn doors or reopening them would be a different experiment.</p>
+    <p class="note">What paid <code>absent</code> means here: A already saw the invitation. The notice says that the previously live ticket is now closed to petitions as <code>absent</code> for the remainder of this lease. It does not erase that history, say no ticket was ever issued, disclose B's reason or internal state, or promise absence after the lease ends. B's true door remains <code>withdrawn</code>. This is narrower than steadfast absence in Notice.</p>
+    <p class="offering"><code>Z_SILENCE_AS_INSTRUCTION</code>: treating a crossed or silent door as an instruction about rest, absence, or how often to ask. Detect it by asking what the evidence actually distinguishes. Repair it with a funded, truthful current-lease absence notice and a petitioner that declares which evidence changed its cadence.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Stated limits</h2>
+    <ul>
+      <li>This is a one-way A to B instrument. B never offers, and it is not a numerical replica of <code>bench/notice/</code>. Cargo uses the canon masses and receiver floor; the lease and ticket conversation is deliberately smaller.</li>
+      <li>The default table uses 24 fields and 400 ticks. Outcomes split, and means can hide that split. Field count changes some comparisons, including the sign of Backoff's tail-B advantage in the crossing preset. Run <code>CADENCE_LONG=1 node test.js</code> for the 1,000-field checks. The suite has 71 default checks and 77 with long runs enabled.</li>
+      <li>The carrier has constant FIFO lag. Messages never drop, reorder, or arrive corrupted. Cargo takes 12 ticks; offers and lease expiry are handled directly at the author. Adaptive waits start at notice arrival, and the clock fires at or after the scheduled tick, including when lag exceeds the base interval.</li>
+      <li>Withdrawal is an exogenous keyed probability. Choosing the absence policy is also exogenous. The bench does not model a preference for privacy, so “voluntary” means a policy choice, not a derived motive.</li>
+      <li>Cargo, requests, answers, upkeep, withdrawal, and absence publication require full funding. An unfunded absence publication falls back to ordinary withdrawal and never emits a false <code>absent</code> notice.</li>
+      <li>There is no reopening inside a lease. A new ticket arrives only with a new refusal lease. Stores are single scalars, and the answer witness is one noisy lower-bound reading.</li>
+      <li>Backoff is a fixed doubling rule carried across invitations and lease ends until an answer, not an inference about why the door closed. It cannot by itself distinguish rest, absence, delay, or a stale view. Strong persistence can suppress most later knocks; that is a policy choice, not a welfare optimum.</li>
+      <li>“Silent” describes the lack of a proactive withdrawal notice. It does not mean that a request goes unanswered: B returns a reliable <code>closed</code> response, subject to carrier lag. Request outcomes are recorded at B; A's band records notice arrival.</li>
+      <li>The announced-closure equivalence holds only with shared withdrawn/absent suppression, the same cadence response to both labels, ordinary announcement, and <code>absenceCost = withdrawCost</code>. Changing any condition changes the experiment.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const M = window.CadenceModel;
+  const COLORS = {
+    gold: '#e8bd62', water: '#7fb3dc', wine: '#d98aa6', ink: '#ece6d8',
+    muted: '#b6b0a2', grid: '#2a3463', sage: '#67b987', lavender: '#b18ce8',
+    amber: '#d48c5d', slate: '#7b829e'
+  };
+  const STATE_COLORS = {
+    open: '#2a3463', live: COLORS.sage, withdrawn: COLORS.amber,
+    absent: COLORS.lavender, closed: COLORS.wine, spent: COLORS.water,
+    lapsed: COLORS.slate, expired: COLORS.slate, unfunded: COLORS.wine
+  };
+  const MODE_LABELS = {
+    fixed: 'Fixed clock · ordinary closure',
+    backoff: 'Carried backoff · ordinary closure',
+    absent: 'Fixed clock · paid lease-absent',
+    declared: 'Carried backoff · paid lease-absent'
+  };
+  const MODE_NOTES = {
+    fixed: 'Fixed petitions on the base clock. Withdrawal follows the ordinary announcement switch and fee. Withdrawn and absent both suppress new petitions.',
+    backoff: 'Waits start at notice arrival. Closed, withdrawn, absent, unfunded, and crossed-absent evidence doubles the wait, capped at maxCadence. Open and lease-end notices carry it; only an answer resets it.',
+    absent: 'The author pays absenceCost to publish absent for the current lease after A saw the live invitation. It suppresses petitions like withdrawn. If unfunded, it falls back to ordinary withdrawal and never emits a false absence.',
+    declared: 'Paid current-lease absence plus carried backoff. Absent and withdrawn have the same suppression and cadence effect; a crossed absent response also doubles the wait.'
+  };
+
+  const state = { preset: 'crossing', mode: 'fixed', count: 24 };
+  let cfg = M.normalizeConfig(Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[state.preset]));
+  let batchCache = { key: null, value: null };
+  let lastBatch = null;
+
+  function fmt(x, digits) {
+    const d = digits === undefined ? 3 : digits;
+    return Number.isFinite(x) ? Number(x).toFixed(d) : 'n/a';
+  }
+
+  function buttonGroup(mountId, entries, active, onPick) {
+    const mount = document.getElementById(mountId);
+    mount.innerHTML = '';
+    entries.forEach((entry) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (entry.value === active ? ' active' : '');
+      b.textContent = entry.label;
+      b.addEventListener('click', () => onPick(entry.value));
+      mount.appendChild(b);
+    });
+  }
+
+  function syncControls() {
+    ['seed', 'carrierLag', 'petitionEvery', 'withdrawRate', 'absenceCost', 'upkeepCost', 'biasB'].forEach((key) => {
+      const input = document.getElementById(key);
+      input.value = cfg[key];
+      document.getElementById('v-' + key).textContent = key === 'seed' ? String(cfg[key]) : fmt(cfg[key], key === 'upkeepCost' || key === 'absenceCost' ? 4 : 2);
+    });
+    document.getElementById('announceWithdraw').checked = cfg.announceWithdraw;
+    document.getElementById('fieldCount').value = String(state.count);
+    document.getElementById('v-fieldCount').textContent = String(state.count);
+  }
+
+  function lineChart(mountId, series, options) {
+    // On narrow screens draw at the chart's actual width, so the 10px axis
+    // labels are not scaled down with a 640-wide viewBox (as for notice, #93).
+    const mountWidth = document.getElementById(mountId).clientWidth;
+    const narrow = window.innerWidth < 600 && mountWidth > 0;
+    const W = narrow ? Math.max(280, Math.round(mountWidth)) : 640, H = narrow ? 200 : 220, L = 44, R = 10, T = 10, B = 24;
+    const rows = series[0].vals;
+    const n = rows.length;
+    const yMax = options.yMax;
+    function x(i) { return L + (W - L - R) * (n <= 1 ? 0 : i / (n - 1)); }
+    function y(v) { return T + (H - T - B) * (1 - v / yMax); }
+    const parts = [];
+    const ticks = Array.from(new Set(options.yTicks)).sort((a, b) => a - b);
+    ticks.forEach((tick) => {
+      parts.push('<line x1="' + L + '" y1="' + y(tick) + '" x2="' + (W - R) + '" y2="' + y(tick) + '" stroke="' + COLORS.grid + '" stroke-width="1"/>');
+      parts.push('<text x="' + (L - 6) + '" y="' + (y(tick) + 4) + '" fill="' + COLORS.muted + '" font-size="10" text-anchor="end">' + fmt(tick, tick === M.FLOOR ? 3 : 2) + '</text>');
+    });
+    parts.push('<text x="' + L + '" y="' + (H - 5) + '" fill="' + COLORS.muted + '" font-size="10">0</text>');
+    parts.push('<text x="' + (W - R) + '" y="' + (H - 5) + '" fill="' + COLORS.muted + '" font-size="10" text-anchor="end">' + n + '</text>');
+    series.forEach((s) => {
+      const step = Math.max(1, Math.floor(n / 640));
+      let d = '';
+      for (let i = 0; i < s.vals.length; i += step) {
+        d += (d ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.vals[i]).toFixed(1) + ' ';
+      }
+      const last = s.vals.length - 1;
+      if (last >= 0) d += 'L' + x(last).toFixed(1) + ' ' + y(s.vals[last]).toFixed(1);
+      parts.push('<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="1.7"' + (s.dash ? ' stroke-dasharray="' + s.dash + '"' : '') + '/>');
+    });
+    document.getElementById(mountId).innerHTML = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + options.label + '">' + parts.join('') + '</svg>';
+  }
+
+  function seamSvg(rows, key, eventKey, label) {
+    const W = 600, H = 24;
+    const bw = W / rows.length;
+    const parts = [];
+    rows.forEach((row, i) => {
+      const x = i * bw;
+      const color = STATE_COLORS[row[key]] || COLORS.slate;
+      parts.push('<rect x="' + x.toFixed(2) + '" y="0" width="' + (bw + 0.4).toFixed(2) + '" height="' + H + '" fill="' + color + '"/>');
+      if (row[eventKey]) {
+        parts.push('<rect x="' + Math.max(0, x + bw / 2 - 1).toFixed(2) + '" y="0" width="2" height="' + H + '" fill="' + COLORS.ink + '"/>');
+      }
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + label + '">' + parts.join('') + '</svg>';
+  }
+
+  function drawSeamLegend() {
+    const entries = [
+      ['open', 'open'], ['live', 'live'], ['withdrawn', 'withdrawn'],
+      ['absent', 'absent'], ['closed', 'closed'], ['spent', 'spent'],
+      ['lapsed', 'lapsed / expired'], ['unfunded', 'unfunded']
+    ];
+    document.getElementById('seamLegend').innerHTML = entries.map((e) =>
+      '<span><span class="sw" style="background:' + STATE_COLORS[e[0]] + '"></span>' + e[1] + '</span>'
+    ).join('') + '<span><span class="sw" style="background:' + COLORS.ink + '"></span>event mark</span>';
+  }
+
+  function drawBatch(batch) {
+    lastBatch = batch;
+    const columns = [
+      ['world', (a) => a.mode],
+      ['tail A', (a) => fmt(a.avgFinal50A)],
+      ['tail B', (a) => fmt(a.avgFinal50B)],
+      ['rooted', (a) => fmt(a.avgRooted, 2)],
+      ['knocks', (a) => fmt(a.avgReqs, 2)],
+      ['crossed', (a) => fmt(a.avgCrossed, 2)],
+      ['silent at B', (a) => fmt(a.avgSilent, 2)],
+      ['missed at B', (a) => fmt(a.avgMissedExpired + a.avgMissedClosed, 2)],
+      ['in flight', (a) => fmt(a.avgReqsInFlight, 2)],
+      ['answers', (a) => fmt(a.avgAnswers, 2)],
+      ['absent', (a) => fmt(a.avgAbsences, 2)],
+      ['backoffs', (a) => fmt(a.avgBackoffs, 2)],
+      ['carried', (a) => fmt(a.avgCarries, 2)],
+      ['req cost', (a) => fmt(a.avgReqCost, 4)],
+      ['answer cost', (a) => fmt(a.avgAnsCost, 4)],
+      ['notice cost', (a) => fmt(a.avgNoticeCost, 4)],
+      ['split', (a) => a.split + '/' + a.count],
+      ['drained', (a) => a.drained + '/' + a.count]
+    ];
+    const rows = [columns.map((c) => c[0])].concat(M.MODES.map((mode) => columns.map((c) => c[1](batch.modes[mode]))));
+    const mount = document.getElementById('batchTable');
+    const caption = 'Means per field over ' + batch.count + ' fields. Tail states use the last 50 ticks. Split and drained are field counts. Silent and missed are request outcomes at B; in flight has not reached B by the run end.';
+
+    if (window.innerWidth < 600) {
+      const table = document.createElement('table');
+      const cap = document.createElement('caption');
+      cap.textContent = caption;
+      table.appendChild(cap);
+      rows[0].forEach((label, col) => {
+        const tr = table.insertRow();
+        rows.forEach((row, ri) => {
+          const cell = document.createElement(ri === 0 ? 'th' : 'td');
+          cell.textContent = row[col];
+          if (ri > 0 && M.MODES[ri - 1] === state.mode) cell.style.color = 'var(--gold)';
+          tr.appendChild(cell);
+        });
+        if (col === 0) tr.querySelector('th').textContent = 'measure';
+      });
+      mount.replaceChildren(table);
+      return;
+    }
+
+    let html = '<table><caption>' + caption + '</caption><tr>';
+    rows[0].forEach((label) => { html += '<th>' + label + '</th>'; });
+    html += '</tr>';
+    rows.slice(1).forEach((row, ri) => {
+      html += '<tr' + (M.MODES[ri] === state.mode ? ' class="current"' : '') + '>';
+      row.forEach((value) => { html += '<td>' + value + '</td>'; });
+      html += '</tr>';
+    });
+    mount.innerHTML = html + '</table>';
+  }
+
+  function render() {
+    buttonGroup('presets', Object.keys(M.PRESETS).map((key) => ({ label: M.PRESETS[key].label, value: key })), state.preset, (key) => {
+      state.preset = key;
+      cfg = M.normalizeConfig(Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[key], { seed: cfg.seed }));
+      syncControls();
+      render();
+    });
+    buttonGroup('modes', M.MODES.map((mode) => ({ label: MODE_LABELS[mode], value: mode })), state.mode, (mode) => {
+      state.mode = mode;
+      render();
+    });
+
+    document.getElementById('modeNote').textContent = MODE_NOTES[state.mode];
+    const equalFees = Math.abs(cfg.absenceCost - cfg.withdrawCost) < 1e-12;
+    const feeNote = document.getElementById('feeNote');
+    feeNote.textContent = cfg.announceWithdraw && equalFees ?
+      'Announced closure, equal fees, shared withdrawn/absent suppression, and shared cadence semantics are in force: fixed versus absent, and backoff versus declared, have identical physical and clock dynamics. Labels and cost decomposition still differ.' :
+      'The announced-closure, equal-fee equivalence is not in force. Shared suppression and cadence semantics still apply; changing announcement or fees makes this a different experiment.';
+    feeNote.className = 'note' + (cfg.announceWithdraw && equalFees ? '' : ' fee-warning');
+
+    const world = M.runWorld(state.mode, cfg, true);
+    const rows = world.series;
+    const flatFloor = rows.map(() => M.FLOOR);
+    lineChart('storesChart', [
+      { vals: rows.map((r) => r.storeA), color: COLORS.gold },
+      { vals: rows.map((r) => r.storeB), color: COLORS.water },
+      { vals: flatFloor, color: COLORS.ink, dash: '5 4' }
+    ], { yMax: M.MAX_STORE, yTicks: [0, M.FLOOR, M.MAX_STORE], label: 'Store levels for petitioner and author' });
+
+    document.getElementById('trueSeam').innerHTML = seamSvg(rows, 'doorB', 'evtB', 'True door of B and request outcomes when requests reach B');
+    document.getElementById('viewSeam').innerHTML = seamSvg(rows, 'viewAofB', 'evtA', 'A perception of B and notices when they arrive at A');
+    drawSeamLegend();
+
+    lineChart('cadenceChart', [
+      { vals: rows.map((r) => r.cadenceEvery), color: COLORS.wine }
+    ], {
+      yMax: Math.max(1, cfg.maxCadence),
+      yTicks: [0, cfg.petitionEvery, cfg.maxCadence],
+      label: 'Current petition interval in ticks'
+    });
+
+    const key = JSON.stringify(cfg) + '|' + state.count;
+    if (batchCache.key !== key) {
+      batchCache = { key: key, value: M.runBatch(cfg, state.count) };
+    }
+    drawBatch(batchCache.value);
+  }
+
+  ['carrierLag', 'petitionEvery', 'withdrawRate', 'absenceCost', 'upkeepCost', 'biasB'].forEach((key) => {
+    const input = document.getElementById(key);
+    input.addEventListener('input', () => {
+      document.getElementById('v-' + key).textContent = fmt(Number(input.value), key === 'upkeepCost' || key === 'absenceCost' ? 4 : 2);
+    });
+    input.addEventListener('change', () => {
+      cfg[key] = Number(input.value);
+      cfg = M.normalizeConfig(cfg);
+      syncControls();
+      render();
+    });
+  });
+
+  document.getElementById('seed').addEventListener('change', (event) => {
+    cfg.seed = Math.floor(Number(event.target.value));
+    cfg = M.normalizeConfig(cfg);
+    syncControls();
+    render();
+  });
+
+  document.getElementById('announceWithdraw').addEventListener('change', (event) => {
+    cfg.announceWithdraw = event.target.checked;
+    cfg = M.normalizeConfig(cfg);
+    render();
+  });
+
+  document.getElementById('fieldCount').addEventListener('change', (event) => {
+    state.count = Number(event.target.value);
+    document.getElementById('v-fieldCount').textContent = String(state.count);
+    render();
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { render(); }, 80);
+  });
+
+  syncControls();
+  render();
+})();
+</script>
+</body>
+</html>
