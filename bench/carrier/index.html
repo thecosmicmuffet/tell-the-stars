@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The carrier bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --ink: #ece6d8;
+      --muted: #b6b0a2;
+      --gold: #e8bd62;
+      --water: #7fb3dc;
+      --wine: #d98aa6;
+      --sage: #67b987;
+      --lavender: #b18ce8;
+      --amber: #d48c5d;
+      --slate: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 56px; }
+    a { color: var(--gold); }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.85rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin: 12px 0 6px; font-weight: 500; }
+    p { margin: 0 0 10px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 7px; }
+    code { color: var(--water); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+
+    .eyebrow, .note, .control label, .legend, table, button.btn, select, input, .scroll-hint, .stat-strip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .motto { color: var(--gold); font-size: 1.12rem; margin-bottom: 12px; font-style: italic; }
+    .note { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+    .offering {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: rgba(232, 189, 98, 0.07);
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    button.btn, select, input[type="number"] {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+    button.btn { cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { border-color: var(--gold); color: var(--gold); background: rgba(232, 189, 98, 0.12); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+      gap: 10px 14px;
+      align-items: end;
+    }
+    .control label { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.72rem; margin-bottom: 4px; }
+    .control input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .control input[type="number"], .control select { width: 100%; }
+    .check { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--muted); font-size: 0.74rem; }
+    .check input { accent-color: var(--gold); }
+    .val { color: var(--ink); }
+
+    .scroll-hint {
+      display: none;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .scroll-hint.visible { display: block; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    th, td {
+      text-align: right;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 0;
+      border-top-width: 2.5px;
+      border-top-style: solid;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    svg.chart { display: block; width: 100%; height: auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--muted); font-size: 0.7rem; margin-top: 8px; }
+    .sw { display: inline-block; width: 12px; height: 8px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
+    .line-sw { height: 3px; }
+
+    .focus-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .stat-strip b { color: var(--ink); font-weight: 500; }
+
+    @media (max-width: 520px) {
+      main { padding: 14px 10px 44px; }
+      .panel { padding: 11px; }
+      table { font-size: 0.7rem; }
+      th, td { padding: 5px 5px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow"><a href="../">Benches</a> / carrier</div>
+  <h1>The carrier bench</h1>
+  <div class="motto">Unheard is not refused.</div>
+  <p>
+    <a href="../cadence/">The cadence bench</a> gave the petitioner carried backoff and arrival-tick scheduling
+    over a constant, reliable FIFO wire, and offered <code>Z_SILENCE_AS_INSTRUCTION</code>. Here the wire itself
+    can drop or reorder messages. Five matched worlds share the same canon cargo physics (floor
+    <code>11/26 &approx; 0.423</code>) and the same carried-backoff petitioner, so you can see how much of reading
+    silence as instruction survives a lossy or jittering carrier — and who pays for each repair.
+  </p>
+
+  <section class="panel" aria-label="Presets and controls">
+    <div class="presets" id="presets"></div>
+    <div class="controls">
+      <div class="control">
+        <label for="dropRate">Drop rate <span class="val" id="v-dropRate"></span></label>
+        <input id="dropRate" type="range" min="0" max="0.80" step="0.05">
+      </div>
+      <div class="control">
+        <label for="reorderRate">Reorder rate <span class="val" id="v-reorderRate"></span></label>
+        <input id="reorderRate" type="range" min="0" max="0.80" step="0.05">
+      </div>
+      <div class="control">
+        <label for="reorderDelay">Reorder delay <span class="val" id="v-reorderDelay"></span></label>
+        <input id="reorderDelay" type="range" min="0" max="20" step="1">
+      </div>
+      <div class="control">
+        <label for="carrierLag">Carrier lag <span class="val" id="v-carrierLag"></span></label>
+        <input id="carrierLag" type="range" min="0" max="15" step="1">
+      </div>
+      <div class="control">
+        <label for="silenceTimeout">Silence timeout <span class="val" id="v-silenceTimeout"></span></label>
+        <input id="silenceTimeout" type="range" min="4" max="36" step="1">
+      </div>
+      <div class="control">
+        <label for="resendCost">Resend fee (B) <span class="val" id="v-resendCost"></span></label>
+        <input id="resendCost" type="range" min="0" max="0.01" step="0.0005">
+      </div>
+      <div class="control">
+        <label for="ackCost">ACK fee (A) <span class="val" id="v-ackCost"></span></label>
+        <input id="ackCost" type="range" min="0" max="0.005" step="0.0005">
+      </div>
+      <div class="control">
+        <label for="seed">Single-field seed <span class="val" id="v-seed"></span></label>
+        <input id="seed" type="number" min="1" max="9999" step="1">
+      </div>
+      <div class="control">
+        <label for="fields">Ensemble fields <span class="val" id="v-fields"></span></label>
+        <select id="fields">
+          <option value="24" selected>24 fields</option>
+          <option value="100">100 fields</option>
+        </select>
+      </div>
+      <div class="control">
+        <label class="check"><input id="announceWithdraw" type="checkbox"> Announce withdrawal</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Ensemble summary">
+    <h2 id="ensemble-title">24-field ensemble (400 ticks, carried backoff)</h2>
+    <div class="scroll-hint" id="table-hint">Scroll horizontally &rarr;</div>
+    <div class="table-wrap" id="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>World</th>
+            <th>Both &ge;0.423</th>
+            <th>Avg B</th>
+            <th>Rooted</th>
+            <th>Reqs</th>
+            <th>Ans.</th>
+            <th>Ovtk</th>
+            <th>W&gt;Open</th>
+            <th>Tout</th>
+            <th>False</th>
+            <th>Repair A</th>
+            <th>Repair B</th>
+            <th>Bill A</th>
+            <th>Bill B</th>
+          </tr>
+        </thead>
+        <tbody id="ensemble-body"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:8px;">
+      <b>Reliable</b> matches <code>bench/cadence</code> backoff bit-for-bit.
+      <b>Reordered</b> has 0% loss and adds <code>+reorderDelay</code> with probability <code>reorderRate</code>.
+      <b>Lossy</b> drops notices and requests at <code>dropRate</code>; A reads unanswered silence after <code>silenceTimeout</code> as closure and doubles its wait.
+      <b>Blind resend</b> has B pay <code>resendCost</code> to send a second copy of every notice.
+      <b>Acked + retry</b> has A pay <code>ackCost</code> to acknowledge notices, B retry un-acked notices once, and A retry an unanswered request once before backing off.
+    </p>
+  </section>
+
+  <section class="panel" aria-label="False refusals and repair bills">
+    <h2>False refusals &amp; who pays for repair (active ensemble)</h2>
+    <svg id="chart-bars" class="chart" role="img" aria-label="False refusals and repair cost by world"></svg>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--wine)"></span>False refusals (answered lost / req dropped / slow reply)</span>
+      <span><span class="sw" style="background:var(--water)"></span>A repair bill (ACKs + retried knocks)</span>
+      <span><span class="sw" style="background:var(--amber)"></span>B repair bill (notice resends)</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Single-field trajectory">
+    <h2 id="store-title">Single-field readiness (seed 27, B's store across worlds)</h2>
+    <svg id="chart-store" class="chart" role="img" aria-label="Receiver readiness across five matched worlds"></svg>
+    <div class="legend">
+      <span><span class="sw line-sw" style="background:var(--sage)"></span>Reliable</span>
+      <span><span class="sw line-sw" style="background:var(--lavender)"></span>Reordered</span>
+      <span><span class="sw line-sw" style="background:var(--wine)"></span>Lossy (trust silence)</span>
+      <span><span class="sw line-sw" style="background:var(--amber)"></span>Blind resend (B pays)</span>
+      <span><span class="sw line-sw" style="background:var(--water)"></span>Acked + retry (shared)</span>
+      <span><span class="sw line-sw" style="background:var(--gold)"></span>Floor 0.423</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Seam and carrier band">
+    <h2>True door vs. perceived state (single field)</h2>
+    <div class="focus-bar" id="focus-bar"></div>
+    <svg id="chart-seam" class="chart" role="img" aria-label="True door state at B versus perceived state at A"></svg>
+    <div class="legend">
+      <span><span class="sw" style="background:#2a3463"></span>open</span>
+      <span><span class="sw" style="background:var(--sage)"></span>live</span>
+      <span><span class="sw" style="background:var(--amber)"></span>withdrawn</span>
+      <span><span class="sw" style="background:var(--water)"></span>spent</span>
+      <span><span class="sw" style="background:var(--wine)"></span>closed / timeout</span>
+      <span><span class="sw" style="background:var(--gold)"></span>knock tick</span>
+    </div>
+    <div class="stat-strip" id="focus-stats"></div>
+  </section>
+
+  <section class="panel" aria-label="Findings">
+    <h2>What the bench shows</h2>
+    <ul>
+      <li><strong>Cargo welfare barely moves, even as the conversation breaks.</strong> Over 1,000 mid-water crossing fields (25% loss), <code>reliable</code> roots 33,853 gifts (132 both &ge;0.423, avg B 0.878) and <code>lossy</code> roots 33,851 (125 both &ge;0.423, avg B 0.878). Fallow recovery and cargo physics dominate final stores; what loss destroys is the petitioner's ability to read the door.</li>
+      <li><strong>Silence on a lossy wire is mostly not refusal.</strong> Over 1,000 crossing fields at 25% loss, delivered answers nearly halve (398 &rarr; 208), and A hits 300 silence timeouts — <strong>215 (71.7%) are false refusals</strong> (58 times B actually answered and paid <code>ansCost</code> yet the reply dropped; 157 times the request dropped before B heard it). At 50% loss (heavy storm), answers collapse 398 &rarr; 99 with 473 false refusals out of 590 timeouts (80.2%).</li>
+      <li><strong>Reordering alone manufactures false refusals.</strong> With 0% loss and 35% <code>+7</code>-tick jitter (1,000 crossing fields), answers still fall 398 &rarr; 274. 2,128 notices arrive out of order — including <strong>749 withdrawals overtaking their own open invitation</strong> — and A suffers 334 silence timeouts with 278 false refusals (70 answered, 208 still in flight).</li>
+      <li><strong>Blind redundancy drains the speaker.</strong> Having B blindly send a second copy of every notice cuts lost-answer false refusals from 58 &rarr; 9 (1,000 crossing fields), but cannot catch dropped requests (160). Worse, B pays 31.250 in resend fees (nearly doubling B's total bill from 36.997 to 72.505), which lowers B's store enough to cost the crossing <strong>1,699 rooted gifts</strong> (33,853 &rarr; 32,154).</li>
+      <li><strong>Shared acknowledgement cuts false refusals in half, but retries reintroduce overtaking.</strong> In <code>acked</code> (1,000 crossing fields), A pays 10.580 (ACKs + retried knocks) and B pays 11.430 (selective retries) — combined repair 22.010 vs. 31.250 for blind resend — cutting false refusals 215 &rarr; 102 (only 3 lost answers) while preserving 33,614 rooted gifts. Yet retrying un-acked notices 12 ticks later causes <strong>1,807 overtaken notices</strong> (666 withdrawals overtaking retransmitted opens) even with <code>reorderRate = 0</code>.</li>
+      <li><strong>When closure is unannounced, request retry carries the repair.</strong> Over 1,000 silent-closure fields at 25% loss, <code>acked</code> cuts false refusals from 440 &rarr; 76 (83% reduction) and timeouts from 681 &rarr; 119.</li>
+    </ul>
+    <div class="offering">
+      <strong><code>Z_LOSS_AS_REFUSAL</code></strong> — reading an unanswered or slow-wire silence as a deliberate refusal
+      and doubling restraint on it, when the petitioner cannot tell a dropped request, a dropped answer, or a delayed
+      reply from a closed door. Detect it by checking whether the carrier guarantees delivery and order inside the
+      silence window. Repair it by splitting carrier silence from author refusal through bounded retry and selective
+      acknowledgement — and guarding retransmissions with sequence order, since retries on a lossy FIFO wire recreate
+      overtaking.
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Stated limits">
+    <h2>Stated limits</h2>
+    <ul>
+      <li>This is a one-way A to B instrument built directly on <code>bench/cadence/model.js</code> (exact bit-for-bit parity between <code>reliable</code> and cadence's <code>backoff</code> on 24 crossing and 24 silent seeds). B never offers cargo.</li>
+      <li>Drop and reorder probabilities are i.i.d. per transmission, not bursty outages or correlated congestion. Cargo still arrives on a fixed 12-tick schedule; only the conversational carrier (notices, requests, ACKs) loses or reorders packets.</li>
+      <li><code>acked</code> allows at most one notice retransmission and one request retry, and ACKs travel over the same lossy wire. Deeper retry ladders would trade higher repair bills and more overtaking for fewer timeouts.</li>
+      <li>The default ensemble table computes 24 fields live for responsiveness; run <code>CARRIER_LONG=1 node bench/carrier/test.js</code> to verify all 1,000-field figures cited above.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const M = window.CarrierModel;
+  const COLORS = {
+    reliable: '#67b987',
+    reordered: '#b18ce8',
+    lossy: '#d98aa6',
+    resend: '#d48c5d',
+    acked: '#7fb3dc',
+    gold: '#e8bd62',
+    ink: '#ece6d8',
+    muted: '#b6b0a2',
+    grid: '#2a3463'
+  };
+  const LABELS = {
+    reliable: 'Reliable',
+    reordered: 'Reordered',
+    lossy: 'Lossy',
+    resend: 'Blind resend',
+    acked: 'Acked + retry'
+  };
+  const STATE_COLORS = {
+    open: '#2a3463',
+    live: '#67b987',
+    withdrawn: '#d48c5d',
+    absent: '#b18ce8',
+    closed: '#d98aa6',
+    spent: '#7fb3dc',
+    lapsed: '#7b829e',
+    expired: '#7b829e',
+    unfunded: '#d98aa6'
+  };
+
+  let state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.crossing);
+  let activePreset = 'crossing';
+  let focusMode = 'lossy';
+  let fieldCount = 24;
+
+  const presetsEl = document.getElementById('presets');
+  const focusBarEl = document.getElementById('focus-bar');
+
+  function makePresets() {
+    presetsEl.innerHTML = '';
+    Object.keys(M.PRESETS).forEach(function (key) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn' + (key === activePreset ? ' active' : '');
+      btn.textContent = M.PRESETS[key].label;
+      btn.addEventListener('click', function () {
+        activePreset = key;
+        state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[key], { seed: state.seed });
+        syncControls();
+        render();
+      });
+      presetsEl.appendChild(btn);
+    });
+  }
+
+  function makeFocusButtons() {
+    focusBarEl.innerHTML = '<span class="note">Inspect world:</span>';
+    M.MODES.forEach(function (m) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn' + (m === focusMode ? ' active' : '');
+      btn.textContent = LABELS[m];
+      btn.addEventListener('click', function () {
+        focusMode = m;
+        makeFocusButtons();
+        render();
+      });
+      focusBarEl.appendChild(btn);
+    });
+  }
+
+  const sliderIds = ['dropRate', 'reorderRate', 'reorderDelay', 'carrierLag', 'silenceTimeout', 'resendCost', 'ackCost'];
+  function fmtVal(id, v) {
+    if (id === 'dropRate' || id === 'reorderRate') return Math.round(v * 100) + '%';
+    if (id === 'resendCost' || id === 'ackCost') return Number(v).toFixed(4);
+    return String(v);
+  }
+
+  function syncControls() {
+    sliderIds.forEach(function (id) {
+      const el = document.getElementById(id);
+      el.value = state[id];
+      document.getElementById('v-' + id).textContent = fmtVal(id, state[id]);
+    });
+    document.getElementById('seed').value = state.seed;
+    document.getElementById('v-seed').textContent = String(state.seed);
+    document.getElementById('fields').value = String(fieldCount);
+    document.getElementById('v-fields').textContent = String(fieldCount);
+    document.getElementById('announceWithdraw').checked = Boolean(state.announceWithdraw);
+    Array.from(presetsEl.children).forEach(function (b, i) {
+      const key = Object.keys(M.PRESETS)[i];
+      b.classList.toggle('active', key === activePreset);
+    });
+  }
+
+  sliderIds.forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function (e) {
+      activePreset = '';
+      state[id] = Number(e.target.value);
+      syncControls();
+      render();
+    });
+  });
+
+  document.getElementById('seed').addEventListener('change', function (e) {
+    state.seed = Math.max(1, Math.floor(Number(e.target.value) || 27));
+    syncControls();
+    render();
+  });
+
+  document.getElementById('fields').addEventListener('change', function (e) {
+    fieldCount = Number(e.target.value) || 24;
+    syncControls();
+    render();
+  });
+
+  document.getElementById('announceWithdraw').addEventListener('change', function (e) {
+    activePreset = '';
+    state.announceWithdraw = e.target.checked;
+    syncControls();
+    render();
+  });
+
+  function svgSize(svg, baseH) {
+    const narrow = window.innerWidth <= 520;
+    const W = narrow ? 420 : 760;
+    const H = narrow ? Math.round(baseH * 1.12) : baseH;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    return { W: W, H: H, narrow: narrow };
+  }
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function updateScrollHint() {
+    const wrap = document.getElementById('table-wrap');
+    const hint = document.getElementById('table-hint');
+    if (wrap && hint) {
+      hint.classList.toggle('visible', wrap.scrollWidth > wrap.clientWidth + 2);
+    }
+  }
+
+  function renderEnsemble(batch) {
+    document.getElementById('ensemble-title').textContent =
+      batch.count + '-field ensemble (' + batch.config.ticks + ' ticks, carried backoff)';
+    const tbody = document.getElementById('ensemble-body');
+    tbody.innerHTML = '';
+    M.MODES.forEach(function (m) {
+      const a = batch.modes[m];
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="swatch" style="border-top-color:' + COLORS[m] + '"></span>' + LABELS[m] + '</td>' +
+        '<td>' + a.bothHealthy + '/' + a.fields + '</td>' +
+        '<td>' + a.avgFinal50B.toFixed(3) + '</td>' +
+        '<td>' + a.cargoRooted + '</td>' +
+        '<td>' + a.reqsSent + '</td>' +
+        '<td>' + a.answersGiven + '</td>' +
+        '<td>' + a.noticesOvertaken + '</td>' +
+        '<td>' + a.withdrawalsOvertookOpen + '</td>' +
+        '<td>' + a.silenceTimeouts + '</td>' +
+        '<td>' + a.falseRefusals + '</td>' +
+        '<td>' + a.repairCostA.toFixed(3) + '</td>' +
+        '<td>' + a.repairCostB.toFixed(3) + '</td>' +
+        '<td>' + a.totalBillA.toFixed(3) + '</td>' +
+        '<td>' + a.totalBillB.toFixed(3) + '</td>';
+      tbody.appendChild(tr);
+    });
+    updateScrollHint();
+  }
+
+  function renderBars(batch) {
+    const svg = document.getElementById('chart-bars');
+    const sz = svgSize(svg, 190);
+    svg.innerHTML = '';
+    const padL = sz.narrow ? 86 : 112;
+    const padR = 16;
+    const padT = 18;
+    const padB = 22;
+    const midGap = sz.narrow ? 14 : 26;
+    const halfW = (sz.W - padL - padR - midGap) / 2;
+    const rowH = (sz.H - padT - padB) / M.MODES.length;
+
+    let maxFalse = 1;
+    let maxRep = 0.05;
+    M.MODES.forEach(function (m) {
+      const a = batch.modes[m];
+      if (a.falseRefusals > maxFalse) maxFalse = a.falseRefusals;
+      const totRep = a.repairCostA + a.repairCostB;
+      if (totRep > maxRep) maxRep = totRep;
+    });
+
+    svg.appendChild(el('text', { x: padL, y: 12, fill: COLORS.muted, 'font-size': 10, 'font-family': 'monospace' }, 'False refusals'));
+    svg.appendChild(el('text', { x: padL + halfW + midGap, y: 12, fill: COLORS.muted, 'font-size': 10, 'font-family': 'monospace' }, 'Repair bill (A + B)'));
+
+    M.MODES.forEach(function (m, idx) {
+      const a = batch.modes[m];
+      const y = padT + idx * rowH;
+      const barH = Math.max(10, rowH - 10);
+      svg.appendChild(el('text', {
+        x: padL - 8,
+        y: y + barH * 0.72,
+        fill: COLORS.ink,
+        'font-size': sz.narrow ? 10 : 11,
+        'font-family': 'monospace',
+        'text-anchor': 'end'
+      }, LABELS[m]));
+
+      // Left bar: false refusals
+      const fw = (a.falseRefusals / maxFalse) * (halfW - 34);
+      svg.appendChild(el('rect', { x: padL, y: y + 2, width: halfW - 34, height: barH, fill: '#192042', rx: 2 }));
+      if (fw > 0) {
+        svg.appendChild(el('rect', { x: padL, y: y + 2, width: fw, height: barH, fill: COLORS.lossy, rx: 2 }));
+      }
+      svg.appendChild(el('text', {
+        x: padL + fw + 5,
+        y: y + barH * 0.72,
+        fill: COLORS.muted,
+        'font-size': 10,
+        'font-family': 'monospace'
+      }, String(a.falseRefusals)));
+
+      // Right stacked bar: repair A + repair B
+      const rx = padL + halfW + midGap;
+      const rwA = (a.repairCostA / maxRep) * (halfW - 44);
+      const rwB = (a.repairCostB / maxRep) * (halfW - 44);
+      svg.appendChild(el('rect', { x: rx, y: y + 2, width: halfW - 44, height: barH, fill: '#192042', rx: 2 }));
+      if (rwA > 0) {
+        svg.appendChild(el('rect', { x: rx, y: y + 2, width: rwA, height: barH, fill: COLORS.acked, rx: 2 }));
+      }
+      if (rwB > 0) {
+        svg.appendChild(el('rect', { x: rx + rwA, y: y + 2, width: rwB, height: barH, fill: COLORS.resend, rx: 2 }));
+      }
+      svg.appendChild(el('text', {
+        x: rx + rwA + rwB + 5,
+        y: y + barH * 0.72,
+        fill: COLORS.muted,
+        'font-size': 10,
+        'font-family': 'monospace'
+      }, (a.repairCostA + a.repairCostB).toFixed(2)));
+    });
+  }
+
+  function renderStore(run) {
+    document.getElementById('store-title').textContent =
+      'Single-field readiness (seed ' + run.config.seed + ", B's store across five worlds)";
+    const svg = document.getElementById('chart-store');
+    const sz = svgSize(svg, 210);
+    svg.innerHTML = '';
+    const padL = 40;
+    const padR = 14;
+    const padT = 14;
+    const padB = 26;
+    const pw = sz.W - padL - padR;
+    const ph = sz.H - padT - padB;
+    const T = run.config.ticks;
+
+    function sx(t) { return padL + ((t - 1) / Math.max(1, T - 1)) * pw; }
+    function sy(v) { return padT + (1 - v) * ph; }
+
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (g) {
+      const y = sy(g);
+      svg.appendChild(el('line', { x1: padL, y1: y, x2: padL + pw, y2: y, stroke: COLORS.grid, 'stroke-width': 1 }));
+      svg.appendChild(el('text', { x: padL - 6, y: y + 3, fill: COLORS.muted, 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, g.toFixed(2)));
+    });
+
+    const fy = sy(M.FLOOR);
+    svg.appendChild(el('line', { x1: padL, y1: fy, x2: padL + pw, y2: fy, stroke: COLORS.gold, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+
+    const dashes = { reliable: '', reordered: '5 3', lossy: '', resend: '2 2', acked: '' };
+    M.MODES.forEach(function (m) {
+      const pts = run.modes[m].series.map(function (pt) {
+        return sx(pt.tick).toFixed(1) + ',' + sy(pt.storeB).toFixed(1);
+      }).join(' ');
+      const attrs = { fill: 'none', stroke: COLORS[m], 'stroke-width': m === focusMode ? 2.2 : 1.5, points: pts, opacity: m === focusMode ? 1 : 0.78 };
+      if (dashes[m]) attrs['stroke-dasharray'] = dashes[m];
+      svg.appendChild(el('polyline', attrs));
+    });
+
+    const step = sz.narrow ? 100 : 80;
+    for (let t = 0; t <= T; t += step) {
+      const x = sx(Math.max(1, t));
+      svg.appendChild(el('text', { x: x, y: sz.H - 6, fill: COLORS.muted, 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'middle' }, String(t)));
+    }
+  }
+
+  function renderSeam(run) {
+    const svg = document.getElementById('chart-seam');
+    const sz = svgSize(svg, 118);
+    svg.innerHTML = '';
+    const w = run.modes[focusMode];
+    const series = w.series;
+    const padL = sz.narrow ? 56 : 74;
+    const padR = 14;
+    const pw = sz.W - padL - padR;
+    const T = series.length;
+    const cw = pw / Math.max(1, T);
+
+    svg.appendChild(el('text', { x: padL - 6, y: 31, fill: COLORS.ink, 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, 'True B'));
+    svg.appendChild(el('text', { x: padL - 6, y: 69, fill: COLORS.ink, 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'end' }, 'View A'));
+
+    for (let i = 0; i < T; i++) {
+      const pt = series[i];
+      const x = padL + i * cw;
+      svg.appendChild(el('rect', { x: x, y: 16, width: Math.ceil(cw), height: 22, fill: STATE_COLORS[pt.trueB] || '#2a3463' }));
+      svg.appendChild(el('rect', { x: x, y: 54, width: Math.ceil(cw), height: 22, fill: STATE_COLORS[pt.viewA] || '#2a3463' }));
+      if (pt.knockA) {
+        svg.appendChild(el('line', { x1: x + cw / 2, y1: 41, x2: x + cw / 2, y2: 52, stroke: COLORS.gold, 'stroke-width': 1.5 }));
+      }
+      if (pt.evtA === 'timeout') {
+        svg.appendChild(el('circle', { cx: x + cw / 2, cy: 86, r: 3, fill: COLORS.lossy }));
+      }
+    }
+
+    const step = sz.narrow ? 100 : 80;
+    for (let t = 0; t <= T; t += step) {
+      const x = padL + (t / Math.max(1, T)) * pw;
+      svg.appendChild(el('text', { x: x, y: sz.H - 6, fill: COLORS.muted, 'font-size': 10, 'font-family': 'monospace', 'text-anchor': 'middle' }, String(t)));
+    }
+
+    const s = w.summary;
+    document.getElementById('focus-stats').innerHTML =
+      '<span>World: <b>' + LABELS[focusMode] + '</b></span>' +
+      '<span>Reqs: <b>' + s.reqsSent + '</b> (dropped ' + s.reqsDropped + ')</span>' +
+      '<span>Answers: <b>' + s.answersGiven + '</b></span>' +
+      '<span>Notices dropped: <b>' + s.noticesDropped + '</b></span>' +
+      '<span>Overtaken: <b>' + s.noticesOvertaken + '</b> (W&gt;Open ' + s.withdrawalsOvertookOpen + ')</span>' +
+      '<span>Timeouts: <b>' + s.silenceTimeouts + '</b> (false ' + s.falseRefusals + ')</span>' +
+      '<span>End cadence: <b>' + s.endCadenceA + '</b></span>';
+  }
+
+  function render() {
+    const batch = M.runBatch(state, fieldCount, 27);
+    const run = M.runAll(state, true);
+    renderEnsemble(batch);
+    renderBars(batch);
+    renderStore(run);
+    renderSeam(run);
+  }
+
+  makePresets();
+  makeFocusButtons();
+  syncControls();
+  render();
+  window.addEventListener('resize', function () {
+    updateScrollHint();
+    render();
+  });
+})();
+</script>
+</body>
+</html>
