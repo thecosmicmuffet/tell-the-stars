@@ -150,6 +150,8 @@
       margin-bottom: 4px;
     }
 
+    .scroll-hint.visible { display: block; }
+
     @media (max-width: 720px) {
       .scroll-hint { display: block; }
     }
@@ -160,12 +162,12 @@
       width: 100%;
       border-collapse: collapse;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
     }
 
     th, td {
       text-align: right;
-      padding: 7px 7px;
+      padding: 6px 5px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -302,7 +304,7 @@
 
     <section class="panel" aria-label="24-field ensemble summary">
       <h3>24-field ensemble (computed live, pair means per field, 400 ticks)</h3>
-      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="scroll-hint" id="notice-scroll-hint">Scroll horizontally to see all columns &rarr;</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -710,6 +712,11 @@
         const res = M.runAll(state);
         const batch = M.runBatch(state, 24);
         renderEnsemble(batch);
+        (function () {
+          const hint = document.getElementById('notice-scroll-hint');
+          const wrap = hint && hint.nextElementSibling;
+          if (hint && wrap) hint.classList.toggle('visible', wrap.scrollWidth > wrap.clientWidth + 2);
+        })();
         renderStore(res);
         renderSeam(res);
         renderRate(res);

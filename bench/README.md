@@ -35,6 +35,7 @@ benches that need a page of their own.
 | [adjournment](adjournment/) | Separate the receiver’s refusal of cargo from its permission to hear an appeal; compare shared and posted compulsory replies, free non-answer, and recipient-authored reopening. |
 | [notice](notice/) | Two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings — *"Closed is not absent."* Offers `Z_REST_AS_ABSENCE`. |
 | [cadence](cadence/) | Keep a fixed petition clock or carry learned restraint across invitations while the author publishes ordinary closure or pays for current-lease absence; compare what each side can infer and pay. Offers `Z_SILENCE_AS_INSTRUCTION`. |
+| [carrier](carrier/) | Put Cadence's carried-backoff petitioner on a lossy or reordering carrier, compare reliable, reordered, lossy, author-paid blind resend, and shared ACK+retry worlds, and see how much of reading silence as instruction survives. |
 
 ## Adding one
 
@@ -219,3 +220,19 @@ With ordinary closure announced and equal publication fees, fixed and absent hav
 Over 1,000 silent fields, fixed records 5,249 knocks, 1,688 silent hits, 1,775 answers, and 35,784 rooted gifts; backoff records 2,042, 1,356, 481, and 33,975; declared records 733 knocks, 248 crossings, 398 answers, and 33,853 rooted gifts. No policy wins every measure. In the crossing preset, Backoff's tail-B advantage over Fixed is positive over 24 fields and negative over 1,000. Unfunded absence is never published; it falls back to ordinary withdrawal.
 
 The engine offers `Z_SILENCE_AS_INSTRUCTION`: treating a crossed or silent door as an instruction about rest, absence, or how often to ask. Evidence may change one's own behavior without establishing the other's intention. Its limits are one-way giving, exogenous withdrawal and policy choice, no reopening inside a lease, single-scalar stores, constant FIFO delay, and a persistent doubling rule that does not infer motive. The page retains only aggregate results. `node test.js` runs 71 checks; `CADENCE_LONG=1 node test.js` runs 77.
+## Carrier — offered
+
+Cadence showed that carried backoff over a reliable FIFO wire makes paid absence and ordinary
+announced closure equivalent, and offered `Z_SILENCE_AS_INSTRUCTION`. **Carrier** puts that
+exact carried-backoff petitioner (bit-for-bit parity with Cadence's `backoff` baseline) onto a
+wire that can drop or reorder messages, comparing five matched worlds: reliable, pure reordering,
+lossy (trust silence), author-paid blind resend, and shared acknowledgement with bounded retry.
+Over 1,000 crossing fields, cargo rooting barely moves under 25% loss (33,853 vs. 33,851), yet
+delivered answers nearly halve (398 to 208) and 215 of 300 silence timeouts (71.7%) are false
+refusals (58 lost answers, 157 dropped requests). Pure reordering (0% loss, 35% +7-tick jitter)
+still manufactures 278 false refusals and 749 withdrawals overtaking their own open invitation.
+Blind author redundancy cuts lost answers (58 to 9) but costs B 31.250 in resend fees and drains
+1,699 rooted gifts from the crossing (33,853 to 32,154). Shared acknowledgement splits the bill
+(A 10.580, B 11.430), halves false refusals (215 to 102, 3 lost answers), and preserves rooting
+(33,614), yet retransmissions on a lossy FIFO wire reintroduce 1,807 overtaken notices. It offers
+`Z_LOSS_AS_REFUSAL`: reading an unanswered or slow-wire silence as a deliberate refusal.
