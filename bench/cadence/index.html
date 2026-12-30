@@ -124,7 +124,7 @@
     <div class="eyebrow">Tell the Stars · bench/cadence</div>
     <h1>The cadence bench</h1>
     <p class="motto">A knock is evidence, not an instruction.</p>
-    <p>One petitioner, one ticket author, and two independent choices. The petitioner keeps a fixed clock or doubles its interval after closure. The author announces an ordinary closure or pays to publish <code>absent</code>. The seam between the true door and the petitioner's view stays visible.</p>
+    <p>One petitioner, one ticket author, and two independent choices. The petitioner keeps a fixed clock or carries a doubled wait across later invitations. The author announces an ordinary closure or pays to publish <code>absent</code> for the current lease. Both labels suppress new petitions. The seam between the true door, request outcomes at B, and the petitioner's later knowledge stays visible.</p>
   </header>
 
   <section class="panel" aria-label="Bench controls">
@@ -180,7 +180,7 @@
 
   <section class="panel">
     <h2>True door and perceived door</h2>
-    <p class="note">Categorical state over the same ticks. The author can be truly <code>withdrawn</code> while the petitioner sees <code>absent</code>. Light marks are withdrawal, lapse, or unfunded answer on the true band, and crossed, silent, lapsed, or missed requests on the perceived band.</p>
+    <p class="note">Categorical state over the same ticks. The author can be truly <code>withdrawn</code> while the petitioner sees <code>absent</code>. On B's band, light marks are withdrawal, lapse, answers, and request outcomes when the request reaches B, including a silent hit. On A's band, light marks are notices only when they arrive at A. A silent hit at B is not presented as A's knowledge; A may still see <code>live</code> until the reliable <code>closed</code> response arrives.</p>
     <div class="seam-row"><span>B's true door</span><div id="trueSeam"></div></div>
     <div class="seam-row"><span>A's view of B</span><div id="viewSeam"></div></div>
     <div class="legend" id="seamLegend"></div>
@@ -188,7 +188,7 @@
 
   <section class="panel">
     <h2>Petition interval</h2>
-    <p class="note">State in ticks between petition opportunities, not a request rate. Fixed worlds hold the base interval. Learning worlds double after closure and reset after an open ticket, an answer, a lease end, or an explicit absence. A crossed <code>absent</code> response still counts as closure evidence.</p>
+    <p class="note">State in ticks between petition opportunities, not a request rate. Every adaptive wait starts when its notice arrives at A, and a due opportunity fires on the first tick at or after its schedule. Fixed worlds hold the base interval. Learning worlds double after closed, withdrawn, absent, unfunded, or crossed-absent evidence. Open invitations and lease ends carry that restraint into later leases; only an answer resets it. Thus doubling changes real knock times. Both withdrawn and absent suppress petitions and have the same cadence effect.</p>
     <div id="cadenceChart"></div>
     <div class="legend"><span><span class="sw line-sw" style="background:var(--wine-stroke)"></span>Current interval for this world</span></div>
   </section>
@@ -204,30 +204,35 @@
       </select>
     </div>
     <div class="table-wrap" id="batchTable"></div>
-    <p class="note">All values except split and drained are means per field. Tail A and tail B are means of each field's last 50 ticks. A pays request costs; B pays answer and notice costs. Seeds are 27 + 7i. Only aggregates are retained; complete trajectories are not cached.</p>
+    <p class="note">All values except split and drained are means per field. Tail A and tail B are means of each field's last 50 ticks. “Silent” and “missed” are outcomes when requests reach B, not A's knowledge at that tick. A pays request costs; B pays answer and notice costs. Seeds are 27 + 7i. Only aggregates are retained; complete trajectories are not cached.</p>
   </section>
 
   <section class="panel">
     <h2>Reading at 24 fields</h2>
     <ul>
-      <li>With ordinary closure announced and equal publication fees, paid absence is dynamically redundant. Fixed and absent both record 115 knocks, 31 crossed requests, 41 answers, and 903 rooted gifts. Backoff and declared both record 62 knocks, 15 crossed requests, 23 answers, and 874 rooted gifts. The label and cost decomposition change; the physical dynamics do not.</li>
-      <li>With ordinary closure silent, fixed records 132 knocks, 47 silent hits, 43 answers, and 909 rooted gifts. Backoff records 96 knocks, 42 silent hits, 18 answers, and 886 rooted gifts. Paid absence records 115 knocks, 31 crossed requests, no silent hits, 41 answers, 903 rooted gifts, and 61 absences. Declared records 62 knocks, 15 crossed requests, 23 answers, 874 rooted gifts, and 69 absences.</li>
-      <li>Over those 24 silent fields, request-cost, answer-cost, and notice-cost totals are 0.792 + 0.172 + 0.494 for fixed, 0.576 + 0.072 + 0.5125 for backoff, 0.690 + 0.164 + 0.601 for absent, and 0.372 + 0.092 + 0.6875 for declared. A pays request costs; B pays answer and notice costs. Learning saves the petitioner. Legibility can move the cost to the author.</li>
+      <li>With ordinary closure announced and equal publication fees, paid absence is dynamically redundant under the shared suppression and cadence rule. Fixed and absent both record 115 knocks, 31 crossed requests, 41 answers, and 903 rooted gifts. Backoff and declared both record 13 knocks, 9 crossed requests, 3 answers, and 812 rooted gifts. Complete store, clock, knock, and event-timing trajectories agree; the label and cost decomposition change.</li>
+      <li>The learned wait now changes behavior. Capping the interval at its base value disables doubling and gives the receipt-clock control 41 knocks, 14 crossed requests, 13 answers, and 835 rooted gifts in either adaptive world. Carried doubling gives 13, 9, 3, and 812. In the seed-34 trace, learned knocks occur at tick 23 only; the no-doubling control knocks at 23, 71, 113, 167, and 323.</li>
+      <li>With ordinary closure silent, fixed records 132 knocks, 47 silent hits at B, 43 answers, and 909 rooted gifts. Backoff records 42 knocks, 37 silent hits, 3 answers, and 809 rooted gifts. Paid absence records 115 knocks, 31 crossed requests, no silent hits, 41 answers, 903 rooted gifts, and 61 absences. Declared records 13 knocks, 9 crossed requests, 3 answers, 812 rooted gifts, and 91 absences. Silent closure means no proactive withdrawal notice; a knock still receives a reliable <code>closed</code> response.</li>
+      <li>Over those 24 silent fields, request-cost, answer-cost, and notice-cost totals are 0.792 + 0.172 + 0.494 for fixed, 0.252 + 0.012 + 0.664 for backoff, 0.690 + 0.164 + 0.601 for absent, and 0.078 + 0.012 + 0.8765 for declared. Combined bills are 1.458, 0.928, 1.455, and 0.9665. A pays request costs; B pays answer and notice costs. Lower request expenditure is not by itself higher welfare.</li>
+      <li>At 1,000 silent fields, fixed records 5,249 knocks, 1,688 silent hits, 1,775 answers, and 35,784 rooted gifts. Backoff records 2,042, 1,356, 481, and 33,975. Paid absence records 4,761 knocks, 1,243 crossings, 1,794 answers, and 35,340 rooted gifts. Declared records 733 knocks, 248 crossings, 398 answers, and 33,853 rooted gifts. No policy wins every measure.</li>
     </ul>
-    <p class="offering"><code>Z_SILENCE_AS_INSTRUCTION</code>: treating a crossed or silent door as an instruction about rest, absence, or how often to ask. Detect it by asking what the evidence actually distinguishes. Repair it with a funded, truthful absence notice and a petitioner that declares which evidence changed its cadence.</p>
+    <p class="note">Suppression choice: withdrawal revokes permission to ask for the current ticket, and paid <code>absent</code> suppresses petitions in the same way. There is no reopening inside a lease. The announced-closure equivalence depends on that shared rule, on the same cadence response to both labels, on ordinary announcement, and on <code>absenceCost = withdrawCost</code>. Allowing knocks on withdrawn doors or reopening them would be a different experiment.</p>
+    <p class="note">What paid <code>absent</code> means here: A already saw the invitation. The notice says that the previously live ticket is now closed to petitions as <code>absent</code> for the remainder of this lease. It does not erase that history, say no ticket was ever issued, disclose B's reason or internal state, or promise absence after the lease ends. B's true door remains <code>withdrawn</code>. This is narrower than steadfast absence in Notice.</p>
+    <p class="offering"><code>Z_SILENCE_AS_INSTRUCTION</code>: treating a crossed or silent door as an instruction about rest, absence, or how often to ask. Detect it by asking what the evidence actually distinguishes. Repair it with a funded, truthful current-lease absence notice and a petitioner that declares which evidence changed its cadence.</p>
   </section>
 
   <section class="panel">
     <h2>Stated limits</h2>
     <ul>
       <li>This is a one-way A to B instrument. B never offers, and it is not a numerical replica of <code>bench/notice/</code>. Cargo uses the canon masses and receiver floor; the lease and ticket conversation is deliberately smaller.</li>
-      <li>The default table uses 24 fields and 400 ticks. Outcomes split, and means can hide that split. The 24-field instant tie in rooted gifts breaks in the optional 1,000-field test. Run <code>CADENCE_LONG=1 node test.js</code> to reproduce the long checks.</li>
-      <li>The carrier has constant FIFO lag. Messages never drop, reorder, or arrive corrupted. Cargo takes 12 ticks; offers and lease expiry are handled directly at the author.</li>
+      <li>The default table uses 24 fields and 400 ticks. Outcomes split, and means can hide that split. Field count changes some comparisons, including the sign of Backoff's tail-B advantage in the crossing preset. Run <code>CADENCE_LONG=1 node test.js</code> for the 1,000-field checks. The suite has 71 default checks and 77 with long runs enabled.</li>
+      <li>The carrier has constant FIFO lag. Messages never drop, reorder, or arrive corrupted. Cargo takes 12 ticks; offers and lease expiry are handled directly at the author. Adaptive waits start at notice arrival, and the clock fires at or after the scheduled tick, including when lag exceeds the base interval.</li>
       <li>Withdrawal is an exogenous keyed probability. Choosing the absence policy is also exogenous. The bench does not model a preference for privacy, so “voluntary” means a policy choice, not a derived motive.</li>
       <li>Cargo, requests, answers, upkeep, withdrawal, and absence publication require full funding. An unfunded absence publication falls back to ordinary withdrawal and never emits a false <code>absent</code> notice.</li>
       <li>There is no reopening inside a lease. A new ticket arrives only with a new refusal lease. Stores are single scalars, and the answer witness is one noisy lower-bound reading.</li>
-      <li>Backoff is a fixed doubling rule, not an inference about why the door closed. It cannot by itself distinguish rest, absence, delay, or a stale view.</li>
-      <li>The announced-closure equivalence holds only when ordinary closure is announced and <code>absenceCost = withdrawCost</code>. Changing either condition changes the experiment.</li>
+      <li>Backoff is a fixed doubling rule carried across invitations and lease ends until an answer, not an inference about why the door closed. It cannot by itself distinguish rest, absence, delay, or a stale view. Strong persistence can suppress most later knocks; that is a policy choice, not a welfare optimum.</li>
+      <li>“Silent” describes the lack of a proactive withdrawal notice. It does not mean that a request goes unanswered: B returns a reliable <code>closed</code> response, subject to carrier lag. Request outcomes are recorded at B; A's band records notice arrival.</li>
+      <li>The announced-closure equivalence holds only with shared withdrawn/absent suppression, the same cadence response to both labels, ordinary announcement, and <code>absenceCost = withdrawCost</code>. Changing any condition changes the experiment.</li>
     </ul>
   </section>
 </main>
@@ -250,15 +255,15 @@
   };
   const MODE_LABELS = {
     fixed: 'Fixed clock · ordinary closure',
-    backoff: 'Learning clock · ordinary closure',
-    absent: 'Fixed clock · paid absent',
-    declared: 'Learning clock · paid absent'
+    backoff: 'Carried backoff · ordinary closure',
+    absent: 'Fixed clock · paid lease-absent',
+    declared: 'Carried backoff · paid lease-absent'
   };
   const MODE_NOTES = {
-    fixed: 'Fixed petitions on the base clock. Withdrawal follows the ordinary announcement switch and fee.',
-    backoff: 'The interval doubles after closed, withdrawn, or unfunded evidence, capped at maxCadence. Open, spent, and lease-end notices reset it.',
-    absent: 'The author pays absenceCost to publish absent instead of an ordinary withdrawal. If unfunded, it falls back to ordinary withdrawal and never emits a false absence.',
-    declared: 'Paid absence plus the learning clock. An explicit absent notice resets the interval; a crossed absent response still doubles it.'
+    fixed: 'Fixed petitions on the base clock. Withdrawal follows the ordinary announcement switch and fee. Withdrawn and absent both suppress new petitions.',
+    backoff: 'Waits start at notice arrival. Closed, withdrawn, absent, unfunded, and crossed-absent evidence doubles the wait, capped at maxCadence. Open and lease-end notices carry it; only an answer resets it.',
+    absent: 'The author pays absenceCost to publish absent for the current lease after A saw the live invitation. It suppresses petitions like withdrawn. If unfunded, it falls back to ordinary withdrawal and never emits a false absence.',
+    declared: 'Paid current-lease absence plus carried backoff. Absent and withdrawn have the same suppression and cadence effect; a crossed absent response also doubles the wait.'
   };
 
   const state = { preset: 'crossing', mode: 'fixed', count: 24 };
@@ -362,10 +367,13 @@
       ['rooted', (a) => fmt(a.avgRooted, 2)],
       ['knocks', (a) => fmt(a.avgReqs, 2)],
       ['crossed', (a) => fmt(a.avgCrossed, 2)],
-      ['silent', (a) => fmt(a.avgSilent, 2)],
+      ['silent at B', (a) => fmt(a.avgSilent, 2)],
+      ['missed at B', (a) => fmt(a.avgMissedExpired + a.avgMissedClosed, 2)],
+      ['in flight', (a) => fmt(a.avgReqsInFlight, 2)],
       ['answers', (a) => fmt(a.avgAnswers, 2)],
       ['absent', (a) => fmt(a.avgAbsences, 2)],
       ['backoffs', (a) => fmt(a.avgBackoffs, 2)],
+      ['carried', (a) => fmt(a.avgCarries, 2)],
       ['req cost', (a) => fmt(a.avgReqCost, 4)],
       ['answer cost', (a) => fmt(a.avgAnsCost, 4)],
       ['notice cost', (a) => fmt(a.avgNoticeCost, 4)],
@@ -374,7 +382,7 @@
     ];
     const rows = [columns.map((c) => c[0])].concat(M.MODES.map((mode) => columns.map((c) => c[1](batch.modes[mode]))));
     const mount = document.getElementById('batchTable');
-    const caption = 'Means per field over ' + batch.count + ' fields. Tail states use the last 50 ticks. Split and drained are field counts.';
+    const caption = 'Means per field over ' + batch.count + ' fields. Tail states use the last 50 ticks. Split and drained are field counts. Silent and missed are request outcomes at B; in flight has not reached B by the run end.';
 
     if (window.innerWidth < 600) {
       const table = document.createElement('table');
@@ -422,8 +430,8 @@
     const equalFees = Math.abs(cfg.absenceCost - cfg.withdrawCost) < 1e-12;
     const feeNote = document.getElementById('feeNote');
     feeNote.textContent = cfg.announceWithdraw && equalFees ?
-      'Announced closure and equal fees are in force: fixed versus absent, and backoff versus declared, have identical physical dynamics. Labels and cost decomposition still differ.' :
-      'The announced-closure, equal-fee equivalence is not in force. This is a different experiment.';
+      'Announced closure, equal fees, shared withdrawn/absent suppression, and shared cadence semantics are in force: fixed versus absent, and backoff versus declared, have identical physical and clock dynamics. Labels and cost decomposition still differ.' :
+      'The announced-closure, equal-fee equivalence is not in force. Shared suppression and cadence semantics still apply; changing announcement or fees makes this a different experiment.';
     feeNote.className = 'note' + (cfg.announceWithdraw && equalFees ? '' : ' fee-warning');
 
     const world = M.runWorld(state.mode, cfg, true);
@@ -435,8 +443,8 @@
       { vals: flatFloor, color: COLORS.ink, dash: '5 4' }
     ], { yMax: M.MAX_STORE, yTicks: [0, M.FLOOR, M.MAX_STORE], label: 'Store levels for petitioner and author' });
 
-    document.getElementById('trueSeam').innerHTML = seamSvg(rows, 'doorB', 'evtB', 'True door state of author B');
-    document.getElementById('viewSeam').innerHTML = seamSvg(rows, 'viewAofB', 'evtA', 'Petitioner A perception of author B');
+    document.getElementById('trueSeam').innerHTML = seamSvg(rows, 'doorB', 'evtB', 'True door of B and request outcomes when requests reach B');
+    document.getElementById('viewSeam').innerHTML = seamSvg(rows, 'viewAofB', 'evtA', 'A perception of B and notices when they arrive at A');
     drawSeamLegend();
 
     lineChart('cadenceChart', [

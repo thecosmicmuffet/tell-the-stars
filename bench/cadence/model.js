@@ -2,8 +2,9 @@
   'use strict';
 
   // The cadence bench: one petitioner, one ticket author, and two independent
-  // choices. The petitioner keeps a fixed clock or learns a slower one. The author
-  // announces an ordinary closure or pays to publish a truthful `absent` notice.
+  // choices. The petitioner keeps a fixed clock or carries a learned wait across
+  // invitations. The author announces an ordinary closure or pays to publish a
+  // truthful `absent` notice for the current lease.
   //
   // This is a small one-way instrument, not a numerical replica of bench/notice/.
   // Cargo uses the canon masses and receiver floor. Requests, answers, cargo,
@@ -219,6 +220,7 @@
       nextPetitionTick: cfg.petitionEvery,
       cadenceBackoffs: 0,
       cadenceResets: 0,
+      cadenceCarries: 0,
       lastCadenceReason: 'start',
       cargoSown: 0,
       cargoRooted: 0,
@@ -286,17 +288,27 @@
     const start50 = cfg.ticks - win50 + 1;
     const series = keepSeries ? [] : null;
     let tickEvt = null;
+    let tickKnock = false;
 
-    function adaptCadence(p, kind, tick) {
+    // All waits start when the notice arrives, not when B dispatched it. Closure
+    // evidence doubles the wait. A new invitation or lease end carries that wait
+    // into the next lease instead of erasing it. Only an answer resets the wait,
+    // because permission was actually granted. Withdrawn and absent have the same
+    // suppression and cadence semantics in this revision.
+    function adaptCadence(p, kind, arrivalTick) {
       if (!flags.adaptive || p.id !== 0 || cfg.petitionEvery <= 0) return;
-      if (kind === 'open' || kind === 'spent' || kind === 'lease_end' || kind === 'absent') {
+      if (kind === 'spent') {
         if (p.cadenceEvery !== cfg.petitionEvery) p.cadenceResets++;
         p.cadenceEvery = cfg.petitionEvery;
-        p.nextPetitionTick = tick + cfg.petitionEvery;
+        p.nextPetitionTick = arrivalTick + cfg.petitionEvery;
         p.lastCadenceReason = kind;
-      } else if (kind === 'closed' || kind === 'withdrawn' || kind === 'unfunded' || kind === 'absent_crossed') {
+      } else if (kind === 'open' || kind === 'lease_end') {
+        if (p.cadenceEvery > cfg.petitionEvery) p.cadenceCarries++;
+        p.nextPetitionTick = arrivalTick + p.cadenceEvery;
+        p.lastCadenceReason = kind;
+      } else if (kind === 'closed' || kind === 'withdrawn' || kind === 'absent' || kind === 'unfunded' || kind === 'absent_crossed') {
         p.cadenceEvery = Math.min(cfg.maxCadence, Math.max(cfg.petitionEvery, p.cadenceEvery * 2));
-        p.nextPetitionTick = tick + p.cadenceEvery;
+        p.nextPetitionTick = arrivalTick + p.cadenceEvery;
         p.cadenceBackoffs++;
         p.lastCadenceReason = kind;
       }
@@ -320,7 +332,8 @@
         v.state = n.kind === 'lease_end' ? 'open' : perceivedState(n.kind);
         v.pendingReqLeaseId = 0;
         v.pendingReqTicketId = 0;
-        adaptCadence(p, n.kind, n.tick);
+        if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
+        adaptCadence(p, n.kind, n.due);
         return;
       }
 
@@ -331,14 +344,16 @@
         v.state = 'open';
         v.pendingReqLeaseId = 0;
         v.pendingReqTicketId = 0;
-        adaptCadence(p, n.kind, n.tick);
+        if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
+        adaptCadence(p, n.kind, n.due);
         return;
       }
 
       if (n.ticketId > v.ticketId) {
         v.ticketId = n.ticketId;
         v.state = perceivedState(n.kind);
-        adaptCadence(p, n.kind, n.tick);
+        if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
+        adaptCadence(p, n.kind, n.due);
         return;
       }
 
@@ -350,7 +365,8 @@
             v.pendingReqTicketId = 0;
           }
         }
-        adaptCadence(p, n.kind, n.tick);
+        if (tickEvt) tickEvt[p.id] = 'notice-' + n.kind;
+        adaptCadence(p, n.kind, n.due);
       }
     }
 
@@ -360,19 +376,21 @@
       else noticeQueue.push(n);
     }
 
+    // Request outcomes below are events at B on the request's arrival tick. A's
+    // event band changes only when a notice is actually delivered to A.
     function handleRequest(req, tick) {
       const r = shores[req.to];
       const p = shores[req.from];
 
       if (!r.lease || r.lease.id !== req.leaseId || tick > r.lease.until) {
         p.reqsMissedExpired++;
-        if (tickEvt) tickEvt[p.id] = 'missed-expired';
+        if (tickEvt) tickEvt[r.id] = 'missed-expired';
         emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'closed', tick);
         return;
       }
       if (!r.lease.ticket || r.lease.ticket.id !== req.ticketId) {
         p.reqsMissedClosed++;
-        if (tickEvt) tickEvt[p.id] = 'missed-closed';
+        if (tickEvt) tickEvt[r.id] = 'missed-closed';
         emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'closed', tick);
         return;
       }
@@ -381,20 +399,20 @@
       if (t.state === 'withdrawn') {
         if (t.announced) p.reqsCrossed++;
         else p.reqsHitSilent++;
-        if (tickEvt) tickEvt[p.id] = t.announced ? 'crossed' : 'silent';
+        if (tickEvt) tickEvt[r.id] = t.announced ? 'crossed' : 'silent';
         const responseKind = t.absent ? (t.announced ? 'absent_crossed' : 'absent') : 'closed';
         emitNotice(p.id, r.id, req.leaseId, req.ticketId, responseKind, tick);
         return;
       }
       if (t.state === 'lapsed') {
         p.reqsHitLapsed++;
-        if (tickEvt) tickEvt[p.id] = 'lapsed';
+        if (tickEvt) tickEvt[r.id] = 'hit-lapsed';
         emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'closed', tick);
         return;
       }
       if (t.state !== 'live') {
         p.reqsMissedClosed++;
-        if (tickEvt) tickEvt[p.id] = 'missed-closed';
+        if (tickEvt) tickEvt[r.id] = 'missed-closed';
         emitNotice(p.id, r.id, req.leaseId, req.ticketId, 'closed', tick);
         return;
       }
@@ -411,6 +429,7 @@
       r.ansCostPaid += cfg.ansCost;
       r.answersGiven++;
       p.reqsAnswered++;
+      if (tickEvt) tickEvt[r.id] = 'answered';
       t.state = 'spent';
       r.ticketsSpent++;
 
@@ -489,6 +508,7 @@
       A.reqsSent++;
       v.pendingReqLeaseId = v.leaseId;
       v.pendingReqTicketId = v.ticketId;
+      tickKnock = true;
       emitRequest(B.id, A.id, v.leaseId, v.ticketId, tick);
     }
 
@@ -496,6 +516,7 @@
       const prevA = A.store;
       const prevB = B.store;
       if (keepSeries) tickEvt = [null, null];
+      tickKnock = false;
 
       // 1. Deliver due cargo.
       let w = 0;
@@ -563,10 +584,12 @@
         }
       }
 
-      // 6. The petitioner's fixed or learned clock.
+      // 6. The petitioner's fixed or learned clock. A due adaptive petition fires
+      // on the first tick at or after its schedule, so a long carrier lag cannot
+      // strand it in the past. Suppression still prevents a knock on a closed door.
       if (A.canPetition && cfg.petitionEvery > 0) {
         if (flags.adaptive) {
-          if (tick === A.nextPetitionTick) {
+          if (tick >= A.nextPetitionTick) {
             A.nextPetitionTick = tick + A.cadenceEvery;
             attemptPetition(tick);
           }
@@ -631,6 +654,8 @@
           doorB: doorState(B),
           viewAofB: A.peerView.state,
           cadenceEvery: A.cadenceEvery,
+          nextPetitionTick: A.nextPetitionTick,
+          knockA: tickKnock,
           evtA: tickEvt[0],
           evtB: tickEvt[1]
         });
@@ -653,6 +678,7 @@
       cadenceEvery: A.cadenceEvery,
       cadenceBackoffs: A.cadenceBackoffs,
       cadenceResets: A.cadenceResets,
+      cadenceCarries: A.cadenceCarries,
       lastCadenceReason: A.lastCadenceReason,
       cargoSown: A.cargoSown,
       cargoRooted: A.cargoRooted,
@@ -735,7 +761,8 @@
         answersGiven: B.answersGiven,
         answersUnfunded: B.answersUnfunded,
         cadenceBackoffs: A.cadenceBackoffs,
-        cadenceResets: A.cadenceResets
+        cadenceResets: A.cadenceResets,
+        cadenceCarries: A.cadenceCarries
       }
     };
   }
@@ -763,19 +790,28 @@
         deadPairs: 0,
         sumFinal50A: 0,
         sumFinal50B: 0,
+        cargoSown: 0,
         cargoRooted: 0,
+        cargoRotted: 0,
+        cargoInFlight: 0,
         reqsSent: 0,
+        reqsInFlight: 0,
+        reqsUnfunded: 0,
         reqsCrossed: 0,
         reqsHitSilent: 0,
         reqsHitLapsed: 0,
+        reqsMissedExpired: 0,
+        reqsMissedClosed: 0,
         reqCostPaid: 0,
         noticeCostPaid: 0,
         ansCostPaid: 0,
         absencesPublished: 0,
         absencesUnfunded: 0,
         answersGiven: 0,
+        answersUnfunded: 0,
         cadenceBackoffs: 0,
         cadenceResets: 0,
+        cadenceCarries: 0,
         unfundedOffers: 0
       };
     });
@@ -792,19 +828,28 @@
         if (p.deadCount > 0) a.deadPairs++;
         a.sumFinal50A += p.final50A;
         a.sumFinal50B += p.final50B;
+        a.cargoSown += world.A.cargoSown;
         a.cargoRooted += p.cargoRooted;
+        a.cargoRotted += world.A.cargoRotted;
+        a.cargoInFlight += world.A.cargoInFlight;
         a.reqsSent += p.reqsSent;
+        a.reqsInFlight += world.A.reqsInFlight;
+        a.reqsUnfunded += world.A.reqsUnfunded;
         a.reqsCrossed += p.reqsCrossed;
         a.reqsHitSilent += p.reqsHitSilent;
         a.reqsHitLapsed += p.reqsHitLapsed;
+        a.reqsMissedExpired += world.A.reqsMissedExpired;
+        a.reqsMissedClosed += world.A.reqsMissedClosed;
         a.reqCostPaid += p.reqCostPaid;
         a.noticeCostPaid += p.noticeCostPaid;
         a.ansCostPaid += p.ansCostPaid;
         a.absencesPublished += p.absencesPublished;
         a.absencesUnfunded += p.absencesUnfunded;
         a.answersGiven += p.answersGiven;
+        a.answersUnfunded += world.B.answersUnfunded;
         a.cadenceBackoffs += p.cadenceBackoffs;
         a.cadenceResets += p.cadenceResets;
+        a.cadenceCarries += p.cadenceCarries;
         a.unfundedOffers += world.A.unfundedOffers;
       });
     }
@@ -814,18 +859,27 @@
       a.avgFinal50A = a.sumFinal50A / n;
       a.avgFinal50B = a.sumFinal50B / n;
       a.avgFinal50 = (a.sumFinal50A + a.sumFinal50B) / (2 * n);
+      a.avgSown = a.cargoSown / n;
       a.avgRooted = a.cargoRooted / n;
+      a.avgRotted = a.cargoRotted / n;
+      a.avgCargoInFlight = a.cargoInFlight / n;
       a.avgReqs = a.reqsSent / n;
+      a.avgReqsInFlight = a.reqsInFlight / n;
+      a.avgReqsUnfunded = a.reqsUnfunded / n;
       a.avgCrossed = a.reqsCrossed / n;
       a.avgSilent = a.reqsHitSilent / n;
       a.avgHitLapsed = a.reqsHitLapsed / n;
+      a.avgMissedExpired = a.reqsMissedExpired / n;
+      a.avgMissedClosed = a.reqsMissedClosed / n;
       a.avgReqCost = a.reqCostPaid / n;
       a.avgNoticeCost = a.noticeCostPaid / n;
       a.avgAnsCost = a.ansCostPaid / n;
       a.avgAbsences = a.absencesPublished / n;
       a.avgAnswers = a.answersGiven / n;
+      a.avgAnswersUnfunded = a.answersUnfunded / n;
       a.avgBackoffs = a.cadenceBackoffs / n;
       a.avgResets = a.cadenceResets / n;
+      a.avgCarries = a.cadenceCarries / n;
       a.avgUnfundedOffers = a.unfundedOffers / n;
     });
 
