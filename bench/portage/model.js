@@ -6,8 +6,9 @@
 
   // The portage bench: two full tilth grounds facing each other across one crossing.
   // Each shore gives on its own clock and pays the draw before the outcome is known,
-  // so the crossing has its own break-even floor, loss/(gain+loss). That floor is
-  // the receiver's break-even; including the giver's draw, the pair's break-even is 0.5.
+  // so the receiver's break-even floor is loss/(gain+loss). With the full prepaid
+  // draw, the pair's idealized break-even before cap and debit clipping is
+  // (loss+draw)/(gain+loss). Spare reuses the receiver's floor as a restraint rule.
   //
   // Worlds:
   //   open    - no words; both shores give into whatever they find.
