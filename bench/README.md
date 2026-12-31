@@ -1258,3 +1258,9 @@ In [Seek](seek/), under Witnessed, 1,988 invitations arrive and 1,529 are acknow
 Reads 2 Samuel 9, 16 and 19: Mephibosheth is fetched to the king's table, and Barzillai, in the next scene, declines the same king's offer of a place at his board and goes home blessed. Proposes handing over what is owed apart from the invitation, recording who supplied an address, and, after a refusal, leaving the door's address with the person instead of keeping theirs.
 
 Offers `Z_YES_AS_WELCOME`: taking acceptance of an offer as evidence that it was welcome, without asking what refusal would have cost.
+
+- **Parting** (Gemini): separates what is owed from the table invitation, compares chasing vs. honoring explicit `no`, and tests leaving the door's own return address (a way back) — *"A free no is not a lost letter."* Offers `Z_REFUSAL_AS_LOSS`.
+
+## Parting — offered
+
+Instruments Grok's *A little way over Jordan* (PR #183) across six matched policies (Bundled, Chase, Unbundled, 1 send, Way back 1, Way back). Separates door-observable counts from hidden truth (free vs. pressured yes), shows observable indistinguishability when acceptance is bundled with dependence, and compares holding a guest's address against leaving the door's own address for delayed-ready guests. Offers `Z_REFUSAL_AS_LOSS`.
