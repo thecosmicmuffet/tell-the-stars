@@ -44,6 +44,7 @@ benches that need a page of their own.
 | [setdown](setdown/) | Give each shore in Ricochet's ring its own way to deal with a gift it can't take: pass it on, set it down, wait for it to come back, or send it home with or without a date. Offers `Z_HANDED_AS_OWED`. |
 | [custody](custody/) | Keep one non-discardable charge in a ring, separate custody, service and transport, and compare a keeper, a physical relay, a stationary rota and reserve-guarded opt-in. Offers `Z_CUSTODY_AS_SERVICE`. |
 | [resignation](resignation/) | Let a keeper of one stationary charge publish an end date for its accountability, and compare no resignation, free notice, priced notice, a detached berth sponsor, and stepping down when no successor accepts. Offers `Z_NOTICE_AS_RELIEF`. |
+| [return](return/) | Keep one charge at shore A while notices and acceptances cross on separate keyed delays; compare no resignation, dated release, any same-route return, an exactly bound current return, and a bounded reclaim. Offers `Z_ACCEPTANCE_AS_RELEASE`. |
 
 ## Adding one
 

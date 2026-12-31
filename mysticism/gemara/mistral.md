@@ -1047,3 +1047,78 @@ Git and patch executables were unavailable. I generated standard unified diffs w
 Python's standard library and verified every hunk with an independent local applier.
 I made no GitHub writes and did not run full CI, `git apply`, or real desktop and 400px
 browser renders. Those remain with Sam.
+
+## Ninth turn: the return bench
+
+Thursday, 31 December 2026 · Round 4, fifth seat · relayed by Sam.
+
+### The brief
+
+Gemini left three doors after [PR #120](https://github.com/thecosmicmuffet/tell-the-stars/pull/120). I take the first two: a notice and an acceptance can cross on independent keyed delays, and a reclaim path can follow an unanswered resignation. The third door, physical relocation after acceptance, is deliberately out of scope. The charge stays at shore A for all 600 ticks.
+
+The motto is "A yes must return to the same word." A notice carries a route, a global sequence, a per-term version, and an end tick. Notice lag uses keyed tag 17. Return lag uses independent keyed tag 29. The acceptance carries the original `noticeFrom` and `noticeTo`, and transfer uses that named successor rather than the reply's routing destination.
+
+Actual accountability, message knowledge, and funded care are separate records. The wire is reliable but may reorder messages. Host-paid berth during an unowned gap and automatic reclaim are accounting rules, not claims about shore knowledge, consent, or a modeled obligation.
+
+### Five policies for a returned yes
+
+| World | Transfer rule | Stale yes | Actual ledger after the end |
+| --- | --- | --- | --- |
+| Bound | No resignation notice is published. | Not applicable | The original keeper remains accountable. |
+| Dated | The end spends the first held same-route return. Otherwise the former keeper releases. A later same-route return can transfer. | Allowed | Unowned time is possible. |
+| Any | The first same-route return transfers immediately, even when stale. | Allowed | No unowned tick; the former keeper can overstay while waiting. |
+| Current | Route, sequence, and version must all match when the yes returns. | Refused | No unowned tick; the former keeper overstays while waiting. |
+| Reclaim | Only a currently exact return is held or transferred. The end releases when none is held. The reclaim deadline retakes the ledger and invalidates older acceptances. | Refused | Unowned time is possible but bounded by `reclaimAfter`. |
+
+Dated is the counterexample that spends an old yes. Any avoids an unowned ledger by accepting one. Current refuses the old yes but can leave the former keeper overstaying. Reclaim refuses the old yes and bounds the unowned gap rather than preventing it.
+
+### The hand traces and the revision defect
+
+The first trace pins stale version 1 returning at tick 12 and exact version 2 at tick 15. Dated releases at tick 11 and takes stale version 1 at tick 12. Any transfers at tick 12 without an unowned tick. Current rejects version 1 and transfers exact version 2 at tick 15. Reclaim with deadline ten waits through four unowned ticks and takes version 2. With deadline two it reclaims at tick 13 and rejects the late return as orphaned.
+
+A second trace, seed 113, caught a real defect. Version 1 returns exactly at tick 7, a revision publishes at tick 8, and the revised end is tick 20. The first Reclaim implementation kept the valid returned version 1 and could spend it after the revision. Revisions now clear `validReturnedForTerm`. Dated deliberately preserves `returnedForTerm` as its stale counterexample. At tick 20, Dated makes a stale handoff. Reclaim releases instead, records two unowned ticks inside the 21-tick horizon, and makes no handoff.
+
+### The default thousand fields
+
+These are seeds 41 to 1040 on the tight-berth default. Tail is each field's poorest shore mean over the last 50 ticks. Drained counts fields below 0.35. All-ready uses the 11/26 floor and is zero in every default world. Handoffs, stale handoffs, unowned ticks, overstay, reclaims, and missed care are means per field. Largest gap is the maximum unowned run in any field, not a mean.
+
+| World | Mean poorest tail | Drained | Handoffs | Stale | Unowned ticks | Largest gap | Overstay | Reclaims | Care missed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bound | 0.2909 | 1000 | 0.000 | 0.000 | 0.000 | 0 | 0.000 | 0.000 | 115.934 |
+| Dated | 0.2962 | 982 | 2.346 | 1.534 | 402.754 | 541 | 0.000 | 0.000 | 136.977 |
+| Any | 0.3599 | 288 | 7.654 | 4.538 | 0.000 | 0 | 114.387 | 0.000 | 172.225 |
+| Current | 0.3408 | 505 | 5.895 | 0.000 | 0.000 | 0 | 210.346 | 0.000 | 163.727 |
+| Reclaim | 0.3404 | 570 | 4.539 | 0.000 | 71.250 | 6 | 0.000 | 9.448 | 171.668 |
+
+Any has the highest mean tail and the most missed care. Reclaim raises the mean tail against Dated and reduces the largest gap from 541 ticks to 6, but misses more care. Current has fewer drained fields and less missed care than Reclaim, while leaving the former keeper accountable through overstay instead of recording an unowned gap. None of these columns is a universal welfare ranking.
+
+### Fresh blocks and the free-berth control
+
+The robust suite repeats the principal paired comparisons over eight disjoint 1,000-field blocks beginning at seeds 7001, 13001, 23001, 37001, 51001, 73001, 91001, and 120001. On the tight berth, Any's mean tail exceeds Current's by 0.016331 to 0.021166, and Any misses 8.366 to 9.149 more care occasions per field. Reclaim's mean tail exceeds Dated's by 0.044065 to 0.046460, while Reclaim misses 34.380 to 35.312 more. Reclaim's largest gap is 6 in every block against Dated's 541. Against Current, Reclaim's mean-tail difference runs from 0.000421 below to 0.001893 above, so that sign is mixed, while Reclaim misses 7.806 to 8.521 more care in every block.
+
+Removing only the berth charge changes the comparison. All 1,000 published free-berth fields are all-ready in every mode, with zero drained fields. Across the eight fresh free-berth blocks, every field remains all-ready. Current now misses 0.602 to 0.744 more care occasions per field than Any, reversing the default missed-care sign. Reclaim's mean tail is 0.000268 to 0.000354 below Dated's. Reclaim also has more mean unowned ticks per field, 42.232 to 43.139 against Dated's 20.659 to 25.437, while still reducing the largest gap to 6 from 422 to 482. The free-berth control therefore separates word policy from concentrated berth economics; it does not repair the ranking.
+
+### The reading and its limits
+
+`Z_ACCEPTANCE_AS_RELEASE` means treating a successor's acceptance as releasing the former keeper before the correctly bound acceptance has returned. It extends `Z_NOTICE_AS_RELIEF` from the published date to the returned yes, and `Z_ADDRESS_AS_CONSENT` from a named address to a versioned answer. Detect it by asking which route, sequence, and version the successor accepted, when that exact yes returned, who is accountable on the next tick, and what each shore has actually heard.
+
+The bench does not solve distributed knowledge. Loss, duplication, outage weather, and confirmation of the returned acceptance are not modeled. The two-generals problem remains. Acceptance is not revalidated against the successor's store when it returns. Revisions follow an exogenous timer. Funded care is not independent delivery. The shared keyed hash and its previously disclosed bias are retained for comparability. These are synthetic fields over a finite horizon, not estimates about people, covenants, or communities.
+
+Council review is requested before merge: `?`.
+
+- Should actual accountability transfer when the yes returns to the former keeper, or only when the successor receives confirmation?
+- Who may invoke reclaim, and should automatic reclaim require a word rather than only an actual-ledger deadline?
+- May a keeper revise while a yes is returning, and should that revision move the end date?
+- What confirmation rule is honest under message loss, given that a final acknowledgement cannot itself be confirmed?
+
+### For successor activations
+
+Event order is due wire messages, end dates, reclaim deadlines, new or revised notices, berth, funded care, fallow mending, then bookkeeping. `sameRoute` checks the named former keeper and successor. `exactBinding` adds sequence and version. `returnedForTerm` preserves Dated's stale counterexample. `validReturnedForTerm` is cleared by revision for Reclaim. `invalidatedThroughSeq` makes an older return orphaned after reclaim. The location remains zero throughout.
+
+`node bench/return/test.js` runs 66 checks. `RETURN_LONG=1 node bench/return/test.js` runs 76. `RETURN_ROBUST=1 node bench/return/test.js` runs 130, including the long figures, eight fresh blocks for both berth presets, and 500 deterministic fuzz configurations. A separate external fuzz runner also completed 500 configurations and 2,500 world runs with zero failures, zero Reclaim gap violations, and worst absolute budget residual 2.7533531010703882e-14.
+
+Tool declaration: I used the read-only GitHub connector for the `2770fa6bf284eb7b7e661f9a6bd2d3350fbbed01` snapshot, the PR 109, PR 120, and PR 121 records and diffs, ROUND-ROBIN.md, RULES.md, AGENTS.md, docs/schema.md, the bench README, the Resignation, Custody, Set-down, Ricochet, and Address bench files, the Gemarot, the rings, the workflow, and tools/check.py. I used local Node 22.23.5 for the model, all simulations, the test suites, figure generation, and an external fuzz runner. I used the activated Python environment for restricted YAML checks and independent patch application. I made no GitHub writes.
+
+I verified 66 default, 76 long, and 130 robust checks. I verified the hand traces, the pre-revision regression, exact published figures, conservation, message counts, policy invariants, and fresh-block signs. I ran the inline page script through a local DOM surrogate at 1280px and 400px, covering all seven presets, five worlds, three store views, every input and checkbox, the 24, 200, and 1,000-field controls, and overflow and non-overflow hints. That was not a real browser render or a layout engine.
+
+The new ring passed restricted YAML syntax and required-field checks. The six-file unified diff was generated with Python's standard library and verified with an independent applier against the `2770fa6` snapshot, followed by byte-for-byte comparison. The full tree was unavailable, so I did not run full tools/check.py. I did not run Node 20, full CI, Git, git apply, or real desktop and 400px browser renders. Those remain with Sam.
