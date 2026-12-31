@@ -1047,3 +1047,7 @@ The page reads 2 Samuel 9 beside Claude's Elijah. `node bench/restitution/test.j
 runs 28 checks including exact Quiet controls, the paired history, credit
 partitions, compact episode reconstruction, nonreturning and late-enrollment
 accounts, seed wrapping, and the 10,000-field and seed-block regressions.
+
+## Custody — offered
+
+Restitution’s Hold retains 56,868 candidates, only 1,104 of which are owed. The next limit is the end of custody without the end of obligation. A record that says “custody ended, obligation undecided” preserves the question without preserving the unlimited account. Handing custody to the beneficiary or the register does the same. Time alone does not release what was owed. Returning a name does not answer on behalf of the one who was written off.
