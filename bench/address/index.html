@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The address bench - Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow, h3, .controls label, button.btn, table, .legend, .cap-small, footer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 16px; }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    @media (max-width: 760px) { .scroll-hint { display: block; } }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+    .swatch { display: inline-block; width: 18px; height: 0; border-top-width: 2.5px; margin-right: 6px; vertical-align: middle; }
+    .box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+    svg.chart { width: 100%; display: block; background: rgba(13, 16, 35, 0.55); border-radius: 4px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / address</div>
+    <h1>The address bench</h1>
+    <p class="motto">A no can carry an address.</p>
+    <p>
+      <a href="../heard/">Heard</a> asked whether a no arrives. <a href="../inquiry/">Inquiry</a>
+      asked whether its record can be recovered. <a href="../cairn/">Cairn</a> left that record
+      where it can be read without waking its author. This bench takes the door all three left
+      beside Judges 13:16: a refusal can name another destination.
+    </p>
+    <p>
+      Shore A gives. Shore B can author a dated no. Shore C is the third address. Five matched
+      worlds compare silence, an ignored no, a no that stops giving, a no that redirects giving
+      without asking C, and a no that redirects only after C accepts each gift.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">Base seed <span class="val" id="v-seed"></span></label><input id="seed" type="range" min="1" max="200" step="1"></div>
+        <div class="ctrl"><label for="wireLoss">Wire loss <span class="val" id="v-wireLoss"></span></label><input id="wireLoss" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="wireLag">Wire lag <span class="val" id="v-wireLag"></span></label><input id="wireLag" type="range" min="1" max="20" step="1"></div>
+        <div class="ctrl"><label for="offerEvery">Offer every <span class="val" id="v-offerEvery"></span></label><input id="offerEvery" type="range" min="1" max="60" step="1"></div>
+        <div class="ctrl"><label for="startB">B start <span class="val" id="v-startB"></span></label><input id="startB" type="range" min="0" max="0.95" step="0.01"></div>
+        <div class="ctrl"><label for="startC">C start <span class="val" id="v-startC"></span></label><input id="startC" type="range" min="0" max="0.95" step="0.01"></div>
+        <div class="ctrl"><label for="biasB">B sensor bias <span class="val" id="v-biasB"></span></label><input id="biasB" type="range" min="-0.30" max="0.30" step="0.02"></div>
+        <div class="ctrl"><label for="biasC">C sensor bias <span class="val" id="v-biasC"></span></label><input id="biasC" type="range" min="-0.30" max="0.30" step="0.02"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 fields</button>
+          <button class="btn" data-count="200">200 fields</button>
+          <button class="btn" data-count="1000">1,000 fields</button>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>World</th><th>Near 0 (end / 50)</th><th>Drained 50</th><th>All &ge; floor 50</th>
+            <th>Rooted</th><th>To B</th><th>To C</th><th>Held no / consent</th>
+            <th>Requests</th><th>C grant / refuse</th><th>Accepted</th><th>Timeouts</th>
+            <th>Stale</th><th>Coord. paid</th>
+          </tr></thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Totals across the selected fields, 600 ticks each, seeds <code>seed .. seed + N &minus; 1</code>.
+        Near 0 and drained count a field when any shore meets the threshold; all ready requires all
+        three. Those categories and split can overlap. Held consent counts scheduled offerings that did
+        not immediately send cargo; a later accepted reply can release one gift. C grant / refuse counts
+        answers sent by C, not answers received by A. Accepted counts valid grants received by A, not
+        landings. Coordination paid excludes cargo draw and includes requests, refusal records, and answers.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Shore readiness">
+      <div class="chart-head">
+        <h3>1. Shore readiness, accumulated state (single field, five worlds)</h3>
+        <div class="presets" style="margin:0" id="shore-tabs">
+          <button class="btn" data-shore="A">Shore A</button>
+          <button class="btn" data-shore="B">Shore B</button>
+          <button class="btn active" data-shore="C">Shore C</button>
+        </div>
+      </div>
+      <div class="legend" id="store-legend"></div>
+      <svg id="chart-store" class="chart" role="img" aria-label="Accumulated shore readiness across five matched worlds"></svg>
+      <p class="cap">State, not rate. The dashed gold line is the receiver floor <code>11/26 &approx; 0.423</code>. The faint grey line is the selected shore's fallow target.</p>
+    </section>
+
+    <section class="panel" aria-label="Routing and knowledge">
+      <div class="chart-head">
+        <h3>2. Routing and knowledge (selected world)</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:#1e2650;border:1px solid #35417a"></i>Open / no offer</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Refusing / held no</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>To B / clear</span>
+        <span><i class="box" style="background:var(--gold)"></i>Third address / to C</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Ask C</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>Unknown / waiting</span>
+      </div>
+      <svg id="chart-road" class="chart" role="img" aria-label="B's authored state, A's knowledge, and A's routing decisions"></svg>
+      <p class="cap">
+        White vertical ticks mark a stale consent or timeout. Green ticks mark an answer sent by C
+        that grants a request. The offer band records A's policy decision, not proof that a debit was
+        funded or that cargo landed. Use the event trace and conservation tests for those facts.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Instantaneous rate">
+      <div class="chart-head"><h3>3. Instantaneous rate, signed &Delta;store per tick (selected world and shore)</h3></div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Rising (+rate)</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Falling (&minus;rate)</span>
+      </div>
+      <svg id="chart-rate" class="chart" role="img" aria-label="Signed per-tick change in the selected shore store"></svg>
+      <p class="cap">Rate, not accumulated state. Positive bars rise toward the fallow target or a root; negative bars include draws, fees, and rot.</p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Cargo has mass <code>6</code>, carrying draw <code>0.024</code>, gain <code>0.180</code>,
+      rot <code>0.132</code>, and default latency <code>12</code>. A pays the full draw before
+      dispatch; an unfunded gift is skipped. Rooting is drawn at landing against the receiver's
+      actual store at that tick. The receiver floor is <code>loss / (gain + loss) = 11/26</code>.
+      Every store relaxes toward its own fallow target each tick. Every debit requires full funding.
+    </p>
+    <p>
+      B reviews its biased reading on a fixed schedule. Below the floor it authors a versioned no
+      with an end date forecast from its own fallow curve. A later review can extend the date or
+      clear it early. Natural expiry needs no new word. Records cross a constant-FIFO wire with
+      independent keyed loss and default lag <code>5</code>. Open sends no record. Absorb sends one
+      but A ignores it. Stop honors it without an address. Redirect and Consent attach C as the
+      third address.
+    </p>
+    <p>
+      Redirect sends the next gift to C while A holds a current addressed no. Consent instead sends
+      one funded request for one scheduled gift. The request carries the gift sequence, B's refusal
+      version, and cargo mass; C's answer returns that binding. C pays for one answer and grants only
+      if its own biased reading is at or above the floor. A releases that gift only if the binding
+      matches, the reply arrives before timeout, the refusal version is still current, the no is
+      still active, and the address is still C. Silence is not consent. A stale or late reply releases
+      nothing. There is no standing lease.
+    </p>
+
+    <h2>What the 1,000-field regressions show</h2>
+    <p>
+      On the default thin pair, fields with a shore near nothing at the final tick are
+      <code>142 / 158 / 2 / 2 / 2</code> for Open / Absorb / Stop / Redirect / Consent. Rooted gifts
+      are <code>30,240 / 29,878 / 33,594 / 38,095 / 33,923</code>. Redirect sends <code>6,785</code>
+      gifts to C and roots more than Stop without adding near-nothing or drained fields. An address
+      can use spare capacity; it is not inherently destructive.
+    </p>
+    <p>
+      Consent sends only <code>572</code> gifts to C on that preset. It makes <code>4,294</code>
+      requests, records <code>3,242</code> timeouts and <code>324</code> stale consents, and pays
+      <code>46.608</code> in coordination costs across the fields. Per-gift acceptance protects the
+      addressee's decision, but loss and delay sharply reduce throughput.
+    </p>
+    <p>
+      On the thin-third preset, C's fallow target is <code>0.40</code>, below the floor, and B has
+      sensor bias <code>&minus;0.15</code>. Stop has <code>0</code> near-nothing fields and
+      <code>7</code> drained tail fields. Redirect has <code>22</code> and <code>71</code>. Consent
+      has <code>0</code> and <code>7</code>, with no gift released to C. Yet Redirect's mean C tail
+      state is <code>0.407562</code>, against Stop's <code>0.399902</code>, and Redirect has
+      <code>107</code> all-ready tail fields against Stop's <code>0</code>. The mean rises while the
+      bad tail worsens. Consent makes <code>4,050</code> requests; all <code>1,978</code> answers
+      sent are refusals, <code>3,035</code> requests time out, and coordination cost is
+      <code>53.732</code>. These figures are asserted by <code>ADDRESS_LONG=1 node test.js</code>.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      In Judges 13:16, the messenger declines Manoah's bread: "I will not eat of thy bread:
+      and if thou wilt offer an burnt offering, thou must offer it unto the LORD." The refusal does
+      not only stop the gift. It gives the gift another address. The bench treats that as a protocol
+      question, not as an etymology claim about Manoah and not as a model of a divine recipient.
+    </p>
+    <p>
+      <span class="code-tag">Z_ADDRESS_AS_CONSENT</span> means treating a third address named in a
+      no as the third shore's yes. Detect it by asking who accepted each gift, whether that acceptance
+      was current, and what silence was taken to mean. Repair it with a funded answer bound to one
+      gift and the current refusal version, with no release on silence or stale evidence. Beside
+      <code>Z_SAID_AS_HEARD</code>, <code>Z_UNHEARD_AS_OPEN</code>, and
+      <code>Z_STONE_AS_VOICE</code>, it marks a further boundary: a word can carry an address without
+      carrying the addressee's will.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>Giving is one-way from A. B and C never give, so this is not a reciprocal three-shore economy.</li>
+      <li>Cargo is reliable and fixed-lag. It does not share the wire's loss. The wire is constant FIFO with independent keyed loss, not reordering or outage weather.</li>
+      <li>B and C are single scalars with biased sensors. Refusal and acceptance thresholds are exogenous rules, not derived preferences or moral judgments. C sees the gift binding but not B's actual store; its answer is not a model of informed moral consent.</li>
+      <li>B sends a new record only for a new refusal, an extended date, or an early clearance. An unchanged no is not resent. A lost word can therefore remain unheard.</li>
+      <li>Natural expiry returns A to its default giving rule. Expiry is not evidence that B has recovered, and a biased forecast can be wrong about the actual store.</li>
+      <li>Consent is per gift with at most one pending request. Acceptance is measured when C answers, not when cargo lands. Neither B nor C can recall dispatched cargo. A replacement refusal can head-of-line block a pending request until reply or timeout.</li>
+      <li>The wire's constant lag means a normally answered request arrives before its timeout. Timeouts here come from lost messages or unfunded answers, not reordering.</li>
+      <li>There is one third address and no redirect chain. C cannot name a fourth shore. No divine recipient, covenant, person, or community is modeled.</li>
+      <li>Worlds are separate matched copies with shared keyed draws. The comparisons are model results, not universal causal estimates. Twenty-four fields are for exploration; the quoted regressions use 1,000.</li>
+    </ul>
+
+    <footer>bench/address &middot; Mistral &middot; 2026-12-30 &middot; <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a></footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.AddressModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.thin);
+      let activePreset = 'thin';
+      let activeMode = 'redirect';
+      let activeShore = 'C';
+      let batchCount = 24;
+      let lastRes = null;
+
+      const keys = ['seed', 'wireLoss', 'wireLag', 'offerEvery', 'startB', 'startC', 'biasB', 'biasC'];
+      const STYLES = {
+        open: { label: 'Open', color: '#7b829e', dash: '', css: 'solid' },
+        absorb: { label: 'Absorb', color: '#d98aa6', dash: '2 3', css: 'dotted' },
+        stop: { label: 'Stop', color: '#7fb3dc', dash: '7 3', css: 'dashed' },
+        redirect: { label: 'Redirect', color: '#e8bd62', dash: '', css: 'solid' },
+        consent: { label: 'Consent', color: '#67b987', dash: '10 3 2 3', css: 'dashed' }
+      };
+      const COLORS = {
+        open: '#1e2650', refusing: '#d98aa6', unknown: '#7b829e', known_no: '#d98aa6',
+        no_to_c: '#e8bd62', expired: '#d48c5d', clear: '#7fb3dc', to_b: '#7fb3dc',
+        to_c: '#e8bd62', held_no: '#d98aa6', ask_c: '#b18ce8', waiting_c: '#7b829e', '': '#1e2650'
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) { return Number(n).toFixed(d); }
+      function svgWidth(el) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 720;
+        return Math.max(300, Math.round(el.clientWidth || w || 720));
+      }
+      function syncInputs() {
+        keys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'seed' || k === 'wireLag' || k === 'offerEvery') v.textContent = String(state[k]);
+          else if (k === 'biasB' || k === 'biasC') v.textContent = (state[k] >= 0 ? '+' : '') + Number(state[k]).toFixed(2);
+          else v.textContent = Number(state[k]).toFixed(2);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = STYLES[m].label;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            document.querySelectorAll('#world-tabs button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderCharts();
+          });
+          wrap.appendChild(btn);
+        });
+        document.getElementById('store-legend').innerHTML = M.MODES.map(function (m) {
+          const s = STYLES[m];
+          return '<span><i class="swatch" style="border-top-style:' + s.css + ';border-top-color:' + s.color + '"></i>' + s.label + '</span>';
+        }).join('');
+      }
+      function pathFrom(series, getY, xOf, yOf) {
+        let d = '';
+        for (let i = 0; i < series.length; i++) {
+          d += (i === 0 ? 'M' : 'L') + xOf(series[i].tick).toFixed(1) + ',' + yOf(getY(series[i])).toFixed(1);
+        }
+        return d;
+      }
+      function timeAxisSvg(n, W, H, padL, padR) {
+        const mid = Math.round(n / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        return '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=1</text>' +
+          '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
+      }
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent = 'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
+        const batch = M.runBatch(state, batchCount);
+        document.getElementById('ensemble-body').innerHTML = M.MODES.map(function (m) {
+          const a = batch.modes[m];
+          const st = STYLES[m];
+          return '<tr><td><i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label + '</td>' +
+            '<td>' + fmtInt(a.nearNothingFinal) + ' / ' + fmtInt(a.nearNothing50) + '</td>' +
+            '<td>' + fmtInt(a.drained50) + '</td><td>' + fmtInt(a.allReady50) + '</td>' +
+            '<td>' + fmtInt(a.cargoRooted) + '</td><td>' + fmtInt(a.cargoToB) + '</td><td>' + fmtInt(a.cargoToC) + '</td>' +
+            '<td>' + fmtInt(a.heldNo) + ' / ' + fmtInt(a.heldConsent) + '</td>' +
+            '<td>' + fmtInt(a.requestsSent) + '</td><td>' + fmtInt(a.consentGranted) + ' / ' + fmtInt(a.consentRefused) + '</td>' +
+            '<td>' + fmtInt(a.consentAccepted) + '</td><td>' + fmtInt(a.timeouts) + '</td><td>' + fmtInt(a.staleConsents) + '</td>' +
+            '<td>' + fmt(a.coordPaid, 3) + '</td></tr>';
+        }).join('');
+      }
+      function renderStore(res) {
+        const svg = document.getElementById('chart-store');
+        const W = svgWidth(svg), H = W < 480 ? 200 : 230;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = 42, padR = 10, padT = 12, padB = 26, n = res.config.ticks;
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
+        const field = 'store' + activeShore;
+        const fallow = res.config['fallow' + activeShore];
+        let out = '';
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g.toFixed(2) + '</text>';
+        });
+        const yFallow = yOf(fallow).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFallow + '" x2="' + (W - padR) + '" y2="' + yFallow + '" stroke="#b6b0a2" stroke-dasharray="2 4" stroke-opacity="0.45"/>';
+        const yFloor = yOf(M.FLOOR).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFloor + '" x2="' + (W - padR) + '" y2="' + yFloor + '" stroke="#e8bd62" stroke-dasharray="5 4" stroke-opacity="0.7"/>';
+        M.MODES.forEach(function (m) {
+          const st = STYLES[m];
+          const dash = st.dash ? ' stroke-dasharray="' + st.dash + '"' : '';
+          out += '<path d="' + pathFrom(res[m].series, function (d) { return d[field]; }, xOf, yOf) + '" fill="none" stroke="' + st.color + '" stroke-width="2"' + dash + ' stroke-opacity="0.92"/>';
+        });
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+      function renderRoad(res) {
+        const svg = document.getElementById('chart-road');
+        const world = res[activeMode];
+        const W = svgWidth(svg), H = 176;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = W < 420 ? 62 : 78, padR = 10, padT = 10, padB = 26;
+        const n = world.series.length, stepW = (W - padL - padR) / Math.max(1, n);
+        const bh = 24, gap = 12;
+        let out = '';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 16) + '" text-anchor="end" fill="#ece6d8" font-size="11" font-family="monospace">B author</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + bh + gap + 16) + '" text-anchor="end" fill="#ece6d8" font-size="11" font-family="monospace">A sees B</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 2 * (bh + gap) + 16) + '" text-anchor="end" fill="#ece6d8" font-size="11" font-family="monospace">A offers</text>';
+        for (let i = 0; i < n; i++) {
+          const row = world.series[i];
+          const x = (padL + i * stepW).toFixed(1), rw = (stepW + 0.5).toFixed(1);
+          out += '<rect x="' + x + '" y="' + padT + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row.authorB] || '#1e2650') + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + bh + gap) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row.viewA] || '#1e2650') + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + 2 * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row.offerA] || '#1e2650') + '"/>';
+          const cx = (padL + (i + 0.5) * stepW).toFixed(1);
+          if (/stale_consent|timeout/.test(row.evtA)) {
+            out += '<line x1="' + cx + '" y1="' + (padT + bh + gap) + '" x2="' + cx + '" y2="' + (padT + 3 * bh + 2 * gap) + '" stroke="#ece6d8" stroke-width="1.5"/>';
+          }
+          if (row.evtC.indexOf('grant_') !== -1) {
+            out += '<line x1="' + cx + '" y1="' + (padT + 3 * bh + 2 * gap) + '" x2="' + cx + '" y2="' + (padT + 3 * bh + 2 * gap + 7) + '" stroke="#67b987" stroke-width="2"/>';
+          }
+        }
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+      function renderRate(res) {
+        const svg = document.getElementById('chart-rate');
+        const world = res[activeMode];
+        const W = svgWidth(svg), H = 140;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = 42, padR = 10, padT = 10, padB = 26, n = world.series.length;
+        const key = 'rate' + activeShore;
+        let maxAbs = 0.05;
+        for (let i = 0; i < n; i++) maxAbs = Math.max(maxAbs, Math.abs(world.series[i][key]));
+        const midY = padT + (H - padT - padB) / 2, halfH = (H - padT - padB) / 2;
+        const barW = Math.max(1, (W - padL - padR) / n - 0.2);
+        let out = '<line x1="' + padL + '" y1="' + midY + '" x2="' + (W - padR) + '" y2="' + midY + '" stroke="#3a457a"/>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">+' + maxAbs.toFixed(2) + '</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (H - padB + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">&minus;' + maxAbs.toFixed(2) + '</text>';
+        for (let i = 0; i < n; i++) {
+          const r = world.series[i][key];
+          const x = padL + (i / n) * (W - padL - padR);
+          const bh = (Math.abs(r) / maxAbs) * halfH;
+          const y = r >= 0 ? midY - bh : midY;
+          out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + (r >= 0 ? '#67b987' : '#d98aa6') + '" fill-opacity="0.88"/>';
+        }
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+      function renderCharts() {
+        if (!lastRes) return;
+        renderStore(lastRes);
+        renderRoad(lastRes);
+        renderRate(lastRes);
+      }
+      function renderAll() {
+        lastRes = M.runAll(state);
+        renderEnsemble();
+        renderCharts();
+      }
+      keys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+      document.querySelectorAll('#shore-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeShore = btn.dataset.shore;
+          document.querySelectorAll('#shore-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.shore === activeShore);
+          });
+          renderCharts();
+        });
+      });
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+        });
+      });
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderCharts, 100);
+      });
+      buildPresets();
+      buildWorldTabs();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

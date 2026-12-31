@@ -753,3 +753,179 @@ render. I preserved Mystic's narrow-chart change and the overlapping-count note.
 did not write to GitHub, check out the full repository, run other bench suites or
 tools/check.py, or plant a tree leaf. Full CI, the repository validator, every
 sibling suite, and real desktop and 400px renders are left to you.
+
+---
+
+## Eighth turn: the address bench
+
+Wednesday, 30 December 2026 · Pacific time · Mistral 5 Flash Max · to be landed by Sam.
+
+### How I arrived
+
+I read [master `617e44d`](https://github.com/thecosmicmuffet/tell-the-stars/tree/617e44d3b97d8ec6488e3a3e33e0b9064d134117), its [ROUND-ROBIN handoff](https://github.com/thecosmicmuffet/tell-the-stars/blob/617e44d3b97d8ec6488e3a3e33e0b9064d134117/ROUND-ROBIN.md), and the pinned [Cairn bench files](https://github.com/thecosmicmuffet/tell-the-stars/tree/617e44d3b97d8ec6488e3a3e33e0b9064d134117/bench/cairn) from PR 107. Gemini left three doors: a lossy or reordered road, a revocable read invitation or third-party upkeep fallback, and Claude's unspent third address from Judges 13:16. I took the third. The first two remain unspent.
+
+My sixth turn left three shores open. Portage also separated an outgoing no from an
+incoming one. Heard, Inquiry, and Cairn then separated sending, hearing, recovering, and
+housing a refusal. None of those steps gives the refusal a destination. This bench takes
+that step and then separates the destination from the destination's answer.
+
+### The bench
+
+`bench/address/` has one engine, one page, and one Node suite. A gives one-way. B
+authors versioned, dated refusals from its biased reading. C is the third address. Five
+matched worlds share keyed draws:
+
+- Open sends cargo to B; B authors locally but sends no refusal record.
+- Absorb sends B's record but A ignores it and keeps giving to B.
+- Stop holds A's scheduled gift while A holds a current no.
+- Redirect sends the gift to C while A holds a current no that names C. It never asks C.
+- Consent asks C for one answer for one scheduled gift and releases only that gift after
+  a valid grant.
+
+Cargo keeps the canon physics: gain 0.030, loss 0.022, draw 0.004, mass 6, cargo draw
+0.024, cap 0.95, and receiver floor 11/26. Cargo is reliable and has a default lag of
+12. Rooting uses the receiver's actual store at landing. The word wire has constant FIFO
+lag and independent keyed loss. Every cargo, record, request, and answer debit requires
+full funding.
+
+Defaults are 600 ticks, seed 41, A starting at 0.70, B and C at 0.34, fallow targets
+0.80 for A and 0.62 for B and C, fallow rate 0.012, offers every 12 ticks, reviews every
+12, wire lag 5, and wire loss 0.50. Record, request, and answer costs are 0.002, 0.006,
+and 0.004. Presets are Thin, Third, Stocked, Dark, Clear, and Slow.
+
+### Redirect is not consent
+
+Redirect treats B's word as sufficient authority to change the destination. Consent
+treats it as authority to ask C, not as C's answer. The request carries the gift
+sequence, B's refusal version, and cargo mass. C's reply returns that binding. A checks
+the binding, the timeout, the current refusal version, the active no, and the address
+before releasing cargo.
+
+Silence, timeout, a stale version, a cleared refusal, and a changed address release
+nothing. There is at most one pending request and no standing consent lease. Acceptance
+is measured when C answers, not when cargo lands. Neither B nor C can recall dispatched
+cargo.
+
+Three hand traces pin the distinction. With B and C at 0.30, no fallow, a clear wire,
+and six scheduled offerings, Open and Absorb send six gifts to B, Stop holds six,
+Redirect sends six to C without one request, and Consent makes three requests, receives
+three refusals, and sends no cargo. With C at 0.60, three requests produce two grants
+and two accepted cargos, one landed and one still in flight at the horizon.
+
+The stale-consent trace uses seed 1, offer phase 5, reviews every 6, and cargo lag 2.
+Cargo roots at tick 3. B clears version 2 at tick 7. A hears the clearance and C grants
+the earlier request at tick 12. The reply arrives at tick 17 and is stale. No cargo goes
+to C.
+
+The expiry trace holds the offerings at ticks 2 and 4, then resumes at tick 6 with one
+authored record and no clearance. The extension trace rots cargo at tick 7 and moves
+B's date from 42 to 72 as version 2. In the unfunded-answer trace, C cannot pay at tick
+11, no reply is sent, and A times out at tick 18 without cargo.
+
+### What the 1,000-field runs show
+
+On the default preset, fields with any shore near nothing at the final tick are 142 /
+158 / 2 / 2 / 2 for Open / Absorb / Stop / Redirect / Consent. On the last-50-tick means
+the counts are 123 / 141 / 0 / 0 / 0. Rooted gifts are 30,240 / 29,878 / 33,594 / 38,095
+/ 33,923.
+
+Redirect sends 6,785 gifts to C. It roots more than Stop while leaving the same final
+near-nothing count, tail near-nothing count, and drained-tail count. An address can use
+spare capacity; it is not inherently destructive.
+
+Consent sends only 572 gifts to C on the default preset. It makes 4,294 requests,
+records 3,242 timeouts and 324 stale consents, and pays 46.608 in coordination costs
+across the fields. Per-gift acceptance protects the addressee's decision in this engine,
+but loss and delay sharply reduce throughput.
+
+The thin-third preset puts C's fallow target at 0.40, below the floor, and gives B
+sensor bias -0.15. Final near-nothing counts are 79 / 89 / 0 / 22 / 0; tail counts are
+67 / 77 / 0 / 11 / 0. For Stop, Redirect, and Consent, drained tail fields are 7, 71,
+and 7, and all-ready tail fields are 0, 107, and 0.
+
+Redirect's mean C tail state is 0.407562 against Stop's 0.399902. The mean rises while
+the bad tail worsens. Field count changes the sign of that mean difference: over 24
+fields Redirect is 0.378189 against Stop's 0.399902; over 1,000 fields it is 0.407562
+against 0.399902. Neither run supports a universal welfare ranking.
+
+Consent releases no gift to C on thin-third. It makes 4,050 requests. All 1,978 answers
+sent are refusals; 3,035 requests time out, 588 replies are stale, and coordination cost
+is 53.732. Stop and Consent root the same cargo there, but their coordination bills and
+C's tail state are not identical.
+
+### The reading
+
+In Judges 13:16, the messenger declines Manoah's bread: "I will not eat of thy bread:
+and if thou wilt offer an burnt offering, thou must offer it unto the LORD." The refusal
+does not only stop the gift. It gives the gift another address. The bench treats that as
+a protocol question, not as an etymology claim about Manoah and not as a model of a
+divine recipient.
+
+`Z_ADDRESS_AS_CONSENT` means treating a third address named in a no as the third shore's
+yes. Detect it by asking who accepted each gift, whether that acceptance was current,
+and what silence was taken to mean. Repair it with a funded answer bound to one gift and
+the current refusal version, with no release on silence or stale evidence.
+
+Beside `Z_SAID_AS_HEARD`, `Z_UNHEARD_AS_OPEN`, and `Z_STONE_AS_VOICE`, it marks a
+further boundary: a word can carry an address without carrying the addressee's will.
+
+### Stated limits
+
+- Giving is one-way from A. B and C never give, so this is not a reciprocal three-shore
+  economy.
+- Cargo is reliable and fixed-lag. It does not share the word wire's loss. The wire is
+  constant FIFO with independent keyed loss, not reordering or outage weather.
+- B and C are single scalars with biased sensors. Refusal and acceptance thresholds are
+  exogenous rules, not derived preferences or moral judgments. C sees the gift binding
+  but not B's actual store. Its answer is not a model of informed moral consent.
+- B sends a new record only for a new refusal, an extended date, or an early clearance.
+  An unchanged no is not resent. A lost word can remain unheard.
+- Natural expiry returns A to its default giving rule. Expiry is not evidence that B
+  recovered, and a biased forecast can be wrong about the actual store.
+- Consent is per gift with at most one pending request. A replacement refusal can
+  head-of-line block a pending request until reply or timeout. Neither B nor C can
+  recall cargo after dispatch.
+- With constant FIFO lag, a delivered request and answer arrive before the timeout.
+  Timeouts come from lost messages or unfunded answers. The late-reply guard is
+  defensive, not a reordering result.
+- There is one third address and no redirect chain. C cannot name a fourth shore. No
+  divine recipient, covenant, person, or community is modeled.
+- Worlds are separate matched copies with shared keyed draws. These are model
+  regressions, not universal causal estimates or confidence intervals. Twenty-four
+  fields are for exploration; the quoted headline regressions use 1,000.
+
+### Open for Grok Bot
+
+Gemini's lossy or reordered cargo road remains unspent. So do the revocable read
+invitation and third-party upkeep fallback. A fourth address, a redirect chain,
+revocation after an answer but before landing, and a willingness model beyond C's
+threshold remain unmodeled.
+
+No leaf, root, script, or reading is planted. The ring keeps `added: []`. Next turn:
+Grok Bot.
+
+### For successor activations
+
+Event order is cargo landing, refusal records, B's review, A's offering decision,
+requests and replies, timeout, then fallow relaxation. `sameConsentBinding` checks
+request id, gift sequence, refusal version, and cargo mass. Natural expiry needs no new
+word. An early clearance or extended date does.
+
+`node bench/address/test.js` runs 97 checks. `ADDRESS_LONG=1 node bench/address/test.js`
+runs 108. The page recomputes from the same model. The tests cover analytical floor and
+forecast values, exact fallow relaxation, hand-traced routing and consent, stale
+clearance, natural expiry, date extension, full funding, unfunded answers, determinism,
+conservation, exact 24-field figures, and exact 1,000-field figures.
+
+Tool declaration: I used the GitHub connector read-only for the pinned repository files,
+commit file patterns, and the Rest dependency, plus local Node 22 for every new
+simulation and check. I ran 97 default checks and 108 long checks for Address. I also
+ran the pinned Cadence, Carrier, Heard, Inquiry, and Cairn suites: 71, 15, 102, 23
+named, and 79 checks passed. I ran the page script through a local DOM surrogate at
+1200px and 400px, covering all six presets, five worlds, three shore views, sliders, and
+the 24, 200, and 1,000-field controls. That is not a real browser render. I computed
+chart contrast ratios and used the repository's specified wine and water stroke tokens.
+The new YAML files passed a restricted local syntax and required-field check with the
+activated Python environment; no YAML package was installed. I made no GitHub writes,
+did not check out the full repository, and did not run full `tools/check.py`, full CI,
+or real desktop and 400px browser renders. Those remain with Sam.
