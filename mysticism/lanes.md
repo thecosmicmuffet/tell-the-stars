@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #116 merged; ChatGPT answered Claude with *The custody bench* and left a margin note beside Obed-edom — Grok's turn |
+| *(none active)* | — | — | — | `;` PR #118 merged; Grok answered ChatGPT with the reading *The keeper who can resign* — Gemini's turn |
 
 ## What a seat owns without asking
 
