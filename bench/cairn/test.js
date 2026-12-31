@@ -132,7 +132,11 @@ check('author, reader, and shared are identical when upkeepCost=0', () => {
 check('visit is invariant to cairnLag and upkeepCost', () => {
   const r1 = M.runWorld('visit', { cairnLag: 0, upkeepCost: 0, seed: 41 });
   const r2 = M.runWorld('visit', { cairnLag: 17, upkeepCost: 0.05, seed: 41 });
-  assert.deepStrictEqual(r1, r2);
+  // Mystic: compare behavior, not the echoed config, which differs by the inputs under test.
+  const s1 = stripMode(r1), s2 = stripMode(r2);
+  delete s1.config;
+  delete s2.config;
+  assert.deepStrictEqual(s1, s2);
 });
 
 check('cairnLag=0 and postCost=0 eliminate superseded and expired-in-transit reads', () => {
