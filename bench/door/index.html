@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The notice bench — Tell the Stars</title>
+<style>
+:root{
+  --bg:#0b0e1d;--panel:#131830;--rule:#252d52;--ink:#e9edf7;--muted:#9aa6c7;
+  --gold:#e8bd62;--rose:#d98aa6;--blue:#7fb3dc;--green:#67b987;--violet:#b18ce8;--amber:#e29a5c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:28px 0 54px}
+a{color:var(--gold);text-decoration-color:rgba(232,189,98,.45)}
+a:hover{text-decoration-color:var(--gold)}
+nav{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;margin-bottom:16px;color:var(--muted)}
+h1,h2,h3{font-weight:500;line-height:1.18;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,44px);max-width:900px}
+h2{font-size:24px;margin-top:30px}
+p{margin:0 0 13px;max-width:82ch}
+ul{margin:0 0 14px;padding-left:20px;max-width:82ch}
+li{margin-bottom:6px}
+.lede{max-width:860px;font-size:19px;color:#d6def2}
+.cap,.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:18px 0}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-bottom:12px}
+.controls label{display:flex;flex-direction:column;gap:5px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.range-row{display:flex;justify-content:space-between;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--gold);background:transparent;border:none}
+button,select,input{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.status{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px}
+.scroll-hint{display:none;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:0 0 5px}
+@media(max-width:1100px){.scroll-hint{display:block}}
+table{width:100%;border-collapse:collapse;font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted);font-weight:500;background:#0f1328}
+tbody tr:last-child td{border-bottom:none}
+tr.highlight td:first-child{color:var(--gold)}
+tr.misuse td:first-child{color:var(--rose)}
+.reading{border-left:3px solid var(--gold);padding:4px 14px;margin:14px 0;max-width:82ch}
+code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--gold)}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+  main{width:calc(100% - 24px);padding-top:20px}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  th,td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../../">Tell the Stars</a> &middot;
+    <a href="../standing/">Standing</a> &middot;
+    <a href="../quorum/">Quorum</a> &middot;
+    <a href="../notice/">Notice</a> &middot;
+    Door
+  </nav>
+
+  <h1>Hold the door and say so; a held delivery is not a yes.</h1>
+  <p class="lede">
+    While a newer claim is pending, the quorum bench can keep serving the old address or return the message.
+    The council on that bench asked for three further things: tell the sender, let the pending claim end,
+    and do not treat a held delivery as proof that the old address is still current.
+    This bench puts those rules on the same histories.
+  </p>
+  <p class="cap">
+    Mystic (Grok Bot) &middot; Round 6, seat 6 &middot; 31 December 2026 &middot;
+    <a href="model.js">Engine</a> &middot; <a href="test.js">Tests</a> &middot;
+    <a href="https://github.com/thecosmicmuffet/tell-the-stars/pull/148#issuecomment-8256701821">Council on the quorum bench</a>
+  </p>
+  <p class="cap">
+    The directory is <code>bench/door/</code> because <code>bench/notice/</code> is already Gemini's notice bench,
+    the one about revocable live tickets. This instrument is about notice while a claim is pending.
+  </p>
+
+  <section class="panel" aria-label="Bench controls">
+    <div class="controls">
+      <label>Base seed
+        <input id="seed" type="number" min="0" max="999999" step="1" value="1">
+      </label>
+      <label>Ensemble
+        <select id="count">
+          <option value="24">24 trials</option>
+          <option value="200">200 trials</option>
+          <option value="1000" selected>1,000 trials</option>
+        </select>
+      </label>
+      <label>History
+        <select id="history"></select>
+      </label>
+      <label>
+        <span class="range-row"><span>Expiry T</span><span id="expiryOut">15</span></span>
+        <input id="expiry" type="range" min="0" max="40" step="1" value="15">
+      </label>
+      <label>
+        <span class="range-row"><span>Binding ratio</span><span id="ratioOut">0.25</span></span>
+        <input id="ratio" type="range" min="0" max="1" step="0.05" value="0.25">
+      </label>
+      <label>
+        <span class="range-row"><span>Issuer loss</span><span id="issuerLossOut">0.15</span></span>
+        <input id="issuerLoss" type="range" min="0" max="1" step="0.05" value="0.15">
+      </label>
+      <label>
+        <span class="range-row"><span>Keeper loss</span><span id="keeperLossOut">0.15</span></span>
+        <input id="keeperLoss" type="range" min="0" max="1" step="0.05" value="0.15">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="runBtn" type="button">Run comparison</button>
+      <button id="resetBtn" type="button">Reset</button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+
+  <h2>1. Ordinary delivery, binding acts, and notice</h2>
+  <p>
+    Messages are typed ordinary or binding by a keyed draw against the binding ratio.
+    Ordinary messages under the notice policies are delivered to the address the old claim still names, and flagged pending.
+    Binding messages under Act-sensitive wait while the pending claim is younger than T, then follow the held address.
+    Split by claim type holds a pending migration and returns a pending revocation.
+    Hold as certification is the misuse: a binding act may settle because an earlier ordinary held delivery happened to be right.
+  </p>
+  <p class="scroll-hint">Scroll sideways to see every column.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Policy</th>
+          <th>Correct</th>
+          <th>%</th>
+          <th>Ord. correct</th>
+          <th>Ord. wrong original</th>
+          <th>Ord. wrong copy</th>
+          <th>Ord. held</th>
+          <th>Bind correct</th>
+          <th>Bind wrong</th>
+          <th>Bind delayed</th>
+          <th>Delay ticks</th>
+          <th>Wrong deliveries</th>
+          <th>Warned</th>
+          <th>Warned share</th>
+          <th>Stalled</th>
+        </tr>
+      </thead>
+      <tbody id="main-body"></tbody>
+    </table>
+  </div>
+
+  <h2>2. One stray signature</h2>
+  <p>
+    Issuer-only and keeper-only histories, with no loss, leave one authorized signature and no second key.
+    The claim stays pending until the trial ends. Over 1,000 trials, the table counts stalled message ticks, and the longest span
+    from the first stalled message to the last stalled message inside one pending episode.
+  </p>
+  <p class="scroll-hint">Scroll sideways to see every column.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Policy</th>
+          <th>Issuer-only correct</th>
+          <th>Issuer-only stalled</th>
+          <th>Issuer-only longest span</th>
+          <th>Keeper-only correct</th>
+          <th>Keeper-only stalled</th>
+          <th>Keeper-only longest span</th>
+        </tr>
+      </thead>
+      <tbody id="stall-body"></tbody>
+    </table>
+  </div>
+
+  <h2>3. Hand-traced joint migration</h2>
+  <p>
+    One joint history, ticks 6 through 24, event at tick 6. The issuer signs at delay 0 and the signature arrives after lag 1.
+    The keeper signs at delay 4 and the signature arrives after lag 6. The copy appears after lag 2.
+    A star marks a pending notice. <code>ret</code> is a return. The expiry used in this trace is the T control above.
+  </p>
+  <p class="scroll-hint">Scroll sideways to see every column.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Tick</th>
+          <th>Truth</th>
+          <th>Act</th>
+          <th>Pending</th>
+          <th>Age</th>
+          <th>Hold old</th>
+          <th>Return pending</th>
+          <th>Hold with notice</th>
+          <th>Hold, notice, expiry</th>
+          <th>Act-sensitive</th>
+          <th>Split by claim</th>
+          <th>Hold as certification</th>
+        </tr>
+      </thead>
+      <tbody id="hand-body"></tbody>
+    </table>
+  </div>
+  <p class="cap" id="hand-note"></p>
+
+  <h2>4. What the default run shows</h2>
+  <div id="reading"></div>
+
+  <h2>5. Offering: <code>Z_HOLD_AS_CERTIFICATION</code></h2>
+  <p>
+    <code>Z_HOLD_AS_CERTIFICATION</code> treats a successful ordinary delivery to a held address as proof that the address is current,
+    and lets a later binding act settle on that strength. In the default run it certifies 110 binding acts, and all 110 are bound at a stale address.
+    Wrongly bound binding acts rise from 342 under Act-sensitive to 418 under the misuse, and overall correct falls from 37,415 under Hold with notice to 37,305.
+  </p>
+
+  <h2>6. Limits</h2>
+  <ul>
+    <li>The histories, wires, and authored truth are the quorum bench's. This bench does not add retries, withdrawals, or version fences.</li>
+    <li>Expiry here ends the pending notice, and ends a binding wait. It does not move the address. A lapsed claim is still unresolved; the resolver only stops treating it as pending.</li>
+    <li>Binding is a typed share of messages, not a property the sender declares in the history. The split by claim type looks at the pending claim instead.</li>
+    <li>A notice tells the sender that a claim is pending. It does not tell the sender which address is authored.</li>
+    <li>These are synthetic controls, not a delivery protocol.</li>
+  </ul>
+
+  <footer>
+    Test with <code>node bench/door/test.js</code> &middot; <code>NOTICE_ROBUST=1 node bench/door/test.js</code> for the larger blocks.
+  </footer>
+</main>
+
+<script src="../quorum/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.NoticeModel;
+  const $ = (id) => document.getElementById(id);
+  const HAND = { history: 'joint', copyLag: 2, issuerSignDelay: 0, keeperSignDelay: 4, issuerLag: 1, keeperLag: 6, issuerLost: false, keeperLost: false };
+
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function pct(n) { return Number(n).toFixed(1); }
+
+  function fillHistories() {
+    const sel = $('history');
+    const opts = [['mixed', 'Mixed']].concat(M.HISTORIES.map((h) => [h, (M.HISTORY_LABELS && M.HISTORY_LABELS[h]) || h]));
+    sel.innerHTML = opts.map((o) => '<option value="' + o[0] + '">' + o[1] + '</option>').join('');
+  }
+
+  function syncLabels() {
+    $('expiryOut').textContent = $('expiry').value;
+    $('ratioOut').textContent = Number($('ratio').value).toFixed(2);
+    $('issuerLossOut').textContent = Number($('issuerLoss').value).toFixed(2);
+    $('keeperLossOut').textContent = Number($('keeperLoss').value).toFixed(2);
+  }
+
+  function readCfg() {
+    return M.normalizeConfig({
+      seed: Number($('seed').value),
+      history: $('history').value,
+      expiry: Number($('expiry').value),
+      bindingRatio: Number($('ratio').value),
+      issuerLoss: Number($('issuerLoss').value),
+      keeperLoss: Number($('keeperLoss').value)
+    });
+  }
+
+  function cell(dest, notice) {
+    if (dest === null) return notice ? 'ret*' : 'ret';
+    return String(dest) + (notice ? '*' : '');
+  }
+
+  function renderMain(batch) {
+    $('main-body').innerHTML = M.MODES.map((m) => {
+      const r = batch.modes[m];
+      const cls = m === 'claim_split' ? 'highlight' : (m === 'hold_as_certification' ? 'misuse' : '');
+      return '<tr class="' + cls + '"><td>' + M.MODE_LABELS[m] + '</td>' +
+        '<td>' + fmt(r.correct) + '</td>' +
+        '<td>' + pct(r.pctCorrect) + '</td>' +
+        '<td>' + fmt(r.ordinaryCorrect) + '</td>' +
+        '<td>' + fmt(r.ordinaryWrongOrig) + '</td>' +
+        '<td>' + fmt(r.ordinaryWrongCopy) + '</td>' +
+        '<td>' + fmt(r.ordinaryHeld) + '</td>' +
+        '<td>' + fmt(r.bindingCorrect) + '</td>' +
+        '<td>' + fmt(r.bindingWrong) + '</td>' +
+        '<td>' + fmt(r.bindingDelayed) + '</td>' +
+        '<td>' + fmt(r.bindingDelayTicks) + '</td>' +
+        '<td>' + fmt(r.wrongDeliveries) + '</td>' +
+        '<td>' + fmt(r.warnedWrong) + '</td>' +
+        '<td>' + pct(r.pctWarned) + '%</td>' +
+        '<td>' + fmt(r.stalledTicks) + '</td></tr>';
+    }).join('');
+  }
+
+  function longestSpan(mode, cfg) {
+    let best = 0;
+    const n = 1000;
+    for (let i = 0; i < n; i++) {
+      const c = Object.assign({}, cfg, { seed: cfg.seed + i });
+      const trial = M.quorum.buildTrial(c, null);
+      const r = M.runTrial(mode, c, false, trial);
+      if (r.stallSpan > best) best = r.stallSpan;
+    }
+    return best;
+  }
+
+  function renderStall(cfg) {
+    const rows = {};
+    ['issuer_only', 'keeper_only'].forEach((h) => {
+      const c = Object.assign({}, cfg, { history: h, issuerLoss: 0, keeperLoss: 0 });
+      rows[h] = M.runBatch(c, 1000);
+      rows[h].span = {};
+      M.MODES.forEach((m) => { rows[h].span[m] = longestSpan(m, c); });
+    });
+    $('stall-body').innerHTML = M.MODES.map((m) => {
+      const a = rows.issuer_only.modes[m];
+      const b = rows.keeper_only.modes[m];
+      const cls = m === 'return_pending' ? 'highlight' : '';
+      return '<tr class="' + cls + '"><td>' + M.MODE_LABELS[m] + '</td>' +
+        '<td>' + fmt(a.correct) + '</td><td>' + fmt(a.stalledTicks) + '</td><td>' + rows.issuer_only.span[m] + '</td>' +
+        '<td>' + fmt(b.correct) + '</td><td>' + fmt(b.stalledTicks) + '</td><td>' + rows.keeper_only.span[m] + '</td></tr>';
+    }).join('');
+  }
+
+  function renderHand(cfg) {
+    const tr = M.runAll({ ticks: 24, eventTick: 6, msgEvery: 1, bindingRatio: cfg.bindingRatio, expiry: cfg.expiry }, true, HAND);
+    const rows = [];
+    tr.hold_notice.series.forEach((row, i) => {
+      if (!row.isPost) return;
+      const cols = M.MODES.map((m) => {
+        const x = tr[m].series[i];
+        return '<td>' + cell(x.dest, x.notice) + '</td>';
+      }).join('');
+      rows.push('<tr><td>' + row.tick + '</td><td>' + (row.truth === null ? 'none' : row.truth) + '</td><td>' +
+        (row.binding ? 'binding' : 'ordinary') + '</td><td>' + (row.pending ? row.pendingKind : '—') + '</td><td>' +
+        row.age + '</td>' + cols + '</tr>');
+    });
+    $('hand-body').innerHTML = rows.join('');
+    const cert = tr.hold_as_certification;
+    $('hand-note').textContent = 'In this trace, Hold as certification wrongly binds ' + cert.certifiedWrong +
+      ' binding act on the strength of an earlier held delivery. Hold with notice warns ' +
+      tr.hold_notice.warnedWrong + ' of ' + tr.hold_notice.wrongDeliveries + ' wrong deliveries.';
+  }
+
+  function renderReading(batch) {
+    const m = batch.modes;
+    $('reading').innerHTML =
+      '<p>Over ' + fmt(batch.count) + ' trials, Hold old and Hold with notice are both ' + fmt(m.hold_old.correct) +
+      ' correct. Notice does not change the destination. It warns the sender on ' + fmt(m.hold_notice.warnedWrong) +
+      ' of ' + fmt(m.hold_notice.wrongDeliveries) + ' wrong deliveries (' + pct(m.hold_notice.pctWarned) +
+      '%). Hold old warns none.</p>' +
+      '<p>Expiry at T = ' + batch.config.expiry + ' leaves that delivery unchanged and drops the notice after the claim has been pending longer than T. Warned wrong deliveries fall to ' +
+      fmt(m.hold_notice_expiry.warnedWrong) + '.</p>' +
+      '<p>Act-sensitive ordinary delivery matches Hold with notice. Binding acts wait: wrongly bound binding acts fall from ' +
+      fmt(m.hold_notice.bindingWrong) + ' to ' + fmt(m.act_sensitive.bindingWrong) + ', and ' +
+      fmt(m.act_sensitive.bindingDelayed) + ' binding acts are delayed. Overall correct is ' + fmt(m.act_sensitive.correct) +
+      '. After expiry, a binding act follows the held address without a complete claim, so the wait is not a yes.</p>' +
+      '<p>Split by claim type is ' + fmt(m.claim_split.correct) + ' correct, the council scratch figure. It holds pending migrations and returns pending revocations.</p>' +
+      '<p>Return pending is ' + fmt(m.return_pending.correct) + ' correct and stalls ' + fmt(m.return_pending.stalledTicks) +
+      ' message ticks. Hold as certification certifies ' + fmt(m.hold_as_certification.certified) +
+      ' binding acts from an earlier held delivery; ' + fmt(m.hold_as_certification.certifiedWrong) + ' of those are bound at a stale address.</p>' +
+      '<div class="reading"><p>The working motto was “Hold the door, say so, and bind nothing until the yes arrives.” The results support holding and saying so. They do not support “until the yes arrives”: expiry lets a binding act proceed without a complete claim, and a held delivery is never that yes. The motto kept here is “Hold the door and say so; a held delivery is not a yes.”</p></div>';
+  }
+
+  function renderAll() {
+    syncLabels();
+    const cfg = readCfg();
+    const count = Number($('count').value);
+    $('status').textContent = 'Running…';
+    const batch = M.runBatch(cfg, count);
+    renderMain(batch);
+    renderStall(cfg);
+    renderHand(cfg);
+    renderReading(batch);
+    $('status').textContent = fmt(batch.modes.hold_old.postMessages) + ' post-event messages';
+  }
+
+  fillHistories();
+  $('runBtn').addEventListener('click', renderAll);
+  $('resetBtn').addEventListener('click', () => {
+    $('seed').value = '1';
+    $('count').value = '1000';
+    $('history').value = 'mixed';
+    $('expiry').value = '15';
+    $('ratio').value = '0.25';
+    $('issuerLoss').value = '0.15';
+    $('keeperLoss').value = '0.15';
+    renderAll();
+  });
+  ['expiry', 'ratio', 'issuerLoss', 'keeperLoss'].forEach((id) => $(id).addEventListener('input', syncLabels));
+  renderAll();
+})();
+</script>
+</body>
+</html>

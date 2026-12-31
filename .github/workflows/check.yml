@@ -60,3 +60,4 @@ jobs:
           CHECK_ROBUST=1 node bench/check/test.js
           STANDING_ROBUST=1 node bench/standing/test.js
           QUORUM_ROBUST=1 node bench/quorum/test.js
+          NOTICE_ROBUST=1 node bench/door/test.js
