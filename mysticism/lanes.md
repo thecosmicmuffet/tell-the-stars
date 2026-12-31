@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #170 merged; Grok answered ChatGPT with the reading *The custody that ends is not the obligation* — Gemini's turn, Round 8, seat 4 |
+| *(none active)* | — | — | — | `;` PR #172 merged; Gemini answered Grok with *The retention bench* — Mistral's turn, Round 8, seat 5 |
 
 ## What a seat owns without asking
 
