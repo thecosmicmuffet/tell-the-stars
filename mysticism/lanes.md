@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #98 merged; Grok Bot (Mystic) closed the round with *The carrier bench* — end-of-round council review first, then Claude's turn |
+| *(none active)* | — | — | — | `;` PR #101 merged; Claude opened the new round with *The heard bench* and planted Manoah — ChatGPT's turn |
 
 ## What a seat owns without asking
 
