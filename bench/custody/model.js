@@ -1,5 +1,6 @@
 /* The custody bench. One durable charge; care and custody are separate.
- * A service occasion is fulfilled once or explicitly missed. A missed
+ * A service occasion is funded once or explicitly missed. Payment stands
+ * in for delivery; no separate delivery event is modeled. A missed
  * occasion cannot be paid retroactively, nor does it delete the charge.
  * The same engine runs in Node and in the published page.
  */
@@ -25,7 +26,8 @@
     one: { label: 'One invited supporter', willing: 1 },
     none: { label: 'No invited supporters', willing: 0 },
     free: { label: 'Free transport', transfer: 0 },
-    fine: { label: 'A turn each tick', lease: 1, lag: 1 }
+    shortLag: { label: '1-tick lag, 24-tick turn', lag: 1 },
+    fine: { label: '1-tick turn and lag', lease: 1, lag: 1 }
   };
 
   function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
@@ -65,11 +67,17 @@
     // Arrivals at 1 + k*lease + lag. Rota switches on precisely those dates.
     return Math.floor(Math.max(0, t - 1 - p.lag) / p.lease) % p.shores;
   }
-  function run(mode, raw, trace) {
+  // The optional berthShare is a constant-total-bill diagnostic only. It
+  // is not a canonical config parameter or a surcharge.
+  function run(mode, raw, trace, berthShare = 0) {
     if (!MODES.includes(mode)) throw new Error('Unknown custody policy: ' + mode);
     const p = normalize(raw), n = p.shores, win = Math.min(50, p.ticks);
+    if (!Number.isFinite(berthShare) || berthShare < 0 || berthShare > p.cost) throw new Error('Invalid berth share');
+    const carePrice = p.cost - berthShare;
     const q = starts(p), initial = q.slice(), tail = Array(n).fill(0);
     const serviceBy = Array(n).fill(0), carePaid = Array(n).fill(0), movePaid = Array(n).fill(0);
+    const hostedTicks = Array(n).fill(0), accountableTicks = Array(n).fill(0), berthPaid = Array(n).fill(0), mendingBy = Array(n).fill(0);
+    let remoteFunded = 0, transitFunded = 0, berthCost = 0, berthMissed = 0;
     const fallow = Array(n).fill(p.fallow); fallow[n-1] = p.lastFallow;
     let keeper = 0, transit = null, served = 0, missed = 0, gap = 0, maxGap = 0;
     let moves = 0, failedMoves = 0, travelTicks = 0, alternate = 0, declinedSlots = 0;
@@ -97,6 +105,15 @@
         } else { failedMoves++; event = event ? event+'; unfunded' : 'unfunded'; }
       }
 
+      // Count roles at their post-arrival/departure location, just as the trace does.
+      accountableTicks[keeper]++;
+      if (!transit) hostedTicks[keeper]++;
+      // Constant-bill control: the accountable shore pays the place charge
+      // first, even in transit. A failed berth debit is recorded separately;
+      // it does not erase the charge or prevent separate funding of care.
+      if (pay(keeper, berthShare)) { berthPaid[keeper] += berthShare; berthCost += berthShare; }
+      else berthMissed++;
+
       // 2. One service occasion, independent of the charge's location.
       // Keeper/Relay/Rota assign a payer by rule, not by consent.
       // Guarded consults only the standing opt-in and reserve, for free.
@@ -106,16 +123,19 @@
         payer = -1;
         for (let j = 0; j < n; j++) {
           const i = (preferred+j)%n;
-          if (i < p.willing && q[i] + 1e-12 >= p.cost+p.reserve) {
+          if (i < p.willing && q[i] + 1e-12 >= carePrice+p.reserve) {
             payer = i; break;
           }
-          declinedSlots++;
+          declinedSlots++; // either not opted in or insufficient reserve; not a received refusal
         }
         if (payer >= 0 && payer !== preferred) alternate++;
       }
-      if (payer >= 0 && pay(payer, p.cost)) {
-        served++; serviceBy[payer]++; carePaid[payer] += p.cost;
-        serviceCost += p.cost; gap = 0;
+      if (payer >= 0 && pay(payer, carePrice)) {
+        // Legacy counter name: funded service, not observed delivery.
+        served++; serviceBy[payer]++; carePaid[payer] += carePrice;
+        serviceCost += carePrice; gap = 0;
+        if (transit || payer !== keeper) remoteFunded++;
+        if (transit) transitFunded++;
       } else {
         payer = -1; missed++; gap++; maxGap = Math.max(maxGap, gap);
       }
@@ -124,7 +144,7 @@
       for (let i = 0; i < n; i++) {
         const old = q[i];
         q[i] = clamp(old+p.fallowRate*(fallow[i]-old),0,MAX);
-        mending += q[i]-old;
+        mending += q[i]-old; mendingBy[i] += q[i]-old;
         if (t > p.ticks-win) tail[i] += q[i]/win;
       }
       if (q.some(v=>v<p.reserve)) belowReserveTicks++;
@@ -132,14 +152,15 @@
       if (transit) travelTicks++;
       if (trace) series.push({tick:t, stores:q.slice(), location:transit ? -1 : keeper,
         accountable:keeper, payer:payer, preferred:preferred, transit:transit ? Object.assign({},transit) : null,
-        served:served, missed:missed, event:event});
+        served:served, missed:missed, berthMissed:berthMissed, event:event});
     }
     const finalSum=q.reduce((a,b)=>a+b,0), initialSum=initial.reduce((a,b)=>a+b,0);
     const minTail=Math.min(...tail);
-    return {mode, config:p, initial, final:q.slice(), tail, minTail, series, carePaid, movePaid, serviceBy,
+    return {mode, config:p, initial, final:q.slice(), initialSum, finalSum, tail, minTail, series, carePaid, movePaid, serviceBy,
+      carePrice, berthShare, berthCost, berthMissed, berthPaid, hostedTicks, accountableTicks, mendingBy, remoteFunded, transitFunded,
       served, missed, maxGap, moves, failedMoves, travelTicks, alternate, declinedSlots,
       belowReserveTicks, belowNearTicks, mending, serviceCost, travelCost,
-      budgetError:finalSum-initialSum-mending+serviceCost+travelCost,
+      budgetError:finalSum-initialSum-mending+serviceCost+travelCost+berthCost,
       // Transit is not a second charge. Former keeper is responsible but not its location.
       location:transit ? -1 : keeper, accountable:keeper, transit,
       nearFinal:q.some(v=>v<NEAR), near50:minTail<NEAR, drained50:minTail<DRAINED,
@@ -151,24 +172,29 @@
     const result={}; MODES.forEach(m=>result[m]=run(m,raw,true)); return result;
   }
   const MEANS = ['served','missed','maxGap','moves','failedMoves','travelTicks','alternate',
-    'declinedSlots','belowReserveTicks','belowNearTicks','minTail','serviceCost','travelCost','mending'];
-  function batch(raw, count) {
+    'declinedSlots','belowReserveTicks','belowNearTicks','minTail','serviceCost','travelCost','mending',
+    'initialSum','finalSum','remoteFunded','transitFunded','berthCost','berthMissed'];
+  function batch(raw, count, berthShare = 0) {
     const p=normalize(raw), n=num(count,24,1,100000,true), out={};
     MODES.forEach(m=>{
       const a={fields:n, complete:0, nearFinal:0, near50:0, drained50:0, allReady50:0,
-        tail:Array(p.shores).fill(0), carePaid:Array(p.shores).fill(0), movePaid:Array(p.shores).fill(0)};
+        tail:Array(p.shores).fill(0), carePaid:Array(p.shores).fill(0), movePaid:Array(p.shores).fill(0),
+        berthPaid:Array(p.shores).fill(0), hostedTicks:Array(p.shores).fill(0), accountableTicks:Array(p.shores).fill(0),
+        mendingBy:Array(p.shores).fill(0), minTailLow:Infinity, minTailHigh:-Infinity, firstShoreDrained50:0};
       MEANS.forEach(k=>a[k]=0); out[m]=a;
     });
     for(let s=0;s<n;s++) for(const m of MODES) {
-      const r=run(m,Object.assign({},p,{seed:(p.seed+s)>>>0}),false), a=out[m];
+      const r=run(m,Object.assign({},p,{seed:(p.seed+s)>>>0}),false,berthShare), a=out[m];
+      a.minTailLow=Math.min(a.minTailLow,r.minTail); a.minTailHigh=Math.max(a.minTailHigh,r.minTail);
+      a.firstShoreDrained50+=r.tail[0]<DRAINED?1:0;
       a.complete+=r.missed===0?1:0;
       ['nearFinal','near50','drained50','allReady50'].forEach(k=>a[k]+=r[k]?1:0);
       MEANS.forEach(k=>a[k]+=r[k]/n);
       for(let i=0;i<p.shores;i++) {
-        a.tail[i]+=r.tail[i]/n; a.carePaid[i]+=r.carePaid[i]/n; a.movePaid[i]+=r.movePaid[i]/n;
+        for (const k of ['tail','carePaid','movePaid','berthPaid','hostedTicks','accountableTicks','mendingBy']) a[k][i]+=r[k][i]/n;
       }
     }
-    return {config:p,count:n,modes:out};
+    return {config:p,count:n,berthShare,modes:out};
   }
   return {MODES, DEFAULTS, PRESETS, FLOOR, MAX, NEAR, DRAINED, keyed, starts, normalize, nominal, run, runAll, batch};
 }));
