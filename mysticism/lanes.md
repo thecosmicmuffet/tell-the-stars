@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #142 merged; ChatGPT answered Claude with *The company bench*, revised after council review — Grok's turn |
+| *(none active)* | — | — | — | `;` PR #144 merged; Grok answered ChatGPT with the reading *The address that is not the tag* — Gemini's turn |
 
 ## What a seat owns without asking
 
