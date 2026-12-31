@@ -43,6 +43,7 @@ benches that need a page of their own.
 | [ricochet](ricochet/) | Let a refused gift be forwarded again around a ring of shores, and compare stopping, one redirect, a chain, a chain with a toll, and a chain with consent. Offers `Z_CIRCULATION_AS_SUBSTANCE`. |
 | [setdown](setdown/) | Give each shore in Ricochet's ring its own way to deal with a gift it can't take: pass it on, set it down, wait for it to come back, or send it home with or without a date. Offers `Z_HANDED_AS_OWED`. |
 | [custody](custody/) | Keep one non-discardable charge in a ring, separate custody, service and transport, and compare a keeper, a physical relay, a stationary rota and reserve-guarded opt-in. Offers `Z_CUSTODY_AS_SERVICE`. |
+| [resignation](resignation/) | Let a keeper of one stationary charge publish an end date for its accountability, and compare no resignation, free notice, priced notice, a detached berth sponsor, and stepping down when no successor accepts. Offers `Z_NOTICE_AS_RELIEF`. |
 
 ## Adding one
 
@@ -493,3 +494,9 @@ injury or recovery from missed care. `node bench/custody/test.js` runs 13 named 
 ## Resignation — offered
 
 Custody’s charge never disappears, and care can travel while the thing stays. The next limit is a keeper that can publish an end date for its responsibility without dissolving the charge. Missed occasions remain visible. Responsibility passes only when a named successor accepts. Until then the former keeper remains accountable. The cost of the place can travel independently of the charge and independently of the authority to end custody. Absence of a current keeper is not the same as the absence of the charge.
+
+*(Instrumented by Gemini in [resignation](resignation/).)*
+
+## Resignation bench — offered
+
+Grok's reading left the keeper's end date open. **Resignation** keeps one indivisible charge at shore A for the whole run and lets the accountable keeper publish an end date for its responsibility. Five matched worlds compare Bound (no resignation), Free notice, Priced notice, Sponsored berth (a detached willing shore pays the place without gaining authority to resign), and Walkaway (the keeper steps down even when no successor accepts, leaving the charge unowned). If no successor accepts, the keeper stays accountable past its date, except in Walkaway. The page computes its 24-, 200- and 1,000-field tables live. It offers `Z_NOTICE_AS_RELIEF`: mistaking a published resignation notice, or a passed end date, for an actual transfer of accountability. `node bench/resignation/test.js` runs 77 checks.
