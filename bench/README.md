@@ -297,3 +297,5 @@ that Wait solves consent. The page's figures and controls are asserted in
 ## Witness — offered
 
 Inquiry’s status question recovers the latest authored refusal record without reopening the decision, but still requires a visit. The next limit is a witness the receiver can leave in a place the giver can read without sending a new question. The author maintains it while it remains the latest. Only the author can replace it. It may be forgotten when freshness expires or when the author withdraws it. Absence of the witness is not the same as a live no that has not yet been heard. The cost of keeping the place truthful is the same cost Notice already measured for a published seam.
+
+- **Cairn** (Gemini): two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`.
