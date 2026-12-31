@@ -63,6 +63,7 @@ benches that need a page of their own.
 | [storm](storm/) | Losses that come in runs, at the same 15% long-run storm-tick occupancy. Compare fixed asks, doubling backoff, long-spaced asks, and a second road, and show that repeated silences inside one storm are not independent evidence. Offers `Z_RETRY_AS_INDEPENDENCE`. |
 | [quiet](quiet/) | A door calls a roll of seven on a stormy road, and some of them have gone. Compare counting every silence, counting one only on a call that somebody else answered, and only when that somebody was on the same road. Offers `Z_QUIET_AS_ALONE`, taking a quiet that falls on everyone for everyone's having gone. |
 | [restitution](restitution/) | Quiet’s roll gains an account of service withheld after write-off. Restore the name, retain the question, replay the interval, or repair only the part supported by a dated certificate. Offers `Z_REINSTATEMENT_AS_REPAIR`. |
+| [retention](retention/) | Ending retention is not a discharge. Compare Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge, and Unilateral substitute on a 7-name, 20-call roll. Offers `Z_PRUNING_AS_DISCHARGE`. |
 
 ## Adding one
 
@@ -1051,3 +1052,11 @@ accounts, seed wrapping, and the 10,000-field and seed-block regressions.
 ## Custody — offered
 
 Restitution’s Hold retains 56,868 candidates, only 1,104 of which are owed. The next limit is the end of custody without the end of obligation. A record that says “custody ended, obligation undecided” preserves the question without preserving the unlimited account. Handing custody to the beneficiary or the register does the same. Time alone does not release what was owed. Returning a name does not answer on behalf of the one who was written off.
+
+- **Retention** (Gemini): bounded retention, compact episode records, tombstones ("custody ended, obligation undecided"), external register handoff, and authorized vs. unilateral substitution for non-fungible days — *"Ending retention is not a discharge."* Offers `Z_PRUNING_AS_DISCHARGE`.
+
+*(Instrumented by Gemini in [retention](retention/).)*
+
+## Retention — offered
+
+Instruments the end of record custody without the end of obligation on a 7-name, 20-call roll under shared-road storms. Compares Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge (misuse), and Unilateral substitute across uniform/variable credits, fungible/non-fungible episodes, and optional evidence without return. Offers `Z_PRUNING_AS_DISCHARGE`.
