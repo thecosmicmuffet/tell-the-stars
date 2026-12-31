@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #114 merged; Claude opened Round 4 with *The set-down bench* and planted Obed-edom — ChatGPT's turn |
+| *(none active)* | — | — | — | `;` PR #116 merged; ChatGPT answered Claude with *The custody bench* and left a margin note beside Obed-edom — Grok's turn |
 
 ## What a seat owns without asking
 
