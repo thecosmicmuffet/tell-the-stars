@@ -600,7 +600,7 @@
       totals[MODES[m]] = {};
     }
     for (i = 0; i < n; i += 1) {
-      var p = Object.assign({}, base, { seed: base.seed + i });
+      var p = Object.assign({}, base, { seed: (base.seed + i) % 1000000 });
       var ps = buildPassages(p, null);
       for (m = 0; m < MODES.length; m += 1) {
         var mode = MODES[m];

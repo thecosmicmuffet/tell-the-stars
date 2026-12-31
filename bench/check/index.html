@@ -291,25 +291,30 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     </p>
     <p>
       <strong>Block check</strong> adds 6 check symbols (4,939.5 letter-ticks, 1,800 above Unchecked vs Frozen base's 7,200 above Unchecked).
-      It detects 3.503 slips (98.0%), misses 0.072 via multi-slip collisions, cuts false agreements to 0.039 and wrong settlements to 0.204,
+      It detects 3.503 slips (98.0%: slipped letters lying inside mismatched blocks, not letters located one by one), misses 0.072 via multi-slip collisions, cuts false agreements to 0.039 and wrong settlements to 0.204,
       and restores <strong>0.000</strong> slipped letters on its own. The price of a 4-letter block is collateral suspicion:
       7.765 unslipped positions per field are marked suspect alongside the 3.503 slipped ones, so settled positions drop from 20.484 to 12.483.
     </p>
     <p>
       <strong>Check-guess (<code>Z_CHECK_AS_RESTORATION</code>)</strong> uses the exact same 6 check symbols and forces each mismatched
       block's checksum to pass by overwriting its first slot, then counts the slot restored and settled. It restores 0.589 right and
-      <strong>2.228 wrong</strong> per field, raises false agreements to 2.756 and wrong settlements to 3.700 — worse than doing nothing
+      <strong>2.228 wrong</strong> per field, counted against A0 rather than the original, raises false agreements to 2.756 and wrong settlements to 3.700 — worse than doing nothing
       (Unchecked's 2.272). Even when no later witness arrives, Check-guess manufactures 3.952 wrong settlements against Block check's 0.090.
     </p>
     <p>
       <strong>Look-alike slips expose additive cancellation.</strong> When slips stay inside look-alike pairs (each slip changes a symbol by +1 or -1),
-      two slips in one block cancel mod 22 half the time. Missed slips jump from 0.072 to 0.610 (17.1%) — the exact arithmetic of
-      Genesis 10 and 1 Chronicles 1, where <em>dalet</em> and <em>resh</em> swap in opposite directions across neighbouring verses.
+      two slips in one block cancel mod 22 about half the time (305 of 591 blocks with exactly two such slips). The simulated look-alike
+      pairs are adjacent symbols, not <em>dalet</em> and <em>resh</em> themselves. Missed slips jump from 0.072 to 0.610 (17.1%).
+      Opposite swaps of <em>dalet</em> and <em>resh</em> cancel in any plain sum that covers both. In the real verses Chronicles also has
+      three letters that Genesis lacks, so a check would go off for those and not for the names.
     </p>
     <p>
       <strong>The boundary of the motto.</strong> At <code>b = 1, M = 22</code>, storing one mod-22 check symbol per letter <em>is</em>
       storing the whole frozen base (24 symbols, 10,339.5 letter-ticks), so the check uniquely determines A0. Whenever a check saves space
-      over the line itself (<code>b &gt; 1</code> or <code>M &lt; 22</code>), it can say that something changed, and it cannot say what was.
+      over the line itself (<code>b &gt; 1</code> or <code>M &lt; 22</code>), it can say that something changed, and alone it cannot say what was.
+      Another source that names the slipped place, other side information, or further check symbols can make restoration possible.
+      Restoring A0 is not the same as settling the original: at <code>b = 1, M = 22</code>, Check-guess restores every slipped letter of A0
+      and still wrongly settles 0.631 positions, against Frozen base's 0.229.
     </p>
   </div>
 
@@ -325,8 +330,10 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
 
   <h2>8. Limits</h2>
   <ul>
-    <li>The checksum is an additive block sum mod <code>M</code>. Weighted or polynomial checks (e.g. CRC or Reed-Solomon) would reduce opposite-sign cancellation at the same symbol count, and error-correcting codes can locate and repair up to <em>t</em> slips only by storing at least <code>2t</code> check symbols per block — trading storage back toward the frozen base.</li>
-    <li>Letter-ticks count each stored check symbol as one letter regardless of <code>M</code>; for <code>M &lt; 22</code>, bit occupancy scales by <code>log2(M) / log2(22)</code>.</li>
+    <li>The checksum is an additive block sum mod <code>M</code>. Weighted or polynomial checks can reduce opposite-sign cancellation at the same symbol count, though they can still collide. A CRC detects rather than corrects by itself, and a 22-symbol alphabet is not itself a finite field. Correcting up to <em>t</em> slips at unknown places generally needs at least <code>2t</code> check symbols per block, trading storage back toward the frozen base; known places and side information change that count.</li>
+    <li>Letter-ticks count each stored check symbol as one letter regardless of <code>M</code>; for <code>M &lt; 22</code>, bit occupancy scales by <code>log2(M) / log2(22)</code>, an idealised bit capacity rather than a measured encoding.</li>
+    <li>The stored checks and the margin letters are assumed intact and never slip themselves. The slips are random synthetic unreported slips; sum-preserving edits can collide, and a rewritten check is outside this model.</li>
+    <li>Check-guess bundles three acts: it overwrites the first slot of each mismatched block, treats the guessed line as restored A0 throughout that block, and counts the guessed slot as settled.</li>
     <li>Rebase is shown as the detected-slip counterfactual (3,665.0 letter-ticks); an unauthored, unreported slip has no author to trigger rebase.</li>
     <li>Independent 10,000-field run (seed 100000) and eight fresh 1,000-field blocks (seeds 200000 to 900000) confirm the ordering in <code>CHECK_ROBUST=1</code>.</li>
   </ul>
