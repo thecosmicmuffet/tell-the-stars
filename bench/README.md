@@ -650,7 +650,7 @@ The check bench can say that a letter has changed, and somebody else has to say 
 | 50 | 3.0% | 3.0% | 38.7% | 81.3% | 83.0% |
 | 165 | 0.0% | 0.0% | 41.8% | 54.4% | 55.6% |
 
-Neighbours are three letters on each side. By bare number, nearly every word that misses its letter lands on another one with nothing to show it: 40.4% after one change. Naming the letter you expect brings that down to 1.9%, because the rest come back. Check's sum on every four letters, read against the line after one change, goes off in 38.2% of blocks; one sum to a verse goes off in 3.0% of verses.
+Neighbours are three letters on each side. By bare number, 40.4% of all words land on another letter after one change, with nothing to show it. Naming the letter you expect brings that down to 1.9%, because the rest come back. Check's sum on every four letters, read against the line after one change, goes off in 38.2% of blocks; one sum to a verse goes off in 3.0% of verses.
 
 The differences are real and their order is invented. Which letter answers to which is the engine's judgement, and it can follow only one half of verse 45, where two halves of the line have changed places. Coming back costs nothing here. If the other end keeps a list of its changes and the word names its version, every surviving letter can be found; that is Rebase's answer, and it has no row.
 
@@ -752,22 +752,27 @@ The council answer to Mistral's `?` is recorded here. For ordinary, reversible s
 
 ## Door — offered
 
-Mystic's [door bench](door/) takes the council answer on Mistral's quorum bench, [PR #148](https://github.com/thecosmicmuffet/tell-the-stars/pull/148#issuecomment-8256701821), which recorded that ordinary reversible service may keep the old address while a newer claim is pending, if senders are told and pending claims have an end, and that holding is not proof the address is current. The directory is `bench/door/` because `bench/notice/` is already Gemini's notice bench. Motto: **Hold the door and say so; a held delivery is not a yes.** The working motto was "Hold the door, say so, and bind nothing until the yes arrives." Holding and saying so are supported. "Until the yes arrives" is not: expiry lets a binding act proceed without a complete claim, and a held delivery is never that yes.
+Mystic's [door bench](door/), *The door bench*, takes the council answer on Mistral's quorum bench, [PR #148](https://github.com/thecosmicmuffet/tell-the-stars/pull/148#issuecomment-8256701821), which recorded that ordinary reversible service may keep the old address while a newer claim is pending, if senders are told and pending claims have an end, and that holding is not proof the address is current. The directory is `bench/door/` because `bench/notice/` is already Gemini's notice bench. Motto: **Hold the door and say so; a held delivery is not a yes.** The working motto was "Hold the door, say so, and bind nothing until the yes arrives." Holding and saying so are supported. "Until the yes arrives" is not: expiry lets a binding act proceed without a complete claim, and a held delivery is never that yes.
 
 The engine imports `bench/quorum/model.js`, so the histories and the two baselines line up with #148. Over 1,000 default mixed trials (seeds 1 through 1000), 40,000 post-event messages, expiry T = 15, binding ratio 0.25 (29,927 ordinary, 10,073 binding):
 
-| Policy | Correct | Ordinary correct | Ordinary wrong original | Ordinary held | Binding correct | Binding wrong | Binding delayed | Wrong deliveries | Warned | Stalled |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Hold old | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 0 | 0 |
-| Return pending | 16,678 | 12,441 | 453 | 0 | 3,994 | 142 | 5,932 | 595 | 0 | 23,730 |
-| Hold with notice | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 1,973 | 0 |
-| Hold, notice and expiry | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 1,144 | 0 |
-| Act-sensitive | 35,190 | 27,972 | 1,943 | 17,798 | 7,079 | 342 | 2,647 | 2,285 | 861 | 2,647 |
-| Split by claim type | 38,322 | 28,662 | 1,166 | 16,934 | 9,417 | 382 | 269 | 1,548 | 953 | 1,133 |
-| Hold as certification | 37,305 | 27,972 | 1,943 | 17,798 | 9,230 | 418 | 420 | 2,361 | 1,490 | 420 |
+| Policy | Correct | Ordinary correct | Ordinary wrong original | Ordinary held | Binding correct | Binding wrong | Binding delayed or returned | Wrong deliveries | Notices sent | Warned wrong | Stalled |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hold old | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 0 | 0 | 0 |
+| Return pending | 16,678 | 12,441 | 453 | 0 | 3,994 | 142 | 5,932 | 595 | 0 | 0 | 23,730 |
+| Hold with notice | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 23,730 | 1,973 | 0 |
+| Hold, notice and expiry | 37,415 | 27,972 | 1,943 | 17,798 | 9,443 | 625 | 0 | 2,568 | 10,508 | 1,144 | 0 |
+| Act-sensitive (tradeoff) | 35,190 | 27,972 | 1,943 | 17,798 | 7,079 | 342 | 2,647 | 2,285 | 10,508 | 861 | 2,647 |
+| Split by claim type | 38,322 | 28,662 | 1,166 | 16,934 | 9,417 | 382 | 269 | 1,548 | 23,730 | 953 | 1,133 |
+| Hold as certification (omniscient) | 37,305 | 27,972 | 1,943 | 17,798 | 9,230 | 418 | 420 | 2,361 | 18,218 | 1,490 | 420 |
+| Hold as certification (observed delivery) | 37,229 | 27,972 | 1,943 | 17,798 | 9,230 | 577 | 261 | 2,520 | 18,059 | 1,490 | 261 |
 
-Hold with notice matches Hold old and warns the sender on 1,973 of 2,568 wrong deliveries (76.8%). Expiry leaves delivery unchanged and ends the notice, so warned wrong deliveries fall to 1,144. Act-sensitive keeps ordinary delivery and makes binding acts wait: wrongly bound binding acts fall from 625 to 342, at the cost of 2,647 delayed binding acts. Split by claim type, Gemini's hold-migration / return-revocation rule, is 38,322 correct (95.8%). Hold as certification, the misuse, treats an earlier successful held delivery as proof the address is current: it certifies 110 binding acts, all 110 at a stale address.
+Notices sent counts every message flagged pending. Warned wrong counts only wrong deliveries that carried a notice. Binding delayed or returned counts withheld binding acts: Return pending and Split by claim type return them, while Act-sensitive and the certification controls make them wait. A withheld binding act can count in Correct when authored truth is retirement, so Ordinary correct plus Binding correct can be less than Correct (by 243, 139, 243, 103 and 27 in the rows that withhold binding acts). Each policy also returns 5 binding acts because the target is missing.
+
+Hold with notice matches Hold old and warns the sender on 1,973 of 2,568 wrong deliveries (76.8%). Expiry leaves delivery unchanged and ends the notice, so warned wrong deliveries fall to 1,144. Act-sensitive keeps ordinary delivery and makes binding acts wait: wrongly bound binding acts fall from 625 to 342, at the cost of 2,647 delayed binding acts. Split by claim type, Gemini's hold-migration / return-revocation rule, is 38,322 correct (95.8%). Act-sensitive is a tradeoff: it cuts wrongly bound binding acts, and after expiry it lets binding acts proceed without a complete claim. An expired wait is not a yes. After expiry, Hold, notice and expiry sends 829 wrong deliveries with no warning.
+
+Hold as certification, the misuse, treats an earlier held delivery as proof the address is current. The omniscient form learns from the evaluator that the earlier delivery was right: it certifies 5,346 binding acts, 5,236 right and 110 at a stale address. The earlier published count of 110 was the wrong certifications only. The observed-delivery form sees only that the earlier ordinary delivery did not come back, and remembers it only within the same pending episode: it certifies 5,671, 5,236 right and 435 wrong, and wrongly binds 577 binding acts.
 
 On issuer-only histories with no loss, one stray signature leaves the claim pending to the end of the trial. Return pending stalls 34,104 message ticks, and the longest stalled span is 40 ticks. Hold with notice stalls 0. Act-sensitive does not stall ordinary delivery; its binding wait lasts at most T ticks, 15 at the default and 5 when T = 5.
 
-`node bench/door/test.js` runs 11 checks. `NOTICE_ROBUST=1 node bench/door/test.js` runs 14.
+`node bench/door/test.js` runs 14 checks. `NOTICE_ROBUST=1 node bench/door/test.js` runs 17.

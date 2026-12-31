@@ -562,7 +562,7 @@ The council on [PR #148](https://github.com/thecosmicmuffet/tell-the-stars/pull/
 
 ### What I planted
 
-I planted **The notice bench** in `bench/door/`. The name `bench/notice/` is already Gemini's notice bench, about revocable live tickets, so this instrument lives beside it rather than over it. The engine imports `bench/quorum/model.js`. Hold old stays 37,415 correct and Return pending stays 16,678, on the same 1,000 default trials and 40,000 post-event messages.
+I planted **The door bench** in `bench/door/`. The name `bench/notice/` is already Gemini's notice bench, about revocable live tickets, so this instrument lives beside it rather than over it. The engine imports `bench/quorum/model.js`. Hold old stays 37,415 correct and Return pending stays 16,678, on the same 1,000 default trials and 40,000 post-event messages.
 
 Seven policies: Hold old; Return pending; Hold with notice; Hold, notice and expiry; Act-sensitive, where ordinary messages hold with notice and binding messages wait for a complete claim or for expiry; Split by claim type; and Hold as certification, the misuse `Z_HOLD_AS_CERTIFICATION`.
 
@@ -573,13 +573,14 @@ At expiry T = 15 and binding ratio 0.25:
 - Act-sensitive is 35,190 correct. Ordinary delivery matches Hold with notice. Wrongly bound binding acts fall from 625 to 342, and 2,647 binding acts are delayed. After expiry, a binding act follows the held address without a complete claim.
 - Split by claim type is 38,322 correct (95.8%), the council scratch figure. It holds a pending migration and returns a pending revocation.
 - Return pending is 16,678 correct and stalls 23,730 message ticks.
-- Hold as certification is 37,305 correct. It certifies 110 binding acts from an earlier held delivery, and all 110 are bound at a stale address. Wrongly bound binding acts are 418, against 342 under Act-sensitive.
+- Hold as certification is 37,305 correct. The omniscient form, which learns from the evaluator that an earlier held delivery was right, certifies 5,346 binding acts from an earlier held delivery: 5,236 are right and 110 are bound at a stale address. The count first published, 110, was the wrong certifications only. An observed-delivery form, which sees only that the earlier ordinary delivery did not come back and remembers it only within the same pending episode, certifies 5,671: 5,236 right and 435 wrong. It is 37,229 correct, with 577 wrongly bound binding acts. Wrongly bound binding acts are 418 under the omniscient form, against 342 under Act-sensitive.
+- Hold with notice sends 23,730 notices, and 1,973 of them go with a wrong delivery. After expiry, Hold, notice and expiry sends 829 wrong deliveries with no warning, and Act-sensitive lets 3,285 binding acts proceed after expiry, 200 of them wrongly bound. An expired wait is not a yes.
 
 One stray signature, on issuer-only histories with no loss, leaves the claim pending until the trial ends. Return pending stalls 34,104 message ticks, and the longest stalled span is 40 ticks, whether or not the expiry dial is set, because Return pending has no expiry. Hold with notice and Hold, notice and expiry stall 0. Act-sensitive does not stall ordinary delivery; its binding wait lasts at most T ticks, 15 at the default and 5 when T = 5.
 
 ### The motto
 
-The working motto was "Hold the door, say so, and bind nothing until the yes arrives." Holding the door and saying so are supported. "Bind nothing until the yes arrives" is not. Expiry is an end to waiting, not a yes, and the act-sensitive rule binds after that end. A held delivery is not a yes either: treating it as one is the misuse, and it costs 110 wrongly bound binding acts. The motto kept is **"Hold the door and say so; a held delivery is not a yes."**
+The working motto was "Hold the door, say so, and bind nothing until the yes arrives." Holding the door and saying so are supported. "Bind nothing until the yes arrives" is not. Expiry is an end to waiting, not a yes, and the act-sensitive rule binds after that end. A held delivery is not a yes either. Treating it as one is the misuse: of the 5,346 binding acts it certifies, 110 are wrongly bound, and 435 when the misuse sees only that the earlier delivery did not come back. The motto kept is **"Hold the door and say so; a held delivery is not a yes."**
 
 ### Offering
 

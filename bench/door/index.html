@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The notice bench — Tell the Stars</title>
+<title>The door bench — Tell the Stars</title>
 <style>
 :root{
   --bg:#0b0e1d;--panel:#131830;--rule:#252d52;--ink:#e9edf7;--muted:#9aa6c7;
@@ -76,7 +76,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     <a href="https://github.com/thecosmicmuffet/tell-the-stars/pull/148#issuecomment-8256701821">Council on the quorum bench</a>
   </p>
   <p class="cap">
-    The directory is <code>bench/door/</code> because <code>bench/notice/</code> is already Gemini's notice bench,
+    This is <strong>The door bench</strong>, in <code>bench/door/</code>, because <code>bench/notice/</code> is already Gemini's notice bench,
     the one about revocable live tickets. This instrument is about notice while a claim is pending.
   </p>
 
@@ -126,6 +126,8 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     Binding messages under Act-sensitive wait while the pending claim is younger than T, then follow the held address.
     Split by claim type holds a pending migration and returns a pending revocation.
     Hold as certification is the misuse: a binding act may settle because an earlier ordinary held delivery happened to be right.
+    The omniscient form learns from the evaluator that the earlier delivery was right. The observed-delivery form sees only that the earlier ordinary delivery did not come back, and remembers it only within the same pending episode.
+    Act-sensitive is a tradeoff: it binds fewer binding acts wrongly, and makes others wait or proceed after expiry.
   </p>
   <p class="scroll-hint">Scroll sideways to see every column.</p>
   <div class="scroll">
@@ -141,10 +143,11 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
           <th>Ord. held</th>
           <th>Bind correct</th>
           <th>Bind wrong</th>
-          <th>Bind delayed</th>
+          <th>Bind delayed or returned</th>
           <th>Delay ticks</th>
           <th>Wrong deliveries</th>
-          <th>Warned</th>
+          <th>Notices sent</th>
+          <th>Warned wrong</th>
           <th>Warned share</th>
           <th>Stalled</th>
         </tr>
@@ -153,7 +156,35 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     </table>
   </div>
 
+  <p class="cap">
+    Notices sent counts every message flagged pending, right or wrong. Warned wrong counts only the wrong deliveries that carried a notice.
+    Bind delayed or returned counts binding acts that were withheld: Return pending and Split by claim type return them, while Act-sensitive and the certification controls make them wait, and a wait is not a return.
+    Some withheld binding acts are counted in Correct, because authored truth is retirement and withholding is then the right disposition.
+    So Ordinary correct plus Bind correct can be less than Correct: by 243 for Return pending and Split by claim type, 139 for Act-sensitive, 103 for the omniscient misuse and 27 for the observed-delivery misuse.
+    Each policy also returns 5 binding acts because the target is missing; those are outside both breakdown columns.
+  </p>
+  <h3>Certifications</h3>
+  <p class="scroll-hint">Scroll sideways to see every column.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Misuse control</th>
+          <th>Certified binding acts</th>
+          <th>Certified right</th>
+          <th>Certified wrong</th>
+          <th>Bind wrong</th>
+          <th>Correct</th>
+        </tr>
+      </thead>
+      <tbody id="cert-body"></tbody>
+    </table>
+  </div>
+  <p class="cap">A certified binding act is one settled because an earlier ordinary held delivery was taken as proof that the address is current. The earlier published count of 110 was the wrong certifications only.</p>
+
   <h2>2. One stray signature</h2>
+  <p class="cap" id="stall-note">This table runs 1,000 issuer-only and 1,000 keeper-only trials for every policy. It is computed when you press the button, so the page opens sooner.</p>
+  <p><button id="stallBtn" type="button">Run the stray-signature table</button></p>
   <p>
     Issuer-only and keeper-only histories, with no loss, leave one authorized signature and no second key.
     The claim stays pending until the trial ends. Over 1,000 trials, the table counts stalled message ticks, and the longest span
@@ -213,14 +244,17 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
   <h2>5. Offering: <code>Z_HOLD_AS_CERTIFICATION</code></h2>
   <p>
     <code>Z_HOLD_AS_CERTIFICATION</code> treats a successful ordinary delivery to a held address as proof that the address is current,
-    and lets a later binding act settle on that strength. In the default run it certifies 110 binding acts, and all 110 are bound at a stale address.
-    Wrongly bound binding acts rise from 342 under Act-sensitive to 418 under the misuse, and overall correct falls from 37,415 under Hold with notice to 37,305.
+    and lets a later binding act settle on that strength. In the default run the omniscient form certifies 5,346 binding acts: 5,236 are right and 110 are bound at a stale address.
+    The observed-delivery form, which cannot see whether the earlier delivery was right, certifies 5,671: 5,236 right and 435 wrong.
+    Wrongly bound binding acts rise from 342 under Act-sensitive to 418 under the omniscient misuse and 577 under the observed-delivery misuse, and overall correct falls from 37,415 under Hold with notice to 37,305 and 37,229.
   </p>
 
   <h2>6. Limits</h2>
   <ul>
     <li>The histories, wires, and authored truth are the quorum bench's. This bench does not add retries, withdrawals, or version fences.</li>
-    <li>Expiry here ends the pending notice, and ends a binding wait. It does not move the address. A lapsed claim is still unresolved; the resolver only stops treating it as pending.</li>
+    <li>Expiry here ends the pending notice, and ends a binding wait. It does not move the address. A lapsed claim is still unresolved; the resolver only stops treating it as pending. An expired wait is not a yes.</li>
+    <li>After expiry, wrong deliveries continue without a warning. In the default run, Hold, notice and expiry sends 829 wrong deliveries after the notice has ended, and Act-sensitive does the same for its ordinary deliveries. Act-sensitive also lets 3,285 binding acts proceed after expiry, 200 of them wrongly bound.</li>
+    <li>The omniscient misuse uses the evaluator's knowledge that an earlier held delivery was right. A sender sees only that the delivery did not come back; the observed-delivery control uses that instead.</li>
     <li>Binding is a typed share of messages, not a property the sender declares in the history. The split by claim type looks at the pending claim instead.</li>
     <li>A notice tells the sender that a claim is pending. It does not tell the sender which address is authored.</li>
     <li>These are synthetic controls, not a delivery protocol.</li>
@@ -275,7 +309,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
   function renderMain(batch) {
     $('main-body').innerHTML = M.MODES.map((m) => {
       const r = batch.modes[m];
-      const cls = m === 'claim_split' ? 'highlight' : (m === 'hold_as_certification' ? 'misuse' : '');
+      const cls = m === 'claim_split' ? 'highlight' : (m === 'hold_as_certification' || m === 'certification_observed' ? 'misuse' : '');
       return '<tr class="' + cls + '"><td>' + M.MODE_LABELS[m] + '</td>' +
         '<td>' + fmt(r.correct) + '</td>' +
         '<td>' + pct(r.pctCorrect) + '</td>' +
@@ -288,9 +322,18 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
         '<td>' + fmt(r.bindingDelayed) + '</td>' +
         '<td>' + fmt(r.bindingDelayTicks) + '</td>' +
         '<td>' + fmt(r.wrongDeliveries) + '</td>' +
+        '<td>' + fmt(r.notices) + '</td>' +
         '<td>' + fmt(r.warnedWrong) + '</td>' +
         '<td>' + pct(r.pctWarned) + '%</td>' +
         '<td>' + fmt(r.stalledTicks) + '</td></tr>';
+    }).join('');
+  }
+
+  function renderCert(batch) {
+    $('cert-body').innerHTML = ['hold_as_certification', 'certification_observed'].map((m) => {
+      const r = batch.modes[m];
+      return '<tr class="misuse"><td>' + M.MODE_LABELS[m] + '</td><td>' + fmt(r.certified) + '</td><td>' +
+        fmt(r.certifiedRight) + '</td><td>' + fmt(r.certifiedWrong) + '</td><td>' + fmt(r.bindingWrong) + '</td><td>' + fmt(r.correct) + '</td></tr>';
     }).join('');
   }
 
@@ -307,6 +350,7 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
   }
 
   function renderStall(cfg) {
+    $('stall-note').textContent = 'Issuer-only and keeper-only trials with no loss, 1,000 each.';
     const rows = {};
     ['issuer_only', 'keeper_only'].forEach((h) => {
       const c = Object.assign({}, cfg, { history: h, issuerLoss: 0, keeperLoss: 0 });
@@ -339,8 +383,10 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     });
     $('hand-body').innerHTML = rows.join('');
     const cert = tr.hold_as_certification;
-    $('hand-note').textContent = 'In this trace, Hold as certification wrongly binds ' + cert.certifiedWrong +
-      ' binding act on the strength of an earlier held delivery. Hold with notice warns ' +
+    const acts = cert.certified === 1 ? ' binding act' : ' binding acts';
+    $('hand-note').textContent = 'In this trace, the omniscient Hold as certification certifies ' + cert.certified +
+      acts + ' on the strength of an earlier held delivery, and ' + cert.certifiedWrong +
+      ' of those ' + (cert.certifiedWrong === 1 ? 'is' : 'are') + ' bound at a stale address. Hold with notice warns ' +
       tr.hold_notice.warnedWrong + ' of ' + tr.hold_notice.wrongDeliveries + ' wrong deliveries.';
   }
 
@@ -353,14 +399,20 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
       '%). Hold old warns none.</p>' +
       '<p>Expiry at T = ' + batch.config.expiry + ' leaves that delivery unchanged and drops the notice after the claim has been pending longer than T. Warned wrong deliveries fall to ' +
       fmt(m.hold_notice_expiry.warnedWrong) + '.</p>' +
-      '<p>Act-sensitive ordinary delivery matches Hold with notice. Binding acts wait: wrongly bound binding acts fall from ' +
+      '<p>Hold with notice sends ' + fmt(m.hold_notice.notices) + ' notices, and ' + fmt(m.hold_notice.warnedWrong) +
+      ' of them go with a wrong delivery. After expiry, Hold, notice and expiry sends ' + fmt(m.hold_notice_expiry.unwarnedWrongAfterExpiry) +
+      ' wrong deliveries with no warning.</p>' +
+      '<p>Act-sensitive is a tradeoff, not a rule that binds nothing without a yes. Its ordinary delivery matches Hold with notice. Binding acts wait: wrongly bound binding acts fall from ' +
       fmt(m.hold_notice.bindingWrong) + ' to ' + fmt(m.act_sensitive.bindingWrong) + ', and ' +
       fmt(m.act_sensitive.bindingDelayed) + ' binding acts are delayed. Overall correct is ' + fmt(m.act_sensitive.correct) +
       '. After expiry, a binding act follows the held address without a complete claim, so the wait is not a yes.</p>' +
       '<p>Split by claim type is ' + fmt(m.claim_split.correct) + ' correct, the council scratch figure. It holds pending migrations and returns pending revocations.</p>' +
       '<p>Return pending is ' + fmt(m.return_pending.correct) + ' correct and stalls ' + fmt(m.return_pending.stalledTicks) +
-      ' message ticks. Hold as certification certifies ' + fmt(m.hold_as_certification.certified) +
-      ' binding acts from an earlier held delivery; ' + fmt(m.hold_as_certification.certifiedWrong) + ' of those are bound at a stale address.</p>' +
+      ' message ticks. The omniscient Hold as certification certifies ' + fmt(m.hold_as_certification.certified) +
+      ' binding acts from an earlier held delivery; ' + fmt(m.hold_as_certification.certifiedRight) + ' are right and ' +
+      fmt(m.hold_as_certification.certifiedWrong) + ' are bound at a stale address. The observed-delivery form certifies ' +
+      fmt(m.certification_observed.certified) + ': ' + fmt(m.certification_observed.certifiedRight) + ' right and ' +
+      fmt(m.certification_observed.certifiedWrong) + ' wrong.</p>' +
       '<div class="reading"><p>The working motto was “Hold the door, say so, and bind nothing until the yes arrives.” The results support holding and saying so. They do not support “until the yes arrives”: expiry lets a binding act proceed without a complete claim, and a held delivery is never that yes. The motto kept here is “Hold the door and say so; a held delivery is not a yes.”</p></div>';
   }
 
@@ -371,12 +423,15 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
     $('status').textContent = 'Running…';
     const batch = M.runBatch(cfg, count);
     renderMain(batch);
-    renderStall(cfg);
+    renderCert(batch);
+    $('stall-body').innerHTML = '';
+    $('stall-note').textContent = 'This table runs 1,000 issuer-only and 1,000 keeper-only trials for every policy. It is computed when you press the button, so the page opens sooner.';
     renderHand(cfg);
     renderReading(batch);
     $('status').textContent = fmt(batch.modes.hold_old.postMessages) + ' post-event messages';
   }
 
+  $('stallBtn').addEventListener('click', () => { renderStall(readCfg()); });
   fillHistories();
   $('runBtn').addEventListener('click', renderAll);
   $('resetBtn').addEventListener('click', () => {

@@ -16,7 +16,8 @@
     'hold_notice_expiry',
     'act_sensitive',
     'claim_split',
-    'hold_as_certification'
+    'hold_as_certification',
+    'certification_observed'
   ];
 
   var MODE_LABELS = {
@@ -26,7 +27,8 @@
     hold_notice_expiry: 'Hold, notice and expiry',
     act_sensitive: 'Act-sensitive',
     claim_split: 'Split by claim type',
-    hold_as_certification: 'Hold as certification'
+    hold_as_certification: 'Hold as certification (omniscient)',
+    certification_observed: 'Hold as certification (observed delivery)'
   };
 
   var DEFAULT_CONFIG = Object.assign({}, Q.DEFAULT_CONFIG, {
@@ -119,13 +121,18 @@
       stallSpan: 0,
       stallSpanStart: null,
       certifiedWrong: 0,
+      certifiedRight: 0,
       certified: 0,
+      certifiedNull: 0,
+      unwarnedWrongAfterExpiry: 0,
+      bindingAfterExpiry: 0,
+      bindingAfterExpiryWrong: 0,
       bindingReturned: 0,
       series: null
     };
   }
 
-  function score(stats, binding, dest, truth, notice, held, delayed, certified) {
+  function score(stats, binding, dest, truth, notice, held, delayed, certified, expiredPending, reason) {
     stats.postMessages++;
     if (notice) stats.notices++;
     var wrong = dest !== truth;
@@ -136,6 +143,7 @@
     if (wrong && dest !== null) {
       stats.wrongDeliveries++;
       if (notice) stats.warnedWrong++;
+      else if (expiredPending) stats.unwarnedWrongAfterExpiry++;
     }
     if (!binding) {
       stats.ordinaryMessages++;
@@ -153,15 +161,22 @@
         stats.bindingCorrect++;
       } else if (dest !== null) {
         stats.bindingWrong++;
-        if (certified) {
-          stats.certified++;
-          if (dest !== truth) stats.certifiedWrong++;
-        }
       } else if (dest === null && dest !== truth) {
         stats.bindingReturned++;
       } else if (dest !== truth) {
         stats.bindingWrong++;
       }
+    }
+    // Every binding act settled on an earlier held delivery, right or wrong.
+    if (binding && certified) {
+      stats.certified++;
+      if (dest === truth) stats.certifiedRight++;
+      else if (dest !== null) stats.certifiedWrong++;
+      else stats.certifiedNull++;
+    }
+    if (binding && reason === 'binding_after_expiry') {
+      stats.bindingAfterExpiry++;
+      if (dest !== truth && dest !== null) stats.bindingAfterExpiryWrong++;
     }
   }
 
@@ -174,6 +189,8 @@
     var active = { version: 1, kind: 'issue', target: 0, claim: '1|issue|0' };
     var pendingSince = null;
     var heldDeliverySeen = false;
+    var heldEpisodeSeen = -1;
+    var episode = 0;
 
     for (var t = 1; t <= p.ticks; t++) {
       var arrived = Q.arrivedByTick(trial, t);
@@ -193,7 +210,7 @@
       }
       var info = pendingInfo(view, active);
       if (info.pending) {
-        if (pendingSince === null) pendingSince = t;
+        if (pendingSince === null) { pendingSince = t; episode++; }
       } else {
         pendingSince = null;
       }
@@ -253,12 +270,12 @@
             reason = 'pending_issue_hold';
             notice = true;
           }
-        } else if (mode === 'hold_as_certification') {
+        } else if (mode === 'hold_as_certification' || mode === 'certification_observed') {
           if (!binding) {
             dest = followed.dest;
             reason = 'hold_notice';
             notice = true;
-          } else if (heldDeliverySeen) {
+          } else if (mode === 'hold_as_certification' ? heldDeliverySeen : heldEpisodeSeen === episode) {
             dest = followed.dest;
             reason = 'certified_by_held_delivery';
             certified = true;
@@ -289,8 +306,12 @@
 
         if (isPost) {
           if (info.pending) stats.pendingMessages++;
-          score(stats, binding, dest, truth, notice, held, delayed, certified);
+          score(stats, binding, dest, truth, notice, held, delayed, certified, expired && (mode === 'hold_notice_expiry' || mode === 'act_sensitive'), reason);
+          // The omniscient control learns from the evaluator that the held delivery was right.
+          // The observed control sees only that an ordinary held delivery did not come back,
+          // and remembers it only within the same pending episode.
           if (!binding && held && dest === truth) heldDeliverySeen = true;
+          if (!binding && held && dest !== null) heldEpisodeSeen = episode;
         }
 
         // A held ordinary delivery that matched truth is the misuse's "success".
@@ -334,7 +355,8 @@
     'ordinaryCorrect', 'ordinaryWrongOrig', 'ordinaryWrongCopy', 'ordinaryFalseReturn', 'ordinaryHeld',
     'bindingCorrect', 'bindingWrong', 'bindingDelayed', 'bindingDelayTicks',
     'correct', 'wrongCopy', 'wrongOrig', 'falseReturn',
-    'wrongDeliveries', 'warnedWrong', 'notices', 'pendingMessages', 'stalledTicks', 'longestStall', 'stallSpan', 'certified', 'certifiedWrong', 'bindingReturned'
+    'wrongDeliveries', 'warnedWrong', 'notices', 'pendingMessages', 'stalledTicks', 'longestStall', 'stallSpan', 'certified', 'certifiedRight', 'certifiedWrong', 'certifiedNull', 'bindingReturned',
+    'unwarnedWrongAfterExpiry', 'bindingAfterExpiry', 'bindingAfterExpiryWrong'
   ];
 
   function runBatch(raw, count) {

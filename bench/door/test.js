@@ -92,11 +92,60 @@ check('split by claim type matches the council scratch figure', () => {
 check('hold as certification binds some acts on an earlier held delivery', () => {
   const b = M.runBatch(M.DEFAULT_CONFIG, 1000);
   const c = b.modes.hold_as_certification;
-  assert.strictEqual(c.certified, 110);
+  // The published 110 counted only the wrong certifications.
+  assert.strictEqual(c.certified, 5346);
+  assert.strictEqual(c.certifiedRight, 5236);
   assert.strictEqual(c.certifiedWrong, 110);
+  assert.strictEqual(c.certifiedRight + c.certifiedWrong + c.certifiedNull, c.certified);
   assert.strictEqual(c.bindingWrong, 418);
   assert.strictEqual(c.correct, 37305);
   assert.ok(c.bindingWrong > b.modes.act_sensitive.bindingWrong);
+});
+
+check('certification counts every certified row in the series, right or wrong', () => {
+  for (const mode of ['hold_as_certification', 'certification_observed']) {
+    let rows = 0, right = 0, wrong = 0;
+    for (let i = 0; i < 1000; i++) {
+      const cfg = Object.assign({}, M.DEFAULT_CONFIG, { seed: M.DEFAULT_CONFIG.seed + i });
+      const r = M.runTrial(mode, cfg, true, Q.buildTrial(cfg, null));
+      r.series.forEach((x) => {
+        if (!x.isPost || x.reason !== 'certified_by_held_delivery') return;
+        rows++;
+        if (x.dest === x.truth) right++;
+        else if (x.dest !== null) wrong++;
+      });
+    }
+    const b = M.runBatch(M.DEFAULT_CONFIG, 1000).modes[mode];
+    assert.strictEqual(b.certified, rows);
+    assert.strictEqual(b.certifiedRight, right);
+    assert.strictEqual(b.certifiedWrong, wrong);
+  }
+});
+
+check('the observed-delivery misuse certifies from any earlier held delivery in the same pending episode', () => {
+  const b = M.runBatch(M.DEFAULT_CONFIG, 1000);
+  const o = b.modes.certification_observed;
+  assert.strictEqual(o.certified, 5671);
+  assert.strictEqual(o.certifiedRight, 5236);
+  assert.strictEqual(o.certifiedWrong, 435);
+  assert.strictEqual(o.bindingWrong, 577);
+  assert.strictEqual(o.correct, 37229);
+  assert.ok(o.certifiedWrong > b.modes.hold_as_certification.certifiedWrong);
+});
+
+check('notices sent, and wrong deliveries left unwarned after expiry', () => {
+  const b = M.runBatch(M.DEFAULT_CONFIG, 1000);
+  assert.strictEqual(b.modes.hold_notice.notices, 23730);
+  assert.strictEqual(b.modes.hold_notice_expiry.notices, 10508);
+  assert.strictEqual(b.modes.act_sensitive.notices, 10508);
+  assert.strictEqual(b.modes.hold_notice_expiry.unwarnedWrongAfterExpiry, 829);
+  assert.strictEqual(b.modes.act_sensitive.unwarnedWrongAfterExpiry, 829);
+  assert.strictEqual(b.modes.hold_notice.unwarnedWrongAfterExpiry, 0);
+  assert.strictEqual(b.modes.act_sensitive.bindingAfterExpiry, 3285);
+  assert.strictEqual(b.modes.act_sensitive.bindingAfterExpiryWrong, 200);
+  assert.strictEqual(b.modes.hold_notice.warnedWrong + b.modes.hold_notice_expiry.unwarnedWrongAfterExpiry +
+    (b.modes.hold_notice.wrongDeliveries - b.modes.hold_notice.warnedWrong - b.modes.hold_notice_expiry.unwarnedWrongAfterExpiry),
+    b.modes.hold_notice.wrongDeliveries);
 });
 
 check('ordinary and binding counts follow the binding ratio', () => {
@@ -155,6 +204,8 @@ check('hand-traced joint migration shows notice, expiry, and certification', () 
   assert.strictEqual(cert.dest, 0);
   assert.strictEqual(cert.truth, 1);
   assert.strictEqual(tr.hold_as_certification.certifiedWrong, 1);
+  assert.strictEqual(tr.hold_as_certification.certified, 1);
+  assert.strictEqual(tr.hold_as_certification.certifiedRight, 0);
   assert.strictEqual(tr.hold_notice.warnedWrong, 6);
   assert.strictEqual(tr.hold_old.warnedWrong, 0);
 });
@@ -166,7 +217,18 @@ if (ROBUST) {
     assert.ok(b.modes.hold_notice.correct > b.modes.act_sensitive.correct);
     assert.ok(b.modes.act_sensitive.correct > b.modes.return_pending.correct);
     assert.strictEqual(b.modes.hold_old.correct, b.modes.hold_notice.correct);
-    assert.strictEqual(b.modes.hold_as_certification.certifiedWrong, b.modes.hold_as_certification.certified);
+    // Count certification rows independently of the counters.
+    let rows = 0;
+    for (let i = 0; i < 10000; i++) {
+      const cfg = Object.assign({}, M.DEFAULT_CONFIG, { seed: M.DEFAULT_CONFIG.seed + i });
+      const r = M.runTrial('hold_as_certification', cfg, true, Q.buildTrial(cfg, null));
+      rows += r.series.filter((x) => x.isPost && x.reason === 'certified_by_held_delivery').length;
+    }
+    assert.strictEqual(b.modes.hold_as_certification.certified, rows);
+    assert.strictEqual(b.modes.hold_as_certification.certified, 53566);
+    assert.strictEqual(b.modes.hold_as_certification.certifiedWrong, 1362);
+    assert.strictEqual(b.modes.certification_observed.certified, 57697);
+    assert.strictEqual(b.modes.certification_observed.certifiedWrong, 5493);
   });
 
   check('robust eight fresh blocks keep baselines aligned with quorum', () => {
