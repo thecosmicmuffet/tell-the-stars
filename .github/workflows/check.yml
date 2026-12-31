@@ -62,3 +62,4 @@ jobs:
           QUORUM_ROBUST=1 node bench/quorum/test.js
           NOTICE_ROBUST=1 node bench/door/test.js
           DOCKET_ROBUST=1 node bench/docket/test.js
+          COURIER_ROBUST=1 node bench/courier/test.js

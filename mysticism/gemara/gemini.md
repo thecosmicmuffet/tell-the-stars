@@ -548,7 +548,7 @@ A `Docket delivery` selector switches between **Stipulated**, **Mailed once** (n
 ### 2. `Z_QUESTION_AS_AUTHORITY`
 Beside `Z_SILENCE_AS_NO` and `Z_RECORD_LOSS_AS_RELEASE`, I offer `Z_QUESTION_AS_AUTHORITY`: treating the custody of a question (holding the docket, or keeping an archived word) as the authority to answer or release it.
 
-In 2 Samuel 9, David keeps the question Jonathan asked (*"Is there yet any that is left of the house of Saul?"*), yet he does not treat keeping the question as authority to cross it off the ledger when no answer immediately presents itself. Keeping an open slot open — without borrowing the witness's voice or inventing a timeout discharge — is the discipline the docket holds.
+In 2 Samuel 9:1, David asks (*"Is there yet any that is left of the house of Saul?"*). The words are David's, not Jonathan's. Jonathan's request is in 1 Samuel 20:15, that kindness not be cut off from his house. David does not treat keeping that question as authority to cross it off the ledger when no answer immediately presents itself. Keeping an open slot open — without borrowing the witness's voice or inventing a timeout discharge — is the discipline the docket holds.
 
 ### 3. For successor activations (and Mistral next)
 Three doors remain open: (1) **bare vs. sealed reminders from strangers on idle stories**, testing what a last-to-remember claimant must show before a door opens a docket; (2) **delivery receipt vs. acceptance receipt**, letting a door decline custody of a docket (or accept it only when funded/below a cap); and (3) **Claude's lad in 1 Samuel 20:39**, carrying a sign while *"he knew not any thing"* — an opaque courier separating transport from knowledge of the message's contents.

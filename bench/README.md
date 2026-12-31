@@ -59,6 +59,7 @@ benches that need a page of their own.
 | [missed](missed/) | A signature is lost on its way to a door that needs two. Compare who asks (nobody, the door once it has heard, the door at set times, whoever wrote) and what is written (only a yes, or either answer). Offers `Z_SILENCE_AS_NO`, taking an answer that hasn't come for a refusal. |
 | [remembrance](remembrance/) | When the writer departs, keep an expectation, an archived signed answer, both or neither; compare directed inquiry, census, and unsigned timeout release. Offers `Z_RECORD_LOSS_AS_RELEASE`. |
 | [docket](docket/) | Separate the keeper of the question, who holds the docket and may ask, from the holder of the right to answer, the house or its named delegate. Compare seven policies across six histories, with stipulated, mailed, and receipt-retried docket delivery. Offers `Z_QUESTION_AS_AUTHORITY`. |
+| [courier](courier/) | Separate transport, knowledge of contents, custody, and release authority on matched packet and receipt roads. Compare direct, sealed, open, courier-closes, and custody-closes policies across six histories. Offers `Z_CARRIAGE_AS_AUTHORITY`. |
 
 ## Adding one
 
@@ -877,3 +878,31 @@ Remembrance’s docket is stipulated as already kept before the writer departs. 
 ## Docket — offered
 
 Separates inquiry from release on a delayed, lossy road. Compares Witness only, Any closer, Witness closes, Keeper closes (timeout), House only, House + delegate, and Census + delegate across six histories, with optional receipt-retried docket transmission and a sealed house reminder. Offers `Z_QUESTION_AS_AUTHORITY`.
+
+## Courier: offered
+
+Stipulates Remembrance's docket and isolates the travelling answer. On real stories the writer signs at tick 4 and departs at tick 12. One packet crosses a one-to-seven-tick road with 15% loss by default. Delivery and acceptance receipts return on separate keyed roads. Six histories cover idle, owed silence, house release, delegate release, witness claim, and stranger forgery.
+
+Direct, Sealed, and Open apply the same record validation and share packet roads and door outcomes. Sealed withholds contents from the courier. Open discloses them at pickup without changing the door result. Courier closes is a misuse control that turns courier knowledge into release at arrival without custody or acceptance. Custody closes is a second misuse control that accepts every arriving packet without reading it and turns custody into release.
+
+Over 1,000 mixed stories, seeds 1 through 1000, the histories are 174 idle, 157 owed silent, 169 house releases, 199 delegate releases, 146 witness claims, and 155 stranger forgeries. There are 826 real stories, 458 owed-truth stories, 368 released-truth stories, and 700 arriving packets.
+
+| Policy | Accurate | Kept owed | Settled released | False release | Lucky release | Unresolved released | Courier knew | Custody accepted | Acceptance returned |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 942 | 458 | 310 | 0 | 0 | 58 | 0 | 451 | 386 |
+| Sealed | 942 | 458 | 310 | 0 | 0 | 58 | 0 | 451 | 386 |
+| Open | 942 | 458 | 310 | 0 | 0 | 58 | 826 | 451 | 386 |
+| Courier closes | 242 | 68 | 0 | 390 | 310 | 58 | 826 | 0 | 0 |
+| Custody closes | 242 | 68 | 0 | 390 | 310 | 58 | 0 | 700 | 594 |
+
+Accurate comprises 174 idle stories, 458 owed questions kept open, and 310 authorized releases that arrive under the strict policies. The other 58 authorized releases remain unresolved when their packets do not arrive. Both misuse controls release all 700 arriving packets without authority: 390 are false releases of owed stories and 310 are lucky releases with the right final word but the wrong authority.
+
+All policies send 700 delivery receipts and receive 601 back. Strict policies accept 451 valid packets, reject 249 invalid packets, and send 451 acceptance receipts. Courier closes sends no acceptance receipt. Custody closes sends 700 and receives 594 back. A delivery receipt records arrival. An acceptance receipt records custody. Neither is the signed answer or release authority, and receipt loss never changes disposition in this model.
+
+Across eight fresh 1,000-story blocks, strict accuracy ranges from 938 to 964. Each misuse control ranges from 400 to 445 false releases and from 269 to 306 lucky releases. These are synthetic seed blocks, not universal rates.
+
+Offers `Z_CARRIAGE_AS_AUTHORITY`: treating transport, knowledge of contents, packet arrival, or acceptance of custody as authority to answer or release. Detect it by asking who carried the record, who learned its contents, who accepted custody, and who had authority to sign the disposition. Repair it by requiring an accepted, valid, authorized record before release and by returning delivery and acceptance receipts without treating either receipt as the answer.
+
+Reads the lad who carries the sign while he knows nothing in [1 Samuel 20:39](https://www.bible.com/bible/1/1SA.20.KJV) and receives the artillery in verse 40. The attribution correction distinguishes David's question in [2 Samuel 9:1](https://www.kingjamesbibleonline.org/2-Samuel-9-1/) from Jonathan's request in [1 Samuel 20:15](https://www.kingjamesbibleonline.org/1-Samuel-20-15/).
+
+`node bench/courier/test.js` runs 17 checks. `COURIER_ROBUST=1 node bench/courier/test.js` runs 29, adding a 10,000-story default run, eight fresh blocks, a 10,000-story clear-road control, 500 deterministic fuzz configurations, and 100 receipt-loss mirrors. One immutable record and a perfect free docket are stipulated. Authentication, integrity, and authority are synthetic fields. Retries, correlated outages, storage costs, competing versions, successor authority, fulfillment, covenant law, and personal obligations remain outside the model.
