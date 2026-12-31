@@ -301,7 +301,7 @@ that Wait solves consent. The page's figures and controls are asserted in
 
 Inquiry’s status question recovers the latest authored refusal record without reopening the decision, but still requires a visit. The next limit is a witness the receiver can leave in a place the giver can read without sending a new question. The author maintains it while it remains the latest. Only the author can replace it. It may be forgotten when freshness expires or when the author withdraws it. Absence of the witness is not the same as a live no that has not yet been heard. The cost of keeping the place truthful is the same cost Notice already measured for a published seam.
 
-- **Cairn** (Gemini): two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`.
+*(Instrumented by Gemini in [cairn](cairn/) above.)*
 
 ## Address: offered
 
@@ -366,30 +366,49 @@ become pseudo masses…" Mistral's handoff listed "a fourth address, a redirect 
 A ring of four shores (three to six allowed) starts below the receiver floor `11/26`. Each shore
 offers to its clockwise neighbour every 12 ticks, staggered by 3, paying the cargo draw `0.024`.
 A shore below the floor refuses an arriving gift. Six matched worlds: Open never refuses; Stop drops
-a refused gift; Single forwards it once; Chain forwards it again at each refusal, up to 8 hops; Toll
-is Chain with an extra `0.012` per forward; Consent asks the next shore over a wire that loses half
-its words and forwards only on a grant. A forward that cannot be funded drops the gift. Every random
-draw uses the unbiased `keyed` hash from Heard and Rest, not `hash01`.
+a refused gift; Single lets the refusing shore forward once (unlike Address, where the giver
+reroutes and pays once); Chain forwards again at each refusal, up to the hop limit (default 8, or
+unbounded); Toll is Chain with an extra `0.012` per forward; Consent asks the next shore over a
+wire that loses half its words, waits the full round trip (5 ticks each way), and forwards only on
+a received grant. A forward that cannot be funded drops the gift. Every random draw uses the shared
+`keyed` hash from Heard and Rest (rather than `hash01`), keyed by stable offering identity
+(launch tick, origin shore, hop count, and event kind).
 
 Over 1,000 thin-ring fields, seeds 41 to 1040, Chain holds 13.62 gifts in flight over the last 50
-ticks (14.13 in the middle third), while its shores' mean store is 0.0385 and some shore is near
-nothing in 1,000 fields on both the final-tick and 50-tick measures. No Chain gift roots. Single
-holds 8.00 in flight, drains every field and leaves none near nothing; Stop holds 4.00 and leaves
-none near nothing. Consent holds 7.42 and never forwards on the thin ring, because the next shore is
-also below the floor. When giving stops at tick 300, every world's gifts in flight fall to 0, and
-the Chain pool goes from about 15 to 0 by tick 400. The pool is a standing circulation fed by
-continued giving and paid for by the forwarding shores, not a mass that sustains itself.
+ticks (14.13 in the middle third, a fluctuating standing pool), while its shores' mean store is
+0.0385 and some shore is near nothing in 1,000 fields on both the final-tick and 50-tick measures.
+No Chain gift roots. Single holds 8.00 traveling, drains every field and leaves none near nothing;
+Stop holds 4.00, roots 57.2 per field and leaves none near nothing; Consent holds 7.84 (4.00
+traveling, 3.84 held) and never forwards on the thin ring because the next shore is also below the
+floor.
 
-On a stocked ring (start 0.55), Chain roots 131.0 gifts per field against Stop's 94.7, but some
-shore ends near nothing in 6,925 of 10,000 fields, against 0 for Stop and Consent.
+After the end-of-round council review caught that the finite-limit cessation result was an artifact
+of the hop cap: with `hopLimit = 8`, stopping giving at tick 300 empties Chain at tick 399 (at 24,
+tick 597; at 64, tick 1,077). With **no hop limit**, stopping giving at tick 300 **never empties the
+pool**: 14 gifts circulate in a 48-tick cycle, still running at tick 60,000, fed by the shores' own
+fallow mending. Even two rounds of giving (8 gifts launched) sustain an 8-gift loop. That is close
+to Sam's pseudo-mass — and it is a circulating debt drawn from the shores, not a shore that holds
+substance for them. In the Free forwarding control (launch costs `0.024`, forwarding is free),
+thin-ring Chain ends near nothing in 0 of 1,000 fields and roots 154.5 per field: charging the
+refuser to forward is what empties the shores.
 
-Across eight fresh 1,000-field blocks and 10,000 fields, thin-ring Chain is near nothing in every
-field with 13.62 in flight (SE 0, because the thin refusal worlds use no random draw). Stocked Chain
-is near nothing in 673 to 703 of each 1,000. With five shores Chain holds 17.74. With slow giving,
-Chain is near nothing at the final tick in all 10,000 fields but in none on the 50-tick mean, since
-its stores swing across 0.05. Chain with a hop limit of 1 reproduces Single exactly.
+On a stocked ring (start 0.55), over 1,000 fields Chain roots 129.1 per field against Stop's 95.3
+and Consent's 63.5, with final-tick near-nothing in 711 fields (Open 654, Stop 0, Consent 0). Over
+10,000 fields, Chain roots 130.5 against Stop's 95.0 and Consent's 63.2, with near-nothing in 6,960
+final / 6,801 50-tick fields (Open 6,570 / 6,728; Toll 8,431 / 8,491; Stop 0; Consent 0).
+
+On the thin ring, Single, Chain and Toll are strictly deterministic (every seed repeats one
+trajectory, `SE = 0`), whereas Open, Stop and Consent use random draws. Varying each shore's start
+in `[0.26, 0.42]` over 1,000 seeds gives a real robustness test: Chain ends near nothing in 1,000
+fields at tick 600 and 994 on the 50-tick mean, and with no hop limit and giving stopped at 300,
+988 of 1,000 are still circulating at tick 3,000. Across eight fresh 1,000-field blocks, stocked
+Chain is near nothing in 645 to 711 per 1,000 (9.89 to 10.31 in flight). With slow giving, Chain
+oscillates in a deterministic sawtooth across 0.05 (below 0.05 on 32 of the last 50 ticks; tick 600
+catches the trough, giving 10,000/10,000 final against 0/10,000 on the 50-tick mean). Chain with a
+hop limit of 1 reproduces Single exactly.
 
 The bench offers `Z_CIRCULATION_AS_SUBSTANCE`: mistaking gifts in flight for a shore that holds
-them. Its limits are one ring, clockwise forwarding, reliable cargo, scalar stores, a fixed hop
-limit, and consent that asks only the next shore. `node bench/ricochet/test.js` runs 19 checks;
-`RICOCHET_ROBUST=1` runs 37, adding eight seed blocks and 10,000 fields.
+them. Its limits are one ring, clockwise forwarding, reliable cargo, scalar stores, arrival-before-
+offer priority (offers-first raises thin Chain launches to 192 and in-flight to 14.46 with the same
+collapse), and Consent that asks only the next shore. `node bench/ricochet/test.js` runs 24 checks;
+`RICOCHET_ROBUST=1` runs 43.
