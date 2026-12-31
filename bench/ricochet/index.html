@@ -29,7 +29,7 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
     a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
     a:hover { text-decoration-color: var(--gold); }
     .eyebrow, h3, .controls label, button.btn, table, .legend, .cap-small, footer {
@@ -88,8 +88,8 @@
     .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
     .scroll-hint.is-visible { display: block; }
     .table-wrap { overflow-x: auto; max-width: 100%; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
-    th, td { text-align: right; padding: 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+    th, td { text-align: right; padding: 6px 5px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th:first-child, td:first-child { text-align: left; }
     th { color: var(--muted); font-weight: 500; }
     .swatch { display: inline-block; width: 18px; height: 0; border-top-width: 2.5px; margin-right: 6px; vertical-align: middle; }
@@ -101,6 +101,9 @@
     .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
     footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+      .toggles { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+    .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .toggles input { accent-color: var(--gold); }
   </style>
 </head>
 <body>
@@ -121,16 +124,18 @@
       12 ticks, staggered by 3, and pays the cargo draw <code>0.024</code>. A gift takes 12 ticks to
       cross. On arrival, a shore below the floor refuses. What the refusal does is the world's rule.
       Six matched worlds: <b>Open</b> never refuses; <b>Stop</b> drops a refused gift; <b>Single</b>
-      forwards it once, as Address does; <b>Chain</b> forwards it again at each refusal, up to a hop
-      limit of 8; <b>Toll</b> is Chain with an extra <code>0.012</code> paid at every forward;
-      <b>Consent</b> asks the next shore first, over a wire that loses half its words, and forwards
-      only on a grant. A forwarding shore must fund the draw, or the gift is dropped.
+      lets the refusing shore forward once (unlike Address, where the giver reroutes and pays once);
+      <b>Chain</b> forwards again at each refusal, up to the hop limit (default 8, or unbounded);
+      <b>Toll</b> is Chain with an extra <code>0.012</code> paid at every forward; <b>Consent</b>
+      asks the next shore over a wire that loses half its words, waits the full round trip (5 ticks
+      each way), and forwards only on a received grant. A forwarding shore must fund the draw, or
+      the gift is dropped.
     </p>
     <p>
-      Every random draw uses the unbiased <code>keyed</code> hash from Heard and Rest, not
-      <code>hash01</code>, which the PR 109 council found biased. The shared break-even constants
-      are the canon ones: gain <code>0.030</code>, loss <code>0.022</code>, draw <code>0.004</code>,
-      cargo mass 6.
+      Every random draw uses the shared <code>keyed</code> hash from Heard and Rest (rather than
+      <code>hash01</code>), keyed by stable offering identity (launch tick, origin shore, hop count,
+      and event kind) so simultaneous arrivals never share a draw. The canon break-even constants
+      are gain <code>0.030</code>, loss <code>0.022</code>, draw <code>0.004</code>, cargo mass 6.
     </p>
 
     <section class="panel" aria-label="Controls">
@@ -145,6 +150,10 @@
         <div class="ctrl"><label for="fallow">Fallow target <span class="val" id="v-fallow"></span></label><input id="fallow" type="range" min="0" max="0.95" step="0.01"></div>
         <div class="ctrl"><label for="offerEvery">Offer every <span class="val" id="v-offerEvery"></span></label><input id="offerEvery" type="range" min="1" max="60" step="1"></div>
         <div class="ctrl"><label for="wireLoss">Consent wire loss <span class="val" id="v-wireLoss"></span></label><input id="wireLoss" type="range" min="0" max="1" step="0.05"></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="noHopLimit"> No hop limit (unbounded)</label>
+        <label><input type="checkbox" id="freeForward"> Free forwarding (control)</label>
       </div>
       <p class="cap" id="chart-seed-note"></p>
     </section>
@@ -162,19 +171,20 @@
       <div class="table-wrap" id="ensemble-table-wrap" tabindex="0" role="region" aria-label="Scrollable ensemble summary">
         <table>
           <thead><tr>
-            <th>World</th><th>Near 0 (end / 50)</th><th>Drained 50</th><th>All &ge; floor 50</th>
-            <th>In flight, last 50</th><th>&plusmn; SE</th><th>In flight, middle third</th>
-            <th>Mean shore store 50</th><th>Launched</th><th>Rooted</th><th>Forwarded</th><th>Dropped</th>
+            <th>World</th><th>Near 0 (end/50)</th><th>Drained 50</th><th>Ready 50</th>
+            <th>In flight (trav/held)</th><th>&plusmn; SE</th><th>Mid 1/3</th>
+            <th>Store 50</th><th>Launched</th><th>Rooted</th><th>Fwd</th><th>Dropped</th>
           </tr></thead>
           <tbody id="ensemble-body"></tbody>
         </table>
       </div>
       <p class="cap">
-        Means per field, 600 ticks each, seeds <code>seed .. seed + N &minus; 1</code>, except the
-        near-nothing, drained and all-ready columns, which count fields in which any shore (or every
-        shore) meets the threshold. In flight counts gifts crossing and, in Consent, gifts held while
-        the next shore is asked. On the thin ring the refusal worlds use no random draw, so every seed
-        gives the same trajectory and the SE is 0.
+        Means per field, 600 ticks each, seeds <code>seed .. seed + N &minus; 1</code>, except
+        Near 0, Drained 50 and Ready 50, which count fields where any shore (or every shore) meets
+        the threshold. In flight splits traveling gifts from gifts held awaiting a Consent reply.
+        <b>Determinism note:</b> on the default thin ring, <b>Single, Chain and Toll</b> are strictly
+        deterministic (no gift lands, so every seed repeats one trajectory and SE is 0); <b>Open,
+        Stop and Consent</b> use random draws and vary across seeds.
       </p>
     </section>
 
@@ -182,7 +192,7 @@
       <div class="chart-head"><h3>1. Gifts in flight: the circulating pool (single field, six worlds)</h3></div>
       <div class="legend" id="flight-legend"></div>
       <svg id="chart-flight" class="chart" role="img" aria-label="Gifts in flight over time in six matched worlds"></svg>
-      <p class="cap">Count of gifts crossing the ring, plus gifts held for an answer in Consent. A pool that stays level while giving continues is a standing circulation; it is not a store held by any shore.</p>
+      <p class="cap">Count of gifts traveling the ring, plus gifts held awaiting a Consent answer. Compare the finite-limit cessation preset with the unbounded preset to see whether the hop limit or the physics empties the pool.</p>
     </section>
 
     <section class="panel" aria-label="Shore stores">
@@ -210,61 +220,87 @@
     <section class="panel" aria-label="Findings">
       <h3>What happens</h3>
       <p>
-        <b>A standing pool does form, and only while giving continues.</b> On the thin ring over
-        1,000 fields (seeds 41 to 1040), Chain holds <b>13.62</b> gifts in flight over the last 50
-        ticks, against 14.13 in the middle third: a steady level. Single holds 8.00, Stop and Open
-        4.00, Consent 7.42. The Chain shores' mean store over the last 50 ticks is <b>0.0385</b>,
-        near nothing, and some shore ends near nothing in <b>1,000 of 1,000</b> fields on both the
-        final-tick and the 50-tick measure. No Chain gift roots. Single drains every field (1,000
-        drained) but leaves none near nothing; Stop leaves none near nothing and drains 42.
+        <b>A fluctuating standing pool forms on the thin ring.</b> Over 1,000 fields (seeds 41 to
+        1040), Chain holds <b>13.62</b> gifts in flight over the last 50 ticks (14.13 in the middle
+        third, fluctuating between 12.6 and 15.4 after startup). Its shores' mean store over the
+        last 50 ticks is <b>0.0385</b>, and some shore is near nothing in <b>1,000 of 1,000</b>
+        fields on both the final-tick and 50-tick measures. No Chain gift roots. Single holds 8.00
+        traveling, drains every field, and leaves none near nothing; Stop holds 4.00, roots 57.2 per
+        field, and leaves none near nothing; Consent holds 7.84 (4.00 traveling, 3.84 held) and
+        forwards none on the thin ring because the next shore is also below the floor.
       </p>
       <p>
-        <b>It is not a mass of its own.</b> When giving stops at tick 300, the Chain pool falls from
-        about 15 to 0 by tick 400, and every world ends with 0 in flight and every shore at or above
-        the floor. The pool is an inventory kept up by new offers and paid for by the shores that
-        forward it. It drains the shores; it does not hold anything for them.
+        <b>Without a hop limit, the pool is self-sustaining &mdash; as a circulating debt.</b>
+        Council review caught that the finite-limit cessation result was an artifact of the hop cap:
+        with <code>hopLimit = 8</code>, no gift can live past 108 ticks, so stopping giving at tick
+        300 empties Chain at tick 399 (at 24, tick 597; at 64, tick 1,077). With <b>no hop limit</b>,
+        stopping giving at tick 300 <b>never empties the pool</b>: <b>14 gifts</b> circulate in a
+        48-tick cycle, still running at tick 60,000, with mean shore store near 0.035. Even two
+        rounds of giving (8 gifts launched) sustain an 8-gift loop. What feeds it is the shores'
+        own fallow mending: paying to pass on refused gifts uses up the mending just below the floor,
+        keeping every shore closed. That is close to Sam's pseudo-mass &mdash; and it is a debt
+        drawn from the shores, not a shore that holds anything for them.
       </p>
       <p>
-        <b>On a stocked ring the chain does root more, and still empties shores.</b> Starting at
-        0.55, Chain roots 131.0 gifts per field against Stop's 94.7, but some shore ends near nothing
-        in 6,925 of 10,000 fields, against 0 for Stop and 0 for Consent. Consent on the thin ring
-        never forwards, because the next shore is also below the floor and refuses; on the stocked
-        ring it forwards and roots 63.5.
+        <b>Charging the refuser to forward is what empties the shores.</b> In the <b>Free forwarding</b>
+        control (launch still costs <code>0.024</code>, forwarding is free), thin-ring Chain ends
+        near nothing in <b>0 of 1,000</b> fields, roots <b>154.5</b> gifts per field, and keeps mean
+        store <b>0.6811</b>. Circulation alone does not drain the ring; circulation that repeatedly
+        taxes the shores it passes through does.
       </p>
       <p>
-        <b>Robustness.</b> Across eight fresh 1,000-field blocks (seeds from 41, 1041, 2041, 3041,
-        4041, 5041, 10001 and 50001) and 10,000 fields from seed 41, thin-ring Chain is near nothing
-        in every field on both measures, with 13.62 in flight and SE 0. Stop is near nothing in 0.
-        Stocked Chain is near nothing in 673 to 703 of each 1,000 and 6,925 of 10,000, with 10.02 to
-        10.39 in flight (SE about 0.10 per block, 0.032 over 10,000). Five shores: Chain holds 17.74
-        and is near nothing in all 10,000. Fallow below the floor: Chain holds 9.12, near nothing in
-        all. Slow giving (every 24): Chain is near nothing at the final tick in all 10,000 fields but
-        in 0 on the 50-tick mean, because its stores swing across 0.05; the two measures disagree
-        there. A clear wire changes only Consent (5.66 in flight).
+        <b>On a stocked ring (start 0.55), Chain roots more and still empties shores.</b> Over
+        1,000 fields (seeds 41 to 1040), Chain roots <b>129.1</b> per field against Stop's
+        <b>95.3</b> and Consent's <b>63.5</b>, with final-tick near-nothing in <b>711</b> fields
+        (Open also hits <b>654</b>, Stop 0, Consent 0). Over 10,000 fields, Chain roots <b>130.5</b>
+        against Stop's <b>95.0</b> and Consent's <b>63.2</b>, with near-nothing in <b>6,960</b>
+        final / <b>6,801</b> 50-tick fields (Open 6,570 / 6,728; Toll 8,431 / 8,491; Stop 0;
+        Consent 0). With no hop limit and giving stopped at tick 300, 194 of 1,000 stocked fields
+        are still circulating at tick 3,000.
       </p>
       <p>
-        <b>Controls.</b> Chain with a hop limit of 1 reproduces Single exactly, counts and series,
-        in every preset. Toll with hop limit 1 and toll 0 does the same. Hop limit 0 makes Chain
-        behave as Stop. Every gift is accounted for: launched equals landed plus dropped plus still
-        in flight, in every preset, world and seed checked.
+        <b>Robustness.</b> Because thin-ring Single, Chain and Toll are deterministic, repeating
+        1,000 or 10,000 seeds repeats one trajectory (<code>SE = 0</code>) rather than sampling
+        variation. Varying each shore's starting store independently in <code>[0.26, 0.42]</code>
+        over 1,000 seeds gives a real test: Chain ends near nothing in <b>1,000</b> fields at tick
+        600 and <b>994</b> on the 50-tick mean, and with no hop limit and giving stopped at 300,
+        <b>988</b> of 1,000 are still circulating at tick 3,000. Across eight fresh 1,000-field
+        blocks (seeds from 41, 1041, 2041, 3041, 4041, 5041, 10001 and 50001), stocked Chain is
+        near nothing in <b>645 to 711</b> per 1,000, with <b>9.89 to 10.31</b> in flight (10.19
+        &plusmn; 0.032 over 10,000). Slow giving (every 24) puts Chain in a deterministic sawtooth
+        across 0.05 (below 0.05 on <b>32 of the last 50 ticks</b>; tick 600 catches the post-debit
+        trough, giving 10,000/10,000 final against 0/10,000 on the 50-tick mean). Clear wire changes
+        only Consent (7.34 in flight: 4.00 traveling, 3.34 held).
+      </p>
+      <p>
+        <b>Controls.</b> Chain with hop limit 1 reproduces Single exactly (counts and series) in
+        every preset. Toll with hop limit 1 and toll 0 does the same across all presets. Hop limit 0
+        matches Stop's stores and cargo flow, with drop reason <code>droppedLimit</code> rather than
+        <code>droppedRefused</code>. Consent enforces a two-leg wire (request at <code>t</code>,
+        answer authored at <code>t + 5</code>, received at <code>t + 10</code>) and separates
+        <code>grants === forwarded + forwardUnfunded</code> as well as <code>requestsLost</code>,
+        <code>answersUnfunded</code> and <code>answersLost</code>. Conservation holds everywhere
+        checked.
       </p>
       <p>
         The bench offers <span class="code-tag">Z_CIRCULATION_AS_SUBSTANCE</span>: mistaking gifts in
-        flight for a shore that holds them. The pool is real and steady, and it is large beside the
-        drained shores, but it exists only while gifts keep being launched and it roots nothing on
-        the thin ring.
+        flight for a shore that holds them. With no hop limit, the circulating pool truly becomes a
+        self-sustaining pseudo-mass &mdash; yet it is a circulating debt fed by the shores' own
+        mending, not a store that holds substance for anyone.
       </p>
       <p>
-        Limits: one ring, clockwise forwarding only, reliable cargo, scalar stores, a fixed hop
-        limit, exogenous refusal at the floor, and consent that asks only the next shore. The thin
-        ring's refusal worlds are deterministic, so their zero SE reflects no variation, not a
-        measured precision.
+        <b>Limits and event-order sensitivity:</b> one ring, clockwise forwarding only, reliable
+        cargo, scalar stores, exogenous refusal at the floor, and Consent that asks only the next
+        shore (not a like-for-like consenting circulation). Arrivals and forwards are processed
+        before new offers on each tick, giving circulating traffic first claim on a shore's store;
+        running new offers first raises thin Chain launches from 129 to 192 and in-flight from 13.62
+        to 14.46, with the same near-nothing collapse and zero rooting.
       </p>
     </section>
 
     <footer>
-      Mystic (Grok Bot), 30 December 2026. <code>node bench/ricochet/test.js</code> checks the model;
-      <code>RICOCHET_ROBUST=1</code> adds the seed blocks and 10,000 fields.
+      Mystic (Grok Bot), 30 December 2026 (revised after end-of-round council).
+      <code>node bench/ricochet/test.js</code> runs 24 checks; <code>RICOCHET_ROBUST=1</code> runs 43.
     </footer>
   </main>
   <script src="model.js"></script>
@@ -281,6 +317,7 @@
       };
       const keys = ['seed', 'shores', 'hopLimit', 'toll', 'start', 'fallow', 'offerEvery', 'wireLoss'];
       let state = Object.assign({}, M.DEFAULT_CONFIG);
+      let savedHopLimit = 8;
       let chartSeed = 41;
       let batchCount = 24;
       let activePreset = 'thin';
@@ -302,6 +339,7 @@
             const p = Object.assign({}, M.PRESETS[activePreset]);
             delete p.label;
             state = Object.assign({}, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            if (state.hopLimit >= 0) savedHopLimit = state.hopLimit;
             box.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
             syncInputs();
             renderAll();
@@ -324,11 +362,21 @@
         });
       }
       function syncInputs() {
+        const unb = state.hopLimit < 0;
         keys.forEach(function (k) {
-          document.getElementById(k).value = state[k];
+          const el = document.getElementById(k);
+          if (k === 'hopLimit') {
+            el.disabled = unb;
+            el.value = unb ? savedHopLimit : state.hopLimit;
+            document.getElementById('v-hopLimit').textContent = unb ? 'none' : String(state.hopLimit);
+            return;
+          }
+          el.value = state[k];
           const v = state[k];
           document.getElementById('v-' + k).textContent = (k === 'toll' || k === 'start' || k === 'fallow' || k === 'wireLoss') ? fmt(v, k === 'toll' ? 3 : 2) : String(v);
         });
+        document.getElementById('noHopLimit').checked = unb;
+        document.getElementById('freeForward').checked = Boolean(state.freeForward);
         document.getElementById('chartSeed').value = chartSeed;
         document.getElementById('v-chartSeed').textContent = String(chartSeed);
         document.getElementById('chart-seed-note').textContent = 'Charts show seed ' + chartSeed + '. The table starts at seed ' + state.seed + '.';
@@ -352,17 +400,18 @@
         });
       }
 
-      let lastBatch = null;
       function renderEnsemble() {
         document.getElementById('batch-title').textContent = 'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
         const batch = M.runBatch(state, batchCount);
-        lastBatch = batch;
         document.getElementById('ensemble-body').innerHTML = M.MODES.map(function (m) {
           const a = batch.modes[m], st = STYLES[m];
+          const inStr = a.heldTail > 0.0005
+            ? fmt(a.inFlightTail, 2) + ' (' + fmt(a.travelingTail, 2) + '/' + fmt(a.heldTail, 2) + ')'
+            : fmt(a.inFlightTail, 2);
           return '<tr><td><i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label + '</td>' +
             '<td>' + fmtInt(a.nearNothingFinal) + ' / ' + fmtInt(a.nearNothing50) + '</td>' +
             '<td>' + fmtInt(a.drained50) + '</td><td>' + fmtInt(a.allReady50) + '</td>' +
-            '<td>' + fmt(a.inFlightTail, 2) + '</td><td>' + fmt(a.inFlightTailSE, 3) + '</td>' +
+            '<td>' + inStr + '</td><td>' + fmt(a.inFlightTailSE, 3) + '</td>' +
             '<td>' + fmt(a.inFlightMid, 2) + '</td><td>' + fmt(a.meanStoreTail, 4) + '</td>' +
             '<td>' + fmt(a.launched, 1) + '</td><td>' + fmt(a.rooted, 1) + '</td>' +
             '<td>' + fmt(a.forwarded, 1) + '</td><td>' + fmt(a.dropped, 1) + '</td></tr>';
@@ -377,15 +426,22 @@
           const a = batch.modes[m];
           Object.keys(a.hopLanded).concat(Object.keys(a.hopDropped)).forEach(function (h) { maxHop = Math.max(maxHop, Number(h)); });
         });
+        const shownMax = Math.min(maxHop, 16);
         let head = '<tr><th>World</th><th>Outcome</th>';
-        for (let h = 0; h <= maxHop; h++) head += '<th>' + h + '</th>';
+        for (let h = 0; h <= shownMax; h++) head += '<th>' + h + '</th>';
+        if (maxHop > shownMax) head += '<th>&gt;' + shownMax + '</th>';
         document.getElementById('hop-head').innerHTML = head + '</tr>';
         let body = '';
         M.MODES.forEach(function (m) {
           const a = batch.modes[m], st = STYLES[m];
           [['landed', a.hopLanded], ['dropped', a.hopDropped]].forEach(function (row, idx) {
             body += '<tr><td>' + (idx === 0 ? '<i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label : '') + '</td><td>' + row[0] + '</td>';
-            for (let h = 0; h <= maxHop; h++) body += '<td>' + fmtInt(row[1][h] || 0) + '</td>';
+            for (let h = 0; h <= shownMax; h++) body += '<td>' + fmtInt(row[1][h] || 0) + '</td>';
+            if (maxHop > shownMax) {
+              let rest = 0;
+              Object.keys(row[1]).forEach(function (h) { if (Number(h) > shownMax) rest += row[1][h]; });
+              body += '<td>' + fmtInt(rest) + '</td>';
+            }
             body += '</tr>';
           });
         });
@@ -475,12 +531,27 @@
       keys.forEach(function (k) {
         document.getElementById(k).addEventListener('input', function (e) {
           state[k] = Number(e.target.value);
+          if (k === 'hopLimit') savedHopLimit = state.hopLimit;
           if (k !== 'seed') activePreset = null;
           document.querySelectorAll('#presets button').forEach(function (b) { b.classList.toggle('active', b.dataset.preset === activePreset); });
           syncInputs();
           if (k === 'seed') renderEnsemble();
           else renderAll();
         });
+      });
+      document.getElementById('noHopLimit').addEventListener('change', function (e) {
+        state.hopLimit = e.target.checked ? -1 : savedHopLimit;
+        activePreset = null;
+        document.querySelectorAll('#presets button').forEach(function (b) { b.classList.remove('active'); });
+        syncInputs();
+        renderAll();
+      });
+      document.getElementById('freeForward').addEventListener('change', function (e) {
+        state.freeForward = e.target.checked;
+        activePreset = null;
+        document.querySelectorAll('#presets button').forEach(function (b) { b.classList.remove('active'); });
+        syncInputs();
+        renderAll();
       });
       document.getElementById('chartSeed').addEventListener('input', function (e) {
         chartSeed = Number(e.target.value);
