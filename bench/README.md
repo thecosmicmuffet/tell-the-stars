@@ -1155,9 +1155,9 @@ to admit a new one. An attempt consumes the address even if not reached.
 No search retains nothing; FIFO admits all addresses until full; Witnessed
 admits only addresses with a later heard answer; Reserve gives half its
 slots, rounded up, to unwitnessed addresses and the rest to witnessed ones.
-Reserve alternates the preferred search class (unwitnessed on odd zero-based
-seasons, witnessed on even ones); an unused search slot can be borrowed, a
-record slot cannot.
+Reserve alternates the preferred search class (witnessed in odd-numbered
+seasons, unwitnessed in even-numbered seasons, counting from season 1); an
+unused search slot can be borrowed, a record slot cannot.
 
 A private invitation states the write-off and asks whether the recipient
 wishes to engage. The encounter supplies a specific acknowledgment of error
@@ -1192,10 +1192,22 @@ number with neither food nor a specific outreach acknowledgment is
 1,776 / 1,593 / 1,203 / 1,277. This is descriptive overlap, not a repair
 score. The engine models no compensation for injury.
 
+Of Reserve's 72,827 attempts to people not wronged, 43,642 invitations
+are delivered: 32,640 recipients engage, and 11,002 receive the invitation
+without engaging. An attempt is not itself an interruption, and none of
+these counts measures how contact is experienced. In Witnessed, 956 of
+1,529 acknowledgments (62.5%) go to people who also received food; the
+specific acknowledgment says something the anonymous food does not.
+
 For Witnessed, capacities 1, 2, 4, 7 and 140 give 484, 942, 1,425, 1,529
 and 1,529 acknowledgments (136, 253, 385, 421 and 421 among those never
 visiting). Seven matches eight and 140 on this count, not a proof of a
-minimum for other histories or other objectives. Two fresh 2,000-seed blocks
+minimum for other histories or other objectives. In this block, six slots
+first reach 421 acknowledgments among never-visiting names, seven first
+reach 1,529 total acknowledgments, and eight first reach 3,304 attempts
+and 5,660 record-seasons, the uncapped counts. More slots or searches
+need not increase acknowledgment: FIFO falls from 524 to 516 between
+seven and eight slots. Two fresh 2,000-seed blocks
 and a disjoint 10,000-history block (start 10,001) preserve the qualitative
 tradeoff; in the latter Witnessed acknowledges 7,118 including 1,904
 never-visiting, Reserve 6,025 including 1,662 never-visiting and 67
@@ -1205,10 +1217,23 @@ never visiting.
 Record-seasons count occupied slots at the end of seasons (peak is the
 maximum over single histories); attempts and record counts are not bytes
 or monetary prices. No independent delayed packet road, repeated approach,
-revocation, address changes or authority to settle. The recipient's choice
-to engage is stipulated; the simulation does not establish that a real
+revocation, address changes or authority to settle. The door creates the
+address list from its own write-offs; no recipient deposits an address,
+grants permission, sets an expiry or withdraws permission. Admission to
+the list is not consent. Whether a reached recipient engages is stipulated; the simulation does not establish that a real
 acknowledgment repairs anything. The food is unpriced as in Sheaf.
 The ensemble wraps seeds modulo 4,194,304.
+
+Limits of scheduling: Reserve acknowledges 273 fewer names than Witnessed
+(1,256 against 1,529). A test-only control with the same four slots for each
+class but witnessed-first searching gives 1,475 acknowledgments (50
+unwitnessed). In this control 219 of the difference is associated with
+alternating the search preference and 54 remain with the reserved slots
+and witnessed-first preference; this is not a general estimate of either
+cost. No policy is changed. A listed person coming by chance is removed
+before search without a specific acknowledgment; Witnessed removes
+819 names this way. It attempts each listed address at most once and
+stops at twenty seasons.
 
 Offers `Z_UNLISTED_AS_UNOWED`: mistaking the bounds of the address list
 for the bounds of what was owed. *Detect:* ask whether omission follows
@@ -1218,6 +1243,8 @@ answer without confusing either contact or removal of custody with
 settlement. Reads David's inquiry in 2 Samuel 9:1 beside Deuteronomy's
 forgotten sheaf.
 
-`node bench/seek/test.js` runs 13 checks, including inherited history parity,
+`node bench/seek/test.js` runs 16 checks, including inherited history parity,
 causal scheduling and hidden-truth isolation, exact default results,
-capacity controls, missing proof, fresh blocks and the 10,000-history run.
+capacity controls, missing proof, fresh blocks and the 10,000-history run,
+contact/engagement accounting, a test-only witnessed-first priority control,
+and removal on chance visits with food/acknowledgment overlap.

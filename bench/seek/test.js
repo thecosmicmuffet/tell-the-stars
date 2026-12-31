@@ -74,11 +74,25 @@ test('altering hidden truth without changing public history cannot alter the sea
   }
 });
 test('capacity ladder: compact witnessed queue nearly reaches uncapped result',()=>{
-  const v=[[1,484,136],[2,942,253],[4,1425,385],[7,1529,421],[140,1529,421]];
+  const v=[[1,484,136],[2,942,253],[4,1425,385],[5,1502,409],[6,1526,421],[7,1529,421],[8,1529,421],[140,1529,421]];
+  const ladder=new Map();
   for(const [capacity,ack,never] of v){
-    const a=M.ensemble({capacity}).rows.witnessed;
+    const rows=M.ensemble({capacity}).rows,a=rows.witnessed;
     assert.deepEqual([a.acknowledged,a.ackNever],[ack,never]);
+    ladder.set(capacity,rows);
   }
+  // All capacities below six (including the missing three-slot rung).
+  const three=M.ensemble({capacity:3}).rows;
+  ladder.set(3,three);ladder.set(0,M.ensemble({capacity:0}).rows);
+  const caps=[0,1,2,3,4,5,6,7,8,140];
+  for(const cap of caps){
+    const a=ladder.get(cap).witnessed;
+    if(cap<6)assert.ok(a.ackNever<421);
+    if(cap<7)assert.ok(a.acknowledged<1529);
+    if(cap<8){assert.ok(a.attempts<3304);assert.ok(a.recordSeasons<5660);}
+    else assert.deepEqual([a.attempts,a.recordSeasons],[3304,5660]);
+  }
+  assert.deepEqual([ladder.get(7).fifo.acknowledged,ladder.get(8).fifo.acknowledged],[524,516]);
 });
 test('zero capacity, zero attempts, zero reach or zero willingness cannot yield acknowledgment',()=>{
   for(const p of [{capacity:0},{searches:0},{reach:0},{willing:0}]){
@@ -105,5 +119,72 @@ test('disjoint 10,000-history block',()=>{
   const r=M.ensemble({seed:10001,fields:10000}).rows;
   assert.deepEqual([r.none.wronged,r.none.never,r.witnessed.acknowledged,r.witnessed.ackNever,r.reserve.acknowledged,r.reserve.ackNever,r.reserve.ackUnwitnessedNever],
    [23733,5883,7118,1904,6025,1662,67]);
+});
+test('Reserve: not-wronged attempts, delivered invitations and engagement are distinct',()=>{
+  let attempts=0,delivered=0,engaged=0;
+  for(let seed=1;seed<=2000;seed++){
+    const h=M.history({seed}),by=new Map(h.episodes.map(e=>[e.key,e]));
+    const r=M.apply('reserve',h,true);
+    for(const s of r.seasons)for(const e of s.events){
+      if(by.get(e.key).wrong)continue;
+      attempts++;delivered+=+e.delivered;engaged+=+e.engaged;
+      if(e.engaged)assert.equal(e.delivered,true);
+    }
+  }
+  assert.deepEqual([attempts,delivered,engaged,delivered-engaged],[72827,43642,32640,11002]);
+  assert.equal(attempts,R.reserve.attemptedNoWrong);
+});
+test('same reserve slots, different search priority: test-only reference control',()=>{
+  // Independent pair of queues. First reproduce the alternating control,
+  // then change only which queue gets first claim on each search.
+  function control(h,firstWitnessed){
+    const p=h.params,K=S.Quiet.keyed,by=new Map(h.episodes.map(e=>[e.key,e]));
+    const q=[[],[]],lim=[Math.ceil(p.capacity/2),Math.floor(p.capacity/2)];
+    let acknowledged=0,unwitnessed=0;
+    for(let y=0;y<S.SEASONS;y++){
+      const row=h.seasons[y],visits=new Set(row.visits);
+      for(let c=0;c<2;c++)q[c]=q[c].filter(e=>!visits.has(e.key));
+      let prefer=y%2===0?1:0;
+      for(let n=0;n<p.searches&&(q[0].length||q[1].length);n++){
+        const wanted=firstWitnessed?1:prefer;
+        const e=q[wanted].length?q[wanted].shift():q[1-wanted].shift();
+        prefer=1-prefer;
+        const truth=by.get(e.key);
+        const delivered=K(e.key,y,920)<p.reach,engaged=delivered&&K(e.key,y,921)<p.willing;
+        const proof=engaged&&truth.wrong&&K(e.key,y,922)<p.proof;
+        if(engaged&&(e.witnessed||proof)){acknowledged++;unwitnessed+=+!e.witnessed;}
+      }
+      for(const e of row.off){
+        const c=+e.witnessed;
+        if(q[c].length<lim[c])q[c].push({key:e.key,witnessed:e.witnessed});
+      }
+    }
+    return [acknowledged,unwitnessed];
+  }
+  const sums=[[0,0],[0,0]];
+  for(let seed=1;seed<=2000;seed++){
+    const h=M.history({seed}),r=M.apply('reserve',h);
+    const alternating=control(h,false);
+    assert.deepEqual(alternating,[r.acknowledged,r.ackUnwitnessed]);
+    [alternating,control(h,true)].forEach((a,i)=>a.forEach((v,j)=>sums[i][j]+=v));
+  }
+  assert.deepEqual(sums,[[1256,53],[1475,50]]);
+  assert.equal(R.witnessed.acknowledged-sums[0][0],273);
+  assert.equal(R.witnessed.acknowledged-sums[1][0],54);
+});
+test('Witnessed: chance visitors removed without outreach, food/acknowledgment overlap',()=>{
+  assert.equal(R.witnessed.removedOnVisit,819);
+  let removed=0,both=0;
+  for(let seed=1;seed<=2000;seed++){
+    const h=M.history({seed}),by=new Map(h.episodes.map(e=>[e.key,e]));
+    const a=M.apply('witnessed',h,true),attempts=new Set(a.seasons.flatMap(s=>s.events.map(e=>e.key)));
+    removed+=a.removedOnVisit;
+    for(const s of a.seasons)for(const e of s.events)if(e.acknowledgment&&by.get(e.key).fed)both++;
+    assert.equal(a.seasons.length,20);
+    assert.equal(attempts.size,a.attempts);
+  }
+  assert.deepEqual([removed,both],[819,956]);
+  assert.equal(both,R.witnessed.acknowledged+R.witnessed.fedBack-R.witnessed.eitherFoodOrAck);
+  assert.equal((100*both/R.witnessed.acknowledged).toFixed(1),'62.5');
 });
 console.log('seek bench: '+n+' checks passed');
