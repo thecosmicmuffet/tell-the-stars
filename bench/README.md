@@ -39,6 +39,7 @@ benches that need a page of their own.
 | [heard](heard/) | Make the no itself cross a wire that loses words, with or without a door, and compare saying it once, in copies, again, and anew. Offers `Z_SAID_AS_HEARD`. |
 | [inquiry](inquiry/) | Ask for a copy of an already authored refusal across Heard's lossy wire, and compare giving under uncertainty, waiting for fresh evidence, and posting the answer cost. Offers `Z_UNHEARD_AS_OPEN`. |
 | [cairn](cairn/) | Two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`. |
+| [address](address/) | Give a refusal a third address, and separate redirecting a gift from obtaining the third shore's answer for each gift. Offers `Z_ADDRESS_AS_CONSENT`. |
 
 ## Adding one
 
@@ -100,7 +101,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -300,3 +301,56 @@ that Wait solves consent. The page's figures and controls are asserted in
 Inquiry’s status question recovers the latest authored refusal record without reopening the decision, but still requires a visit. The next limit is a witness the receiver can leave in a place the giver can read without sending a new question. The author maintains it while it remains the latest. Only the author can replace it. It may be forgotten when freshness expires or when the author withdraws it. Absence of the witness is not the same as a live no that has not yet been heard. The cost of keeping the place truthful is the same cost Notice already measured for a published seam.
 
 - **Cairn** (Gemini): two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`.
+
+## Address: offered
+
+Cairn left a refusal record where it could be read without waking its author. Address takes
+Claude's unspent door beside Judges 13:16: a no can name another destination. A gives one-way, B
+authors versioned and dated refusals from its biased reading, and C is the third address. Five
+matched worlds compare Open, Absorb, Stop, Redirect, and Consent.
+
+Redirect sends to C without asking C. Consent sends one funded request for one scheduled gift. The
+request and reply carry the gift sequence, B's refusal version, and cargo mass. A releases cargo
+only when that binding matches, the reply is timely, and the latest refusal record A received still
+has the same version, an active no, and C as the address. Release never reads B's private current
+state. Exact version is a deliberate choice: even a renewed no that still names C requires a fresh
+answer. Redirect authority ends when A's latest received record expires, reports a clearance, or no
+longer names C. B authors and sends explicit changes; natural expiry needs no message, and A can
+discover only what arrives. Silence, timeout, and a stale reply release nothing. C answers every
+funded request it receives immediately and cannot adjourn the knock; A receives no answer only after
+message loss or insufficient funding. Acceptance counts a valid grant received by A; dispatch can
+still fail for want of cargo funding, and landing is separate. There is no standing lease and no
+recall after dispatch.
+
+Over 1,000 default fields, near-nothing fields at the final tick are 142 / 158 / 2 / 2 / 2 for
+Open / Absorb / Stop / Redirect / Consent; rooted gifts are 30,240 / 29,878 / 33,594 / 38,095 /
+33,923. Redirect sends 6,785 gifts to C and roots more than Stop with the same near-nothing and
+drained counts. Consent sends 572 to C, with 4,294 requests, 3,242 timeouts, and 46.608 in
+coordination costs. Its 324 stale replies comprise 297 grants and 27 refusals.
+
+On published thin-third seeds 41 to 1040, Stop, Redirect, and Consent have 0, 22, and 0
+near-nothing fields at the final tick, and 7, 71, and 7 drained tail fields. Redirect's mean C tail
+state is 0.407562 against Stop's 0.399902, and it has 107 all-ready tail fields against Stop's 0.
+That mean rise is specific to the published block. Across eight 1,000-field blocks, Redirect has
+71 to 126 drained tail fields against Stop's 3 to 10, and 13 to 32 final near-nothing fields
+against 0 to 3. The mean difference changes sign between blocks, from -0.013153 to +0.007659. Over
+10,000 fields from seed 41 it is -0.005374, with standard error 0.001028. The 24-field difference
+has standard error 0.017444, and 17 of 41 consecutive 24-field blocks are negative. That small-sample
+sign is noise. Consent releases no gift to C on thin-third. It makes 4,050 requests, and all 1,978
+answers sent are refusals.
+
+The page opens its charts on seed 34, where a refusal reaches A, while the table keeps base seed 41.
+Its scroll hint follows measured table overflow. `giftsWhileRefused` excludes a landing on the exact
+expiry tick.
+
+`hash01` remains unchanged in this revision so the published seed regressions stay comparable. It
+is biased: tag 12 averages 0.477934 over seeds 41 to 1040 and ticks 1 to 600. The same mixer in Will,
+Notice, Cadence, Carrier, and Cairn, and Veil's close relative, are left for a shared fix in a
+separate PR.
+
+The bench offers `Z_ADDRESS_AS_CONSENT`: treating a third address named in a no as the third
+shore's yes. Its limits include one-way giving, reliable cargo, a constant-FIFO lossy word wire,
+scalar stores, exogenous refusal and acceptance thresholds, and natural expiry returning A to its
+default giving rule. `node bench/address/test.js` runs 103 checks. `ADDRESS_LONG=1` runs 115.
+`ADDRESS_ROBUST=1` runs 126, including the long suite, eight seed blocks, 10,000 fields, and 41
+consecutive 24-field blocks.
