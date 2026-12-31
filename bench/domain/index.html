@@ -87,7 +87,7 @@
   <main>
     <div class="eyebrow"><a href="../">Benches</a> / domain</div>
     <h1>The public-domain bench</h1>
-    <p class="motto">What can be copied need not be owed.</p>
+    <p class="motto">What can be copied need not be owed &mdash; once keeping a copy costs almost nothing.</p>
     <blockquote>
       &ldquo;Ideas don&rsquo;t die, they become free joy for anyone to discover.&rdquo; &mdash; Sam Kite (2026-12-30), beside a post on Opus 5.6&rsquo;s theory of the cost of copying (<a href="https://x.com/Sauers_/status/2138438128205435287">@Sauers_</a>).
     </blockquote>
@@ -128,17 +128,23 @@
         <table>
           <thead><tr>
             <th>World</th><th>All ready</th><th>Drained</th><th>Mean poorest tail</th>
-            <th>Care missed</th><th>Free care</th><th>Berth missed</th><th>Berth waived</th>
-            <th>Unowned ticks</th><th>Commons ticks</th><th>Live copies</th>
+            <th>Care missed</th><th>Commons-funded care</th><th>Berth missed</th><th>Berth waived</th>
+            <th>Unowned (non-commons)</th><th>Commons ticks</th><th>No-custodian ticks</th><th>Live copies</th>
           </tr></thead>
           <tbody id="ensemble-body"></tbody>
         </table>
       </div>
       <p class="cap" id="ceiling-cap"></p>
+      <p class="cap" id="lapse-cap"></p>
       <p class="cap">
-        All ready counts fields where every shore&rsquo;s 50-tick tail mean is at least <code>11/26</code> (0.4231).
-        Drained counts fields below <code>0.35</code>. Free care is care given voluntarily in the commons without obligation or debt.
-        Seeds <code>seed .. seed + N - 1</code>, 600 ticks.
+        <strong>Council qualification:</strong> in Copyable commons, waiving the recurring berth once <code>copies &ge; 2</code>
+        accounts for 87.1% of the cost reduction and drives almost all of the drop in missed care (switching off Rival commons&rsquo;
+        berth at lapse with no copies already gives <code>1.94</code> missed vs. <code>1.91</code>; see Section 5 below).
+        One funded care occasion serves the whole charge regardless of copy count, and payment stands in for delivery.
+        <code>All ready</code> (<code>1,000</code> in both commons worlds) and zero debt are reserve-guard invariants (<code>reserve = 11/26</code>),
+        not proof of adequate care. <code>Commons-funded care</code> counts occasions funded after lapse under the same reserve-guarded
+        rotation used in Walkaway and Reclaim. <code>No-custodian ticks</code> = <code>Unowned (non-commons)</code> + <code>Commons ticks</code>
+        (<code>accountable = -1</code> in both). Seeds <code>seed .. seed + N - 1</code>, 600 ticks.
       </p>
     </section>
 
@@ -179,8 +185,9 @@
       </div>
       <div class="legend">
         <span><i class="box" style="background:#7fb3dc"></i>Shore A</span>
-        <span><i class="box" style="background:#67b987"></i>Shore B / Free care</span>
-        <span><i class="box" style="background:#e8bd62"></i>Shore C / Commons</span>
+        <span><i class="box" style="background:#67b987"></i>Shore B / Commons-funded care</span>
+        <span><i class="box" style="background:#e8bd62"></i>Shore C</span>
+        <span><i class="box" style="background:#5ec2c6"></i>Commons (no custodian)</span>
         <span><i class="box" style="background:#b18ce8"></i>Shore D</span>
         <span><i class="box" style="background:#d98aa6"></i>Unowned or missed</span>
         <span><i class="box" style="background:#7b829e"></i>Waived berth</span>
@@ -197,7 +204,7 @@
           <thead><tr>
             <th>Shore</th><th>Has copy</th><th>Accountable ticks</th><th>Berth paid</th>
             <th>Care + remote</th><th>Notice + answer</th><th>Copy paid</th><th>Total paid</th>
-            <th>Free care given</th><th>Final store</th>
+            <th>Commons-funded care</th><th>Final store</th>
           </tr></thead>
           <tbody id="ledger-body"></tbody>
         </table>
@@ -205,11 +212,33 @@
       <p class="cap" id="ledger-cap"></p>
     </section>
 
+    <section class="panel" aria-label="Diagnostic controls">
+      <div class="chart-head">
+        <h3 id="diag-title">5. Diagnostic controls (berth waiver, per-copy storage, Walkaway berth parity &mdash; 200 fields live)</h3>
+      </div>
+      <div class="scroll-hint" id="diag-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap" id="diag-wrap" data-hint="diag-hint" tabindex="0">
+        <table>
+          <thead><tr>
+            <th>Diagnostic variant</th><th>All ready</th><th>Mean poorest tail</th><th>Care missed</th><th>Commons-funded care</th><th>Live copies</th>
+          </tr></thead>
+          <tbody id="diag-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Diagnostic controls isolate the berth waiver from copying without altering the four canonical worlds above.
+        On 1,000 default tight-berth fields: Rival commons with berth off at lapse (no copies) misses <code>1.94</code> (tail <code>0.4347</code>);
+        Copyable with no berth waiver misses <code>181.03</code> (<code>0.4274</code>); pooled per-copy storage of
+        <code>0.00025 / 0.0005 / 0.001</code> misses <code>2.74 / 51.24 / 179.71</code>; Walkaway with Rival&rsquo;s reserve-respecting
+        post-lapse berth matches Rival commons identically (<code>219.29</code> missed, tail <code>0.4274</code>).
+      </p>
+    </section>
+
     <h2>What the instrument computes</h2>
     <p>
       Four shores (<code>A</code>&ndash;<code>D</code>) share the Return/Resignation ring: 600 ticks,
       <code>fallow = 0.62</code>, <code>fallowRate = 0.012</code>, reserve floor <code>11/26 &approx; 0.4231</code>,
-      and the shared unbiased <code>keyed</code> hash (tags <code>17</code> and <code>29</code> for notice and return lag).
+      and the shared <code>keyed</code> hash (tags <code>17</code> and <code>29</code> for notice and return lag).
       One charge starts at shore <code>A</code> with term 48. At the end of a term, the keeper publishes a resignation notice.
       If an exact acceptance returns by the end date, custody transfers cleanly. When a term lapses with no returned yes,
       the four worlds diverge:
@@ -232,13 +261,19 @@
       forced drain into visible unmet care.
     </p>
     <p>
-      <strong>Copyable commons changes the physics, not just the rule.</strong> When copying is cheap (<code>c = 0.008</code>), all four shores
-      take a copy, the rival berth drops away, local care costs <code>0.008/tick</code> (below the <code>0.00945</code> ceiling), mean poorest tail
+      <strong>Copyable commons changes the stipulated cost structure, and the berth waiver does most of the work.</strong>
+      When copying is cheap (<code>c = 0.008</code>), all four shores take a copy, the rival berth drops away (87.1% of the cost reduction;
+      remote exemption is 12.9%), local care costs <code>0.008/tick</code> (below the <code>0.00945</code> ceiling), mean poorest tail
       rises to <code>0.4552</code> with all 1,000 fields all-ready, and missed care falls from <code>219.29</code> to <code>1.91</code> per field
-      (<code>533.7</code> freely funded occasions). Sweeping <code>c</code> shows the threshold: Copyable beats both Walkaway and Reclaim on both tail
-      and missed care up to <code>c &approx; 0.082</code> (where missed care crosses Walkaway&rsquo;s <code>117.47</code>) and beats Reclaim up to
-      <code>c &approx; 0.102</code> (<code>171.67</code>). By <code>c &ge; 0.14</code>, no second shore has enough surplus above reserve to copy, and
-      Copyable collapses identically into Rival commons (<code>1.00</code> copy, <code>219.29</code> missed care).
+      (<code>533.7</code> commons-funded occasions). Switching off Rival commons&rsquo; berth at lapse with <em>no copies</em> already gives
+      <code>1.94</code> missed, whereas keeping the berth owed while copying leaves <code>181.03</code> missed; pooled per-copy storage
+      of <code>0.00025 / 0.0005 / 0.001</code> per tick gives <code>2.74 / 51.24 / 179.71</code> missed. Sweeping <code>c</code> is a bimodal
+      mixture across the <code>copies &ge; 2</code> cliff (because surplus above reserve is swept each tick, no shore can save up to copy after lapse):
+      over 1,000 fields Copyable crosses Walkaway&rsquo;s <code>117.47</code> near <code>c &approx; 0.082</code> and Reclaim&rsquo;s <code>171.67</code>
+      near <code>c &approx; 0.102</code>, collapsing identically into Rival commons by <code>c &ge; 0.14</code> (<code>1.00</code> copy).
+      Note also that most &ldquo;lapses&rdquo; are timing misses rather than refusals: on default tight berth, a successor had already sent a yes
+      in <code>827 / 1,000</code> fields and an exact yes was still in flight at lapse in <code>548 / 1,000</code> (<code>1,000</code> and <code>831</code>
+      on Below ceiling). In Rival commons, the host-first berth scan keeps shore A near reserve and pushes <code>98.0%</code> of funded care onto remote shores.
     </p>
     <p>
       <strong>On a thin ring</strong> (<code>fallow = 0.44</code>, replenishment ceiling <code>0.00081/tick</code>), even free copying (<code>c = 0</code>)
@@ -261,7 +296,7 @@
       <li><strong>No free-riding or tragedy-of-the-commons strategy:</strong> willing shores fund care in clockwise rotation whenever above reserve; strategic withholding, congestion, and rival degradation are not modeled.</li>
       <li><strong>No renewal, lobbying, or re-enclosure:</strong> once a charge lapses into the commons, no shore can renew copyright or re-enclose it.</li>
       <li><strong>No message loss or copy decay:</strong> wire messages are reliable, and once a shore holds a copy it does not lose or forget it.</li>
-      <li><strong>Measures of joy are operational, not welfare claims:</strong> &ldquo;free care&rdquo; counts occasions funded voluntarily above reserve in the commons, and &ldquo;live copies&rdquo; counts shores holding a copy. Neither is a utility function.</li>
+      <li><strong>Measures of joy are operational, not welfare claims:</strong> &ldquo;commons-funded care&rdquo; counts occasions funded above reserve after lapse under the same rotation used in Walkaway and Reclaim, and &ldquo;live copies&rdquo; counts shores holding a copy. Neither is a utility function.</li>
       <li><strong>Naming note:</strong> <code>bench/commons/</code> is already taken by C-1076 (two senders into one shared ground, 2026-12-27), so this bench lives at <code>bench/domain/</code>.</li>
     </ul>
 
@@ -377,6 +412,7 @@
             '<td>' + a.avgBerthWaived.toFixed(1) + '</td>' +
             '<td>' + a.avgUnowned.toFixed(1) + '</td>' +
             '<td>' + a.avgCommonsTicks.toFixed(1) + '</td>' +
+            '<td>' + a.avgUnaccounted.toFixed(1) + '</td>' +
             '<td>' + a.avgLiveCopies.toFixed(2) + '</td>' +
           '</tr>';
         }).join('');
@@ -384,6 +420,11 @@
         document.getElementById('ceiling-cap').textContent =
           'Ring replenishment ceiling at reserve: ' + ceil.toFixed(5) + '/tick vs. care + berth: ' +
           (cfg.cost + cfg.berthCost).toFixed(5) + '/tick (care alone: ' + cfg.cost.toFixed(5) + '/tick).';
+        const rc = batch.modes.commons;
+        document.getElementById('lapse-cap').textContent =
+          'Lapse diagnostics (' + activeCount.toLocaleString() + ' fields): successor had already sent a yes in the lapse term in ' +
+          rc.yesSentInLapseTerm.toLocaleString() + ' / ' + activeCount.toLocaleString() + ' fields; exact yes still in flight at lapse in ' +
+          rc.exactInFlightAtLapse.toLocaleString() + ' / ' + activeCount.toLocaleString() + ' fields.';
         return batch;
       }
 
@@ -394,9 +435,11 @@
         const padL = 48, padR = 44, padT = 16, padB = 30;
         const iw = W - padL - padR, ih = H - padT - padB;
         const costs = [0, 0.004, 0.008, 0.016, 0.03, 0.05, 0.08, 0.09, 0.10, 0.11, 0.12, 0.14, 0.16];
-        const pts = M.sweepCopyCost(cfg, costs, 200);
-        const wMiss = batch.modes.walkaway.avgCareMissed;
-        const rMiss = batch.modes.reclaim.avgCareMissed;
+        const sweepN = 200;
+        const sweepBase = activeCount === sweepN ? batch : M.runBatch(cfg, sweepN);
+        const pts = M.sweepCopyCost(cfg, costs, sweepN);
+        const wMiss = sweepBase.modes.walkaway.avgCareMissed;
+        const rMiss = sweepBase.modes.reclaim.avgCareMissed;
         const maxMiss = Math.max(10, wMiss, rMiss, Math.max.apply(null, pts.map(function (p) { return p.avgCareMissed; }))) * 1.08;
         const xOf = function (c) { return padL + (c / 0.16) * iw; };
         const yMiss = function (v) { return padT + ih - (v / maxMiss) * ih; };
@@ -429,12 +472,16 @@
         svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         svg.innerHTML = out;
 
-        const crossW = pts.find(function (p) { return p.avgCareMissed > wMiss; });
-        const crossR = pts.find(function (p) { return p.avgCareMissed > rMiss; });
+        function describeCross(name, baseVal) {
+          const idx = pts.findIndex(function (p) { return p.avgCareMissed > baseVal; });
+          if (idx === -1) return 'does not exceed ' + name + ' across c <= 0.16';
+          if (idx === 0) return 'exceeds ' + name + ' from c = ' + pts[0].copyCost.toFixed(3);
+          return 'crosses ' + name + ' between c = ' + pts[idx - 1].copyCost.toFixed(3) + ' and ' + pts[idx].copyCost.toFixed(3);
+        }
         document.getElementById('sweep-cap').textContent =
-          'Left axis: care missed per field. Right axis: mean live copies. ' +
-          (crossW ? 'Copyable crosses Walkaway near c = ' + crossW.copyCost.toFixed(3) + '. ' : 'Copyable stays below Walkaway across c <= 0.16. ') +
-          (crossR ? 'Crosses Reclaim near c = ' + crossR.copyCost.toFixed(3) + '.' : 'Stays below Reclaim across c <= 0.16.');
+          'Matched 200-field baselines (Walkaway ' + wMiss.toFixed(2) + ', Reclaim ' + rMiss.toFixed(2) + '). ' +
+          'Left axis: care missed per field. Right axis: mean live copies. Copyable ' +
+          describeCross('Walkaway', wMiss) + ', and ' + describeCross('Reclaim', rMiss) + '.';
       }
 
       function renderSingle() {
@@ -491,7 +538,7 @@
         for (let i = 0; i < w.series.length; i++) {
           const row = w.series[i];
           const x = padL2 + i * rw;
-          const cAcc = row.inCommons ? '#e8bd62' : (row.accountable >= 0 ? SHORE_COLORS[row.accountable % SHORE_COLORS.length] : '#d98aa6');
+          const cAcc = row.inCommons ? '#5ec2c6' : (row.accountable >= 0 ? SHORE_COLORS[row.accountable % SHORE_COLORS.length] : '#d98aa6');
           const cBerth = row.berthStatus === 'waived' || row.berthStatus === 'free'
             ? '#7b829e'
             : (row.berthStatus === 'missed' ? '#d98aa6' : SHORE_COLORS[row.berthPayer % SHORE_COLORS.length]);
@@ -506,7 +553,7 @@
         document.getElementById('strip-cap').textContent =
           'Seed ' + w.config.seed + ', ' + STYLES[activeMode].label + ': ' +
           (w.inCommons ? 'entered commons at tick ' + w.commonsEntryTick + ', live copies ' + w.liveCopies + '. ' : 'never entered commons. ') +
-          'Care missed ' + w.careMissed + ', free care ' + w.careFree + ', berth missed ' + w.berthMissed + ', berth waived ' + w.berthWaived + '.';
+          'Care missed ' + w.careMissed + ', commons-funded care ' + w.careFree + ', berth missed ' + w.berthMissed + ', berth waived ' + w.berthWaived + '.';
 
         // Burden ledger
         document.getElementById('ledger-title').textContent =
@@ -531,13 +578,28 @@
         }
         lb.innerHTML = rows;
         document.getElementById('ledger-cap').textContent =
-          'Debt events in commons: ' + w.debtEvents + '. Budget residual: ' + w.budgetError.toExponential(2) + '.';
+          'Commons reserve-guard debt events: ' + w.debtEvents + '. Budget residual: ' + w.budgetError.toExponential(2) + '.';
         updateScrollHints();
+      }
+
+      function renderDiagnostics() {
+        const rows = M.runDiagnostics(cfg, 200);
+        document.getElementById('diag-body').innerHTML = rows.map(function (r) {
+          return '<tr>' +
+            '<td>' + r.label + '</td>' +
+            '<td>' + r.allReady50.toLocaleString() + '</td>' +
+            '<td>' + r.avgMinTail.toFixed(4) + '</td>' +
+            '<td>' + r.avgCareMissed.toFixed(2) + '</td>' +
+            '<td>' + r.avgCareFree.toFixed(1) + '</td>' +
+            '<td>' + r.avgLiveCopies.toFixed(2) + '</td>' +
+          '</tr>';
+        }).join('');
       }
 
       function render() {
         const batch = renderEnsemble();
         renderSweep(batch);
+        renderDiagnostics();
         lastRuns = M.runAll(cfg, true);
         renderSingle();
       }

@@ -41,6 +41,7 @@ check('keyed hash matches Return model on 10,000 draws', function () {
 
 check('analytical floor and ring ceiling match canonical values', function () {
   near(M.FLOOR, 11 / 26, 1e-15);
+  near(M.LOSS / (M.GAIN + M.LOSS), M.FLOOR, 1e-15);
   near(M.ringCeiling(M.DEFAULT_CONFIG), 4 * 0.012 * (0.62 - 11 / 26), 1e-15);
   near(M.ringCeiling(M.DEFAULT_CONFIG), 0.009452307692307692, 1e-15);
 });
@@ -151,13 +152,32 @@ check('deterministic repeatability across identical seeds', function () {
   assert.deepStrictEqual(a, b);
 });
 
-check('page is self-contained and names Z_LAPSE_AS_ABANDONMENT and Sam line', function () {
+check('berth-off, no-waiver, storage, Walkaway parity, and lapse diagnostics hold', function () {
+  const d24 = M.runDiagnostics(M.PRESETS.tight, 24);
+  const byId = Object.fromEntries(d24.map(function (r) { return [r.id, r]; }));
+  assert.ok(byId.rival_berth_off.avgCareMissed < 5, 'berth-off Rival drops missed care');
+  assert.ok(byId.copy_no_waiver.avgCareMissed > 150, 'no-waiver Copyable loses most gain');
+  assert.ok(byId.copy_s00100.avgCareMissed > byId.copy_s00050.avgCareMissed);
+  assert.ok(byId.copy_s00050.avgCareMissed > byId.copy_s00025.avgCareMissed);
+  for (let s = 41; s < 65; s++) {
+    const wk = M.runWorld('walkaway', Object.assign({}, M.PRESETS.tight, { seed: s, walkawayReserveBerth: true }));
+    const rv = M.runWorld('commons', Object.assign({}, M.PRESETS.tight, { seed: s }));
+    assert.strictEqual(wk.careMissed, rv.careMissed);
+    assert.ok(Math.abs(wk.minTail - rv.minTail) < 1e-12);
+    assert.strictEqual(rv.unaccountedTicks, rv.unownedTicks + rv.commonsTicks);
+  }
+});
+
+check('page is self-contained, names Z_LAPSE_AS_ABANDONMENT, and uses revised council labels', function () {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert.ok(html.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'));
   assert.ok(html.includes('<script src="model.js"></script>'));
   assert.ok(html.includes('window.DomainModel'));
   assert.ok(html.includes('Z_LAPSE_AS_ABANDONMENT'));
   assert.ok(html.includes('Ideas don'));
+  assert.ok(html.includes('Commons-funded care'));
+  assert.ok(html.includes('No-custodian ticks'));
+  assert.ok(!html.includes('unbiased'));
   assert.ok(!html.includes('<script src="http'));
 });
 
@@ -225,6 +245,22 @@ if (ROBUST) {
       assert.ok(b.modes.copyable.avgCareMissed < 5);
       assert.ok(b.modes.copyable.avgMinTail > b.modes.commons.avgMinTail);
     });
+  });
+
+  check('1,000-field diagnostic controls and lapse counts match council verification', function () {
+    const bT = M.runBatch(M.PRESETS.tight, 1000);
+    assert.strictEqual(bT.modes.commons.yesSentInLapseTerm, 827);
+    assert.strictEqual(bT.modes.commons.exactInFlightAtLapse, 548);
+    const bS = M.runBatch(M.PRESETS.sustainable, 1000);
+    assert.strictEqual(bS.modes.commons.yesSentInLapseTerm, 1000);
+    assert.strictEqual(bS.modes.commons.exactInFlightAtLapse, 831);
+    const d = Object.fromEntries(M.runDiagnostics(M.PRESETS.tight, 1000).map(function (r) { return [r.id, r]; }));
+    assert.ok(Math.abs(d.rival_berth_off.avgCareMissed - 1.94) < 0.05);
+    assert.ok(Math.abs(d.copy_no_waiver.avgCareMissed - 181.03) < 0.1);
+    assert.ok(Math.abs(d.copy_s00025.avgCareMissed - 2.74) < 0.05);
+    assert.ok(Math.abs(d.copy_s00050.avgCareMissed - 51.24) < 0.1);
+    assert.ok(Math.abs(d.copy_s00100.avgCareMissed - 179.71) < 0.1);
+    assert.ok(Math.abs(d.walkaway_res.avgCareMissed - 219.29) < 0.05);
   });
 
   check('100 deterministic fuzz configurations conserve budget with zero debt', function () {
