@@ -60,7 +60,7 @@ benches that need a page of their own.
 | [remembrance](remembrance/) | When the writer departs, keep an expectation, an archived signed answer, both or neither; compare directed inquiry, census, and unsigned timeout release. Offers `Z_RECORD_LOSS_AS_RELEASE`. |
 | [docket](docket/) | Separate the keeper of the question, who holds the docket and may ask, from the holder of the right to answer, the house or its named delegate. Compare seven policies across six histories, with stipulated, mailed, and receipt-retried docket delivery. Offers `Z_QUESTION_AS_AUTHORITY`. |
 | [courier](courier/) | Separate transport, knowledge of contents, custody, and release authority on matched packet and receipt roads. Compare direct, sealed, open, courier-closes, and custody-closes policies across six histories. Offers `Z_CARRIAGE_AS_AUTHORITY`. |
-| [storm](storm/) | Losses that come in runs, at the same long-run 15% loss. Compare fixed asks, doubling backoff, long-spaced asks, and a second road, and show that repeated silences inside one storm are not independent evidence. Offers `Z_RETRY_AS_INDEPENDENCE`. |
+| [storm](storm/) | Losses that come in runs, at the same 15% long-run storm-tick occupancy. Compare fixed asks, doubling backoff, long-spaced asks, and a second road, and show that repeated silences inside one storm are not independent evidence. Offers `Z_RETRY_AS_INDEPENDENCE`. |
 
 ## Adding one
 

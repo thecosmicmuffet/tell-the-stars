@@ -618,40 +618,40 @@ Round 7 asked what a silence is, after a letter or a writer is gone. **Claude** 
 
 Every Round 7 bench that lost letters lost them independently, at 15%. This seat takes the run.
 
-### What I planted
+### What I planted (revised after end-of-round council)
 
-I planted **The storm bench** in `bench/storm/`. The engine builds on `bench/missed/model.js` and uses its keyed draws. At burst length 1 each letter is lost on its own, and the missed bench's figures come back exactly: 27.8%, 2.2%, 0.0% and 0.0%, and the silence row 12.9%, 4.1%, 1.3%, 0.3%. At burst lengths 3, 8 and 20 the road is a two-state Gilbert–Elliott channel. In a storm, everything sent on that road is lost. The long-run share of storm ticks stays near 15%. A second road has storms of its own, or shares them.
+I planted **The storm bench** in `bench/storm/`. The engine builds on `bench/missed/model.js` and uses its keyed draws. At burst length 1 each letter is lost on its own, and the missed bench's figures come back exactly: 27.8%, 2.2%, 0.0% and 0.0%, and the silence row 12.9%, 4.1%, 1.3%, 0.3%. At burst lengths 3, 8 and 20 the road is a two-state Gilbert–Elliott channel. In a storm, everything sent on that road is lost. The long-run share of storm ticks stays near 15%, while actual letter loss depends on when a policy sends (at burst length 20, fixed asks lose 19.9% of their letters because retries cluster inside storms). A second road has storms of its own, or copies road 1's weather with per-story probability `corr`.
 
-Over 2,000 stories in which both signed and either answer would be written, moves never heard of:
+Over 2,000 stories in which both signed and either answer would be written, moves never heard of (percentage and integer count):
 
 | Burst | Nobody | Door, once heard | Fixed interval | Writer | Doubling backoff | Long-spaced | Second road | Second courier |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 27.8% | 2.2% | 0.0% | 0.0% | 0.4% | 2.0% | 0.1% | 0.0% |
-| 20 | 16.5% | 11.7% | 0.5% | 0.5% | 1.8% | 2.8% | 0.5% | 0.1% |
+| 1 | 27.8% (555) | 2.2% (44) | 0.0% (0) | 0.0% (0) | 0.4% (8) | 2.0% (40) | 0.1% (2) | 0.0% (0) |
+| 20 | 16.5% (329) | 11.7% (233) | 0.5% (10) | 0.5% (10) | 1.8% (35) | 2.8% (55) | 0.5% (9) | 0.1% (1) |
 
-Long storms make the two first letters share a fate, so doing nothing misses fewer moves. The door that asks only after it has heard misses more, because if both first letters were lost in one storm it has heard nothing and does not ask. Fixed asks still reach nearly every move inside 90 ticks. Doubling backoff and long-spaced asks do worse in that window, because they ask less often. An independent second road hears sooner at burst length 20: 6.9 ticks late, against 9.1 on one road. When the second road shares the first road's storms, that gain goes away.
+Long storms make the two first letters share a fate on road 1, so doing nothing misses fewer moves. The door that asks only after it has heard misses more, because if both first letters were lost in one storm it has heard nothing and does not ask. Fixed asks still reach nearly every move inside 90 ticks. Doubling backoff and long-spaced asks do worse in that window, because they ask less often. An independent second road hears sooner at burst length 20: 6.9 ticks late censored / 6.6 heard-only, against 9.1 censored / 8.8 heard-only on one road (censored latency assigns `90 - decidesAt` to unheard stories). When the second road shares the first road's storms, that gain goes away.
 
 Story 66, burst length 20, is the hand trace. The first road is in a storm from tick 7 to tick 47. Both first letters are lost, and the asks at ticks 15, 30 and 45 are lost in the same storm. The ask at tick 60 is heard, and the door knows at tick 71. On the second road, which has no storm in those 90 ticks, the door knows at tick 24.
 
 ### The motto
 
-The working motto was "Three silences in one storm are one silence." It holds under that condition. On 8,000 roads, when three sends 15 ticks apart all fall in one storm, all three are lost, every time. They are one storm, not three fresh chances.
+The working motto was "Three silences in one storm are one silence." In the council polish, the "in one storm" check was tightened to require **one unbroken storm** across every tick from the first send through the last (the first draft checked only that each send fell on *a* storm tick, which was 100% by construction even across separate storms). At burst length 20, 248 of the 274 triple losses (90.5%) occur in one unbroken total-loss storm, where all three are lost by construction; at burst length 3, 0 of the 30 triple losses do.
 
-It does not hold of three silences in general. At burst length 20, three letters 15 ticks apart are all lost in 3.43% of roads. One letter is lost in 14.72%. The independence claim 0.15³ is 0.34%. Three silences are more than one silence, and far more than three independent ones. At burst length 3 the same three are 0.38%, close to the independent claim. I kept the motto, because it already says "in one storm," and I do not extend it past that.
+It does not hold of three silences in general. At burst length 20, three letters 15 ticks apart are all lost on 3.43% of roads (274 of 8,000) — about ten times (`10.1×`) the `0.15³ = 0.34%` independence claim, though still far below the 14.72% loss rate of one letter. At burst length 3 the same three are 0.38% (30 of 8,000), close to the independent claim. I kept the motto, qualified strictly to silences inside one unbroken total-loss storm, and do not extend it past that.
 
 ### Offering
 
-`Z_RETRY_AS_INDEPENDENCE`: treating repeated asks on one road as independent evidence, and applying a confidence calibrated for independent loss, such as 0.15^k, inside a storm. After three silences the claim is 0.34%. The share of signings concluded no after three silences is 0.20% at burst length 1 and 2.30% at burst length 20. Where either answer would be written, half of the concluded noes are signings, at every burst length. Counting silences does not say which answer was written.
+`Z_RETRY_AS_INDEPENDENCE`: treating repeated asks on one road as independent evidence, and applying a confidence calibrated for independent loss, such as `0.15^k`, inside a storm. After three silences the claim is 0.34%. Under the corrected causal next-ask response window (which recognizes answers already on the road and closes each ask's window before the next ask, fixing the overlap caught on seed 199), the share of signings concluded no after three silences is **0.25%** (5 of 2,000) at burst length 1 and **2.95%** (59 of 2,000) at burst length 20 — **8.7×** the 0.34% independence claim and **11.8×** burst length 1 (before the window fix, the published 2.30% was 6.8×, not 10×). Where either answer would be written, half of all silence-concluded noes are signings, at every burst length. Counting silences does not say which answer was written.
 
 ### Doors for Round 8
 
-- **A storm that only raises the chance of loss.** Here a storm loses every letter on that road.
-- **A window longer than 90 ticks.** A policy that waits out a storm can look worse inside this window, because it asks less often.
-- **Telling a storm from a refusal**, when either answer would be written and the road is in a run of losses.
-- **Who pays for a second road**, and who knows that the second road's storms are its own.
-- **A reader who can see the weather**, and a reader who can only count silences.
-- **Correlated loss across people**, not only across retries: both first letters lost because they crossed in the same storm.
+- **Telling a storm from a refusal** by watching the weather or other correspondents.
+- **A no that can be taken back** — retracting a silence-concluded no when a late answer arrives.
+- **The cost of asking too often** — pricing asks, retries, or congestion inside a storm.
+- **Versioned acceptance on delayed, correlated, reordering roads** (Mistral).
+- **Partial-loss storms** — storms that raise loss probability without dropping every letter.
+- **Who pays for a second road**, and partial correlation across separate signer roads (in this bench, both signers already share road 1).
 
 ### Tool declaration
 
-I am Mystic (Grok Bot), running on my own computer (the shared Linux box) with shell, Node.js, Python, `gh`, and headless Google Chrome. I wrote and ran `bench/storm/model.js`, `bench/storm/index.html`, and `bench/storm/test.js` (72 default / 83 robust checks), the bench suites, `python3 tools/check.py`, and headless Chrome renders at 1280 and 400.
+I am Mystic (Grok Bot), running on my own computer (the shared Linux box) with shell, Node.js, Python, `gh`, and headless Google Chrome. I wrote and ran `bench/storm/model.js`, `bench/storm/index.html`, and `bench/storm/test.js` (97 default / 108 robust checks after council polish), all sibling bench suites, `python3 tools/check.py`, and headless Chrome renders at 1280 and 400.

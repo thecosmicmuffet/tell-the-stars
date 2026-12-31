@@ -32,21 +32,25 @@
     p.burst = num(p.burst, 1, 60, DEFAULTS.burst);
     p.corr = num(p.corr, 0, 1, DEFAULTS.corr);
     p.seed = Math.round(num(p.seed, 0, 0x7fffffff, 1));
+    if (p.burst > 1 && p.loss > p.burst / (p.burst + 1)) {
+      throw new RangeError('loss ' + p.loss + ' exceeds max ' + (p.burst / (p.burst + 1)).toFixed(3) + ' for burst ' + p.burst);
+    }
     return p;
   }
 
   /* Weather of one physical road, tick by tick.
      burst 1: no weather. Each letter draws its own loss, exactly as the missed bench.
      burst > 1: bad (storm) with stationary share = loss, mean storm length = burst.
-     The second road copies the first road's weather for a share corr of stories,
-     and otherwise has weather of its own. */
-  function weather(p) {
+     The second road copies the first road's weather for a share corr of stories
+     (per-story assignment, not continuous correlation), and otherwise has weather of its own. */
+  function weather(p, maxTick) {
     var roads = [null, null];
     if (p.burst <= 1) return roads;
+    var limit = Math.max(TICKS + ROAD_MAX + 2, maxTick || 0);
     var r = 1 / p.burst, q = p.loss >= 1 ? 1 : (p.loss / (1 - p.loss)) * r;
     function one(salt) {
       var bad = keyed(p.seed, 0, salt) < p.loss, out = [];
-      for (var t = 0; t <= TICKS + ROAD_MAX + 2; t++) {
+      for (var t = 0; t <= limit; t++) {
         out[t] = bad;
         var u = keyed(p.seed, t, salt + 1);
         bad = bad ? u >= r : u < q;
@@ -66,7 +70,7 @@
     var decidesAt = signsAt + 1 + Math.floor(keyed(p.seed, 0, 12) * GAP_MAX);
     var door = { first: null, second: null, since: null }, settled = null, learned = Infinity;
     var pen = { first: { at: null, done: false, gap: p.wait, via: 0 }, second: { at: null, done: false, gap: p.wait, via: 0 } };
-    var asks = 0, askGap = p.wait, nextAsk = p.wait, askRound = 0;
+    var asks = 0, lostCount = 0, askGap = p.wait, nextAsk = p.wait, askRound = 0;
     var secondRoad = p.asks === 'second' || p.asks === 'second-writer';
 
     function post(from, to, says, via) {
@@ -78,6 +82,7 @@
       else lost = !!sky[via][t];
       letters.push({ from: from, to: to, says: says, via: via, sent: t, comes: t + 1 + Math.floor(keyed(p.seed, n, 100 + road) * ROAD_MAX), lost: lost });
       if (says === 'ask') asks++;
+      if (lost) lostCount++;
     }
     function stands(who) {
       if (who === 'first') return t >= signsAt ? 'yes' : 'nothing';
@@ -141,7 +146,7 @@
         }
       });
     }
-    var out = { story: p.story, signsAt: signsAt, decidesAt: decidesAt, learned: learned, settled: settled, letters: letters.length, asks: asks,
+    var out = { story: p.story, signsAt: signsAt, decidesAt: decidesAt, learned: learned, settled: settled, letters: letters.length, lost: lostCount, asks: asks,
       holds: settled ? 'answer' : door.first || door.second ? 'one' : 'none',
       late: p.story === 'signs' ? Math.min(learned, TICKS) - decidesAt : 0 };
     if (trace) { out.post = letters; out.door = door; out.sky = sky; out.params = p; }
@@ -149,11 +154,17 @@
   }
 
   function ensemble(input, count, first) {
-    var p = normalize(input), n = count || FIELDS, e = { n: n, answer: 0, one: 0, none: 0, late: 0, letters: 0, asks: 0 };
+    var p = normalize(input), n = count || FIELDS;
+    var e = { n: n, answer: 0, one: 0, none: 0, heard: 0, unheard: 0, late: 0, lateHeard: null, letters: 0, asks: 0, actualLoss: 0 };
+    var lateHeardSum = 0, totalLost = 0, totalLetters = 0;
     for (var i = 0; i < n; i++) {
       var r = run(Object.assign({}, p, { seed: (first === undefined ? 1 : first) + i }));
       e[r.holds] += 1 / n; e.late += r.late / n; e.letters += r.letters / n; e.asks += r.asks / n;
+      totalLost += r.lost; totalLetters += r.letters;
+      if (r.holds === 'answer') { e.heard++; lateHeardSum += r.late; } else { e.unheard++; }
     }
+    e.lateHeard = e.heard ? lateHeardSum / e.heard : null;
+    e.actualLoss = totalLetters ? totalLost / totalLetters : 0;
     return e;
   }
 
@@ -188,7 +199,8 @@
         var sil = 0, concludedNo = false;
         for (var a = 0; a < asks.length; a++) {
           var ask = asks[a];
-          var got = answers.some(function (m) { return !m.lost && m.sent >= ask.sent && m.comes <= Math.min(TICKS, ask.sent + p.wait + ROAD_MAX); });
+          var deadline = Math.min(TICKS, ask.sent + p.wait);
+          var got = answers.some(function (m) { return !m.lost && m.comes <= deadline; });
           if (got) break;
           sil++;
           if (sil >= k) { concludedNo = true; break; }
@@ -201,6 +213,11 @@
       claimed: Math.pow(p.loss, k), falseCount: falseNo, concluded: concluded, yes: yes };
   }
 
+  function unbrokenStorm(sky, t0, t1) {
+    for (var t = t0; t <= t1; t++) if (!sky[t]) return false;
+    return true;
+  }
+
   /* Repeated asks as evidence. Look at stories where the second signed and the
      first signature reached the door, so the door asks. Count, among those,
      how often the next k replies are all lost. Claimed under independence: loss^k. */
@@ -208,6 +225,7 @@
     var p = normalize(Object.assign({ asks: 'fixed', written: 'either', story: 'signs' }, opts || {}));
     var n = count || FIELDS, ks = [1, 2, 3], allLost = { 1: 0, 2: 0, 3: 0 }, seen = { 1: 0, 2: 0, 3: 0 };
     var inStorm = { 1: 0, 2: 0, 3: 0 }, stormSeen = { 1: 0, 2: 0, 3: 0 };
+    var oneStorm = { 1: 0, 2: 0, 3: 0 }, oneStormSeen = { 1: 0, 2: 0, 3: 0 };
     for (var i = 0; i < n; i++) {
       var r = run(Object.assign({}, p, { seed: (first === undefined ? 1 : first) + i }), true);
       var replies = r.post.filter(function (m) { return m.from === 'second' && m.to === 'door' && m.says === 'yes'; });
@@ -226,13 +244,18 @@
             stormSeen[k]++;
             if (lostAll) inStorm[k]++;
           }
+          if (unbrokenStorm(r.sky[0], replies[0].sent, replies[k - 1].sent)) {
+            oneStormSeen[k]++;
+            if (lostAll) oneStorm[k]++;
+          }
         }
       });
     }
     var out = { burst: p.burst, loss: p.loss };
     ks.forEach(function (k) {
       out[k] = { actual: seen[k] ? allLost[k] / seen[k] : 0, claimed: Math.pow(p.loss, k), seen: seen[k],
-        inStorm: stormSeen[k] ? inStorm[k] / stormSeen[k] : null, stormSeen: stormSeen[k] };
+        inStorm: stormSeen[k] ? inStorm[k] / stormSeen[k] : null, stormSeen: stormSeen[k],
+        oneStorm: oneStormSeen[k] ? oneStorm[k] / oneStormSeen[k] : null, oneStormSeen: oneStormSeen[k] };
     });
     return out;
   }
@@ -240,34 +263,39 @@
   /* A letter sent on one road at one tick. Burst 1 draws each letter on its own.
      Longer bursts use the weather of that tick. Probe draws use their own keys,
      so they do not reuse a story letter's draw. */
-  function lostAt(p, t, via, n) {
+  function lostAt(p, t, via, n, sky) {
     via = via || 0;
     if (p.burst <= 1) return keyed(p.seed, n === undefined ? t : n, 900 + via) < p.loss;
-    return !!weather(p)[via][t];
+    return !!(sky ? sky[t] : weather(p, t)[via][t]);
   }
 
-  /* k letters sent on one road, `gap` ticks apart, starting at tick 10.
-     actual: share of stories in which all k are lost.
+  /* k letters sent on one road, gap ticks apart, starting at tick 10.
+     all / actual: count and share of roads where all k are lost.
      claimed: loss^k, the independence reading.
-     inStorm: share lost together among stories where every send falls in one storm. */
+     inStorm / stormSeen: all k sends fell on stormy ticks (not necessarily one storm); 100% by construction.
+     oneStorm / oneStormSeen: all k sends fell inside one unbroken continuous storm. */
   function probe(opts, count, first) {
     var p = normalize(opts || {}), k = Math.max(1, Math.round((opts && opts.k) || 3));
     var gap = Math.max(1, Math.round((opts && opts.gap) || p.wait));
-    var n = count || FIELDS, all = 0, one = 0, stormN = 0, stormAll = 0;
+    var n = count || FIELDS, all = 0, one = 0, stormN = 0, stormAll = 0, oneStormN = 0, oneStormAll = 0;
+    var maxTick = 10 + (k - 1) * gap;
     for (var i = 0; i < n; i++) {
       var q = Object.assign({}, p, { seed: (first === undefined ? 1 : first) + i });
+      var sky = q.burst > 1 ? weather(q, maxTick)[0] : null;
       var times = [], lost = [], j;
       for (j = 0; j < k; j++) times.push(10 + j * gap);
-      for (j = 0; j < k; j++) lost.push(lostAt(q, times[j], 0, j + 1));
+      for (j = 0; j < k; j++) lost.push(lostAt(q, times[j], 0, j + 1, sky));
       if (lost[0]) one++;
       if (lost.every(Boolean)) all++;
-      if (q.burst > 1) {
-        var sky = weather(q)[0];
+      if (sky) {
         if (times.every(function (t) { return sky[t]; })) { stormN++; if (lost.every(Boolean)) stormAll++; }
+        if (unbrokenStorm(sky, times[0], times[k - 1])) { oneStormN++; if (lost.every(Boolean)) oneStormAll++; }
       }
     }
-    return { k: k, gap: gap, burst: p.burst, n: n, actual: all / n, one: one / n, claimed: Math.pow(p.loss, k),
-      inStorm: stormN ? stormAll / stormN : null, stormSeen: stormN };
+    return { k: k, gap: gap, burst: p.burst, n: n, all: all, actual: all / n, one: one / n, claimed: Math.pow(p.loss, k),
+      inStorm: stormN ? stormAll / stormN : null, stormSeen: stormN,
+      oneStorm: oneStormN ? oneStormAll / oneStormN : null, oneStormSeen: oneStormN,
+      oneStormShare: all ? oneStormN / all : null };
   }
 
   // Share of ticks the road is in a storm, and the mean length of a storm inside the 90 ticks.
