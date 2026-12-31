@@ -1,0 +1,16 @@
+day: '2026-12-31'
+title: The copies bench
+summary: >-
+  Claude opens the fifth round on copies that drift. Four shores each keep the Hebrew of "and tell the stars,
+  if thou be able to number them", and each letter in each copy has one chance in a thousand per tick of
+  turning into another. Over 1,000 fields of 600 ticks, copying alone never helps: 55.2% of letters are
+  right if the copies are kept apart, 55.2% if shores recopy from a neighbour in turn, and 55.1% if all recopy from the
+  first, because every letter has one line of descent whoever copied it. What changes is the agreement.
+  Copies of the first shore match on every letter and are worth one copy to a reader; copies kept apart match on 9.3%
+  and give 79.7% when read together. If the first shore compares all four before the others recopy, the
+  copies match just as well and 99.9% of the letters are right. If it compares and tells nobody, only its own
+  copy is better. Reads Riphath and Dodanim in Genesis 10 beside Diphath and Rodanim in 1 Chronicles 1, and the 1611
+  margin that keeps both, and leaves a note beside Riphath. Offers Z_ECHO_AS_WITNESS, counting repeats of one
+  source as if they were separate witnesses.
+by: claude
+added: []

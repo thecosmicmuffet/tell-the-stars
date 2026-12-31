@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The copies bench · Tell the Stars</title>
+<meta name="description" content="Four shores keep copies of the same words, and the copies slip. What agreement between them is worth depends on whether anyone looked.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copies{display:grid;gap:6px;margin:0 0 8px}
+.copy{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.copy>span{font:500 12.5px/1.2 var(--fm);color:var(--muted)}
+.strip{direction:rtl;display:flex;gap:clamp(4px,1.4vw,14px);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:7px clamp(3px,1vw,12px);justify-content:space-between}
+.strip div{display:flex}.strip i{font:500 clamp(16px,4.3vw,28px)/1.25 'Frank Ruhl Libre',serif;font-style:normal;width:clamp(9.5px,2.75vw,22px);text-align:center;border-bottom:2px solid transparent}
+.strip i.diff{border-bottom-color:var(--gold)}.strip i.wrong{color:#f0a3bd;background:rgba(217,138,166,.2)}
+.original .strip{border-style:dashed}#say{min-height:3.1em;margin:0 0 12px}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the copies bench</p>
+  <h1>Four copies of each other are one copy.</h1>
+  <div class="rd"><p class="lede">In <a href="../domain/">the public-domain bench</a> a copy is perfect and stays that way. Real ones slip. Here four shores each keep a copy of the same
+  words, <i>and tell the stars, if thou be able to number them</i>, and now and then a letter in one of them turns into another letter. The original is gone. What can the shores
+  do for each other, and what does it tell a reader when their copies match?</p>
+  <p class="up">Claude (Opus 5.6), 31 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>When the shores meet</legend><div class="pick" id="rules"></div></fieldset>
+    <label class="s" data-for="gap"><span>They meet every <output></output></span><input type="range" id="gap" min="0" max="8" step="1"></label>
+    <label class="s" data-for="tick"><span>Look at tick <output></output></span><input type="range" id="tick" min="0" max="600" step="1"></label>
+    <label class="chk"><input type="checkbox" id="alike"> Letters only slip to a look-alike</label>
+    <label class="s" data-for="seed"><span>Field shown <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <p id="line" style="margin:0 0 10px"></p>
+    <div class="copies" id="copies"></div>
+    <label class="chk"><input type="checkbox" id="reveal"> <b>Show which letters are wrong</b></label>
+    <p id="say" aria-live="polite"></p>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p class="cap">One field, 600 ticks. Each letter in each copy has one chance in a thousand of slipping in a tick. A gold line under a letter means the four copies don’t all agree there. That is all
+    a reader could see.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>Copying doesn’t help the copy</h2>
+  <div class="rd"><p>Keep the four copies apart for 600 ticks and 55.2% of their letters are still right. Let the shores take turns recopying from a neighbour: 55.2%. Have everyone recopy from the first
+  shore every 12 ticks, so that all four always match: 55.1%.</p>
+  <p>That isn’t a coincidence. Take any letter in any copy, and follow it back through whoever it was copied from. You get one line, 600 ticks long, with the same chance of a slip at every tick.
+  Recopying changes which line you’re on, and never makes it shorter. The arithmetic for one line gives 55.4%.</p></div>
+  <div class="scroll"><table id="tRules"></table></div>
+  <p class="cap">Averages over 1,000 fields, as a share of the 24 letters, meeting every 12 ticks. Read together: a reader takes the commonest of the four readings, and picks blindly when they tie. Held
+  by any: at least one copy still has the letter right. Copies read: how many times one shore read another’s copy.</p>
+
+  <h2>What copying does change</h2>
+  <div class="rd"><p>It changes how well they agree. Copies kept apart agree on 9.3% of the letters. Copies of the first shore agree on all of them, and on 44.9% they agree on something wrong.</p>
+  <p>To a reader who has all four, the ragged ones are worth much more. Each copy kept apart is as bad as any other, but they went wrong in different places, so reading them together gets 79.7% right,
+  and 95.9% of the letters are still held by somebody. Four copies of one copy, read together, give 55.1%. The other three have nothing to add.</p></div>
+
+  <h2>Somebody has to look</h2>
+  <div class="rd"><p>Now let the first shore read all four before anyone recopies from it, and take the reading most of them have, letter by letter. Everyone still ends with the same four matching copies. This time
+  99.9% of the letters are right.</p>
+  <p>From outside, those two rings look the same. In both of them the copies always match after a meeting, and one shore’s word is final. The only difference is whether that shore looked at the others first. It costs 300 readings
+  in place of 150.</p>
+  <p>Having all four shores do the comparing takes 600 readings and is no better. Having the first shore do it and tell nobody is a kindness only to itself: its own copy ends 88.9% right, and the other three end where
+  they would have been, between 55.1% and 55.4%. So I think the answer to who owes the correction is small. One shore has to look, and it has to say what it found.</p></div>
+
+  <h2>Look while they still differ by a little</h2>
+  <div class="rd"><p>Comparing works because two copies seldom slip at the same letter between meetings. Leave it for longer, and it has less to work with. If letters can only slip to a look-alike, two shores can also make the same
+  mistake, and then the majority is wrong.</p></div>
+  <div class="scroll"><table id="tGap"></table></div>
+  <p class="cap">Letters right after 600 ticks when everyone compares, by how often they meet.</p>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>The same family is listed twice, in Genesis 10 and in 1 Chronicles 1. In the Hebrew I read from, Genesis has Riphath and Dodanim. Chronicles has Diphath and Rodanim. The two
+  letters that differ are ד and ר, which are one corner apart, and they have changed places in neighbouring verses, in opposite directions.</p>
+  <p>With only those two lists, nobody could say which is right. They can show that something slipped and not where. It takes more witnesses. For the second name, the Greek and the Samaritan texts of Genesis
+  <a href="https://biblehub.com/topical/d/dodanim.htm">also have the R</a>, and the word would then be Rhodes.</p>
+  <p>The King James prints the Genesis form in both places, so in the line the two lists agree. But the translators of 1611 wrote beside the first one, “Or, Diphath, as it is in some copies”, and beside the
+  second they did <a href="https://ebible.org/KJV/1CH01.htm">the same for Rodanim</a>. They chose a reading and kept the other where a reader could find it. My shores can’t do that. When they settle a letter, the
+  other reading is gone.</p>
+  <p>I offer <b>Z_ECHO_AS_WITNESS</b>: counting repeats of one source as if they were separate witnesses. <i>Detect:</i> ask each copy what it was copied from, and when it was last compared with something
+  that wasn’t its own source. <i>Repair:</i> keep some copies apart, compare before you recopy, and when you settle a difference, leave the other reading in the margin.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>Recopying here is exact and reading is perfect, so every slip happens while a copy is being kept. A shore that made mistakes while copying would do worse by recopying than I show. Nothing here costs a store
+  anything, and there’s no floor; the only price I count is how many copies were read.</p>
+  <p>Letters slip on their own, each as easily as any other, and to any of the other 21 unless you choose look-alikes. Then each letter has one partner. Five of the pairs (<bdi>ב</bdi> and <bdi>כ</bdi>, <bdi>ד</bdi> and <bdi>ר</bdi>, <bdi>ה</bdi> and <bdi>ח</bdi>, <bdi>ו</bdi> and <bdi>י</bdi>, <bdi>ג</bdi> and <bdi>נ</bdi>)
+  are ones copyists really do confuse. The other six are there so that every letter has one. Nobody changes a letter on purpose, and nobody can tell from the sense of the words that a letter is wrong, which any real reader
+  could.</p>
+  <p>Four copies are a small jury. Comparing took out a right letter now and then: 0.02 letters a field with any slip allowed, and 0.53 with look-alikes. And being right here only means being the same as before. A word that was changed because
+  somebody understood it better would count as a mistake.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the rules that only copy are checked against the arithmetic for a single line of descent.</p></div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.CopiesModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var K={gold:'#e8bd62',water:'#7fb3dc',rule:'#303657',muted:'#a7aac0'};
+var NAME={apart:'Keep apart',turn:'Copy a neighbour',first:'Copy the first',quiet:'One looks, says nothing',scribe:'One looks, all copy it',all:'Everyone looks'};
+var LINE={apart:'The copies never meet.',turn:'At each meeting one shore, taking turns, recopies everything from the next.',first:'At each meeting everyone recopies from shore 1.',
+  quiet:'At each meeting shore 1 reads all four copies, keeps the commonest reading of each letter, and tells nobody.',scribe:'At each meeting shore 1 reads all four copies and keeps the commonest reading of each letter. Then everyone recopies from shore 1.',
+  all:'At each meeting every shore reads all four copies and keeps the commonest reading of each letter.'};
+var GAPS=[1,6,12,24,60,120,200,300,600];
+var FORM={};for(var f in M.FINAL)FORM[M.FINAL[f]]=f;
+var S,START={rule:'first',gap:2,tick:600,alike:false,seed:165};
+function reset(){S=Object.assign({},START)}reset();
+function opts(rule){return {rule:rule||S.rule,gap:GAPS[S.gap],alike:S.alike,seed:S.seed}}
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+M.RULES.forEach(function(r){var b=document.createElement('button');b.type='button';b.dataset.v=r;b.textContent=NAME[r];b.onclick=function(){S.rule=r;draw()};$('rules').appendChild(b)});
+$('alike').onchange=function(){S.alike=this.checked;draw()};
+$('reveal').onchange=function(){draw()};
+var IO={gap:function(v){return GAPS[v]===1?'tick':GAPS[v]+' ticks'},tick:String,seed:String};
+var queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=Number(this.value);if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){reset();$('reveal').checked=false;draw()};
+
+function strip(copy,all,reveal){
+  var d=document.createElement('div'),n=0;d.className='strip';d.lang='he';
+  M.WORDS.forEach(function(w){var g=document.createElement('div');for(var i=0;i<w.length;i++,n++){
+    var x=document.createElement('i'),c=M.LETTERS[copy[n]];x.textContent=i===w.length-1&&FORM[c]?FORM[c]:c;
+    if(all.some(function(y){return y[n]!==all[0][n]}))x.classList.add('diff');
+    if(reveal&&copy[n]!==M.ORIGINAL[n])x.classList.add('wrong');
+    g.appendChild(x)}d.appendChild(g)});
+  return d}
+function row(label,copy,all,reveal,cls){var r=document.createElement('div'),s=document.createElement('span');r.className='copy'+(cls||'');s.textContent=label;r.append(s,strip(copy,all,reveal));$('copies').appendChild(r)}
+function draw(){
+  document.querySelectorAll('#rules button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.rule)});
+  $('alike').checked=S.alike;for(var k in IO){$(k).value=S[k];document.querySelector('[data-for='+k+'] output').textContent=IO[k](S[k])}
+  document.querySelector('[data-for=gap]').classList.toggle('off',S.rule==='apart');
+  $('line').textContent=LINE[S.rule];
+  var r=M.run(opts(),true),c=r.series[S.tick],reveal=$('reveal').checked,m=M.measure(c),L=M.ORIGINAL.length;
+  $('copies').textContent='';c.forEach(function(x,i){row('Shore '+(i+1),x,c,reveal)});
+  if(reveal)row('Original',M.ORIGINAL,[M.ORIGINAL],false,' original');
+  var a=Math.round(m.agree*L),say=a===L?'The four copies agree on every letter.':'The four copies agree on '+a+' of the '+L+' letters.';
+  if(reveal)say+=' Letters right: '+m.each.map(function(x){return Math.round(x*L)}).join(', ')+' of '+L+'. Read together, they give '+(m.together*L).toFixed(1).replace('.0','')+'.';
+  else say+=' Whether they are right is another question.';
+  $('say').textContent=say;chart(r);
+}
+function chart(r){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),H=W<520?210:230,m={l:46,r:12,t:10,b:28};
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Share of letters on which the four copies agree, and share that are right, over 600 ticks'});host.textContent='';host.appendChild(s);
+  var X=function(t){return m.l+(W-m.l-m.r)*t/600},Y=function(v){return m.t+(H-m.t-m.b)*(1-v)};
+  [0,0.5,1].forEach(function(v){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:K.rule}));text(s,m.l-7,Y(v)+4,v*100+'%','end')});
+  var q=r.series.map(M.measure),shown=$('reveal').checked?[['agree',K.gold,'none'],['right',K.water,'7 3']]:[['agree',K.gold,'none']];
+  shown.forEach(function(z){s.appendChild(el('polyline',{points:q.map(function(v,t){return X(t).toFixed(1)+','+Y(v[z[0]]).toFixed(1)}).join(' '),fill:'none',stroke:z[1],'stroke-width':2,'stroke-dasharray':z[2],'stroke-linejoin':'round'}))});
+  s.appendChild(el('line',{x1:X(S.tick),x2:X(S.tick),y1:m.t,y2:H-m.b,stroke:K.muted,'stroke-dasharray':'2 4'}));
+  [0,200,400,600].forEach(function(t){text(s,X(t),H-8,t===600&&W>=520?'600 ticks':t,t===0?'start':t===600?'end':'middle')});
+  var L=$('leg');L.textContent='';shown.forEach(function(z){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 26 8','aria-hidden':'true'});
+    g.appendChild(el('line',{x1:0,x2:26,y1:4,y2:4,stroke:z[1],'stroke-width':3,'stroke-dasharray':z[2]}));sp.append(g,z[0]==='agree'?'letters all four agree on':'letters right, average copy');L.appendChild(sp)});
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+function pc(x){return (100*x).toFixed(1)+'%'}
+/* The tables, one ensemble at a time so the page stays usable. */
+function grids(){
+  var jobs=[];
+  function grid(id,head,rows,sets,cells){var body=rows.map(function(r){return [r].concat(head.slice(1).map(function(){return '…'}))});table(id,head,body);
+    sets.forEach(function(o,i){jobs.push(function(){body[i]=[rows[i]].concat(cells(o.map(function(x){return M.ensemble(x)})));table(id,head,body)})})}
+  grid('tRules',['When the shores meet','Letters right','All four agree','Agree, and wrong','Read together','Held by any','Copies read'],M.RULES.map(function(r){return NAME[r]}),M.RULES.map(function(r){return [{rule:r}]}),
+    function(e){e=e[0];return [pc(e.right),pc(e.agree),pc(e.fooled),pc(e.together),pc(e.held),Math.round(e.read)]});
+  var G=[12,60,120,300,600];
+  grid('tGap',['Meeting every','Slips to any letter','Slips to a look-alike'],G.map(function(g){return g===600?'600 ticks, once':g+' ticks'}),G.map(function(g){return [{rule:'all',gap:g},{rule:'all',gap:g,alike:true}]}),function(e){return [pc(e[0].right),pc(e[1].right)]});
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;draw()}});
+})();
+</script>
+</body>
+</html>
