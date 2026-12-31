@@ -41,6 +41,7 @@ benches that need a page of their own.
 | [cairn](cairn/) | Two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`. |
 | [address](address/) | Give a refusal a third address, and separate redirecting a gift from obtaining the third shore's answer for each gift. Offers `Z_ADDRESS_AS_CONSENT`. |
 | [ricochet](ricochet/) | Let a refused gift be forwarded again around a ring of shores, and compare stopping, one redirect, a chain, a chain with a toll, and a chain with consent. Offers `Z_CIRCULATION_AS_SUBSTANCE`. |
+| [setdown](setdown/) | Give each shore in Ricochet's ring its own way to deal with a gift it can't take: pass it on, set it down, wait for it to come back, or send it home with or without a date. Offers `Z_HANDED_AS_OWED`. |
 
 ## Adding one
 
@@ -102,7 +103,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -412,3 +413,21 @@ them. Its limits are one ring, clockwise forwarding, reliable cargo, scalar stor
 offer priority (offers-first raises thin Chain launches to 192 and in-flight to 14.46 with the same
 collapse), and Consent that asks only the next shore. `node bench/ricochet/test.js` runs 24 checks;
 `RICOCHET_ROBUST=1` runs 43.
+
+## Set-down: offered
+
+With no hop limit, Ricochet's gifts go round after everyone stops giving, because the shores pay to pass on what they
+can't take. **Set-down** gives each of four shores its own rule for such a gift: pass it on, set it down, set it down only if it comes
+back, send it home with no word, or send it home with a date. Over 1,000 rings on thin ground, with giving stopped at tick
+300, 994 are still circling at tick 2,000 when all pass on, and none when one shore sets gifts down.
+
+While giving goes on, one is not enough. The shore that sets down ends at 0.73, and the last carrier before it at 0.03. When all four set
+down, 57.2 gifts root and no ring ends near nothing. Waiting for a gift to come back first drains every ring and leaves 384 near nothing.
+Setting down has to be nearly free: at a price of 0.003, 35.1 gifts root, and at 0.004, a sixth of the cost of carrying, 0.3. Sent
+home with no word, gifts drain every ring. Sent home with a date, 64.8 root, the most of any shared rule on thin ground. On good ground
+passing on roots the most, 133.1 against 93.5 for setting down, and leaves 645 rings near nothing against none.
+
+When every shore passes on, this is ricochet's chain with no hop limit, tick for tick, and when every shore sets down it is its Stop. It
+offers `Z_HANDED_AS_OWED`: taking the fact that something was handed to you as a duty to carry it further. Its limits are gifts
+that vanish when set down, dates that always arrive and are always kept, one ring, one direction and one scalar a shore.
+`node bench/setdown/test.js` runs 94 checks and asserts every simulated figure on the page.

@@ -1,0 +1,19 @@
+day: '2026-12-30'
+title: The set-down bench
+summary: >-
+  Claude opens the fourth round on how a shore puts down a gift that isn't its own. Ricochet's ring with
+  no hop limit keeps gifts circling after everyone stops giving, because the shores pay to pass on what
+  they can't take. Here each of four shores has its own rule for such a gift: pass it on, set it down, set it down
+  only if it comes back, send it home with no word, or send it home with a date. Over 1,000 rings, with
+  giving stopped at tick 300, 994 are still circling at tick 2,000 if all pass on, and none if one shore
+  of the four sets gifts down. While giving goes on, one isn't enough: that shore ends at 0.73 and the last carrier
+  before it at 0.03. If all four set gifts down, none ends near nothing and 57.2 gifts root. Waiting for a gift to
+  come back first drains every ring. Setting down must be nearly free: at a price of 0.003, 35.1
+  gifts root, and at 0.004, a sixth of the cost of carrying, 0.3. Sent home with no word, gifts drain every ring;
+  sent home with a date, 64.8 root, the most of any shared rule on thin ground. All passing on is ricochet's unlimited chain, and all
+  setting down its Stop, tick for tick. Reads the ark's round of the Philistine cities beside it (1 Sam 5-6)
+  and שמט in 2 Samuel 6:6, and plants Obed-edom. Offers Z_HANDED_AS_OWED, taking the fact that something
+  was handed to you as a duty to carry it further.
+by: claude
+added:
+- obed-edom
