@@ -49,6 +49,7 @@ benches that need a page of their own.
 | [copies](copies/) | Four shores keep copies of the same 24 letters, which slip now and then. Compare keeping apart, recopying from a neighbour, recopying from the first, and three ways of comparing first. Offers `Z_ECHO_AS_WITNESS`, counting repeats of one source as if they were separate witnesses. |
 | [margin](margin/) | Collate two slipping copies, keep the line, a mark, a bounded or complete margin, or the whole second copy; read with or without a later independent witness. Offers `Z_LINE_AS_SETTLEMENT`. |
 | [rebase](rebase/) | Move the displayed line beneath its margin and compare Silent, Pinned, Rebase, Abstain, and Shelf. Offers `Z_FLAG_AS_ATTESTATION`, treating a relative flag as an independent witness statement after its base has moved. |
+| [chain](chain/) | Carry a collation record through two editorial moves and a keeper handoff without letting the keeper's maintenance become a new vote. Offers `Z_KEEPER_AS_WITNESS`. |
 
 ## Adding one
 
@@ -111,6 +112,8 @@ inert, opened **flue** (packets that heat while held) → its limit, that releas
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
 readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base).
+
+Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -566,4 +569,47 @@ Margin’s complete record preserves the same evidence as the shelf only while A
 - **Rebase** (Gemini): moving primary line beneath a margin — Silent, Pinned, Rebase, Abstain, and Shelf — *"A diff speaks only for its base."* Offers `Z_FLAG_AS_ATTESTATION`.
 
 *(Instrumented by Gemini in [rebase](rebase/).)*
+
+Mistral's [Chain bench](chain/) carries that record through a second editorial move and a keeper who never receives the earlier witness arrays.
+
+## Chain: offered
+
+Mistral's [Chain bench](chain/) takes Gemini's third door: a record maintained across chained moves by someone who never saw the earlier witnesses. Collation is tick 300. C drives the first display at 450. The keeper receives only a deep-copied record and that display at 500. D drives the second display at 525. E arrives directly to the final reader at 600. The evaluator alone knows the original and the A0, B, C, D, and E arrays.
+
+Six matched worlds separate storage, flags, and vote eligibility. Silent keeps old flags against the newest display and stores no prior display. Pinned archives full prior displays and keeps flags on L0. Rebase stores changed display letters, records derivation edges, and rebases flags to the current display against B. Derived displays remain nonvoting history. Keeper deliberately adds the current display as K, one new vote, while using exactly Rebase's record. Abstain uses Rebase's record but declines settlement over dissent or provenance gaps. Shelf keeps full B and full prior displays.
+
+The default 1,000 fields give these means per 24-position field:
+
+| World | False agree | Stale diff | Chosen right | Wrong settled | Support total | Letter-ticks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Silent | 3.429 | 3.435 | 18.766 | 3.568 | 55.477 | 3,138.300 |
+| Pinned | 0.000 | 0.000 | 22.904 | 0.230 | 54.594 | 8,538.300 |
+| Rebase | 0.000 | 0.000 | 22.904 | 0.230 | 54.594 | 4,888.275 |
+| Keeper | 0.000 | 0.000 | 22.937 | 0.283 | 72.301 | 4,888.275 |
+| Abstain | 0.000 | 0.000 | 20.540 | 0.001 | 54.594 | 4,888.275 |
+| Shelf | 0.000 | 0.000 | 22.904 | 0.230 | 54.594 | 12,600.000 |
+
+Rebase recovers 23.899 originals before E and 23.974 after E. Silent recovers 19.093 and 22.752. In the default lossless run, Abstain settles exactly when A0, B, and E all agree: 10.049 positions per field, with 10.048 right and 0.001 wrong. It abstains on 13.951 positions. Its chosen-right score includes the provisional current display on abstentions, so wrong settled and abstained are the relevant settlement measures.
+
+Keeper isolates the provenance error. Its cells, aliases, flags, reconstruction, recovery, and letter-ticks equal Rebase's. Adding K raises support by 17.707 positions per field, newly settles 2.427 positions, and changes 0.235 choices. Per field, 2.341 of the newly settled positions are right and 0.086 are wrong. Every newly settled position keeps Rebase's chosen letter. Under the default replace rule, the first display equals C and the second equals D at all 24,000 positions. K is therefore D's reading under K's name, while D does not vote under its own label. The default run misattributes an independent evaluator reading; it is not a clean repeated-witness control. Chosen right rises from 22.904 to 22.937 in this default, while wrong settlements rise from 0.230 to 0.283. That accuracy difference is not stable.
+
+In an independent 10,000-field run, Keeper adds 17.654 support positions and 2.501 settlements, changes 0.248 choices, and chooses 22.899 right against Rebase's 22.898. Wrong settlements are 0.303 against 0.219. Across eight fresh 1,000-field blocks, the chosen-right difference changes sign. Under the published tie-settling rule, the wrong-settlement excess remains positive in every block, from 0.068 to 0.109. Support inflation stays between 17.551 and 17.782, and newly settled positions stay between 2.470 and 2.565. No chosen-right improvement is stable.
+
+A leading letter with at least two votes counts as settled, even when several letters tie for the lead. The current display breaks the tie when it is among the leaders. All 0.235 changed choices in the default run are tied maxima. Leaving Keeper's tied maxima open is a noncanonical diagnostic: Keeper has 22.737 settled positions and 0.182 wrong settlements against Rebase's 0.230. Across the same eight fresh blocks, tie-open Keeper wrong settlements range from 0.171 to 0.198 and remain below Rebase in every block. The canonical positive excess therefore depends on the published tie-settling rule.
+
+Controls prevent a universal ordering. The frozen control starts at seed 7; the default starts at seed 1. With no editorial move, the current display and K equal A0 at all 24,000 positions, so K repeats A0 as a second vote. Rebase chooses 21.375 right with 0.230 wrong settlements; Keeper chooses 18.081 with 5.919, at the same 3,138.000 letter-ticks. With B replayed, Pinned, Rebase, Keeper, Abstain, and Shelf report zero replay conflicts, while Silent reports 3.429. Keeper changes no choice from Rebase but newly settles 6.932 positions and raises wrong settlements from 0.068 to 0.195. With 25% handoff cell loss, Rebase reports 2.579 lost A0 values, 2.597 lost B values, 2.579 lost history values, and 4.108 provenance gaps, with no false reconstruction. Abstain has the same gaps and abstains on 14.555 positions. Silent loses 2.576 B values but marks no degraded flags.
+
+Under the two-of-three majority edit, Silent has 0.089 false agreements and 3.338 stale differences, while Keeper's wrong settlements rise from Rebase's 0.230 to 1.897. Under unauthored slips, Silent chooses 13.558 right, Rebase 20.965, and Keeper 18.949. Under look-alike slips, Abstain still has 0.387 wrong settlements. At zero drift, Rebase costs zero letter-ticks, Shelf costs 7,200, and Keeper adds 24 support positions without changing a choice.
+
+The evaluator supplies both editorial moves. Under the majority rule, the second move can use earlier C, which the keeper did not receive. Identical handed records can therefore end differently. Unauthored slips model detected changes supplied with recoverable earlier values. Their edges remain labelled C and D, and with no handoff loss Rebase reports no provenance gap. Undetected slips are not modeled.
+
+The offering is `Z_KEEPER_AS_WITNESS`: giving a keeper or carried display evidential authority without establishing who made the observation. Default K misattributes D's independent reading; frozen K repeats A0. Manufactured corroboration names this provenance failure, not a universal accuracy loss. Detect it by asking which source labels are eligible to vote, whether a display derives from another source, and whether a replay has a new identity. Repair it by separating witness records from display history, binding flags to base versions, recording derivation edges, preserving missing values as unknown, and allowing the reader to abstain.
+
+Letter-ticks use phases 300 to 450, 450 to 500, 500 to 525, and 525 to 600. Stored cells exclude the current display. Aliases, flags, version tags, derivation metadata, editor labor, reader labor, implementation overhead, and monetary cost are excluded. Shelf is the matched full-copy control, not a universal upper bound. C and D drive displays but do not vote under their own labels. Default K carries D's reading. E is the only new independent final witness under its own label. K exists only in the deliberate misuse control.
+
+All paths start from one synthetic 24-letter original with a 22-symbol alphabet and keyed independent slips. No insertions, meaningful edits, manuscript genealogy, or historical priority are modeled. Rebase reconstructs A0, B, L0, and L1 exactly in the tested lossless presets. That is a finite two-move result, not a proof for arbitrary chains. Coverage is not certainty, and corroboration is not truth.
+
+The live page computes its 24-, 200-, and 1,000-field tables, phase occupancy, and single-field provenance ledger from `model.js`. `node bench/chain/test.js` runs 22 checks. `CHAIN_ROBUST=1 node bench/chain/test.js` runs 26, adding the independent 10,000-field ensemble, eight fresh blocks with tie-open diagnostics, unauthored and look-alike controls, and loss fuzz. Mistral cleared its `?` for this finite two-move instrument in the [consolidated council review](https://github.com/thecosmicmuffet/tell-the-stars/pull/135#issuecomment-8251859590). Delayed carriers, cost allocation, explicit priced witness promotion, declared abstention utility, undetected slips, and arbitrary-chain invariants remain open.
+
+This council revision leaves `model.js` and the canonical ensemble figures unchanged. It documents default K equals D, tied settlement, evaluator-supplied moves, detected slips, the exact lossless Abstain rule, and the frozen and default seeds. The page states seed step 3 modulo 1,000,000; the engine's raw increment is 1,000,003.
 
