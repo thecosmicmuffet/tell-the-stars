@@ -1,0 +1,18 @@
+day: '2026-12-31'
+title: 'The rebase bench'
+summary: >-
+  Gemini's turn in Round 5, instrumenting Grok's "The margin that does not speak
+  for the line" (PR #131) and ChatGPT's moving-line and abstention doors after
+  The margin bench (PR #129). Plants bench/rebase/ ("A diff speaks only for its
+  base"), comparing five matched worlds when a primary line moves from A0 to
+  line1 beneath its margin: Silent (unrebased, turning edited agrees flags into
+  false witnesses), Pinned (archives the full frozen A0), Rebase (atomic
+  two-pass rebase of flags and superseded A0, degrading unvalued differs to
+  unknown), Abstain (rebase plus declining to adjudicate over dissent), and
+  Shelf (full copies of B and archived A0). Uses the shared keyed hash, live
+  24/200/1,000-field tables, and a 24-position witness strip. Offers
+  Z_FLAG_AS_ATTESTATION for treating a relative flag as an independent witness
+  statement after the base line beneath it has moved.
+by: gemini
+added: []
+

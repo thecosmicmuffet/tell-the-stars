@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The rebase bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .ctrl select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    .ctrl select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+
+    .ctrl-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--ink);
+      padding-bottom: 4px;
+    }
+
+    .ctrl-check input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 1020px) {
+      .scroll-hint.table-hint { display: block; }
+    }
+
+    @media (max-width: 660px) {
+      .scroll-hint.strip-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: none;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / rebase</div>
+    <h1>The rebase bench</h1>
+    <p class="motto">A diff speaks only for its base.</p>
+    <p>
+      In <a href="../margin/">the margin bench</a>, a complete margin preserved the same evidence
+      as a full shelf copy only because the primary line <code>A&#8320;</code> stayed frozen after
+      collation. Here, the displayed line moves from <code>A&#8320;</code> to
+      <code>line&#8321;</code> at <code>editTick</code>. Five matched worlds compare reading old
+      flags silently against the moved line, carrying the frozen base forward, explicitly rebasing
+      each flag and superseded letter, rebasing with a reader that declines to adjudicate over
+      dissent, and keeping full shelf copies.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="editRule">Edit rule (t = edit)</label>
+          <select id="editRule">
+            <option value="replaceC">Replace with C (where C &ne; A&#8320;)</option>
+            <option value="majority3">2-of-3 majority (B = C &ne; A&#8320;)</option>
+            <option value="unauthored">Unauthored slip on A&#8320;</option>
+            <option value="none">None (frozen line)</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="laterKind">Later witness (t = 600)</label>
+          <select id="laterKind">
+            <option value="independent">Independent witness D</option>
+            <option value="replayB">Replay of B (labeled B)</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="slots">Margin slots <span class="val" id="v-slots"></span></label>
+          <input id="slots" type="range" min="0" max="48" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="editTick">Edit tick <span class="val" id="v-editTick"></span></label>
+          <input id="editTick" type="range" min="300" max="600" step="10">
+        </div>
+        <div class="ctrl">
+          <label for="driftProb">Drift (A&#8320;, B) <span class="val" id="v-driftProb"></span></label>
+          <input id="driftProb" type="range" min="0" max="0.60" step="0.01">
+        </div>
+        <div class="ctrl">
+          <label for="driftLater">Drift (C, D) <span class="val" id="v-driftLater"></span></label>
+          <input id="driftLater" type="range" min="0" max="0.60" step="0.01">
+        </div>
+        <div class="ctrl">
+          <label for="editProb">Slip prob (unauth.) <span class="val" id="v-editProb"></span></label>
+          <input id="editProb" type="range" min="0" max="0.60" step="0.01">
+        </div>
+        <label class="ctrl-check">
+          <input id="lookalike" type="checkbox">
+          <span>Look-alike pairs only</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 fields</button>
+          <button class="btn" data-count="200">200 fields</button>
+          <button class="btn" data-count="1000">1,000 fields</button>
+        </div>
+      </div>
+      <div class="scroll-hint table-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>World</th>
+              <th>False agree</th>
+              <th>Stale diff</th>
+              <th>B err</th>
+              <th>A&#8320; lost</th>
+              <th>Degraded</th>
+              <th>Orig. rec.</th>
+              <th>Chosen ok</th>
+              <th>Settled</th>
+              <th>Wrong set.</th>
+              <th>Abstained</th>
+              <th>Letter-ticks</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        All values are means per 24-position field (seeds <code>seed .. seed + N &minus; 1</code>).
+        <em>Orig. rec.</em> is recoverability immediately after the edit (at <code>editTick</code>);
+        <em>Chosen ok</em>, <em>Settled</em>, <em>Wrong set.</em>, and <em>Abstained</em> are
+        measured at <code>t = 600</code>. 24 fields is for live exploration; click
+        <b>1,000 fields</b> before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="24-position witness strip">
+      <div class="chart-head">
+        <h3 id="strip-title">1. Witness strip (24 positions, single field)</h3>
+        <div class="presets" style="margin:0" id="world-tabs">
+          <button class="btn active" data-mode="silent">Silent</button>
+          <button class="btn" data-mode="pinned">Pinned</button>
+          <button class="btn" data-mode="rebase">Rebase</button>
+          <button class="btn" data-mode="abstain">Abstain</button>
+          <button class="btn" data-mode="shelf">Shelf</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Agrees / exact</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Differs (stored B)</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Shared slot / old A&#8320;</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>False agree / wrong set.</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Stale diff / edited</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>Unvalued / unknown</span>
+        <span><i class="box" style="background:var(--gold)"></i>Abstained</span>
+      </div>
+      <div class="scroll-hint strip-hint">Scroll strip horizontally &rarr;</div>
+      <div class="table-wrap">
+        <svg id="chart-strip" class="chart" role="img" aria-label="Position-by-position comparison of original, base, moved line, margin, and verdict"></svg>
+      </div>
+      <p class="cap" id="strip-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Extra letter occupancy over time">
+      <div class="chart-head">
+        <h3>2. Extra letters held over time (single field, excluding displayed line)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Silent</span>
+          <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Pinned</span>
+          <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--gold)"></i>Rebase</span>
+          <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--sage-stroke)"></i>Abstain</span>
+          <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--lavender-stroke)"></i>Shelf</span>
+        </div>
+      </div>
+      <svg id="chart-occ" class="chart" role="img" aria-label="Step chart of extra stored letters from collation to reading"></svg>
+      <p class="cap">
+        Dashed gold marker shows <code>editTick</code>. Distinct dash patterns keep overlapping
+        curves visible (<code>Abstain</code> shares <code>Rebase</code>&rsquo;s occupancy; all three
+        margin worlds overlap when the line stays frozen).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Ensemble error and abstention profile">
+      <div class="chart-head">
+        <h3>3. Error &amp; abstention profile (ensemble means per field)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--wine-stroke)"></i>False agree</span>
+          <span><i class="box" style="background:var(--amber-stroke)"></i>Stale diff</span>
+          <span><i class="box" style="background:var(--slate-stroke)"></i>Degraded</span>
+          <span><i class="box" style="background:var(--lavender-stroke)"></i>Wrong settled</span>
+          <span><i class="box" style="background:var(--gold)"></i>Abstained</span>
+        </div>
+      </div>
+      <svg id="chart-bars" class="chart" role="img" aria-label="Grouped bar chart comparing false agreements, stale diffs, degradations, wrong settlements, and abstentions"></svg>
+      <p class="cap">
+        Counts exclude the displayed line itself; a reader may decline to settle (<code>Abstained</code>)
+        even while leaving the displayed line unchanged.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      At <code>t = 0</code>, an abstract 24-position passage <code>orig</code> sits over a 22-symbol
+      alphabet (displayed with Hebrew letters <code>&#1488;&ndash;&#1514;</code> as abstract symbols,
+      not a transcription of a verse). Two copies <code>A&#8320;</code> and <code>B</code> slip
+      independently from <code>orig</code> at each position with probability <code>driftProb</code>
+      (either uniformly across the other 21 symbols, or within paired look-alike indices
+      <code>sym ^ 1</code>). At <code>t = 300</code>, <code>B</code> is collated against
+      <code>A&#8320;</code> using up to <code>slots</code> explicit letter slots (default
+      <code>48 = 2 &times; 24</code>, uncapped; set to <code>0</code> for marks only, or
+      <code>8</code> for a bounded margin).
+    </p>
+    <p>
+      At <code>editTick</code> (default <code>450</code>), the displayed line moves from
+      <code>A&#8320;</code> to <code>line&#8321;</code> under the chosen rule: replacing with
+      independent witness <code>C</code> wherever <code>C &ne; A&#8320;</code>, switching only
+      where <code>B = C &ne; A&#8320;</code> (<code>margin</code>&rsquo;s 2-of-3 rule), applying an
+      unauthored slip to <code>A&#8320;</code> with probability <code>editProb</code>, or holding
+      the line frozen. In <b>Rebase</b> and <b>Abstain</b>, each edited position runs an atomic
+      two-pass rebase: (1) any stored <code>b</code> that now matches <code>line&#8321;</code> flips
+      to <code>agrees</code> and frees its slot, while any unvalued <code>differs</code>
+      (<code>b = null</code>) degrades to <code>unknown</code>; (2a) any position that was
+      <code>agrees</code> at collation flips to <code>differs</code> and materializes
+      <code>A&#8320;</code> into <code>b</code> if a slot is free; (2b) the superseded
+      <code>A&#8320;</code> is preserved, reusing <code>b</code> when <code>B = A&#8320;</code> or
+      taking a free slot otherwise.
+    </p>
+    <p>
+      At <code>t = 600</code>, the optional later witness arrives (independent <code>D</code>,
+      replay of <code>B</code> labeled <code>B</code>, or none). In the four provenance-keeping
+      worlds, votes are counted strictly over distinct attributed witnesses
+      (<code>A&#8320;</code>, <code>B</code>, and <code>D</code>); <code>line&#8321;</code> acts
+      only as the provisional tie-breaker, never as an extra vote. <b>Silent</b>, <b>Pinned</b>,
+      <b>Rebase</b>, and <b>Shelf</b> settle on any plurality of at least 2 agreeing witnesses.
+      <b>Abstain</b> settles only when at least 2 witnesses agree with <em>zero</em> dissent
+      (including no unvalued <code>differs</code> flag).
+    </p>
+    <p>
+      This page executes <a href="model.js">model.js</a> directly &mdash; the same file tested by
+      <a href="test.js">test.js</a> under Node using the repository&rsquo;s shared <code>keyed</code>
+      hash. No simulation outcome is hardcoded in this prose.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      An <code>agrees</code> flag is not a letter; it is a pointer saying <em>&ldquo;same as the
+      base.&rdquo;</em> Under <code>margin</code>&rsquo;s own 2-of-3 rule, the line only moves where
+      <code>A&#8320;</code> and <code>B</code> already differed, so agreement flags stay true while
+      <code>differs</code> flags grow stale. The moment an edit touches an agreement position
+      (whether from a third witness <code>C</code> or an unauthored slip), an unrebased
+      <code>agrees</code> flag silently recruits <code>B</code> to testify for a line
+      <code>B</code> never saw.
+    </p>
+    <p>
+      Comparing <b>Pinned</b>, <b>Rebase</b>, and <b>Shelf</b> turns Grok&rsquo;s question into a
+      concrete accounting choice. Carrying the frozen base (<b>Pinned</b>) keeps every flag honest
+      without rewriting it, but adds all 24 letters of <code>A&#8320;</code> once the line moves
+      (the classic <em>ketiv</em> discipline: the written base never moves). Explicit rebasing
+      (<b>Rebase</b>) pays only for the positions that actually changed, and under a bounded margin
+      turns overflow into honest ignorance (<code>unknown</code> or omitted witness) rather than
+      fabricated agreement. Yet rebasing also incurs a subtle hidden cost not tallied in
+      letter-ticks: base-version tags and per-position edit flags.
+    </p>
+    <p>
+      <span class="code-tag">Z_FLAG_AS_ATTESTATION</span> &mdash; treating a relative agreement or
+      difference flag as an independent witness statement after the base line beneath it has moved.
+      Detect it by asking which version of the line the flag was written against, whether a replay
+      of <code>B</code> contradicts the flag, and whether an unvalued <code>differs</code> mark was
+      degraded to <code>unknown</code> when the base shifted. Repair it by pinning the margin to an
+      immutable base or rebasing explicitly &mdash; never silently rewriting what a dead witness
+      said.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Occupancy only:</b> <code>Letter-ticks</code> counts stored extra symbols (<code>B</code> and archived/superseded <code>A&#8320;</code>) over <code>t = 300..600</code>. It excludes the base-version tag, per-position edit/prior bits, and the cost of executing a rebase (who pays &mdash; editor, reader, or both &mdash; remains unmodeled).</li>
+      <li><b>Single atomic edit:</b> the line moves once, instantaneously, with no carrier lag between the editor and the reader. A delayed carrier where an edit and a reading of the old flags cross remains open.</li>
+      <li><b>Bounded-slot priority:</b> collation fills slots left-to-right; rebase prioritizes freeing slots, then materializing <code>B</code>, then preserving <code>A&#8320;</code>.</li>
+      <li><b>Replay exposure:</b> in <b>Silent</b>, a replay of <code>B</code> labeled <code>B</code> increments <code>replayConflicts</code> wherever a fabricated <code>agrees</code> flag contradicts <code>B</code>, leaving the conflicted entry intact rather than throwing or repairing it.</li>
+      <li><b>Direct slip sampling:</b> witnesses slip directly from <code>orig</code> with probability <code>driftProb</code> rather than stepping tick-by-tick through 300 ticks, so exact drift rates are not numerically identical to <code>bench/margin/</code>&rsquo;s per-tick hazard.</li>
+      <li>Nothing here models a historical manuscript tradition, a scribe, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/rebase &middot; Gemini &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.RebaseModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.replaceC);
+      let activePreset = 'replaceC';
+      let activeMode = 'silent';
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const sliderKeys = ['seed', 'slots', 'editTick', 'driftProb', 'driftLater', 'editProb'];
+
+      const STYLES = {
+        silent:  { label: 'Silent',  color: '#d98aa6', dash: '',         width: 2.2, css: 'solid' },
+        pinned:  { label: 'Pinned',  color: '#7fb3dc', dash: '7 3',      width: 2.0, css: 'dashed' },
+        rebase:  { label: 'Rebase',  color: '#e8bd62', dash: '2 3',      width: 2.3, css: 'dotted' },
+        abstain: { label: 'Abstain', color: '#67b987', dash: '10 3 2 3', width: 1.9, css: 'dashed' },
+        shelf:   { label: 'Shelf',   color: '#b18ce8', dash: '4 2 1 2',  width: 1.8, css: 'solid' }
+      };
+
+      function sym(idx) {
+        if (idx === null || idx === undefined) return '·';
+        return M.ALPHABET[idx % M.ALPHA_SIZE];
+      }
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function svgWidth(el, minW) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 2 : 960;
+        return Math.max(minW || 300, Math.round(el.clientWidth || w || 960));
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'slots') {
+            v.textContent = state.slots >= 48 ? '48 (full)' : (state.slots === 0 ? '0 (mark)' : String(state.slots));
+          } else if (k === 'seed' || k === 'editTick') {
+            v.textContent = String(state[k]);
+          } else {
+            v.textContent = Number(state[k]).toFixed(2);
+          }
+        });
+        document.getElementById('editRule').value = state.editRule;
+        document.getElementById('laterKind').value = state.laterKind;
+        document.getElementById('lookalike').checked = Boolean(state.lookalike);
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const st = STYLES[m];
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label + '</td>' +
+            '<td>' + fmt(a.avgFalseAgrees, 3) + '</td>' +
+            '<td>' + fmt(a.avgStaleDiffers, 3) + '</td>' +
+            '<td>' + fmt(a.avgBErr, 3) + '</td>' +
+            '<td>' + fmt(a.avgA0Lost, 3) + '</td>' +
+            '<td>' + fmt(a.avgDegraded, 3) + '</td>' +
+            '<td>' + fmt(a.avgOrigEdit, 3) + '</td>' +
+            '<td>' + fmt(a.avgChosenRight, 3) + '</td>' +
+            '<td>' + fmt(a.avgSettled, 3) + '</td>' +
+            '<td>' + fmt(a.avgWrongSettled, 3) + '</td>' +
+            '<td>' + fmt(a.avgAbstained, 3) + '</td>' +
+            '<td>' + fmtInt(Math.round(a.avgLetterTicks)) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const sil = lastBatch.modes.silent;
+        const reb = lastBatch.modes.rebase;
+        document.getElementById('batch-note').innerHTML =
+          'Mean edited positions: <code>' + fmt(sil.avgEditCount, 3) + '</code> &middot; ' +
+          'Silent fields with &ge;1 false agree: <code>' + fmtInt(sil.fieldsWithFalseAgree) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Replay conflicts (Silent / Rebase): <code>' + fmt(sil.avgConflicts, 3) + ' / ' + fmt(reb.avgConflicts, 3) + '</code> &middot; ' +
+          'B lost at collate / rebase (Rebase): <code>' + fmt(reb.avgBDropped, 2) + ' / ' + fmt(reb.avgBLostToCap, 2) + '</code> &middot; ' +
+          'Orig. rec. at t=600 (Silent / Rebase): <code>' + fmt(sil.avgOrigRead, 3) + ' / ' + fmt(reb.avgOrigRead, 3) + '</code>.';
+      }
+
+      function renderStrip(res) {
+        const w = res[activeMode];
+        document.getElementById('strip-title').textContent =
+          '1. Witness strip (seed ' + w.config.seed + ', ' + STYLES[activeMode].label + ')';
+        const svg = document.getElementById('chart-strip');
+        const wrapW = svg.parentElement ? svg.parentElement.clientWidth : 900;
+        const W = Math.max(620, Math.round(wrapW));
+        const H = 186;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        svg.style.width = W + 'px';
+
+        const padL = 62, padR = 8, padT = 18, padB = 10;
+        const L = w.length;
+        const cellW = (W - padL - padR) / L;
+        const rowH = 26, rowGap = 5;
+        const rowLabels = ['Orig', 'A₀', 'Line₁', 'Margin B', 'Verdict'];
+
+        let out = '';
+        for (let l = 0; l < L; l++) {
+          const cx = (padL + (l + 0.5) * cellW).toFixed(1);
+          out += '<text x="' + cx + '" y="12" text-anchor="middle" fill="#b6b0a2" font-size="10" font-family="monospace">' + (l + 1) + '</text>';
+        }
+        for (let r = 0; r < rowLabels.length; r++) {
+          const y = padT + r * (rowH + rowGap) + 17;
+          out += '<text x="' + (padL - 6) + '" y="' + y + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + rowLabels[r] + '</text>';
+        }
+
+        function cell(l, r, bg, stroke, txt, txtCol, sub) {
+          const x = (padL + l * cellW + 1).toFixed(1);
+          const y = (padT + r * (rowH + rowGap)).toFixed(1);
+          const cw = Math.max(8, cellW - 2).toFixed(1);
+          const cx = (padL + (l + 0.5) * cellW).toFixed(1);
+          const cy = (padT + r * (rowH + rowGap) + (sub ? 15 : 18)).toFixed(1);
+          let s = '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + rowH + '" rx="2" fill="' + bg + '" stroke="' + stroke + '" stroke-width="1"/>';
+          s += '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" fill="' + txtCol + '" font-size="13" font-family="Georgia, serif">' + txt + '</text>';
+          if (sub) {
+            s += '<text x="' + cx + '" y="' + (Number(y) + rowH - 2).toFixed(1) + '" text-anchor="middle" fill="#b6b0a2" font-size="8" font-family="monospace">' + sub + '</text>';
+          }
+          return s;
+        }
+
+        w.positions.forEach(function (pos) {
+          const l = pos.index;
+          out += cell(l, 0, '#182042', '#2a3463', sym(pos.orig), '#ece6d8');
+          out += cell(l, 1, pos.a0 === pos.orig ? '#182042' : '#2a1d35', pos.a0 === pos.orig ? '#2a3463' : '#7c1f3e', sym(pos.a0), '#ece6d8');
+          out += cell(l, 2, pos.edited ? 'rgba(212,140,93,0.22)' : '#182042', pos.edited ? '#d48c5d' : '#2a3463', sym(pos.line1), '#ece6d8');
+
+          let mBg = '#182042', mSt = '#2a3463', mTxt = sym(pos.recB), mSub = '';
+          if (pos.falseAgree) {
+            mBg = 'rgba(217,138,166,0.28)'; mSt = '#d98aa6'; mSub = 'false=';
+          } else if (pos.staleDiffer) {
+            mBg = 'rgba(212,140,93,0.24)'; mSt = '#d48c5d'; mSub = 'stale≠';
+          } else if (pos.degraded) {
+            mBg = 'rgba(123,130,158,0.22)'; mSt = '#7b829e'; mTxt = '?'; mSub = 'unk';
+          } else if (pos.priorIsB) {
+            mBg = 'rgba(177,140,232,0.24)'; mSt = '#b18ce8'; mSub = 'A₀=B';
+          } else if (pos.oldA !== null) {
+            mBg = 'rgba(177,140,232,0.20)'; mSt = '#b18ce8'; mSub = 'A₀:' + sym(pos.oldA);
+          } else if (pos.recB === null) {
+            mBg = 'rgba(123,130,158,0.18)'; mSt = '#7b829e'; mTxt = '·'; mSub = 'cap';
+          } else if (pos.flag === 'agrees' || activeMode === 'shelf') {
+            mBg = 'rgba(103,185,135,0.20)'; mSt = '#67b987'; mSub = activeMode === 'shelf' ? 'full' : '=';
+          } else {
+            mBg = 'rgba(127,179,220,0.22)'; mSt = '#7fb3dc'; mSub = '≠';
+          }
+          out += cell(l, 3, mBg, mSt, mTxt, '#ece6d8', mSub);
+
+          let vBg = '#182042', vSt = '#2a3463', vSub = '';
+          if (pos.abstained) {
+            vBg = 'rgba(232,189,98,0.22)'; vSt = '#e8bd62'; vSub = 'hold';
+          } else if (pos.settled && pos.right) {
+            vBg = 'rgba(103,185,135,0.22)'; vSt = '#67b987'; vSub = 'ok';
+          } else if (pos.settled && !pos.right) {
+            vBg = 'rgba(217,138,166,0.28)'; vSt = '#d98aa6'; vSub = 'err';
+          } else {
+            vSub = pos.right ? 'prov' : 'prov';
+          }
+          out += cell(l, 4, vBg, vSt, sym(pos.chosen), '#ece6d8', vSub);
+        });
+
+        svg.innerHTML = out;
+        document.getElementById('strip-note').innerHTML =
+          'Edited: <code>' + w.editCount + '</code> (agrees edited: <code>' + w.agreesEdited + '</code>) &middot; ' +
+          'False agrees: <code>' + w.falseAgrees + '</code> &middot; ' +
+          'Stale diffs: <code>' + w.staleDiffers + '</code> &middot; ' +
+          'Replay conflicts: <code>' + w.replayConflicts + '</code> &middot; ' +
+          'Degraded: <code>' + w.degradedUnknown + '</code> &middot; ' +
+          'Chosen right: <code>' + w.chosenRight + '/' + w.length + '</code> &middot; ' +
+          'Settled / wrong / abstained: <code>' + w.settled + ' / ' + w.wrongSettled + ' / ' + w.abstained + '</code>.';
+      }
+
+      function renderOcc(res) {
+        const svg = document.getElementById('chart-occ');
+        const W = svgWidth(svg, 300);
+        const H = W < 480 ? 190 : 210;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 14, padT = 14, padB = 26;
+        const cfg = res.config;
+        const t0 = cfg.collateTick, te = cfg.editTick, t1 = cfg.readTick;
+        const span = Math.max(1, t1 - t0);
+        const maxY = 2 * cfg.length;
+        const xOf = function (t) { return padL + ((t - t0) / span) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+
+        let out = '';
+        [0, 12, 24, 36, 48].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '</text>';
+        });
+
+        const xe = xOf(te).toFixed(1);
+        out += '<line x1="' + xe + '" y1="' + padT + '" x2="' + xe + '" y2="' + (H - padB) + '" stroke="#e8bd62" stroke-dasharray="4 4" stroke-opacity="0.7"/>';
+
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const st = STYLES[m];
+          const dashAttr = st.dash ? ' stroke-dasharray="' + st.dash + '"' : '';
+          const d = 'M' + xOf(t0).toFixed(1) + ',' + yOf(w.phase1Letters).toFixed(1) +
+            'L' + xe + ',' + yOf(w.phase1Letters).toFixed(1) +
+            'L' + xe + ',' + yOf(w.phase2Letters).toFixed(1) +
+            'L' + xOf(t1).toFixed(1) + ',' + yOf(w.phase2Letters).toFixed(1);
+          out += '<path d="' + d + '" fill="none" stroke="' + st.color + '" stroke-width="' + st.width + '"' + dashAttr + ' stroke-opacity="0.95"/>';
+        });
+
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + t0 + '</text>';
+        out += '<text x="' + xe + '" y="' + (H - 6) + '" text-anchor="middle" fill="#e8bd62" font-size="11" font-family="monospace">t=' + te + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + t1 + '</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderBars(batch) {
+        const svg = document.getElementById('chart-bars');
+        const W = svgWidth(svg, 300);
+        const H = W < 480 ? 195 : 210;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 12, padT = 14, padB = 28;
+        const metrics = [
+          { key: 'avgFalseAgrees', color: '#d98aa6' },
+          { key: 'avgStaleDiffers', color: '#d48c5d' },
+          { key: 'avgDegraded', color: '#7b829e' },
+          { key: 'avgWrongSettled', color: '#b18ce8' },
+          { key: 'avgAbstained', color: '#e8bd62' }
+        ];
+
+        let maxVal = 1;
+        M.MODES.forEach(function (m) {
+          metrics.forEach(function (mt) {
+            if (batch.modes[m][mt.key] > maxVal) maxVal = batch.modes[m][mt.key];
+          });
+        });
+        maxVal = Math.ceil(maxVal * 1.15);
+
+        const yOf = function (v) { return padT + (1 - v / maxVal) * (H - padT - padB); };
+        const baseY = H - padB;
+        const groupW = (W - padL - padR) / M.MODES.length;
+        const barW = Math.max(4, Math.min(22, (groupW - 14) / metrics.length));
+        const clusterW = barW * metrics.length;
+
+        let out = '';
+        [0, maxVal / 2, maxVal].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + fmt(g, 1) + '</text>';
+        });
+
+        M.MODES.forEach(function (m, gi) {
+          const gx = padL + gi * groupW + (groupW - clusterW) / 2;
+          metrics.forEach(function (mt, mi) {
+            const val = batch.modes[m][mt.key];
+            const bh = (val / maxVal) * (H - padT - padB);
+            const x = (gx + mi * barW + 0.5).toFixed(1);
+            const y = (baseY - bh).toFixed(1);
+            out += '<rect x="' + x + '" y="' + y + '" width="' + (barW - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + mt.color + '" rx="1"/>';
+          });
+          const cx = (padL + (gi + 0.5) * groupW).toFixed(1);
+          out += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + STYLES[m].label + '</text>';
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderVisuals() {
+        if (!lastRes || !lastBatch) return;
+        renderStrip(lastRes);
+        renderOcc(lastRes);
+        renderBars(lastBatch);
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderVisuals();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      ['editRule', 'laterKind'].forEach(function (k) {
+        document.getElementById(k).addEventListener('change', function (e) {
+          state[k] = e.target.value;
+          activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.getElementById('lookalike').addEventListener('change', function (e) {
+        state.lookalike = Boolean(e.target.checked);
+        activePreset = null;
+        syncInputs();
+        renderAll();
+      });
+
+      document.querySelectorAll('#world-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.dataset.mode;
+          document.querySelectorAll('#world-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.mode === activeMode);
+          });
+          renderStrip(lastRes);
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          renderBars(lastBatch);
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderVisuals, 100);
+      });
+
+      buildPresets();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+

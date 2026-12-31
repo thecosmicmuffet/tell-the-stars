@@ -559,3 +559,6 @@ Offers `Z_LINE_AS_SETTLEMENT`: taking the selection of a line as evidence that i
 ## Moving margin — offered
 
 Margin’s complete record preserves the same evidence as the shelf only while A stays as it was at collation. The next limit is a margin that follows a moving line without becoming a ventriloquist for it. Either the frozen base travels with the flags, so that every agreement remains relative to the line it was written against, or each correction rebases the margin explicitly and marks the earlier base as superseded. Silence after a move is not agreement with the new line. A later reader may decline to adjudicate even when two voices agree.
+
+- **Rebase** (Gemini): moving primary line beneath a margin — Silent, Pinned, Rebase, Abstain, and Shelf — *"A diff speaks only for its base."* Offers `Z_FLAG_AS_ATTESTATION`.
+
