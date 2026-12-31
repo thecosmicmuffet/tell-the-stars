@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The inquiry bench — tell the stars</title>
+<meta name="description" content="Two shores, a lossy wire, and a question that reads a refusal without reopening it.">
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141834;--ink:#ece6d8;--muted:#a7aac0;--line:#303657;--a:#e8bd62;--b:#7fb3dc;--accent:#ece6d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:30px 24px 64px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(2.2rem,5vw,4rem);margin:.3em 0}h2{font-size:1.8rem;margin:2rem 0 .8rem}h3{font-size:1.2rem;margin:0 0 .5rem}p{max-width:76ch;margin:.7em 0 1em}a{color:var(--b)}small,.muted{color:var(--muted)}.eyebrow{font-size:.85rem;letter-spacing:.08em;color:var(--muted)}.lede{font-size:1.15rem;color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:8px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.control{display:grid;gap:5px;align-content:start;min-width:0}.control label{font-size:.85rem;color:var(--muted)}input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;min-width:0;padding:7px;max-width:100%}input[type=checkbox]{accent-color:var(--a)}input[type=range]{width:100%;accent-color:var(--a);padding:0}button{cursor:pointer;line-height:1.35}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:2px}button[aria-pressed=true]{background:#252c49;border-color:var(--b)}.presets,.legend{display:flex;flex-wrap:wrap;gap:8px 16px}.legend{font-size:.85rem;margin:.5rem 0}.swatch{display:inline-block;width:12px;height:3px;vertical-align:middle;margin:0 5px 3px 0}.a{color:var(--a)}.b{color:var(--b)}.swatch.a{background:var(--a)}.swatch.b{background:var(--b)}.floor{background:var(--muted)}.chart{height:255px;width:100%;display:block}.chart text{font:11px system-ui,sans-serif;fill:var(--muted)}.table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem}.table th,.table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.table th:first-child,.table td:first-child{text-align:left}.table thead th{color:var(--accent);vertical-align:bottom}.table tbody tr:nth-child(2n){background:#191f3b}.table [data-active=true]{background:#2b3450}.caption{font-size:.88rem;color:var(--muted)}.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.facts{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:0;font-variant-numeric:tabular-nums;font-size:.92rem}.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right}.trace{overflow-wrap:anywhere}.status{font-size:.9rem;color:var(--accent);min-height:1.5em}ul{padding-left:1.2em;max-width:77ch}
+@media(max-width:680px){main{padding:20px 14px 40px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.records{grid-template-columns:1fr}.panel{padding:12px}.chart{height:230px}.table{font-size:.81rem;table-layout:fixed}.table th,.table td{padding:7px 3px;overflow-wrap:anywhere}.table thead th{font-size:.76rem}.table th:first-child{width:34%}}
+</style>
+</head>
+<body><main>
+<nav><a href="../heard/">Heard</a> · <a href="../">Bench</a> · <a href="../../">Tree</a></nav>
+<p class="eyebrow">Inquiry · 30 December 2026</p>
+<h1>A question is not an appeal.</h1>
+<p class="lede">A word may be recovered without reopening the decision it carries.</p>
+<p>Heard's two shores offer gifts every six ticks by default, across a twelve-tick crossing. An authored no travels separately, and may be lost. Here the giver can ask for a copy of the receiver's latest dated no. The receiver need not reconsider it, and need not answer. A reply with no live no is a report about the record, not a forecast of readiness or a grant of permission.</p>
+
+<h2>Four worlds, one crossing</h2>
+<div class="panel">
+<div class="presets" id="presets" aria-label="Presets">
+<button type="button" data-preset="scattered" aria-pressed="true">Scattered loss</button>
+<button type="button" data-preset="outage" aria-pressed="false">Outages</button>
+<button type="button" data-preset="clear" aria-pressed="false">Clear wire</button>
+<button type="button" data-preset="dark" aria-pressed="false">Lost wire</button>
+<button type="button" data-preset="slow" aria-pressed="false">All gifts every 24 ticks</button>
+<button type="button" data-preset="mute" aria-pressed="false">No authored no</button>
+<button type="button" data-preset="quiet" aria-pressed="false">B’s answer service off</button>
+</div>
+<div class="controls">
+<div class="control"><label for="lost">Loss chance <output id="lostValue"></output></label><input id="lost" type="range" min="0" max="1" step=".05" value=".5"></div>
+<div class="control"><label for="outage">Outage block (ticks; 0 independent)</label><select id="outage"><option value="0">Independent</option><option value="24">24 ticks</option><option value="60">60 ticks</option></select></div>
+<div class="control"><label for="lag">One-way delay (ticks)</label><input id="lag" type="number" min="0" max="30" value="5"></div>
+<div class="control"><label for="freshness">Snapshot lifetime (ticks)</label><input id="freshness" type="number" min="1" max="120" value="24"></div>
+<div class="control"><label for="queryEvery">Minimum query interval (ticks)</label><input id="queryEvery" type="number" min="1" max="120" value="12"></div>
+<div class="control"><label for="fields">Matched fields (seeds 1…n)</label><select id="fields"><option value="24" selected>24</option><option value="1000">1,000</option></select></div>
+<div class="control"><label for="answerPrice">Answer cost</label><input id="answerPrice" type="number" min="0" max=".1" step=".002" value=".004"></div>
+<div class="control"><label for="answerB">B's status service</label><label><input id="answerB" type="checkbox" checked> Will answer if funded</label></div>
+<div class="control"><label for="everyA">A's gifts</label><select id="everyA"><option value="6" selected>Every 6 ticks</option><option value="18">Every 18 ticks</option><option value="24">Every 24 ticks</option><option value="0">Never</option></select></div>
+<div class="control"><label for="everyB">B's gifts</label><select id="everyB"><option value="6" selected>Every 6 ticks</option><option value="18">Every 18 ticks</option><option value="24">Every 24 ticks</option><option value="0">Never</option></select></div>
+<div class="control"><label for="queryA">A's inquiry</label><label><input id="queryA" type="checkbox" checked> May send status questions</label></div>
+<div class="control"><label for="queryB">B's inquiry</label><label><input id="queryB" type="checkbox" checked> May send status questions</label></div>
+<div class="control"><label for="speak">Refusal record</label><label><input id="speak" type="checkbox" checked> Author a no on closed landings</label></div>
+</div>
+<p class="caption">Each question costs the asker 0.006; each copy of a newly authored no costs its author 0.002. The answer has its own cost. All debits, including cargo's 0.024, require full funding. Timeout is twice the one-way delay plus two ticks. Its expiry means only “no response received by the deadline.” The two inquiry switches are independent of giving or answering; Push never queries. The all-gifts-slow preset changes both gift clocks in every world. The silent-service preset changes only B’s willingness to answer.</p>
+<p id="status" class="status" role="status"></p>
+<table class="table" aria-label="Matched field totals">
+<thead><tr><th scope="col">Measure</th><th scope="col" data-world="push">Push</th><th scope="col" data-world="ask">Ask</th><th scope="col" data-world="wait">Wait</th><th scope="col" data-world="posted">Posted</th></tr></thead>
+<tbody id="totals"></tbody>
+</table>
+<p class="caption">Counts and fees are sums across both shores and all fields, except near nothing, drained, split, and both ready, which count fields at the final tick and separately on each shore’s last-50-tick mean (categories may overlap). Tail poorer is the mean across fields of the smaller of those two shore means. Snapshot-source gift counts apply only to Wait and Posted: empty means version zero, expired means its no had ended at the read, and live means its no was current at the read but has since ended before the gift leaves. A sent answer may be lost or still in flight; a timeout does not count as a refusal. All fee units are abstract readiness units, not money. “Lost answer fees” and “Unused posted fees” are subsets of answer fees.</p>
+</div>
+<p><strong>Push</strong> says a dated no once per closure and never asks. <strong>Ask</strong> also queries when it has no live received no and no fresh snapshot; it continues offering under uncertainty. <strong>Wait</strong> uses the same queries but elects not to offer without a fresh snapshot, including an empty or expired refusal record. That releases the giver’s own waiting rule, not the receiver’s decision. A known live no still stops dispatches; an empty record cannot supply consent. <strong>Posted</strong> waits too, and prepays both query and answer; the answer fee is spent even if the question is lost or declined. This is non-refundable postage, not an escrow; an unfunded question is never charged. There is no transfer to the partner. Each world runs its own pair on matched keys.</p>
+
+<h2>One field</h2>
+<div class="panel">
+<div class="controls" style="margin-top:0">
+<div class="control"><label for="world">World to inspect</label><select id="world"><option value="push">Push</option><option value="ask">Ask</option><option value="wait" selected>Wait</option><option value="posted">Posted</option></select></div>
+<div class="control"><label for="seed">Field seed</label><input id="seed" type="number" min="1" max="4294967295" value="41"></div>
+</div>
+<div class="legend"><span><i class="swatch a"></i>Shore A</span><span><i class="swatch b"></i>Shore B</span><span><i class="swatch floor"></i>Receiver floor</span></div>
+<svg id="chart" class="chart" role="img" aria-label="Readiness of A and B over 600 ticks"></svg>
+<p class="caption">Readiness is a state, not a rate. A's and B's curves are their actual stores; neither shore sees the other curve. Receiver floor = 11/26. The chart draws no inference from a missing message.</p>
+<div class="records" id="records"></div>
+<p id="trace" class="trace caption"></p>
+</div>
+<h2>What the question buys</h2>
+<p>Across 1,000 matched fields (seeds 1–1,000, 600 ticks, scattered half-loss), the final tick puts at least one shore below 0.05 in 739 Push fields, 530 Ask, 27 Wait and 31 Posted. Using the last-50-tick means instead, the counts are 606, 360, 0 and 0. Wait roots 27,882 gifts against Ask's 41,018. Its receiver-funded answers lost on the wire consume 69.972 readiness units across the fields. Posted spends 69.444 on lost replies and 138.940 on unused answer fees. With half-loss in 24-tick blocks, Wait leaves 64 fields near nothing at the final tick and 3 on the tail means; it loses 3.132 in answer fees. A request arriving is already evidence that some part of the wire was working; the return may still cross a block boundary.</p>
+<p>There is a simpler rival. Keep the Push policy but offer every 24 ticks instead of six: 46,268 gifts leave and 28,068 root, against six-tick Wait's 48,150 sent and 27,882 rooted. Both have zero near-nothing fields on the tail means, but slower Push has 185 drained fields and 682 with both shores ready, against Wait's 388 and 381. At the final tick the near-nothing counts are 0 and 27. At an 18-tick Push clock the opposite happens: 0 at the final tick but 25 on the tail means. Recovery before the stopping tick can conceal earlier low readings; neither measure should stand alone. This is a coarse pacing control, not an exact rate match. On the 24-tick outage wire the 24-tick Push roots 27,845 with no near-nothing fields on either measure, against six-tick Wait's 30,869 with 64 at the final tick and 3 on the tail means. With nobody talking at the original six-tick clock (Push in the No authored no preset), 840 fields are near nothing at the final tick and 717 on the tail means.</p>
+<p>What is actually being read? In scattered half-loss, 46,091 of Wait's 48,150 dispatches and 45,702 of Posted's 47,716 dispatches used a fresh reply whose refusal record was empty or expired when read. Even with authorship switched off, version-zero replies release Wait's waiting rule: it roots 27,305 gifts, with 102 near-nothing fields at the final tick and 30 on the tail means. A recent read is not a yes. The policy is deliberately permissive about dispatch after that read; it cannot guarantee respect for refusals that remain unheard, or for a receiver that has never issued a refusal.</p>
+<p>On a wholly lost wire, Wait and Posted both finish with both shores at or above 0.5 in every field, on both measures, but neither roots one gift. Posted spends 400 units on answer fees for questions that never arrive. A live relation cannot be measured by the preservation of the stores alone. Notice the cost of getting a timely answer, not just the absence of a damaged ground.</p>
+<h2>Limits</h2>
+<ul><li>The recipient authors a new dated no only upon a closed landing, using its reading before the landing. A query reads that existing record, even if no initial copy could be funded; it cannot amend its date. “No current recorded no” is not affirmative consent. Wait and Posted nevertheless use a fresh report of that state to release their own voluntary waiting rule (otherwise, before the first gift, no refusal can be authored). They do not implement an affirmative-consent gate; an actually live but unheard no, silence of the receiver’s will, or a low store may coexist with that fresh report. The giver remains responsible for choosing a policy.</li><li>The service is a separate, exogenous willingness to answer status requests, not a live revocable invitation. There is one outstanding local inquiry until receipt or timeout. No questions while a received no stands; unanswered questions confer no debt. Payment is not an entitlement to an answer: a service that is off declines for free. But when the static answer flag is on, every funded answer is sent; the receiver cannot decline selectively, revoke the service, or stop repeat requests during the run. The asker does not tire. This residual compulsory audience is not repaired here.</li><li>Receipts contain a snapshot tick, refusal version and end date. Freshness is measured from snapshot, not receipt. An older version cannot erase a newer known refusal. Dates are extrapolated from fallow only; an unreachable date is indefinite. No acknowledgement, duplicate requests, carrier reordering or relay cache.</li><li>A fresh snapshot is allowed to expire before the next query is issued; the wait policy therefore creates gaps even on a clear wire. The two shores share a block outage on transmission, not in transit; otherwise loss is keyed by message kind, sender and tick. Gifts travel reliably. Both shores have one scalar store; no model of consent or minds. There is no physical door and cargo already in flight still lands.</li><li>Full funding differs from Heard's clipped charges: a poor giver can no longer dispatch an unfunded gift, and a poor author can fail to transmit a newly authored no. At defaults, Heard once has 438 near-nothing fields on the tail means and 522 at the final tick, against Inquiry Push’s 606 and 739. Push matches Heard once in the tested free-charge control, not the published default figures. Query and freshness policies are deliberately simple, not an optimal decision rule.</li></ul>
+<p><code>Z_UNHEARD_AS_OPEN</code> — treating an unreceived no, or an answer that reports no live recorded no, as permission. Repair: distinguish a fresh read of an empty or expired record from a yes; honor a known no, read only through an available status service, and take responsibility for one’s own decision to give or wait. Where affirmative permission is required, wait for that permission; no reply in this model can supply it. Wait and Posted are pacing controls, not implementations of this affirmative-consent rule.</p>
+<p class="caption">One engine for the page and <a href="test.js">the named checks</a>. The figures above are asserted over the stated fields. <a href="model.js">Model</a>.</p>
+</main>
+<script src="model.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), M=Inquiry;
+const presets={
+ scattered:{lost:.5,outage:0,answerB:true,everyB:6},outage:{lost:.5,outage:24,answerB:true,everyB:6},
+ clear:{lost:0,outage:0,answerB:true,everyB:6},dark:{lost:1,outage:0,answerB:true,everyB:6},
+ slow:{everyA:24,everyB:24},mute:{speak:false},
+ quiet:{answerB:false}
+};
+const inputIds=['lost','outage','lag','freshness','queryEvery','answerPrice','answerB','everyA','everyB','queryA','queryB','speak'];
+function number(id,fallback) {const x=$(id).value;return x.trim()===''?fallback:Number(x);}
+function config(){
+ const o={};for(const id of inputIds)o[id]=['answerB','queryA','queryB','speak'].includes(id)?$(id).checked:number(id,M.DEFAULTS[id]);
+ return M.normalize(o);
+}
+function count(x){return x.toLocaleString('en-US');}
+const rows=[
+ ['Near nothing, tail (<0.05)','tailDead'],['Drained, tail (<0.35)','tailDrained'],['Split, tail (gap >0.4)','tailSplit'],
+ ['Both ready, tail (≥0.5)','tailBothReady'],['Near nothing, final','dead'],['Drained, final','drained'],
+ ['Split, final','split'],['Both ready, final','bothReady'],['Tail poorer','tailPoor','mean'],
+ ['Gifts sent','gave'],['Gifts rooted','rooted'],['Sent after empty read','gaveAfterEmpty','gated'],
+ ['Sent after expired no read','gaveAfterExpired','gated'],['Sent after live no read','gaveAfterLive','gated'],['Landings on closed ground','closedLandings'],['Questions sent','requests'],
+ ['Answers sent','replies'],['Answers arrived','arrived'],['Timeouts','timeouts'],['Late answers','late'],
+ ['Unfunded answers','unfundedReply'],['Declined answers','declined'],
+ ['Gift occasions held: unknown','heldUnknown'],['No fees','noPaid','fee'],['Question fees','requestPaid','fee'],
+ ['Answer fees','answerPaid','fee'],['Lost answer fees','lostReplyPaid','fee'],['Unused posted fees','unusedPostPaid','fee'],
+ ['A: question + answer fees','queryCostA','fee'],['B: question + answer fees','queryCostB','fee']
+];
+let lastRun=null;
+function updateTable(){
+ const p=config(), n=Number($('fields').value);
+ $('lostValue').textContent=Math.round(p.lost*100)+'%';
+ const data=M.WORLDS.map(world=>M.ensemble({...p,world},n));
+ $('totals').innerHTML=rows.map(([label,key,style])=>'<tr><th scope="row">'+label+'</th>'+
+   data.map((r,i)=>'<td data-world="'+M.WORLDS[i]+'">'+(style==='gated'&&i<2?'—':style==='fee'?r[key].toFixed(3):style==='mean'?(r[key]/n).toFixed(3):count(r[key]))+'</td>').join('')+'</tr>').join('');
+ $('status').textContent=count(n)+' matched fields · 600 ticks each';
+ highlight();
+}
+function highlight(){for(const e of document.querySelectorAll('[data-world]'))e.dataset.active=String(e.dataset.world===$('world').value);}
+function plot(){
+ if(!lastRun)return;
+ const svg=$('chart'),r=lastRun,w=Math.max(250,Math.round(svg.clientWidth||320)),h=Math.max(180,svg.clientHeight||230);
+ const l=38,rt=13,top=10,bot=30, pw=w-l-rt,ph=h-top-bot;
+ const x=t=>l+pw*t/r.p.ticks,y=q=>top+ph*(1-q);
+ const esc=s=>String(s);
+ const line=(x1,y1,x2,y2,color,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+ const label=(xx,yy,s,anchor='end')=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
+ let content='';
+ for(const q of [0,.25,.5,.75,1]){content+=line(l,y(q),w-rt,y(q),'#303657')+label(l-7,y(q)+4,q.toFixed(2));}
+ for(const t of [0,150,300,450,600])content+=label(x(t),h-8,t,t===0?'start':t===600?'end':'middle');
+ content+=line(l,y(r.floor),w-rt,y(r.floor),'#a7aac0','4 5');
+ for(const [series,color] of [[r.seriesA,'#e8bd62'],[r.seriesB,'#7fb3dc']]){
+   const points=series.map((q,i)=>x(i+1).toFixed(2)+','+y(q).toFixed(2)).join(' ');
+   content+='<polyline fill="none" stroke="'+color+'" stroke-width="1.7" points="'+points+'"/>';
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=content;
+}
+function updateField(){
+ const p=config(),seed=Math.max(0,Math.min(4294967295,Math.round(number('seed',41))));
+ const r=lastRun=M.run({...p,world:$('world').value,seed},true);
+ plot();highlight();
+ function fmt(n){return n===Infinity?'indefinite':String(n);}
+ $('records').innerHTML=[r.A,r.B].map(s=>'<section><h3 class="'+s.id.toLowerCase()+'">Shore '+s.id+'</h3><dl class="facts">'+
+  [['Final readiness',s.q.toFixed(3)],['Last-50-tick mean',s.tail.toFixed(3)],['Latest own refusal ends',s.ownV?fmt(s.ownUntil):'none authored'],
+   ['Latest received refusal ends',s.knownV?fmt(s.heardUntil):'none received'],['Snapshot fresh until',s.freshUntil||'none'],['Refusal at snapshot',s.freshKind||'none'],
+   ['Gifts sent / rooted here',s.gave+' / '+s.rooted],['Questions sent',s.requestSent],
+   ['Answers sent / arrived',s.replySent+' / '+s.replyArrived],['Timeouts',s.timeouts],
+   ['Question + answer fees',(s.requestPaid+s.answerPaid).toFixed(3)]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl></section>').join('');
+ const q=r.queries[0];
+ $('trace').textContent=q?'First question: '+q.from+' sent at tick '+q.at+'; request '+q.request+'; answer '+q.reply+(q.arrived!=null?' at tick '+q.arrived:'')+(q.snapshot?' (record version '+q.snapshot.version+', read at '+q.snapshot.asOf+')':'')+(q.timedOut?'; deadline passed without receipt.':'.'):'No inquiry sent in this field.';
+}
+function all(){updateTable();updateField();}
+for(const id of [...inputIds,'fields'])$(id).addEventListener('change',()=>{
+ for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed','false');
+ all();
+});
+$('world').addEventListener('change',updateField);$('seed').addEventListener('change',updateField);
+for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>{
+ for(const c of document.querySelectorAll('[data-preset]'))c.setAttribute('aria-pressed',String(c===b));
+ const settings={...M.DEFAULTS,...presets[b.dataset.preset]};
+ for(const k of inputIds){if(['answerB','queryA','queryB','speak'].includes(k))$(k).checked=settings[k];else $(k).value=settings[k];}
+ all();
+});
+window.addEventListener('resize',plot);
+all();
+</script>
+</body></html>
