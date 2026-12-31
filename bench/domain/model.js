@@ -1,8 +1,8 @@
 (function (globalScope) {
   'use strict';
 
-  const GAIN = 1 / 13;
-  const LOSS = 1 / 14;
+  const GAIN = 0.030;
+  const LOSS = 0.022;
   const MAX_STORE = 0.95;
   const FLOOR = 11 / 26;
   const DRAINED = 0.35;
@@ -37,7 +37,13 @@
     returnMaxLag: 9,
     reviseAfter: 3,
     maxRevisions: 1,
-    reclaimAfter: 6
+    reclaimAfter: 6,
+    // Diagnostic control flags (canonical defaults preserve all four worlds):
+    waiveBerthInCommons: false,
+    waiveBerthOnCopy: true,
+    remoteExemptOnCopy: true,
+    storagePerCopy: 0,
+    walkawayReserveBerth: false
   };
 
   const PRESETS = {
@@ -111,7 +117,7 @@
     return Boolean(val);
   }
 
-  // Shared unbiased keyed hash used by Heard, Rest, Ricochet, Resignation, and Return.
+  // Shared keyed hash used by Heard, Rest, Ricochet, Resignation, and Return.
   function keyed(seed, tick, event) {
     let h = (seed | 0) ^ Math.imul((tick + 1) | 0, 0x9e3779b1) ^ Math.imul((event + 1) | 0, 0x85ebca6b);
     h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
@@ -159,7 +165,12 @@
       returnMaxLag: Math.max(returnMinLag, clamp(Math.floor(num(c.returnMaxLag, DEFAULT_CONFIG.returnMaxLag)), 0, 60)),
       reviseAfter: clamp(Math.floor(num(c.reviseAfter, DEFAULT_CONFIG.reviseAfter)), 0, 200),
       maxRevisions: clamp(Math.floor(num(c.maxRevisions, DEFAULT_CONFIG.maxRevisions)), 0, 4),
-      reclaimAfter: clamp(Math.floor(num(c.reclaimAfter, DEFAULT_CONFIG.reclaimAfter)), 0, 200)
+      reclaimAfter: clamp(Math.floor(num(c.reclaimAfter, DEFAULT_CONFIG.reclaimAfter)), 0, 200),
+      waiveBerthInCommons: bool(c.waiveBerthInCommons, false),
+      waiveBerthOnCopy: bool(c.waiveBerthOnCopy, true),
+      remoteExemptOnCopy: bool(c.remoteExemptOnCopy, true),
+      storagePerCopy: clamp(num(c.storagePerCopy, 0), 0, 0.2),
+      walkawayReserveBerth: bool(c.walkawayReserveBerth, false)
     };
   }
 
@@ -222,6 +233,11 @@
 
     let inCommons = false;
     let commonsEntryTick = 0;
+    let termAcceptSent = 0;
+    let yesSentInLapseTerm = false;
+    let exactInFlightAtLapse = false;
+    let unaccountedRun = 0;
+    let maxUnaccountedRun = 0;
     const hasCopy = new Array(n).fill(false);
     hasCopy[location] = true;
 
@@ -287,9 +303,16 @@
       versionCounter = 0;
       revisionsLeft = 0;
       validReturned = [];
+      termAcceptSent = 0;
     }
 
     function enterCommons(tick) {
+      yesSentInLapseTerm = termAcceptSent > 0;
+      exactInFlightAtLapse = Boolean(currentNotice && wire.some(function (m) {
+        return m.kind === 'acceptance' && m.to === keeper &&
+          m.noticeFrom === currentNotice.from && m.noticeTo === currentNotice.to &&
+          m.seq === currentNotice.seq && m.version === currentNotice.version;
+      }));
       inCommons = true;
       commonsEntryTick = tick;
       accountable = -1;
@@ -313,6 +336,7 @@
         answerCostPaid += p.answerCost;
         answerPaidBy[msg.to] += p.answerCost;
         acceptancesSent++;
+        termAcceptSent++;
         const reply = {
           kind: 'acceptance',
           seq: msg.seq,
@@ -408,6 +432,7 @@
       noticeSeq++;
       versionCounter++;
       validReturned = [];
+      if (!revision) termAcceptSent = 0;
       currentNotice = {
         seq: noticeSeq,
         version: versionCounter,
@@ -480,23 +505,27 @@
       // place, so the rival berth cost is waived.
       let berthPayer = -1;
       let berthStatus = 'free';
-      if (p.berthCost > 0) {
-        if (inCommons && mode === 'copyable' && copies >= 2) {
-          berthWaived++;
-          berthStatus = 'waived';
-        } else if (inCommons) {
+      const effectiveBerth = (inCommons && p.waiveBerthInCommons)
+        ? 0
+        : (inCommons && mode === 'copyable' && copies >= 2 && p.storagePerCopy > 0)
+          ? copies * p.storagePerCopy
+          : (inCommons && mode === 'copyable' && copies >= 2 && p.waiveBerthOnCopy)
+            ? 0
+            : p.berthCost;
+      if (effectiveBerth > 0) {
+        if (inCommons || (mode === 'walkaway' && accountable < 0 && p.walkawayReserveBerth)) {
           for (let j = 0; j < n; j++) {
             const i = (location + j) % n;
-            if (i < p.willing && q[i] + 1e-12 >= p.reserve + p.berthCost) {
+            if (i < p.willing && q[i] + 1e-12 >= p.reserve + effectiveBerth) {
               berthPayer = i;
               break;
             }
           }
-          if (berthPayer >= 0 && pay(berthPayer, p.berthCost)) {
-            if (q[berthPayer] + 1e-9 < p.reserve) debtEvents++;
+          if (berthPayer >= 0 && pay(berthPayer, effectiveBerth)) {
+            if (inCommons && q[berthPayer] + 1e-9 < p.reserve) debtEvents++;
             berthServed++;
-            berthCostPaid += p.berthCost;
-            berthPaidBy[berthPayer] += p.berthCost;
+            berthCostPaid += effectiveBerth;
+            berthPaidBy[berthPayer] += effectiveBerth;
             berthStatus = 'paid';
           } else {
             berthPayer = -1;
@@ -505,10 +534,10 @@
           }
         } else {
           berthPayer = accountable >= 0 ? accountable : location;
-          if (berthPayer >= 0 && pay(berthPayer, p.berthCost)) {
+          if (berthPayer >= 0 && pay(berthPayer, effectiveBerth)) {
             berthServed++;
-            berthCostPaid += p.berthCost;
-            berthPaidBy[berthPayer] += p.berthCost;
+            berthCostPaid += effectiveBerth;
+            berthPaidBy[berthPayer] += effectiveBerth;
             berthStatus = 'paid';
           } else {
             berthPayer = -1;
@@ -516,6 +545,9 @@
             berthStatus = 'missed';
           }
         }
+      } else if (p.berthCost > 0) {
+        berthWaived++;
+        berthStatus = 'waived';
       } else {
         berthServed++;
       }
@@ -529,7 +561,7 @@
       let isRemote = false;
       for (let j = 0; j < n; j++) {
         const i = (preferred + j) % n;
-        const hasLocal = (i === location) || (inCommons && mode === 'copyable' && hasCopy[i]);
+        const hasLocal = (i === location) || (inCommons && mode === 'copyable' && p.remoteExemptOnCopy && hasCopy[i]);
         const rem = hasLocal ? 0 : p.remoteCost;
         const tot = p.cost + rem;
         if (i < p.willing && q[i] + 1e-12 >= tot + p.reserve) {
@@ -580,13 +612,18 @@
       if (inCommons) {
         commonsTicks++;
         unownedRun = 0;
+        unaccountedRun++;
+        if (unaccountedRun > maxUnaccountedRun) maxUnaccountedRun = unaccountedRun;
       } else if (accountable >= 0) {
         accountableTicks[accountable]++;
         unownedRun = 0;
+        unaccountedRun = 0;
       } else {
         unownedTicks++;
         unownedRun++;
         if (unownedRun > maxUnownedGap) maxUnownedGap = unownedRun;
+        unaccountedRun++;
+        if (unaccountedRun > maxUnaccountedRun) maxUnaccountedRun = unaccountedRun;
       }
 
       if (keepSeries) {
@@ -642,6 +679,10 @@
       unownedTicks: unownedTicks,
       maxUnownedGap: maxUnownedGap,
       commonsTicks: commonsTicks,
+      unaccountedTicks: unownedTicks + commonsTicks,
+      maxUnaccountedRun: maxUnaccountedRun,
+      yesSentInLapseTerm: yesSentInLapseTerm,
+      exactInFlightAtLapse: exactInFlightAtLapse,
       liveCopies: liveCopies(),
       copiesMade: copiesMade,
       meanCopies: copyTicksSum / p.ticks,
@@ -693,7 +734,7 @@
         mode: m, count: n,
         allReady50: 0, drained50: 0, near50: 0,
         minTail: 0, hostTail: 0, handoffs: 0, reclaims: 0,
-        unownedTicks: 0, maxUnownedGap: 0, commonsTicks: 0,
+        unownedTicks: 0, maxUnownedGap: 0, commonsTicks: 0, unaccountedTicks: 0, maxUnaccountedRun: 0, yesSentInLapseTerm: 0, exactInFlightAtLapse: 0,
         liveCopies: 0, copiesMade: 0, meanCopies: 0,
         careServed: 0, careMissed: 0, careFree: 0,
         berthServed: 0, berthMissed: 0, berthWaived: 0,
@@ -716,6 +757,10 @@
         a.unownedTicks += r.unownedTicks;
         a.maxUnownedGap = Math.max(a.maxUnownedGap, r.maxUnownedGap);
         a.commonsTicks += r.commonsTicks;
+        a.unaccountedTicks += r.unaccountedTicks;
+        a.maxUnaccountedRun = Math.max(a.maxUnaccountedRun, r.maxUnaccountedRun);
+        if (r.yesSentInLapseTerm) a.yesSentInLapseTerm++;
+        if (r.exactInFlightAtLapse) a.exactInFlightAtLapse++;
         a.liveCopies += r.liveCopies;
         a.copiesMade += r.copiesMade;
         a.meanCopies += r.meanCopies;
@@ -737,6 +782,7 @@
       a.avgReclaims = a.reclaims / n;
       a.avgUnowned = a.unownedTicks / n;
       a.avgCommonsTicks = a.commonsTicks / n;
+      a.avgUnaccounted = a.unaccountedTicks / n;
       a.avgLiveCopies = a.liveCopies / n;
       a.avgCopiesMade = a.copiesMade / n;
       a.avgMeanCopies = a.meanCopies / n;
@@ -778,6 +824,33 @@
     });
   }
 
+  function runDiagnostics(raw, count) {
+    const p = normalizeConfig(raw);
+    const n = Math.max(1, Math.floor(num(count, 200)));
+    const specs = [
+      { id: 'rival_berth_off', label: 'Rival commons, berth off at lapse (no copies)', mode: 'commons', extra: { waiveBerthInCommons: true } },
+      { id: 'copy_no_waiver', label: 'Copyable, no berth waiver (remote exempt only)', mode: 'copyable', extra: { waiveBerthOnCopy: false } },
+      { id: 'copy_waiver_only', label: 'Copyable, berth waiver only (no remote exempt)', mode: 'copyable', extra: { remoteExemptOnCopy: false } },
+      { id: 'copy_s00025', label: 'Copyable, per-copy storage 0.00025 / tick', mode: 'copyable', extra: { storagePerCopy: 0.00025 } },
+      { id: 'copy_s00050', label: 'Copyable, per-copy storage 0.00050 / tick', mode: 'copyable', extra: { storagePerCopy: 0.0005 } },
+      { id: 'copy_s00100', label: 'Copyable, per-copy storage 0.00100 / tick', mode: 'copyable', extra: { storagePerCopy: 0.001 } },
+      { id: 'walkaway_res', label: 'Walkaway, reserve-respecting post-lapse berth', mode: 'walkaway', extra: { walkawayReserveBerth: true } }
+    ];
+    return specs.map(function (sp) {
+      let mt = 0, cm = 0, cf = 0, cp = 0, ar = 0;
+      for (let i = 0; i < n; i++) {
+        const r = runWorld(sp.mode, Object.assign({}, p, sp.extra, { seed: p.seed + i }), false);
+        mt += r.minTail; cm += r.careMissed; cf += r.careFree; cp += r.liveCopies;
+        if (r.allReady50) ar++;
+      }
+      return {
+        id: sp.id, label: sp.label, count: n,
+        avgMinTail: mt / n, avgCareMissed: cm / n, avgCareFree: cf / n,
+        avgLiveCopies: cp / n, allReady50: ar
+      };
+    });
+  }
+
   const api = {
     GAIN: GAIN,
     LOSS: LOSS,
@@ -796,7 +869,8 @@
     runWorld: runWorld,
     runAll: runAll,
     runBatch: runBatch,
-    sweepCopyCost: sweepCopyCost
+    sweepCopyCost: sweepCopyCost,
+    runDiagnostics: runDiagnostics
   };
 
   if (typeof module !== 'undefined' && module.exports) {

@@ -38,3 +38,19 @@ jobs:
           done
           echo "$found bench suites ran."
           [ "$found" -gt 0 ]
+
+  benches-robust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run robust bench suites
+        run: |
+          set -e
+          ADDRESS_ROBUST=1 node bench/address/test.js
+          CUSTODY_ROBUST=1 node bench/custody/test.js
+          DOMAIN_ROBUST=1 node bench/domain/test.js
+          RETURN_ROBUST=1 node bench/return/test.js
+          RICOCHET_ROBUST=1 node bench/ricochet/test.js
