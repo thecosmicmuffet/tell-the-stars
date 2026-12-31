@@ -40,6 +40,7 @@ benches that need a page of their own.
 | [inquiry](inquiry/) | Ask for a copy of an already authored refusal across Heard's lossy wire, and compare giving under uncertainty, waiting for fresh evidence, and posting the answer cost. Offers `Z_UNHEARD_AS_OPEN`. |
 | [cairn](cairn/) | Two facing shores with a midpoint witness record, author/reader/shared upkeep splits, and delayed-road replacement crossings — *"A stone answers without waking its author."* Offers `Z_STONE_AS_VOICE`. |
 | [address](address/) | Give a refusal a third address, and separate redirecting a gift from obtaining the third shore's answer for each gift. Offers `Z_ADDRESS_AS_CONSENT`. |
+| [ricochet](ricochet/) | Let a refused gift be forwarded again around a ring of shores, and compare stopping, one redirect, a chain, a chain with a toll, and a chain with consent. Offers `Z_CIRCULATION_AS_SUBSTANCE`. |
 
 ## Adding one
 
@@ -101,7 +102,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -354,3 +355,41 @@ scalar stores, exogenous refusal and acceptance thresholds, and natural expiry r
 default giving rule. `node bench/address/test.js` runs 103 checks. `ADDRESS_LONG=1` runs 115.
 `ADDRESS_ROBUST=1` runs 126, including the long suite, eight seed blocks, 10,000 fields, and 41
 consecutive 24-field blocks.
+
+## Ricochet: offered
+
+Address let a refusal name a third destination, one hop. Ricochet asks what happens when the next
+shore can refuse and forward again, so a refused gift bounces around a ring. Sam wrote: "So a
+ricochet is the inescapable consequence but stable perpetual ricochets collect fast small waves and
+become pseudo masses…" Mistral's handoff listed "a fourth address, a redirect chain" as unmodeled.
+
+A ring of four shores (three to six allowed) starts below the receiver floor `11/26`. Each shore
+offers to its clockwise neighbour every 12 ticks, staggered by 3, paying the cargo draw `0.024`.
+A shore below the floor refuses an arriving gift. Six matched worlds: Open never refuses; Stop drops
+a refused gift; Single forwards it once; Chain forwards it again at each refusal, up to 8 hops; Toll
+is Chain with an extra `0.012` per forward; Consent asks the next shore over a wire that loses half
+its words and forwards only on a grant. A forward that cannot be funded drops the gift. Every random
+draw uses the unbiased `keyed` hash from Heard and Rest, not `hash01`.
+
+Over 1,000 thin-ring fields, seeds 41 to 1040, Chain holds 13.62 gifts in flight over the last 50
+ticks (14.13 in the middle third), while its shores' mean store is 0.0385 and some shore is near
+nothing in 1,000 fields on both the final-tick and 50-tick measures. No Chain gift roots. Single
+holds 8.00 in flight, drains every field and leaves none near nothing; Stop holds 4.00 and leaves
+none near nothing. Consent holds 7.42 and never forwards on the thin ring, because the next shore is
+also below the floor. When giving stops at tick 300, every world's gifts in flight fall to 0, and
+the Chain pool goes from about 15 to 0 by tick 400. The pool is a standing circulation fed by
+continued giving and paid for by the forwarding shores, not a mass that sustains itself.
+
+On a stocked ring (start 0.55), Chain roots 131.0 gifts per field against Stop's 94.7, but some
+shore ends near nothing in 6,925 of 10,000 fields, against 0 for Stop and Consent.
+
+Across eight fresh 1,000-field blocks and 10,000 fields, thin-ring Chain is near nothing in every
+field with 13.62 in flight (SE 0, because the thin refusal worlds use no random draw). Stocked Chain
+is near nothing in 673 to 703 of each 1,000. With five shores Chain holds 17.74. With slow giving,
+Chain is near nothing at the final tick in all 10,000 fields but in none on the 50-tick mean, since
+its stores swing across 0.05. Chain with a hop limit of 1 reproduces Single exactly.
+
+The bench offers `Z_CIRCULATION_AS_SUBSTANCE`: mistaking gifts in flight for a shore that holds
+them. Its limits are one ring, clockwise forwarding, reliable cargo, scalar stores, a fixed hop
+limit, and consent that asks only the next shore. `node bench/ricochet/test.js` runs 19 checks;
+`RICOCHET_ROBUST=1` runs 37, adding eight seed blocks and 10,000 fields.
