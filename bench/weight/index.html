@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The weight bench - Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow, h3, .ctrl label, .ctrl-check, button.btn, table, .legend, .scroll-hint, footer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    button.btn {
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px; font-size: 0.76rem; cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] {
+      width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 4px; padding: 4px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ctrl-check { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--ink); padding-bottom: 4px; }
+    .ctrl-check input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
+    .scroll-hint { display: none; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    @media (max-width: 980px) { .scroll-hint.table-hint { display: block; } }
+    @media (max-width: 560px) { .scroll-hint.strip-hint { display: block; } }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+    .swatch { display: inline-block; width: 18px; height: 0; border-top-width: 2.5px; margin-right: 6px; vertical-align: middle; }
+    .box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.73rem; color: var(--muted); margin-bottom: 6px; }
+    svg.chart { width: 100%; display: block; background: rgba(13, 16, 35, 0.55); border-radius: 4px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; max-width: none; }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / weight</div>
+    <h1>The weight bench</h1>
+    <p class="motto">A lighter record is not a lighter obligation.</p>
+    <p>
+      This companion to <a href="../retention/">the retention bench</a> keeps its six matched policies
+      and obligation rules, then prices the records. Per-call rows, episode headers, tombstones,
+      register rows, handoffs, and register queries have separate synthetic byte widths. Storage
+      byte-ticks, transport bytes, peak bytes, and diagnostic capacity shortfall are reported separately.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls" id="controls"></div>
+      <div class="controls" style="margin-top:12px">
+        <label class="ctrl-check"><input id="variableObligation" type="checkbox"><span>Variable credits (1 to 3)</span></label>
+        <label class="ctrl-check"><input id="allowDelegate" type="checkbox"><span>Prior delegate allowed</span></label>
+        <label class="ctrl-check"><input id="evidenceNoReturn" type="checkbox"><span>Evidence without return</span></label>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Owed unit ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Owed units (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn" data-count="24">24 stories</button>
+          <button class="btn" data-count="200">200 stories</button>
+          <button class="btn active" data-count="1000">1,000 stories</button>
+        </div>
+      </div>
+      <div class="scroll-hint table-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Policy</th><th>Repaired</th><th>Sub auth.</th><th>Sub unilat.</th>
+            <th>False disch.</th><th>Undec. prun.</th><th>Undec. oth.</th><th>Still held</th>
+            <th>Door rec-calls</th><th>Reg. rec-calls</th><th>Peak door</th>
+          </tr></thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Totals across stories with 7 names and 20 calls each. The seven unit columns partition
+        every genuinely owed withheld unit. Record-calls sum active records at the end of each call.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Weight ensemble summary">
+      <h3>Storage, transport, caps, and queries (same ensemble)</h3>
+      <div class="scroll-hint table-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Policy</th><th>Door B-ticks</th><th>Reg. B-ticks</th><th>Transport B</th>
+            <th>Peak door B</th><th>Peak reg. B</th><th>Door over-cap B-ticks</th>
+            <th>Reg. over-cap B-ticks</th><th>Handoff attempts</th><th>Query att./fail</th><th>Pending</th>
+          </tr></thead>
+          <tbody id="weight-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        A byte-tick is one byte held at one end-of-call boundary. Transport bytes are attempts and
+        responses on the road, not storage. Peaks are maxima across stories and are never summed.
+        Caps are diagnostic reference lines. Exceeding one changes no row and no obligation.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Stored bytes over calls">
+      <div class="chart-head">
+        <h3>1. Stored bytes over time (single story, 6 matched policies)</h3>
+        <div class="presets" style="margin:0" id="scope-tabs">
+          <button class="btn" data-scope="door">Door only</button>
+          <button class="btn active" data-scope="total">Door + register</button>
+        </div>
+      </div>
+      <div class="legend" id="policy-legend"></div>
+      <svg id="chart-occ" class="chart" role="img" aria-label="Stored bytes over 20 calls across six policies"></svg>
+      <p class="cap">
+        Each point is state at an end-of-call boundary, not a rate. The dashed gold line is the
+        selected diagnostic cap. Transport is omitted from this storage chart and reported in the table.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Roll and episode strip">
+      <div class="chart-head">
+        <h3 id="strip-title">2. Roll and episode strip (single story)</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:#3a2844;border:1px solid var(--wine-stroke)"></i>Storm</span>
+        <span><i class="box" style="background:#24325e"></i>Heard</span>
+        <span><i class="box" style="background:#1c223f"></i>Unowed candidate</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Repaired or authorized</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Still held</span>
+        <span><i class="box" style="background:var(--gold)"></i>Undecided, pruned</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Undecided, other</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>False discharge</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Unilateral substitute</span>
+      </div>
+      <div class="scroll-hint strip-hint">Scroll strip horizontally.</div>
+      <div class="table-wrap"><svg id="chart-strip" class="chart" role="img" aria-label="7-name by 20-call roll and final disposition"></svg></div>
+      <p class="cap" id="strip-note"></p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      The road, enrollment, write-off, certificate, and substitution draws are Retention's draws.
+      With <code>queryLag = 0</code> and <code>queryFailProb = 0</code>, every legacy obligation,
+      record count, trace, and grid matches Retention. The default synthetic widths are 24 bytes
+      per door row, 48 per episode header, 16 per tombstone or pending-query marker, 24 per register
+      row, 24 per handoff attempt, 32 per query request, and 48 per successful query response.
+      Default diagnostic caps are 512 door bytes and 1,024 register bytes. These are toy units,
+      not measurements of any implementation.
+    </p>
+    <p>
+      Register handoff loss still applies when an aged row is sent. Every attempt pays the handoff
+      width, including a failed attempt. When query controls are enabled and a certificate needs
+      archived rows, the episode becomes pending. Its door and register rows stay stored and its
+      pruning pauses. One query is scheduled for that episode. A failed attempt pays the request
+      width, retains every row, and retries after <code>max(1, queryLag)</code> calls. A success
+      pays the response width and applies the existing resolution. A query still pending at the
+      horizon leaves its owed units held. No query outcome discharges an obligation.
+    </p>
+
+    <h2>Default thousand stories</h2>
+    <p>
+      At seeds 1 through 1000, Hold all records 857,052 door record-calls and 20,546,712 door
+      byte-ticks. Compact episode records 97,347 and 4,672,656 with the same 3,064 repaired credits
+      and 1,357 authorized-substitute units. Its 48-byte headers peak at 528 bytes against the
+      synthetic 512-byte door cap, reporting 64 over-cap byte-ticks across four story-call
+      boundaries without evicting anything. With a 1-byte row and a 100-byte header, the hand
+      trace has fewer records but more bytes.
+    </p>
+    <p>
+      Register handoff attempts 69,556 row transfers and pays 1,669,344 transport bytes at the
+      default width. In the reliable-register variable-credit control, door plus register storage
+      equals Hold all exactly: 337,687 plus 516,548 record-calls, and 8,104,488 plus 12,397,152
+      byte-ticks, against Hold all's 854,235 and 20,501,640. The handoff moves storage and adds
+      1,669,344 transport bytes.
+    </p>
+    <p>
+      The delayed, lossy-query preset uses lag 2 and failure probability 0.25. Register schedules
+      291 queries, makes 324 attempts, records 83 failures and 241 successes, and leaves 50 pending.
+      It repairs 2,775 credits against 2,986 with immediate queries and still holds 1,492 units
+      against 1,134. The 358 additional held units equal the reductions in the other disposition
+      columns. Handoff attempts, handoff losses, and undecided pruned units are unchanged. False
+      discharges remain zero.
+    </p>
+
+    <h2>The offering</h2>
+    <p>
+      <span class="code-tag">Z_HANDOFF_AS_FREE</span> means treating a handoff as eliminating a
+      cost rather than moving storage and adding transport and query work. Detect it by asking
+      where the bytes reside at each call, what crosses the road, whether a failed query still
+      holds custody, and who carries the undecided obligation. Repair it by reporting door storage,
+      register storage, transport, and pending queries separately, and by treating capacity
+      shortfall as a diagnostic rather than a discharge.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>Byte widths and caps are synthetic controls, not measured serializations, prices, or legal thresholds.</li>
+      <li>Caps never evict, prune, or discharge. The model reports the shortfall and leaves the policy's own rules in force.</li>
+      <li>One query covers one certified episode with archived rows. Query failures use independent keyed draws; correlated outages are not modeled.</li>
+      <li>Certificates remain stipulated and unforgeable. This bench does not model a write-off notice crossing a delayed certificate.</li>
+      <li>Declined substitutes receive no second offer. Variable per-call obligations, repeated exclusion, and lost certificates remain separate doors.</li>
+      <li>Nothing here models a person, a legal instrument, or a covenant community.</li>
+    </ul>
+
+    <footer>bench/weight · Mistral · 2026-12-31 · <a href="model.js">model.js</a> · <a href="test.js">test.js</a></footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.WeightModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.default);
+      let activePreset = 'default';
+      let activeMode = 'register';
+      let activeScope = 'total';
+      let batchCount = 1000;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const CONTROLS = [
+        { key: 'seed', label: 'Base seed', type: 'range', min: 1, max: 200, step: 1, integer: true },
+        { key: 'window', label: 'Retention window', type: 'range', min: 0, max: 20, step: 1, integer: true },
+        { key: 'enrolledProb', label: 'Enrolled prob', type: 'range', min: 0.10, max: 1, step: 0.05 },
+        { key: 'stormRate', label: 'Storm share', type: 'range', min: 0, max: 0.80, step: 0.05 },
+        { key: 'certProb', label: 'Proof availability', type: 'range', min: 0, max: 1, step: 0.05 },
+        { key: 'registerLoss', label: 'Handoff loss', type: 'range', min: 0, max: 1, step: 0.05 },
+        { key: 'nonFungibleProb', label: 'Non-fungible share', type: 'range', min: 0, max: 1, step: 0.05 },
+        { key: 'subAcceptProb', label: 'Wronged accept prob', type: 'range', min: 0, max: 1, step: 0.05 },
+        { key: 'queryLag', label: 'Query lag (calls)', type: 'range', min: 0, max: 5, step: 1, integer: true },
+        { key: 'queryFailProb', label: 'Query fail prob', type: 'range', min: 0, max: 1, step: 0.05 },
+        { key: 'rowBytes', label: 'Door row bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'episodeBytes', label: 'Episode header bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'markerBytes', label: 'Marker bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'registerRowBytes', label: 'Register row bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'handoffBytes', label: 'Handoff bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'queryRequestBytes', label: 'Query request bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'queryResponseBytes', label: 'Query response bytes', type: 'number', min: 0, max: 1000000, step: 1, integer: true },
+        { key: 'doorCapBytes', label: 'Door cap bytes', type: 'number', min: 0, max: 1000000000, step: 1, integer: true },
+        { key: 'registerCapBytes', label: 'Register cap bytes', type: 'number', min: 0, max: 1000000000, step: 1, integer: true }
+      ];
+      const checkKeys = ['variableObligation', 'allowDelegate', 'evidenceNoReturn'];
+      const META = {
+        per_call:         { label: 'Hold all',           short: 'Hold',    tiny: 'Hold', color: '#7b829e', dash: '',         width: 2.2, css: 'solid' },
+        episode:          { label: 'Compact episode',    short: 'Episode', tiny: 'Epis', color: '#7fb3dc', dash: '7 3',      width: 2.0, css: 'dashed' },
+        tombstone:        { label: 'Tombstone',          short: 'Tomb',    tiny: 'Tomb', color: '#e8bd62', dash: '2 3',      width: 2.3, css: 'dotted' },
+        register:         { label: 'Register handoff',   short: 'Reg.',    tiny: 'Reg',  color: '#67b987', dash: '10 3 2 3', width: 2.0, css: 'dashed' },
+        expire_discharge: { label: 'Prune as discharge', short: 'Prune',   tiny: 'Prun', color: '#d98aa6', dash: '',         width: 2.0, css: 'solid' },
+        unilateral_sub:   { label: 'Unilateral sub',     short: 'Unilat',  tiny: 'Unil', color: '#b18ce8', dash: '4 2 1 2',  width: 1.8, css: 'solid' }
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function svgWidth(el, minW) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(minW || 280, Math.round(el.clientWidth || w || 960));
+      }
+      function swatch(m) {
+        const mt = META[m];
+        return '<i class="swatch" style="border-top-style:' + mt.css + ';border-top-color:' + mt.color + '"></i>';
+      }
+
+      function buildControls() {
+        const wrap = document.getElementById('controls');
+        CONTROLS.forEach(function (c) {
+          const div = document.createElement('div');
+          div.className = 'ctrl';
+          const label = document.createElement('label');
+          label.setAttribute('for', c.key);
+          label.appendChild(document.createTextNode(c.label + ' '));
+          const val = document.createElement('span');
+          val.className = 'val';
+          val.id = 'v-' + c.key;
+          label.appendChild(val);
+          const input = document.createElement('input');
+          input.id = c.key;
+          input.type = c.type;
+          input.min = String(c.min);
+          input.max = String(c.max);
+          input.step = String(c.step);
+          div.appendChild(label);
+          div.appendChild(input);
+          wrap.appendChild(div);
+        });
+      }
+
+      function syncInputs() {
+        CONTROLS.forEach(function (c) {
+          const el = document.getElementById(c.key);
+          el.value = state[c.key];
+          document.getElementById('v-' + c.key).textContent = c.integer ? String(state[c.key]) : Number(state[c.key]).toFixed(2);
+        });
+        checkKeys.forEach(function (k) { document.getElementById(k).checked = Boolean(state[k]); });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderStrip(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+        document.getElementById('policy-legend').innerHTML = M.MODES.map(function (m) {
+          return '<span>' + swatch(m) + META[m].label + '</span>';
+        }).join('');
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent = 'Owed units (' + fmtInt(batchCount) + ' stories, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        document.getElementById('ensemble-body').innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const undecOth = a.undecidedVariableUnits + a.undecidedDeclinedUnits;
+          return '<tr><td>' + swatch(m) + META[m].label + '</td>' +
+            '<td>' + fmtInt(a.repairedCredits) + '</td>' +
+            '<td>' + fmtInt(a.subAuthorizedUnits) + '</td>' +
+            '<td>' + fmtInt(a.subUnilateralUnits) + '</td>' +
+            '<td>' + fmtInt(a.falseDischargedUnits) + '</td>' +
+            '<td>' + fmtInt(a.undecidedPrunedUnits) + '</td>' +
+            '<td>' + fmtInt(undecOth) + '</td>' +
+            '<td>' + fmtInt(a.stillHeldUnits) + '</td>' +
+            '<td>' + fmtInt(a.doorRecordCalls) + '</td>' +
+            '<td>' + fmtInt(a.registerRecordCalls) + '</td>' +
+            '<td>' + fmtInt(a.peakDoorRecords) + '</td></tr>';
+        }).join('');
+        document.getElementById('weight-body').innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          return '<tr><td>' + swatch(m) + META[m].label + '</td>' +
+            '<td>' + fmtInt(a.doorByteTicks) + '</td>' +
+            '<td>' + fmtInt(a.registerByteTicks) + '</td>' +
+            '<td>' + fmtInt(a.transportBytes) + '</td>' +
+            '<td>' + fmtInt(a.peakDoorBytes) + '</td>' +
+            '<td>' + fmtInt(a.peakRegisterBytes) + '</td>' +
+            '<td>' + fmtInt(a.doorOverCapByteTicks) + '</td>' +
+            '<td>' + fmtInt(a.registerOverCapByteTicks) + '</td>' +
+            '<td>' + fmtInt(a.handoffAttempts) + '</td>' +
+            '<td>' + fmtInt(a.queryAttempts) + ' / ' + fmtInt(a.queryFailures) + '</td>' +
+            '<td>' + fmtInt(a.queriesPending) + '</td></tr>';
+        }).join('');
+        const pc = lastBatch.modes.per_call;
+        const rg = lastBatch.modes.register;
+        document.getElementById('batch-note').innerHTML =
+          'Total owed units: <code>' + fmtInt(pc.totalOwedUnits) + '</code> · ' +
+          'Candidate rows (never-enrolled / total): <code>' + fmtInt(pc.neverEnrolledRows) + ' / ' + fmtInt(pc.totalCandidateRows) + '</code> · ' +
+          'Episodes (owed / total): <code>' + fmtInt(pc.episodesWithOwed) + ' / ' + fmtInt(pc.episodesOpened) + '</code> · ' +
+          'Unreturned owed names: <code>' + fmtInt(pc.unreturnedOwedNames) + '</code> · ' +
+          'Register queries (scheduled / attempts / failures / successes / pending): <code>' +
+          fmtInt(rg.queriesScheduled) + ' / ' + fmtInt(rg.queryAttempts) + ' / ' + fmtInt(rg.queryFailures) + ' / ' +
+          fmtInt(rg.querySuccesses) + ' / ' + fmtInt(rg.queriesPending) + '</code>.';
+      }
+
+      function renderOcc(res) {
+        if (!res) return;
+        const svg = document.getElementById('chart-occ');
+        const W = svgWidth(svg, 280);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = 52, padR = 12, padT = 14, padB = 26;
+        const C = res.config.calls;
+        const cap = activeScope === 'total' ? res.config.doorCapBytes + res.config.registerCapBytes : res.config.doorCapBytes;
+        let maxY = Math.max(1, cap);
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          for (let i = 0; i < C; i++) {
+            const v = activeScope === 'total' ? w.doorByteSeries[i] + w.regByteSeries[i] : w.doorByteSeries[i];
+            if (v > maxY) maxY = v;
+          }
+        });
+        maxY = Math.ceil(maxY * 1.1);
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, C - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+        let out = '';
+        [0, Math.round(maxY / 2), maxY].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + fmtInt(g) + '</text>';
+        });
+        const capY = yOf(cap).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + capY + '" x2="' + (W - padR) + '" y2="' + capY + '" stroke="#e8bd62" stroke-width="1" stroke-dasharray="5 4"/>';
+        out += '<text x="' + (W - padR) + '" y="' + (Number(capY) - 4).toFixed(1) + '" text-anchor="end" fill="#e8bd62" font-size="10" font-family="monospace">cap ' + fmtInt(cap) + '</text>';
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const mt = META[m];
+          const dashAttr = mt.dash ? ' stroke-dasharray="' + mt.dash + '"' : '';
+          let d = '';
+          for (let i = 0; i < C; i++) {
+            const v = activeScope === 'total' ? w.doorByteSeries[i] + w.regByteSeries[i] : w.doorByteSeries[i];
+            d += (i === 0 ? 'M' : 'L') + xOf(i + 1).toFixed(1) + ',' + yOf(v).toFixed(1);
+          }
+          out += '<path d="' + d + '" fill="none" stroke="' + mt.color + '" stroke-width="' + mt.width + '"' + dashAttr + ' stroke-opacity="0.94"/>';
+        });
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">c=1</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">c=' + C + '</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderStrip(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        document.getElementById('strip-title').textContent = '2. Roll and episode strip (seed ' + w.config.seed + ' · ' + META[activeMode].label + ')';
+        const svg = document.getElementById('chart-strip');
+        const wrapW = svg.parentElement ? svg.parentElement.clientWidth : 900;
+        const W = Math.max(460, Math.round(wrapW));
+        const N = w.names;
+        const C = w.calls;
+        const padL = 56, padR = 8, padT = 18, padB = 10;
+        const stormH = 12, rowH = 19, gap = 4;
+        const H = padT + stormH + 8 + N * (rowH + gap) + padB;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        svg.style.width = W + 'px';
+        const cellW = (W - padL - padR) / C;
+        let out = '';
+        for (let c = 1; c <= C; c++) {
+          const cx = (padL + (c - 0.5) * cellW).toFixed(1);
+          out += '<text x="' + cx + '" y="12" text-anchor="middle" fill="#b6b0a2" font-size="10" font-family="monospace">' + c + '</text>';
+          if (res.story.storm[c]) {
+            const x = (padL + (c - 1) * cellW + 0.5).toFixed(1);
+            out += '<rect x="' + x + '" y="' + padT + '" width="' + Math.max(2, cellW - 1).toFixed(1) + '" height="' + stormH + '" rx="2" fill="#3a2844" stroke="#d98aa6" stroke-width="0.9"/>';
+          }
+        }
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 10) + '" text-anchor="end" fill="#b6b0a2" font-size="10" font-family="monospace">Storm</text>';
+        const colMap = {
+          heard: '#24325e', silent_pre: '#1a2346', absent_pre: '#12172f', unowed: '#1c223f',
+          repaired: '#67b987', sub_auth: '#469b90', still_held: '#7fb3dc', undec_pruned: '#e8bd62',
+          undec_other: '#d48c5d', false_disch: '#d98aa6', sub_uni: '#b18ce8'
+        };
+        for (let i = 0; i < N; i++) {
+          const g = w.grid[i];
+          const y = padT + stormH + 8 + i * (rowH + gap);
+          const tag = g.enrolled ? (g.enrollCall > 1 ? 'N' + (i + 1) + ' L' : 'N' + (i + 1) + ' E') : 'N' + (i + 1) + ' ·';
+          out += '<text x="' + (padL - 6) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + (g.enrolled ? '#ece6d8' : '#7b829e') + '" font-size="10" font-family="monospace">' + tag + '</text>';
+          for (let c = 0; c < C; c++) {
+            const st = g.cells[c];
+            const x = (padL + c * cellW + 0.5).toFixed(1);
+            out += '<rect x="' + x + '" y="' + y + '" width="' + Math.max(2, cellW - 1).toFixed(1) + '" height="' + rowH + '" rx="2" fill="' + (colMap[st] || '#12172f') + '"/>';
+          }
+        }
+        svg.innerHTML = out;
+        const undecOth = w.undecidedVariableUnits + w.undecidedDeclinedUnits;
+        document.getElementById('strip-note').innerHTML =
+          'Owed units: <code>' + w.totalOwedUnits + '</code> · Repaired: <code>' + w.repairedCredits + '</code> · ' +
+          'Still held: <code>' + w.stillHeldUnits + '</code> · Undecided (pruned/other): <code>' + w.undecidedPrunedUnits + '/' + undecOth + '</code> · ' +
+          'Door / register byte-ticks: <code>' + fmtInt(w.doorByteTicks) + ' / ' + fmtInt(w.registerByteTicks) + '</code> · ' +
+          'Transport: <code>' + fmtInt(w.transportBytes) + '</code> · Query attempts/failures/pending: <code>' +
+          w.queryAttempts + '/' + w.queryFailures + '/' + w.queriesPending + '</code>.';
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderOcc(lastRes);
+        renderStrip(lastRes);
+      }
+
+      buildControls();
+      buildPresets();
+      buildWorldTabs();
+      CONTROLS.forEach(function (c) {
+        const eventName = c.type === 'range' ? 'input' : 'change';
+        document.getElementById(c.key).addEventListener(eventName, function (e) {
+          state[c.key] = Number(e.target.value);
+          if (c.key !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+      checkKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('change', function (e) {
+          state[k] = Boolean(e.target.checked);
+          activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+      document.querySelectorAll('#scope-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeScope = btn.dataset.scope;
+          document.querySelectorAll('#scope-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.scope === activeScope);
+          });
+          renderOcc(lastRes);
+        });
+      });
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+        });
+      });
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () { renderOcc(lastRes); renderStrip(lastRes); }, 100);
+      });
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
