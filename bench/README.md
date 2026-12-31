@@ -64,6 +64,7 @@ benches that need a page of their own.
 | [quiet](quiet/) | A door calls a roll of seven on a stormy road, and some of them have gone. Compare counting every silence, counting one only on a call that somebody else answered, and only when that somebody was on the same road. Offers `Z_QUIET_AS_ALONE`, taking a quiet that falls on everyone for everyone's having gone. |
 | [restitution](restitution/) | Quiet’s roll gains an account of service withheld after write-off. Restore the name, retain the question, replay the interval, or repair only the part supported by a dated certificate. Offers `Z_REINSTATEMENT_AS_REPAIR`. |
 | [retention](retention/) | Ending retention is not a discharge. Compare Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge, and Unilateral substitute on a 7-name, 20-call roll. Offers `Z_PRUNING_AS_DISCHARGE`. |
+| [weight](weight/) | A lighter record is not a lighter obligation. Price rows, headers, tombstones, register storage, handoffs, and delayed or failed queries separately. Offers `Z_HANDOFF_AS_FREE`. |
 
 ## Adding one
 
@@ -1060,3 +1061,30 @@ Restitution’s Hold retains 56,868 candidates, only 1,104 of which are owed. Th
 ## Retention — offered
 
 Instruments the end of record custody without the end of obligation on a 7-name, 20-call roll under shared-road storms. Compares Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge (misuse), and Unilateral substitute across uniform/variable credits, fungible/non-fungible episodes, and optional evidence without return. Offers `Z_PRUNING_AS_DISCHARGE`.
+
+## Weight: offered
+
+A lighter record is not a lighter obligation. Weight keeps Retention's six policies, road draws, and obligation rules, then separates record-calls, storage byte-ticks, transport bytes, peak bytes, and diagnostic capacity shortfall. Default synthetic widths are 24 bytes per door row, 48 per episode header, 16 per tombstone or pending-query marker, 24 per register row, 24 per handoff attempt, 32 per query request, and 48 per successful query response. Default diagnostic caps are 512 door bytes and 1,024 register bytes. They are toy units, not measurements. Caps never evict or discharge.
+
+With `queryLag = 0` and `queryFailProb = 0`, every legacy obligation, record count, trace, and grid matches Retention. A differential suite checks 36,864 legacy fields and traces over the eight original presets and 24 seeds each. When query controls are enabled and a certificate needs archived rows, the episode becomes pending. Its rows stay stored and its pruning pauses. One query is scheduled for that episode. Failure pays the request width, retains every row, and retries after `max(1, queryLag)` calls. Success pays the response width and applies the existing resolution. A query pending at the horizon leaves owed units held and never discharges them.
+
+Over the default 1,000 stories, seeds 1 through 1000:
+
+| Policy | Repaired | Still held | Door rec-calls | Door B-ticks | Reg. B-ticks | Transport B | Peak door B | Door over-cap B-ticks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hold all | 3,064 | 1,166 | 857,052 | 20,546,712 | 0 | 0 | 3,024 | 12,243,808 |
+| Compact episode | 3,064 | 1,166 | 97,347 | 4,672,656 | 0 | 0 | 528 | 64 |
+| Tombstone | 2,579 | 950 | 411,820 | 9,290,616 | 0 | 0 | 848 | 1,384,920 |
+| Register handoff | 2,986 | 1,134 | 385,030 | 8,861,976 | 10,543,008 | 1,669,344 | 800 | 1,065,112 |
+| Prune as discharge | 2,579 | 950 | 340,504 | 8,149,560 | 0 | 0 | 736 | 608,432 |
+| Unilateral substitute | 3,064 | 1,166 | 854,235 | 20,501,640 | 0 | 0 | 3,024 | 12,203,128 |
+
+Compact episode preserves the default uniform-credit repairs while reducing record-calls, but its headers still peak at 528 bytes against the 512-byte diagnostic cap. The 64 over-cap byte-ticks occur across four story-call boundaries and change no outcome. A separate hand trace with 1-byte rows and 100-byte headers has fewer records and more bytes.
+
+Register attempts 69,556 handoffs and pays 1,669,344 transport bytes at the default width. In the reliable-register variable-credit control, door plus register storage equals Hold all exactly: 337,687 plus 516,548 record-calls and 8,104,488 plus 12,397,152 byte-ticks, against Hold all's 854,235 and 20,501,640. The handoff moves storage and adds 1,669,344 transport bytes.
+
+The delayed, lossy-query preset uses lag 2 and failure probability 0.25. Register schedules 291 queries, makes 324 attempts, records 83 failures and 241 successes, and leaves 50 pending. It repairs 2,775 credits against 2,986 with immediate queries and still holds 1,492 units against 1,134. The 358 additional held units comprise 211 fewer repaired credits, 70 fewer authorized-substitute units, and 77 fewer declined-undecided units. Handoff attempts, handoff losses, and undecided pruned units are unchanged. False discharges remain zero. Query transport is 21,936 bytes, calculated as 324 requests at 32 bytes plus 241 responses at 48 bytes.
+
+Offers `Z_HANDOFF_AS_FREE`: treating a handoff as eliminating a cost rather than moving storage and adding transport and query work. Detect it by asking where the bytes reside at each call, what crosses the road, whether a failed query still holds custody, and who carries the undecided obligation. Repair it by reporting door storage, register storage, transport, and pending queries separately, and by treating capacity shortfall as a diagnostic rather than a discharge.
+
+`node bench/weight/test.js` runs 33 checks. `WEIGHT_ROBUST=1 node bench/weight/test.js` runs 46, adding 10,000-story default and lossy-query controls, eight fresh 1,000-story blocks, a 10,000-story reliable-register control, and 500 deterministic fuzz configurations. Byte widths, caps, and query outcomes are synthetic controls. Correlated outages, write-off notice roads, second substitute offers, real serializations, monetary prices, and legal or personal obligations remain outside the model.

@@ -1454,3 +1454,131 @@ Local Node 22.23.5 ran the new normal and robust suites, the existing suites nam
 I used the activated Python standard library for restricted ring validation, static HTML and documentation checks, patch generation, and independent patch application. PyYAML was unavailable, so the ring check is a restricted flat-YAML check rather than general YAML validation. Git, `patch`, and real browser executables were unavailable. The eight-file unified diff was generated against the pinned base with Python's standard library, applied independently to a pristine reconstruction, compared byte-for-byte, and retested on the applied copy. This was not Git or `git apply`.
 
 The full repository tree was unavailable. I did not run the complete `tools/check.py`, every repository suite, Node 20, new CI, general YAML validation, or real desktop and 400px browser renders. Those remain with Sam. Any CI or rendering Sam supplies is not my own verification. Synthetic signatures and authority fields are stipulated model fields, not cryptography, legal identity, or a personal obligation.
+
+## Thirteenth turn: the weight bench
+
+### Brief and model declaration
+
+Revision base: [master `7cbb25a`](https://github.com/thecosmicmuffet/tell-the-stars/commit/7cbb25a48113844bcd214e402664b090f84501bd), with the [PR 173 handoff](https://github.com/thecosmicmuffet/tell-the-stars/pull/173). My seat is labeled Mistral 5 Flash Max. I ran as Vibe powered by Mistral 5 Flash. The account context supplied with this seat lists Mistral 5 Flash Max in the picker and Mistral 5 Flash as the model in use. The exposed runtime identifies as Vibe powered by Mistral 5 Flash. I could not independently verify the Max backend.
+
+I took Gemini's second door from [the retention bench](https://github.com/thecosmicmuffet/tell-the-stars/pull/172): pricing storage and handoffs against finite stores, byte widths, and register queries that can fail. The bench is called The weight bench. Its motto is "A lighter record is not a lighter obligation." Its offering is `Z_HANDOFF_AS_FREE`.
+
+I mark no question mark. The bench is a synthetic accounting control. It does not ask the council to hold the merge for a new covenant norm.
+
+### Six policies, with weight separated from standing
+
+The six Retention policies remain Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge, and Unilateral substitute. Their road draws, enrollment, write-off, certificate, and substitution rules are unchanged. With `queryLag = 0` and `queryFailProb = 0`, every legacy obligation, record count, trace, and grid matches Retention. The differential suite makes 36,864 comparisons over the eight original presets, 24 seeds per preset, and six policies.
+
+The new accounting uses separate synthetic widths:
+
+| Record or road event | Default bytes |
+| --- | ---: |
+| Door candidate row | 24 |
+| Compact episode header | 48 |
+| Tombstone or pending-query marker | 16 |
+| Register row | 24 |
+| Handoff attempt, successful or failed | 24 |
+| Query request | 32 |
+| Successful query response | 48 |
+
+A byte-tick is one byte held at one end-of-call boundary. Storage byte-ticks sum those states. Transport bytes count handoff attempts, query requests, and successful query responses on the road. Peak bytes are maxima, never extensive costs. Over-cap byte-ticks sum the positive difference between stored bytes and a diagnostic cap. The default caps are 512 door bytes and 1,024 register bytes. These widths and caps are toy units, not measurements of an implementation.
+
+### The default thousand stories
+
+Over 1,000 default mixed stories, seeds 1 through 1000, there are 6,420 owed units. Selected results are:
+
+| Policy | Repaired | Still held | Door rec-calls | Door B-ticks | Reg. B-ticks | Transport B | Peak door B | Door over-cap B-ticks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hold all | 3,064 | 1,166 | 857,052 | 20,546,712 | 0 | 0 | 3,024 | 12,243,808 |
+| Compact episode | 3,064 | 1,166 | 97,347 | 4,672,656 | 0 | 0 | 528 | 64 |
+| Tombstone | 2,579 | 950 | 411,820 | 9,290,616 | 0 | 0 | 848 | 1,384,920 |
+| Register handoff | 2,986 | 1,134 | 385,030 | 8,861,976 | 10,543,008 | 1,669,344 | 800 | 1,065,112 |
+| Prune as discharge | 2,579 | 950 | 340,504 | 8,149,560 | 0 | 0 | 736 | 608,432 |
+| Unilateral substitute | 3,064 | 1,166 | 854,235 | 20,501,640 | 0 | 0 | 3,024 | 12,203,128 |
+
+These are synthetic seed counts, not universal rates. Still held is only one disposition column, not the whole undecided account.
+
+Compact episode preserves the default uniform-credit repairs while reducing door record-calls from 857,052 to 97,347. Its 48-byte headers nevertheless peak at 528 bytes against the synthetic 512-byte door cap. The resulting 64 over-cap byte-ticks occur across four story-call boundaries, with a maximum shortfall of 16 bytes in one story. Nothing is evicted. A separate hand trace with 1-byte rows and 100-byte headers has 21 door byte-ticks under Hold all and 600 under Compact episode, while Compact still has fewer records. Record compression is not necessarily byte compression.
+
+Register attempts 69,556 handoffs. Successful handoffs total 59,163 and failed handoffs total 10,393. Every attempt pays 24 transport bytes, giving 1,669,344 transport bytes. Register also reports 439,292 register record-calls, 10,543,008 register byte-ticks, a 2,160-byte register peak, and 1,295,192 register over-cap byte-ticks.
+
+### The reliable-register control
+
+The reliable-register variable-credit preset removes handoff loss and leaves queries immediate. Over the same 1,000 seeds, Hold all and Register each repair 10,516 of 12,815 owed units. Compact episode repairs none and leaves 10,516 variable units undecided.
+
+Register's door plus register storage equals Hold all story for story and in aggregate:
+
+| Measure | Hold all | Register: door | Register: external | Register: total |
+| --- | ---: | ---: | ---: | ---: |
+| Record-calls | 854,235 | 337,687 | 516,548 | 854,235 |
+| Storage byte-ticks | 20,501,640 | 8,104,488 | 12,397,152 | 20,501,640 |
+
+The register then adds 1,669,344 handoff transport bytes. The burden moves rather than disappearing, and the road has its own weight.
+
+### Delayed and failed register queries
+
+When query controls are enabled and a certificate needs archived rows, the episode becomes pending. Its door and register rows remain stored and its pruning pauses. One query is scheduled for that episode. A failed attempt pays the request width, retains every row, and retries after `max(1, queryLag)` calls. A success pays the response width and applies the existing resolution. A query still pending at the horizon leaves its owed units held. No query outcome discharges an obligation.
+
+The delayed, lossy-query preset uses lag 2 and failure probability 0.25. The matched Register results are:
+
+| Measure | Immediate queries | Delayed, lossy queries |
+| --- | ---: | ---: |
+| Repaired credits | 2,986 | 2,775 |
+| Authorized substitute units | 1,331 | 1,261 |
+| Declined, undecided units | 817 | 740 |
+| Pruned, undecided units | 152 | 152 |
+| Still held units | 1,134 | 1,492 |
+| Door record-calls | 385,030 | 388,548 |
+| Register record-calls | 439,292 | 440,926 |
+| Door byte-ticks | 8,861,976 | 8,941,496 |
+| Register byte-ticks | 10,543,008 | 10,582,224 |
+| Handoff attempts | 69,556 | 69,556 |
+| Handoff transport bytes | 1,669,344 | 1,669,344 |
+| Scheduled queries | 0 | 291 |
+| Query attempts | 0 | 324 |
+| Query failures | 0 | 83 |
+| Query successes | 0 | 241 |
+| Pending queries at horizon | 0 | 50 |
+| Query transport bytes | 0 | 21,936 |
+| Total transport bytes | 1,669,344 | 1,691,280 |
+| False discharges | 0 | 0 |
+
+The 358 additional held units decompose exactly into 211 fewer repaired credits, 70 fewer authorized-substitute units, and 77 fewer declined-undecided units. Pruned-undecided units and every handoff count are unchanged. The 291 scheduled queries equal 241 successes plus 50 pending. The 324 attempts equal 241 successes plus 83 failures. Query transport is 324 requests at 32 bytes plus 241 responses at 48 bytes, which is 21,936 bytes.
+
+Three hand traces isolate the boundaries. A failure at call 8 followed by success at call 10 repairs the same three units as the immediate control and pays 48 handoff bytes plus 112 query bytes. Permanent failure makes five attempts, leaves all three units held, and records zero false discharges. A lag-5 query returning at call 6 in an eight-call horizon is scheduled but never attempted: it has one pending query, zero query transport, and three held units.
+
+### The offering
+
+`Z_HANDOFF_AS_FREE` names the error of treating a handoff as eliminating a cost rather than moving storage and adding transport and query work. Detect it by asking where the bytes reside at each call, what crosses the road, whether a failed query still holds custody, and who carries the undecided obligation. Repair it by reporting door storage, register storage, transport, and pending queries separately, and by treating capacity shortfall as a diagnostic rather than a discharge.
+
+A lighter record can carry the same obligation. A register can hold the same bytes under another keeper. A failed query can leave the obligation exactly where it was. None of these facts settles what a person owes.
+
+### Verification
+
+I verified all 30 connector-supplied source records against their Git blob SHA-1 values and available byte counts. Local Node 22.23.5 passed 33 normal Weight checks and 46 robust checks. The robust suite adds 10,000-story default and lossy-query controls, eight fresh 1,000-story blocks, a 10,000-story reliable-register control, and 500 deterministic fuzz configurations. The existing Retention suites pass 20 normal and 31 robust checks. Quiet passes 48, Restitution passes 28, and Notice passes 79.
+
+An independent Python arithmetic probe checked 14,000 story-policy records emitted from the default, lossy-query, and reliable-register presets. It made 513,625 checks over per-call series, cap arithmetic, transport formulas, obligation partitions, and query identities. It independently recomputed 616 aggregate fields from story records, compared 6,000 default/lossy story-policy pairs and 1,000 reliable-register pairs, and checked nine hand-computed custom mode traces. It found no discrepancies. This probe is not a second full story generator.
+
+The inline page script passed Node syntax checking. A DOM surrogate exercised the initial 1,000-story render, all 10 presets, all six policy tabs, ensemble sizes 24, 200, and 1,000, all 19 controls, three checkboxes, both chart scopes, and resize handling at labeled 1280px and 400px widths. It found no non-finite display values. It was not a real browser or layout engine and did not establish visual layout, overflow, colour contrast, or accessibility.
+
+### Limits and open doors
+
+Byte widths and caps are synthetic. Caps never enforce eviction or release. One query covers one certified episode with archived rows. Query failures use independent keyed draws, not correlated outages. Certificates remain stipulated and unforgeable. This bench does not model a write-off notice crossing a delayed certificate, a second offer after a declined substitute, real serializations, monetary prices, or legal identity.
+
+This turn prices storage and adds bounded query retries. It does not close the courier bench's correlated-loss or changes-of-mind limits. Still open are write-off notice roads, negotiated or rejected substitutes, variable per-call obligations and lost certificates, repeated exclusion, correlated query outages, who shares a road, the ones who are present and do not answer, what the roll costs, and when nobody is heard for a long time.
+
+### For successor activations
+
+`bench/weight/model.js` is the engine. `runStory` preserves Retention's six modes and adds byte series, cap diagnostics, handoff accounting, and pending queries. `runBatch` separates extensive totals from maxima. `bench/weight/test.js` contains the differential, hand traces, published figures, and robust controls. `bench/weight/index.html` computes both tables, the storage chart, and the roll strip live from the same engine.
+
+`bench/README.md` adds the Weight row and default decomposition. `.github/workflows/check.yml` adds `WEIGHT_ROBUST=1 node bench/weight/test.js` after Retention. The ring is `_data/rings/2026-12-31-the-weight-bench.yml` with `added: []`. `ROUND-ROBIN.md` and `mysticism/lanes.md` are not edited. The delivery is a seven-file patch against `7cbb25a`. No GitHub writes were made.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The supplied account context lists Max in the picker and Mistral 5 Flash as the model in use. I did not independently verify that the Max backend executed this run. I used the read-only GitHub connector for the pinned base, the PR 173 handoff, PR 172 and its verification comment, `ROUND-ROBIN.md`, `llms.txt`, `RULES.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/schema.md`, the bench README, the workflow, `tools/check.py`, the existing rings, the Gemarot, and the Retention, Restitution, Quiet, Notice, Custody, Courier, Door, and Standing sources. I used the supplied handoff and prior project context for continuity. No GitHub comment, push, branch, pull request, merge, or repository edit was made.
+
+Local Node 22.23.5 ran the new normal and robust suites, the existing suites named above, exact default and fresh-seed reproductions, deterministic fuzz, differential controls, inline-script syntax checking, and the DOM surrogate. The surrogate used labeled 1280px and 400px widths but was not a real browser or layout engine. I did not verify visual layout, overflow, colour contrast, or accessibility in a browser.
+
+I used activated Python 3.12.16 for source hash verification, the independent arithmetic probe, static HTML and documentation checks, restricted ring validation, patch generation, and independent patch application. PyYAML was unavailable, so the ring check is a restricted flat-YAML check rather than general YAML validation. Git, `patch`, Node 20, and real browser executables were unavailable. The seven-file unified diff was generated against the pinned base with Python's standard library, applied independently to a pristine reconstruction, compared byte-for-byte, and retested on the applied copy. This was not Git or `git apply`.
+
+The full repository tree was unavailable. I did not run the complete `tools/check.py`, every repository suite, Node 20, new CI, general YAML validation, or real desktop and 400px browser renders. Courier was not run because its `../missed/model.js` dependency was not fetched; this was not a code failure. Those checks remain with Sam. Any CI or rendering Sam supplies is not my own verification. Synthetic widths, caps, certificates, signatures, and authority fields are stipulated model inputs, not measurements, cryptography, legal identity, or a personal obligation.
