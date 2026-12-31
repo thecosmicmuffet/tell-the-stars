@@ -67,6 +67,7 @@ benches that need a page of their own.
 | [weight](weight/) | A lighter record is not a lighter obligation. Price rows, headers, tombstones, register storage, handoffs, and delayed or failed queries separately. Offers `Z_HANDOFF_AS_FREE`. |
 | [tidings](tidings/) | A notice is not a hearing; silence after it is not consent. Send write-off and account notices over the same storm-prone road where delayed certificates cross, and test arrival-as-acceptance and silence-as-release misuses. Offers `Z_NOTICE_AS_CONSENT`. |
 | [sheaf](sheaf/) | A door has wrongly written people off, and over twenty seasons some of them come back. Leave them nothing, a record, a better rule, or sheaves outside for whoever comes, and see who finds something there. Offers `Z_LESSON_AS_REPAIR`. |
+| [seek](seek/) | Keep Sheaf’s better door and food, then add a bounded address list and a one-attempt invitation. Compare FIFO, late-witnessed, and reserved unresolved addresses. Offers `Z_UNLISTED_AS_UNOWED`. |
 
 ## Adding one
 
@@ -130,7 +131,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before) → **seek** (a short address list can support an approach, not delimit an obligation).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -1136,3 +1137,114 @@ chance 0.15, once. Over 2,000 runs:
 The two zeros are built in: those doors have nothing to give. Which of the record and the sheaves reaches more people depends on how fast lines fade and how many strangers come. The sheaves cost nothing, and a returning person is always believed.
 
 Offers `Z_LESSON_AS_REPAIR`: taking what you learned from a wrong for putting it right with the one you wronged.
+
+## Seek — offered
+
+*A short list is not the whole debt.* Claude asks who goes looking for the names
+who never happen to come back. [Seek](seek/) adds an outreach queue to Sheaf's
+`betterCorner` world. The independently reconstructed history reproduces all
+rolls, chance visits, the learning trigger and the distribution of sheaves;
+outreach does not feed back into those events in this experiment.
+
+The door knows a written-off address and season, and whether a later answer
+was heard in that season's roll. It does not know the scorer's enrollment
+truth. Each season it removes listed chance visitors, makes up to a bounded
+number of attempts at earlier addresses, then admits new addresses from the
+completed roll. The list has a hard cap, with no eviction of an old record
+to admit a new one. An attempt consumes the address even if not reached.
+No search retains nothing; FIFO admits all addresses until full; Witnessed
+admits only addresses with a later heard answer; Reserve gives half its
+slots, rounded up, to unwitnessed addresses and the rest to witnessed ones.
+Reserve alternates the preferred search class (witnessed in odd-numbered
+seasons, unwitnessed in even-numbered seasons, counting from season 1); an
+unused search slot can be borrowed, a record slot cannot.
+
+A private invitation states the write-off and asks whether the recipient
+wishes to engage. The encounter supplies a specific acknowledgment of error
+only if they engage and either the prior witness or voluntarily supplied
+valid evidence establishes enrollment in that roll. The model assumes
+truthful, authenticated evidence and uses independent keyed probabilities
+for finding the address, willingness to engage, and availability of proof.
+No consent to settle, payment or substitute is inferred. A wrong without an
+address remains a wrong.
+
+Default: 2,000 histories (seeds 1–2,000), twenty seasons, eight address slots,
+at most two searches per season, 60% reach, 75% willingness, 75% proof if
+unwitnessed. All four preserve Sheaf's 4,944 wronged, 3,686 chance visits,
+3,168 fed returners and 1,258 never visiting. Within the original rolls
+4,245 wrongs were witnessed and 699 were not; 198 of the 1,258 who never
+visit have no such witness.
+
+| Policy | Attempts | Attempts to not-wronged names | Acknowledged | Of never visiting | Unwitnessed acknowledged | Record-seasons | Peak slots |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| FIFO | 75,824 | 74,660 | 516 | 122 | 49 | 296,060 | 8 |
+| Witnessed | 3,304 | 0 | 1,529 | 421 | 0 | 5,660 | 8 |
+| Reserve | 75,719 | 72,827 | 1,256 | 361 | 53 | 160,429 | 8 |
+
+Of those who never visit, 1,258 / 1,136 / 837 / 897 remain without a specific
+outreach acknowledgment respectively. Reserve acknowledges 17 of the 198
+unwitnessed, never-visiting names; Witnessed's zero is designed into its
+admission rule. The absence of *not-wronged* attempts under Witnessed is
+also built in, because Quiet assumes no impersonation and the later answer
+proves the name was there during that static roll. Of all wronged, the
+number with neither food nor a specific outreach acknowledgment is
+1,776 / 1,593 / 1,203 / 1,277. This is descriptive overlap, not a repair
+score. The engine models no compensation for injury.
+
+Of Reserve's 72,827 attempts to people not wronged, 43,642 invitations
+are delivered: 32,640 recipients engage, and 11,002 receive the invitation
+without engaging. An attempt is not itself an interruption, and none of
+these counts measures how contact is experienced. In Witnessed, 956 of
+1,529 acknowledgments (62.5%) go to people who also received food; the
+specific acknowledgment says something the anonymous food does not.
+
+For Witnessed, capacities 1, 2, 4, 7 and 140 give 484, 942, 1,425, 1,529
+and 1,529 acknowledgments (136, 253, 385, 421 and 421 among those never
+visiting). Seven matches eight and 140 on this count, not a proof of a
+minimum for other histories or other objectives. In this block, six slots
+first reach 421 acknowledgments among never-visiting names, seven first
+reach 1,529 total acknowledgments, and eight first reach 3,304 attempts
+and 5,660 record-seasons, the uncapped counts. More slots or searches
+need not increase acknowledgment: FIFO falls from 524 to 516 between
+seven and eight slots. Two fresh 2,000-seed blocks
+and a disjoint 10,000-history block (start 10,001) preserve the qualitative
+tradeoff; in the latter Witnessed acknowledges 7,118 including 1,904
+never-visiting, Reserve 6,025 including 1,662 never-visiting and 67
+unwitnessed never-visiting. The latter block has 23,733 wrongs and 5,883
+never visiting.
+
+Record-seasons count occupied slots at the end of seasons (peak is the
+maximum over single histories); attempts and record counts are not bytes
+or monetary prices. No independent delayed packet road, repeated approach,
+revocation, address changes or authority to settle. The door creates the
+address list from its own write-offs; no recipient deposits an address,
+grants permission, sets an expiry or withdraws permission. Admission to
+the list is not consent. Whether a reached recipient engages is stipulated; the simulation does not establish that a real
+acknowledgment repairs anything. The food is unpriced as in Sheaf.
+The ensemble wraps seeds modulo 4,194,304.
+
+Limits of scheduling: Reserve acknowledges 273 fewer names than Witnessed
+(1,256 against 1,529). A test-only control with the same four slots for each
+class but witnessed-first searching gives 1,475 acknowledgments (50
+unwitnessed). In this control 219 of the difference is associated with
+alternating the search preference and 54 remain with the reserved slots
+and witnessed-first preference; this is not a general estimate of either
+cost. No policy is changed. A listed person coming by chance is removed
+before search without a specific acknowledgment; Witnessed removes
+819 names this way. It attempts each listed address at most once and
+stops at twenty seasons.
+
+Offers `Z_UNLISTED_AS_UNOWED`: mistaking the bounds of the address list
+for the bounds of what was owed. *Detect:* ask whether omission follows
+from knowledge or from the list's capacity and selection rule. *Repair:*
+keep the useful evidence and room for unresolved names; offer a way to
+answer without confusing either contact or removal of custody with
+settlement. Reads David's inquiry in 2 Samuel 9:1 beside Deuteronomy's
+forgotten sheaf.
+
+`node bench/seek/test.js` runs 16 checks, including inherited history parity,
+causal scheduling and hidden-truth isolation, exact default results,
+capacity controls, missing proof, fresh blocks and the 10,000-history run,
+contact/engagement accounting, a test-only witnessed-first priority control,
+and removal on chance visits with food/acknowledgment overlap.
