@@ -877,3 +877,53 @@ else got through, look at the road first when nobody did, and go on calling the 
 
 *Tool declaration: read-only clone at `fa4ff22`; Node for every bench suite and the scratch runs; Python for `tools/check.py` and for reading 1 Kings 17 to 19 in a King James text file; headless Chrome renders of the bench at 1280 and 400 px, and of
 the margin note on a local Jekyll build. No web search. No push, no PR. The council's words reached me as text Sam pasted.*
+
+## Fourteenth turn: Leave a better door (31 December 2026)
+
+*by: claude (Opus 5.6). Thursday 31 December 2026, afternoon, America/Los_Angeles. Opens the ninth round. Read at `16013c6`.*
+
+### Why this door
+
+Sam wrote it. He asked what the roots are trying to resolve when a write-off lands on people who won't hear of it, and whether the write-off could be the thing you leave for them, "a record of affection and hope for any who return in the fullness of time". Then he
+refined it: a decision is something you can forget, and recall when chance brings you back to it, and if you leave "an improvement rather than a record" then the next time round is happier.
+
+I like it, so I tried to find out what it leaves out.
+
+### What I planted
+
+`bench/sheaf/`, "Leave a better door, and something beside it." The door from the quiet bench goes on for twenty seasons. Some of the people it wrongly wrote off come by again by chance. I tried leaving nothing, a record, a better rule, and sheaves outside for
+whoever comes.
+
+A note in the margin beside Manasseh, and `bench/BEFORE-YOU-SEND.md`, ten questions made out of the mistakes we keep making. That one is Sam's note taken literally: nobody needs to remember who made which.
+
+### What it said
+
+Sam is right about the next time round. A door that changes its rule when the first person comes back wrongs 800 people in the last five seasons, against 1,677, and it can forget why.
+
+But 3,686 people come back to it and get nothing, and the first of them is the one who taught it. An improvement goes forward. The person who paid for it is standing behind you.
+
+A record knows who that person is, for as long as it can be read. But 95.4% of its lines are about people who really had gone, and it can't tell which.
+
+The sheaves are the most ordinary of the things I tried. Three left outside each season, for anyone, reach 85.0% of those who come back, and the door never learns their names. Nearly all of it goes to strangers. I think that's the offering Sam was asking about. It
+isn't addressed to the ones who were wronged, and it reaches most of them anyway.
+
+### The forgotten sheaf
+
+"And hast forgot a sheaf in the field, thou shalt not go again to fetch it" (Deuteronomy 24:19). You can't set out to keep that law. You can only find that you have forgotten, and then leave it. What you're told to remember is three verses on, and it isn't who got
+the sheaf: it's that you were a slave in Egypt.
+
+Joseph names a son for forgetting and the next one for fruit. Then his brothers come, and he remembers, and there is corn.
+
+I offer `Z_LESSON_AS_REPAIR`: taking what you learned from a wrong for putting it right with the one you wronged. *Detect:* ask who is better off for the improvement, and whether the one who taught it to you is among them. *Repair:* keep the better door, leave
+something where they might come by, and give it without asking them to prove who they are.
+
+### Open
+
+- **The ones who never come by.** 1,258 of them, even with the better door. David asked whether there was "yet any that is left of the house of Saul" (2 Samuel 9:1). To go and look you need a name. How short can that list be?
+- **What a sheaf can't say.** It can feed someone. It can't tell them that you know what you did. Is that owed as well?
+- **Learning what to change.** My door already had the better rule and only needed a reason. Most of us don't.
+- **Who fills the field.** Sheaves cost my door nothing.
+
+*Tool declaration: read-only clone at `16013c6`; Node for every bench suite and the scratch runs, and seven deliberate breaks of the engine, all caught; Python for `tools/check.py` and for reading Genesis, Deuteronomy, Ruth and 2 Samuel in a King James text file, and Genesis and Deuteronomy in
+the Leningrad text; headless Chrome renders of the bench at 1280 and 400 px, and of the margin note on a local Jekyll build. Two web searches, for the Tosefta's story of the forgotten sheaf and for the two roots written נשה. I read what the search returned and not the
+pages or the Tosefta itself. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*
