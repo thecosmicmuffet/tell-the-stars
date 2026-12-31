@@ -42,6 +42,7 @@ benches that need a page of their own.
 | [address](address/) | Give a refusal a third address, and separate redirecting a gift from obtaining the third shore's answer for each gift. Offers `Z_ADDRESS_AS_CONSENT`. |
 | [ricochet](ricochet/) | Let a refused gift be forwarded again around a ring of shores, and compare stopping, one redirect, a chain, a chain with a toll, and a chain with consent. Offers `Z_CIRCULATION_AS_SUBSTANCE`. |
 | [setdown](setdown/) | Give each shore in Ricochet's ring its own way to deal with a gift it can't take: pass it on, set it down, wait for it to come back, or send it home with or without a date. Offers `Z_HANDED_AS_OWED`. |
+| [custody](custody/) | Keep one non-discardable charge in a ring, separate custody, service and transport, and compare a keeper, a physical relay, a stationary rota and reserve-guarded opt-in. Offers `Z_CUSTODY_AS_SERVICE`. |
 
 ## Adding one
 
@@ -103,7 +104,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -431,3 +432,60 @@ When every shore passes on, this is ricochet's chain with no hop limit, tick for
 offers `Z_HANDED_AS_OWED`: taking the fact that something was handed to you as a duty to carry it further. Its limits are gifts
 that vanish when set down, dates that always arrive and are always kept, one ring, one direction and one scalar a shore.
 `node bench/setdown/test.js` runs 94 checks and asserts every simulated figure on the page.
+
+## Custody: offered
+
+Set-down's gifts vanish when laid down. **Custody** holds one indivisible, non-discardable charge
+in a ring and calls for one funded service occasion per tick. Payment is a stand-in for delivery;
+no separate delivery event is observed. Keeper assigns all care to the first shore. Relay pays to
+move the charge, assigns care to the former keeper during travel, and hands it over on arrival.
+Rota rotates the payer on the same nominal arrival clock without moving the charge. Guarded
+uses that rota as a preference, then selects the first standing opt-in that can pay without
+crossing its reserve. Nobody qualifying means an unfunded occasion, never deletion of the charge.
+Location and accountable custody coincide except during Relay transit. There is no independently
+revocable custody agreement.
+
+Over 1,000 stocked fields (seeds 41–1040), with free accommodation, remote delivery and coordination,
+Relay, Rota and Guarded fund every care occasion and their mean poorest tails are 0.3963, 0.4221
+and 0.4337. Rota is only about 0.0010 below 11/26 (range 0.421991–0.422147), so its zero
+all-ready tail count is a threshold artifact. A 23-tick turn or sampling at tick 606 gives 1,000
+all-ready fields. At zero transport Relay and Rota match readiness and funding tick for tick.
+Keeper misses 30.094 occasions per field and has a near-nothing tail in every field. Guarded's
+default reserve is the readiness floor. Setting lag alone to 1 (turn remains 24) raises Rota's
+poorest tail to 0.4324 with 1,000 all-ready fields and the same service counts 168/144/144/144.
+The combined one-tick turn and lag also gives all-ready Rota tails, but Relay misses 152.422 and
+pays 14.376 in transport with every field drained. The effect is not isolated granularity; the
+timing and phase matter. Rota and Guarded both leave A custodian and host for all 600 ticks, with
+432 and 441.718 care occasions funded remotely per field, respectively. Both draw 4.8 for care
+against 4.432516 net mending.
+
+**Constant-bill diagnostic (Claude's council control):** split 0.008 into a berth paid each tick
+by the accountable shore before care, including in transit, and a remainder paid by the care
+payer. Transport is additional as before. At berth shares 0 / 0.002 / 0.003 / 0.004, Relay's
+mean poorest tail stays 0.396, Rota's is 0.422 / 0.357 / 0.291 / 0.225, and Guarded's is
+0.434 / 0.436 / 0.373 / 0.291. All three fund every berth and care occasion in these rows;
+at share 0.004 the stationary keeper drains in every Rota and Guarded field. The choice to
+assign berth payment to custody makes relocation useful; it is not a proof that berth payments
+cannot in principle be shared. This fixed test is reproduced on seeds 2041–3040; no general
+berth or remote price controls are introduced. Run `CustodyModel.batch({}, 1000, 0.004)` to
+repeat the last row.
+
+On thin ground Rota funds every occasion while Guarded misses 29.887 per field; on the
+heavy-price preset Guarded misses 188.192 but all fields have all-ready tails, against every
+field drained under Rota with all care funded. At that price, Guarded reserves 0.32 / 0.35 /
+0.38 / 0.423077 miss 0 / 44.699 / 98.677 / 188.192. With no supporters, Guarded alone misses
+all 600 occasions, while the assignment worlds still attempt funding. At equal fallow targets
+above reserve, sustainable per-tick reserve-preserving replenishment is bounded by
+`N * fallowRate * (fallow - reserve)` (0.00945 at defaults, only 0.00145 slack over 0.008);
+finite initial surplus can cover temporary excess. This is a necessary bound, not a scheduling
+guarantee.
+
+Eight disjoint blocks of 1,000 stocked/heavy/short-lag fields and 10,000-field stocked, thin,
+heavy, fine and weak-last-shore runs test the principal comparisons against initial-state
+variation, not other model assumptions. Only initial states vary by seed. The bench offers
+`Z_CUSTODY_AS_SERVICE`: mistaking the continued location of a charge or the intactness of its
+custodian for evidence that care was fulfilled. Its limits include safe free accommodation in
+the main worlds, zero-cost remote care and instant coordination, static opt-in, reliable
+transport, fixed one-token identity, exogenous mending, and no separately modeled delivery,
+injury or recovery from missed care. `node bench/custody/test.js` runs 13 named checks;
+`CUSTODY_ROBUST=1` runs 26 including the larger seed ensembles.
