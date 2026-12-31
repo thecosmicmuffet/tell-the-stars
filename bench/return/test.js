@@ -488,6 +488,21 @@ const FREEBERTH_1000 = {
     "avgBerthMissed": 0
   }
 };
+const SUSTAINABLE_1000 = {
+  "bound": { "allReady50": 0, "drained50": 1000, "avgMinTail": 0.29086786869139275, "avgCareMissed": 0 },
+  "dated": { "allReady50": 0, "drained50": 469, "avgMinTail": 0.3559080609252929, "avgCareMissed": 0 },
+  "any": { "allReady50": 0, "drained50": 80, "avgMinTail": 0.3761770882594326, "avgCareMissed": 0 },
+  "current": { "allReady50": 0, "drained50": 256, "avgMinTail": 0.36429508141446454, "avgCareMissed": 0 },
+  "reclaim": { "allReady50": 0, "drained50": 184, "avgMinTail": 0.36688507879976173, "avgCareMissed": 0 }
+};
+const CONSTANT_BILL_1000 = {
+  "bound": { "allReady50": 1000, "drained50": 0, "avgMinTail": 0.4318946738124257, "avgCareMissed": 148.478 },
+  "dated": { "allReady50": 1000, "drained50": 0, "avgMinTail": 0.43177155056463, "avgCareMissed": 166.172 },
+  "any": { "allReady50": 1000, "drained50": 0, "avgMinTail": 0.431580188906053, "avgCareMissed": 168.761 },
+  "current": { "allReady50": 1000, "drained50": 0, "avgMinTail": 0.43133600854978643, "avgCareMissed": 168.653 },
+  "reclaim": { "allReady50": 1000, "drained50": 0, "avgMinTail": 0.4315212821666365, "avgCareMissed": 170.878 }
+};
+
 const ROBUST_CASES = {
   "default:any-to-current": {
     "preset": "default",
@@ -1487,6 +1502,17 @@ function assertSummary(actual, expected, label) {
   });
 }
 
+const CONTROL_SUMMARY_FIELDS = ['allReady50', 'drained50', 'avgMinTail', 'avgCareMissed'];
+function assertControlSummary(actual, expected, label) {
+  CONTROL_SUMMARY_FIELDS.forEach(function (key) {
+    if (INTEGER_SUMMARY_FIELDS.has(key)) {
+      assert.strictEqual(actual[key], expected[key], label + '/' + key);
+    } else {
+      near(actual[key], expected[key], 1e-12, label + '/' + key);
+    }
+  });
+}
+
 function assertConservation(w) {
   const p = w.config;
   const label = w.mode + '/seed' + p.seed;
@@ -1518,7 +1544,7 @@ function assertConservation(w) {
   assert.strictEqual(w.near50, w.minTail < M.NEAR, label + '/near tail definition');
   assert.ok(w.staleHandoffs <= w.handoffs, label + '/stale handoff bound');
   assert.ok(w.maxUnownedGap <= w.unownedTicks, label + '/gap bound');
-  assert.ok(w.lateAfterReclaim <= w.orphanReturns, label + '/late return bound');
+  assert.ok(w.lateAfterReclaim <= w.orphanReturns, label + '/orphaned watermark return bound');
   if (w.mode === 'bound' || w.mode === 'any' || w.mode === 'current') {
     assert.strictEqual(w.unownedTicks, 0, label + '/no unowned ledger ticks');
   }
@@ -1767,7 +1793,7 @@ check('hand-traced Reclaim waits through four unowned ticks for exact v2', funct
   assert.strictEqual(eventAt(w, 'release', 11).seq, 2);
   assert.strictEqual(eventAt(w, 'handoff', 15).seq, 2);
 });
-check('hand-traced reclaim deadline invalidates the late exact return', function () {
+check('hand-traced reclaim deadline invalidates late returns and labels the watermark diagnostically', function () {
   const w = M.runWorld('reclaim', Object.assign({}, HAND, { reclaimAfter: 2 }), true);
   assertConservation(w);
   assert.strictEqual(w.unownedTicks, 2);
@@ -1779,6 +1805,19 @@ check('hand-traced reclaim deadline invalidates the late exact return', function
   assert.strictEqual(w.orphanReturns, 1);
   assert.strictEqual(eventAt(w, 'reclaim', 13).seq, 2);
   assert.strictEqual(eventAt(w, 'orphan_return', 15).seq, 2);
+
+  // The watermark is global, not a term-local proof of attribution. Sequence
+  // 45 belongs to a term that handed off on sequence 46 before the later
+  // reclaim; its return is still correctly rejected and counted as orphaned.
+  const edge = M.runWorld('reclaim', Object.assign({}, M.DEFAULT_CONFIG, {
+    seed: 441, term: 0, noticeLead: 4, reclaimAfter: 6,
+    returnMinLag: 3, returnMaxLag: 20
+  }), true);
+  assertConservation(edge);
+  assert.strictEqual(eventAt(edge, 'handoff', 538).seq, 46);
+  assert.strictEqual(eventAt(edge, 'reclaim', 551).seq, 48);
+  assert.strictEqual(eventAt(edge, 'orphan_return', 552).seq, 45);
+  assert.ok(edge.lateAfterReclaim >= 1);
 });
 
 // Regression: v1 returns exactly at tick 7, before the tick-8 revision.
@@ -1819,7 +1858,12 @@ check('Reclaim forgets the pre-revision return and releases at revised end', fun
   assert.strictEqual(w.unownedTicks, 2);
   assert.strictEqual(w.accountable, -1);
   assert.strictEqual(eventAt(w, 'acceptance_returned', 7).exact, true);
-  assert.strictEqual(eventAt(w, 'revision', 8).seq, 2);
+  const original = w.events.find(function (e) { return e.kind === 'notice'; });
+  const revision = eventAt(w, 'revision', 8);
+  assert.strictEqual(revision.seq, 2);
+  assert.strictEqual(revision.from, original.from);
+  assert.strictEqual(revision.to, original.to);
+  assert.notStrictEqual(revision.endTick, original.endTick);
   assert.strictEqual(eventAt(w, 'release', 20).seq, 2);
 });
 
@@ -1909,6 +1953,8 @@ check('an optional successor refuses before an acceptance attempt', function () 
   assert.strictEqual(w.acceptancesUnfunded, 0);
   assert.strictEqual(w.acceptancesSent, 0);
   assert.strictEqual(eventAt(w, 'refusal', 3).to, 1);
+  assert.strictEqual(w.events.filter(function (e) { return e.kind === 'acceptance_sent'; }).length, 0);
+  assert.strictEqual(w.events.filter(function (e) { return e.kind === 'refusal_sent'; }).length, 0);
 });
 check('zero willing shores leaves every care occasion unfunded', function () {
   const w = M.runWorld('bound', { willing: 0, ticks: 100 }, false);
@@ -1951,12 +1997,22 @@ const ROBUST = process.env.RETURN_ROBUST === '1';
 if (LONG || ROBUST) {
   const default1000 = M.runBatch(M.DEFAULT_CONFIG, 1000);
   const freeberth1000 = M.runBatch(M.PRESETS.freeberth, 1000);
+  const sustainable1000 = M.runBatch(M.PRESETS.sustainable, 1000);
+  const constantBill1000 = M.runBatch(Object.assign({}, M.DEFAULT_CONFIG, {
+    cost: 0.012, berthCost: 0
+  }), 1000);
   M.MODES.forEach(function (mode) {
     check('default 1000/' + mode + ': exact published summary', function () {
       assertSummary(default1000.modes[mode], DEFAULT_1000[mode], 'default1000/' + mode);
     });
     check('free berth 1000/' + mode + ': exact published summary', function () {
       assertSummary(freeberth1000.modes[mode], FREEBERTH_1000[mode], 'freeberth1000/' + mode);
+    });
+    check('below ceiling 1000/' + mode + ': exact published control', function () {
+      assertControlSummary(sustainable1000.modes[mode], SUSTAINABLE_1000[mode], 'sustainable1000/' + mode);
+    });
+    check('constant bill 1000/' + mode + ': exact published control', function () {
+      assertControlSummary(constantBill1000.modes[mode], CONSTANT_BILL_1000[mode], 'constantBill1000/' + mode);
     });
   });
 }
@@ -2103,6 +2159,14 @@ check('page is self-contained and names the offered reading and carrier controls
   assert.ok(html.includes('<script src="model.js"></script>'));
   assert.ok(html.includes('window.ReturnModel'));
   assert.ok(html.includes('Z_ACCEPTANCE_AS_RELEASE'));
+  assert.ok(html.includes('No transfer settles before a yes returns.'));
+  assert.ok(html.includes('send event as settlement before any yes returns'));
+  assert.ok(html.includes('Orphaned returns at/below reclaim watermark'));
+  assert.ok(html.includes('Below ceiling tails are 0.2909 / 0.3559 / 0.3762 / 0.3643 / 0.3669'));
+  assert.ok(html.includes('hash01'));
+  assert.ok(!html.includes('A yes must return to the same word.'));
+  assert.ok(!html.includes('Its previously disclosed bias'));
+  assert.ok(!html.includes('Late returns after reclaim'));
   ['noticeMinLag', 'noticeMaxLag', 'returnMinLag', 'returnMaxLag',
     'reviseAfter', 'maxRevisions', 'reclaimAfter', 'answerCost'].forEach(function (id) {
     assert.ok(html.includes('id="' + id + '"'), id);

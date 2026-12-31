@@ -92,12 +92,18 @@
   <main>
     <div class="eyebrow"><a href="../">Benches</a> / return</div>
     <h1>The return bench</h1>
-    <p class="motto">A yes must return to the same word.</p>
+    <p class="motto">No transfer settles before a yes returns.</p>
     <p>
       In <a href="../resignation/">the resignation bench</a>, an end date could pass before any successor accepted.
       Here the notice and the acceptance travel on separate keyed delays. The charge remains at shore A.
       Five matched worlds compare no resignation, release on the date, any same-route return, an exactly
       bound current return, and a dated release with a reclaim deadline.
+    </p>
+    <p>
+      The motto is a return requirement, not a claim that every world requires the newest version.
+      Every transfer in all five worlds is triggered by a returned acceptance; none treats the successor's
+      send event as settlement. Current and Reclaim also require exact route, sequence, and version.
+      Dated and Any deliberately permit stale returns.
     </p>
 
     <section class="panel" aria-label="Controls">
@@ -144,6 +150,14 @@
         </table>
       </div>
       <p class="cap" id="ceiling-cap"></p>
+      <p class="cap" id="control-cap">
+        Published reference, seeds 41 to 1040, in Bound / Dated / Any / Current / Reclaim order.
+        Below ceiling tails are 0.2909 / 0.3559 / 0.3762 / 0.3643 / 0.3669, with zero care missed
+        in every world. The constant-bill control (care 0.012, berth 0) makes all 1,000 fields all-ready
+        in every world, with care missed 148.478 / 166.172 / 168.761 / 168.653 / 170.878.
+        Free berth changes both the total bill and its concentration. These are sensitivity controls,
+        not pure word-policy comparisons.
+      </p>
       <p class="cap">
         All ready counts fields where every shore's mean store over the last 50 ticks is at least
         <code>11/26</code>. Drained counts fields where any shore's tail mean is below <code>0.35</code>.
@@ -205,6 +219,10 @@
           <tbody id="message-body"></tbody>
         </table>
       </div>
+      <p class="cap">
+        The watermark row is a diagnostic label, not an accountability violation count. Its global
+        watermark can cover an older sequence from a term that later handed off successfully.
+      </p>
     </section>
 
     <section class="panel" aria-label="Burden ledger">
@@ -249,9 +267,19 @@
       At <code>fallow = 0.62</code>, <code>fallowRate = 0.012</code>, and reserve <code>11/26</code>, the signed
       continuous four-shore replenishment at reserve is <code>4 * 0.012 * (0.62 - 11/26)</code>, about
       <code>0.00945</code> per tick. That ring total does not distribute a concentrated berth bill.
-      The Free berth preset removes that confound as a sensitivity case, not as the default.
+      The Free berth preset changes both the concentration and the total bill. It shows the ranking's
+      sensitivity to berth economics; it does not isolate word policy as a clean confound removal.
     </p>
     <p>After a term, the accountable keeper names the next shore clockwise. A notice carries a global sequence, a per-term version, a route, and an end tick. While that notice is unresolved, the keeper automatically publishes up to the configured number of revisions after the revision delay. Each revision receives a new sequence and version and a new end tick. This schedule is exogenous, not a strategic choice inferred from the shore's state.</p>
+    <p>
+      The default revision delay is 3 ticks, while the earliest possible notice-plus-return round trip is
+      6 ticks. In the published 1,000-field default, every revision was published 3 ticks after its preceding
+      notice, and every returned answer to a superseded version was non-exact: Dated 1,656, Any 4,838, Current 5,673, and
+      Reclaim 5,802. Current's 5,673 comprise 5,358 stale returns and 315 orphans. A revision changes only
+      <code>endTick</code>; the route, successor, and prices stay the same. The bench therefore tests
+      return-before-transfer and exact version binding, not whether a stale yes assents to different
+      substantive terms. Term-changing revisions remain for a later turn.
+    </p>
     <p>
       Notice lag uses keyed tag <code>17</code>. Return lag uses separate keyed tag <code>29</code>.
       The wire is reliable but may reorder messages. An acceptance carries the original <code>noticeFrom</code>
@@ -271,20 +299,33 @@
       without sending a new word. The page keeps actual accountability, message knowledge, and funded care separate.
     </p>
     <p>
+      A refusing successor logs a local refusal and sends no refusal word. Across the published 1,000 fields,
+      8,317 of Reclaim's 9,448 reclaims followed a refusal with no acceptance sent for that notice.
+      Dated's largest gap is horizon-dependent: after an unanswered release, publication stops while
+      <code>accountable &lt; 0</code>, so the gap can run to the end. The published maximum is 541, 841,
+      and 1,141 ticks at horizons 600, 900, and 1,200, respectively, always the horizon minus 59.
+      Reclaim's 6 is its deadline, not a horizon-independent welfare result.
+    </p>
+    <p>
       This page executes <a href="model.js">model.js</a> directly, the same file run by
-      <a href="test.js">test.js</a>. No simulation outcome is hardcoded in the page prose.
+      <a href="test.js">test.js</a>. Interactive tables compute live. The labeled published counts in
+      the prose are reference figures checked against the pinned model.
     </p>
 
     <h2>A reading, offered as a reading</h2>
     <p>
-      <span class="code-tag">Z_ACCEPTANCE_AS_RELEASE</span> means treating a successor's acceptance as releasing
-      the former keeper before the correctly bound acceptance has returned. It extends
-      <code>Z_NOTICE_AS_RELIEF</code> from the published date to the returned yes, and
+      <span class="code-tag">Z_ACCEPTANCE_AS_RELEASE</span> means treating an accepted undertaking as proof
+      that the conditions of transfer have been completed and the former keeper has been relieved. The wire
+      error tested here is treating the successor's send event as settlement before any yes returns. No world
+      commits that error: every handoff waits for a returned acceptance. Dated and Any can nevertheless spend
+      a stale yes, so a return alone does not prove exact version assent or completed transfer conditions.
+      The offering extends <code>Z_NOTICE_AS_RELIEF</code> from the published date to the returned yes, and
       <code>Z_ADDRESS_AS_CONSENT</code> from a named address to a versioned answer.
     </p>
     <p>
-      Detect it by asking which route, sequence, and version the successor accepted, when that exact yes returned,
-      who is accountable on the next tick, and what each shore has actually heard. Current return refuses a stale yes.
+      Detect it by asking which route, sequence, and version the successor accepted, when that yes returned,
+      whether it was exact under the world's rule, who is accountable on the next tick, and what each shore has
+      actually heard. Current return refuses a stale yes.
       Reclaim bounds the actual unowned gap rather than preventing it. Neither rule proves that the successor knows
       the transfer completed. A confirmation under message loss remains a different problem.
     </p>
@@ -294,11 +335,14 @@
       <li>The wire is reliable. Loss, duplication, outage weather, and an acknowledgement of the returned acceptance are not modeled. The two-generals problem is not solved here.</li>
       <li>The accountable ledger is actual bookkeeping, not distributed knowledge. Automatic reclaim can be unknown to both shores.</li>
       <li>Acceptance is not revalidated against the successor's store when it returns. Exact binding checks the word, not current capacity.</li>
-      <li>Revisions follow an exogenous timer. Keepers do not choose strategy, and successors use only the stated willingness, reserve, and fee rules.</li>
+      <li>Revisions follow an exogenous timer and change only <code>endTick</code>. Keepers do not choose strategy, and successors use only the stated willingness, reserve, and fee rules. Term-changing revisions are not tested.</li>
       <li>The charge never moves. Physical relocation after acceptance, Gemini's third door, is deliberately out of scope.</li>
       <li>Host-paid berth during an unowned gap is an accounting fallback, not a modeled obligation or a detached sponsor market.</li>
       <li>Funded care is not independent delivery. Missed care has no backlog decay and does not raise later costs.</li>
-      <li>The shared keyed hash is retained for comparability. Its previously disclosed bias is not repaired in this bench.</li>
+      <li>A refusal is silent on the wire. The successor logs it locally and sends no refusal word, so the former keeper may reclaim without hearing why.</li>
+      <li>Dated's largest unowned gap can run to the finite horizon after an unanswered release. The 541-to-6 comparison is therefore horizon- and deadline-dependent.</li>
+      <li>The shared keyed hash is retained for comparability. The bias disclosed in PR 109 belonged to Address's <code>hash01</code>, not this keyed function. This bench makes no hash migration and claims no universal bias proof for either hash.</li>
+      <li>The reclaim-watermark counter is diagnostic. It counts orphaned returns at or below a global watermark, including possible sequences from earlier completed terms, not proven returns from the reclaimed term.</li>
       <li>These are synthetic fields over a finite horizon, not estimates about people, covenants, or communities.</li>
     </ul>
 
@@ -542,7 +586,7 @@
           ['Acceptances returned / in flight', w.acceptancesReturned + ' / ' + w.acceptancesInFlight],
           ['Candidate refusals', w.candidateRefusals],
           ['Stale returns / orphan returns', w.staleReturns + ' / ' + w.orphanReturns],
-          ['Late returns after reclaim / reclaims', w.lateAfterReclaim + ' / ' + w.reclaims],
+          ['Orphaned returns at/below reclaim watermark / reclaims', w.lateAfterReclaim + ' / ' + w.reclaims],
           ['Care funded / missed / max gap', w.careServed + ' / ' + w.careMissed + ' / ' + w.maxGap],
           ['Berth paid / missed', w.berthServed + ' / ' + w.berthMissed],
           ['Stock-flow budget error', w.budgetError.toExponential(2)]

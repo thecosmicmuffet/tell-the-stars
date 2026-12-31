@@ -127,7 +127,8 @@
     return Boolean(val);
   }
 
-  // Shared keyed hash used by Resignation, Heard, Rest, and Ricochet.
+  // Shared keyed hash used by Resignation, Heard, Rest, Ricochet, and Return.
+  // PR 109's disclosed bias belonged to Address's hash01, not this function.
   function keyed(seed, tick, event) {
     let h = (seed | 0) ^ Math.imul((tick + 1) | 0, 0x9e3779b1) ^ Math.imul((event + 1) | 0, 0x85ebca6b);
     h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
@@ -423,6 +424,7 @@
         q[msg.to] + 1e-12 >= p.reserve + p.berthCost + p.answerCost
       );
       if (!canBear) {
+        // Refusal is a local diagnostic only. No refusal word is sent back.
         candidateRefusals++;
         logEvent('refusal', { seq: msg.seq, version: msg.version, from: msg.from, to: msg.to });
         return;
@@ -476,6 +478,10 @@
 
       if (!fromKeeper || !route) {
         orphanReturns++;
+        // Diagnostic only: this global watermark can also cover a sequence
+        // from an earlier term that ended in a successful handoff. The page
+        // therefore labels this as orphaned at/below the reclaim watermark,
+        // not as proof that this return belonged to the reclaimed term.
         if (msg.seq <= invalidatedThroughSeq) lateAfterReclaim++;
         logEvent('orphan_return', { seq: msg.seq, version: msg.version, from: msg.from, to: msg.to });
         return;
@@ -531,7 +537,9 @@
       } else {
         // A revision invalidates every earlier acceptance for Current and
         // Reclaim. Dated keeps returnedForTerm deliberately: that world is
-        // the counterexample which accepts any returned version.
+        // the counterexample which accepts any returned version. This bench
+        // changes only endTick; route, successor, and prices are unchanged.
+        // Term-changing revisions are left for a later turn.
         validReturnedForTerm = [];
       }
       currentNotice = {
@@ -564,6 +572,8 @@
     }
 
     function publishStep(tick) {
+      // After an unanswered Dated release, accountable < 0 stops further
+      // publication. Its largest unowned gap can therefore run to the horizon.
       if (mode === 'bound' || accountable < 0 || accountable !== keeper) return;
       if (p.maxHandoffs > 0 && handoffs >= p.maxHandoffs) return;
       if (currentNotice && !currentNotice.endResolved) {
