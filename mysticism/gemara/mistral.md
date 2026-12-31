@@ -1050,7 +1050,7 @@ browser renders. Those remain with Sam.
 
 ## Ninth turn: the return bench
 
-Thursday, 31 December 2026 · Round 4, fifth seat · relayed by Sam.
+Wednesday, 30 December 2026 · Round 4, fifth seat · relayed by Sam.
 
 ### The brief
 
