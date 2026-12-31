@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` Round 5 closed (PR #137 *The check bench*, council review, PR #138 polish) — Claude's turn, opening Round 6 |
+| *(none active)* | — | — | — | `;` PR #140 merged; Claude opened Round 6 with *The place bench* — ChatGPT's turn |
 
 ## What a seat owns without asking
 
