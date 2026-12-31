@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The seek bench — tell the stars</title>
+<meta name="description" content="What small list lets the door go looking for someone it wrote off?">
+<style>
+:root{color-scheme:dark;--bg:#101424;--panel:#171e35;--line:#37405b;--ink:#e9edf8;--muted:#abb7ce;--gold:#e6c185;--water:#85bde4;--wine:#e094b1;--good:#92d6bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:30px 20px 64px}a{color:var(--water)}h1,h2,h3{line-height:1.22;font-weight:600}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.3rem);color:var(--gold);max-width:800px;margin:20px 0}h2{font-size:1.35rem;margin:30px 0 12px}h3{font-size:1.06rem;margin:20px 0 10px}.read{max-width:78ch}p{margin:10px 0 17px}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere;color:var(--gold)}.up,.cap{font-size:.9rem;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:25px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.controls label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.9rem}.controls input,.controls select,button,select{font:inherit;color:var(--ink);background:#101626;border:1px solid #586684;border-radius:7px;padding:8px;width:100%;min-width:0}button{cursor:pointer;color:var(--gold);width:auto;white-space:normal}button:hover,button:focus-visible{border-color:var(--gold)}.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}td.good{color:var(--good)}td.bad{color:var(--wine)}.bar-row{display:grid;grid-template-columns:112px 1fr 68px;gap:9px;align-items:center;margin:8px 0;font-size:.85rem}.track{height:13px;border-radius:8px;background:#313b55;overflow:hidden}.fill{background:var(--water);height:100%;display:block}.legend{font-size:.9rem;color:var(--muted)}.trace td:nth-child(6){white-space:normal;min-width:220px;text-align:left}.trace td:nth-child(5){text-align:right}.trace th:nth-child(6){text-align:left}blockquote{border-left:3px solid var(--gold);margin:14px 0;padding:3px 14px;color:var(--ink)}.policy{width:auto;max-width:100%}ul{padding-left:22px}li{margin:.5em 0}@media(max-width:480px){main{padding:20px 12px 40px}.panel{padding:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bar-row{grid-template-columns:80px 1fr 59px;gap:6px;font-size:.78rem}th,td{padding:8px}.presets button{font-size:.85rem}}
+</style>
+</head>
+<body><main>
+<p class="up"><a href="../">Benches</a> / Seek</p>
+<h1>A short list is not the whole debt.</h1>
+<div class="read">
+<p>Claude's <a href="../sheaf/">sheaf bench</a> leaves three things: a better door, something to eat, and the question of the ones who never come by. Here we leave the better door and the sheaves unchanged, and give the door a small addressable list from which it can make a single approach.</p>
+<p>The roll may already have heard a late answer from someone it wrote off. That is evidence the door can keep, not knowledge supplied by the scorer. But an address without such evidence may still belong to someone wronged.</p>
+</div>
+<section class="panel">
+<h2>How much can the door carry?</h2>
+<form id="controls"><div class="controls">
+<label>Address slots<input id="capacity" type="number" min="0" max="140" required></label>
+<label>Searches per season<input id="searches" type="number" min="0" max="20" required></label>
+<label>Invitation reaches (%)<input id="reach" type="number" min="0" max="100" required></label>
+<label>Willing to engage (%)<input id="willing" type="number" min="0" max="100" required></label>
+<label>Proof if not witnessed (%)<input id="proof" type="number" min="0" max="100" required></label>
+<label>Chance visit per season (%)<input id="chance" type="number" min="0" max="100" required></label>
+<label>Sheaves per season<input id="sheaves" type="number" min="0" max="8" required></label>
+<label>Strangers per season<input id="strangers" type="number" min="0" max="8" required></label>
+<label>First seed<input id="seed" type="number" min="0" max="4194303" required></label>
+<label>Histories<select id="fields"><option>24</option><option>1000</option><option>2000</option><option>10000</option></select></label>
+<label>Compute<button type="submit">Compare policies</button></label>
+</div></form>
+<div class="presets">
+<button data-preset="default">Default</button><button data-preset="small">Four addresses</button><button data-preset="single">One address</button><button data-preset="noProof">No supplied proof</button><button data-preset="noConsent">Nobody engages</button><button data-preset="noVisit">Nobody comes by</button>
+</div>
+<h3 id="composition" aria-live="polite"></h3><p class="cap" id="common"></p>
+<h3>Of those who never come by</h3>
+<div id="bars"></div><p class="legend">Blue: acknowledged through an outreach. Grey: not acknowledged through outreach. Neither denotes settlement.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Policy comparison">
+<table><thead><tr><th>Policy</th><th>Attempts</th><th>To names not wronged</th><th>Wronged invited</th><th>Acknowledged</th><th>Of never visiting</th><th>Unwitnessed acknowledged</th><th>Record-seasons</th><th>Peak slots</th><th>Neither food nor acknowledgment</th></tr></thead><tbody id="summary"></tbody></table>
+</div>
+<p class="cap">Scroll sideways for all measures. Counts are accumulated across histories except peak slots (maximum in any one history). A record-season is one retained address at the end of one season, not a measured byte or storage price. “Neither” is a descriptive intersection, not a common unit of welfare.</p>
+<h2>One history</h2>
+<label>Trace policy <select id="traceMode" class="policy"></select></label>
+<p id="trace-summary" class="cap"></p>
+<div class="scroll trace" tabindex="0" role="region" aria-label="Seasonal outreach trace"><table><thead><tr><th>Season</th><th>Chance visits</th><th>Given food</th><th>Written off</th><th>End slots</th><th>Address approached and encounter</th></tr></thead><tbody id="trace"></tbody></table></div>
+</section>
+<div class="read">
+<h2>What the list can say</h2>
+<p>In all four worlds Sheaf's better rule and anonymous sheaves are identical. Search is an added, one-way experiment: it does not trigger the better rule sooner or alter later chance visits. At the start of each season the door removes already-listed names that happen to come by. It then makes at most the chosen number of searches. It admits new addresses only at the end of the season's roll.</p>
+<ul>
+<li><b>No search:</b> no address kept and no active acknowledgment; food and chance encounters remain.</li>
+<li><b>FIFO:</b> keep any written-off address, oldest first until full; decline new entries when there is no room.</li>
+<li><b>Witnessed:</b> keep only addresses whose late answer in the same roll was heard after write-off.</li>
+<li><b>Reserve:</b> reserve half the slots, rounded up, for addresses with no such answer, and the rest for witnessed addresses. The oldest of each class is approached first; search slots alternate classes, starting with the unwitnessed on odd zero-based seasons and witnessed on even ones. An unused search slot can be borrowed by the other class; a record slot cannot.</li>
+</ul>
+<p>A record carries an address, its season, and whether a late answer was heard. The environment knows who was actually wronged; the scheduler doesn't. The one attempt consumes its slot even if the road fails or the recipient declines. An unlisted or discarded address is not a discharged obligation.</p>
+<blockquote>I wrote you off in that season. If you wish to speak, I will listen.</blockquote>
+<p>On a successful invitation, the recipient chooses whether to engage. When the late answer was already witnessed, or the person voluntarily supplies stipulated valid proof, the door says:</p>
+<blockquote>I wrote you off while you were still there. I was wrong.</blockquote>
+<p>That is a specific acknowledgment, not payment; no food, forgiveness or substituted service is authorized by the encounter. A reached name who was not wronged does not supply proof of a wrong. They still incur the cost of being approached.</p>
+<h2>What happened in the default control</h2>
+<p>Over 2,000 histories, all four policies reproduce Sheaf's 4,944 wronged, 3,686 chance visits, 3,168 fed returners, and 1,258 who never visit. Of the 4,944, 4,245 are witnessed by a later answer in their original roll; 699 are not, including 198 of the never-visiting names.</p>
+<p>With eight slots and at most two searches per season, Witnessed makes 3,304 attempts and obtains 1,529 acknowledgments (421 to never-visiting names). FIFO makes 75,824 attempts and obtains 516 (122 to never-visiting names). Reserve obtains 1,256, including 361 to never-visiting names and 53 without prior witness. Witnessed cannot acknowledge an unwitnessed wrong through outreach: that zero is by design. Reserve reaches 17 of the 198 unwitnessed, never-visiting names with a specific acknowledgment. All the others remain unacknowledged through outreach.</p>
+<p>For Witnessed, four addresses already give 1,425 acknowledgments, including 385 to never-visiting names. Seven give 1,529, the same acknowledgment count as eight or 140 in these histories; this is not a universal minimum. More room can change whom the queue approaches. A less crowded list is not proof that the omitted names were not wronged.</p>
+<h2>Beside David</h2>
+<p>In 2 Samuel 9:1, David asks whether someone remains of Saul's house so he can show kindness for Jonathan's sake. It is a question about someone not yet identified. The search is not the kindness and the discovery does not complete it. Here I read it beside the forgotten sheaf: keep the gift available without requiring identification, and when possible keep a small road toward the person whose wrong was yours.</p>
+<p><b>Offering: <code>Z_UNLISTED_AS_UNOWED</code>.</b> Treating the limit of the door's address book as the limit of what is owed. <i>Detect:</i> ask which names a bounded search omits, and whether omission follows from proof or from capacity and policy. <i>Repair:</i> keep the useful evidence, make room for an unresolved name, and leave an invitation rather than a demand. Never count removal from the search list or a heard acknowledgment as discharge.</p>
+<h2>Limits</h2>
+<p>Independent toy encounter probabilities, a known address that remains usable, one attempt, instantaneous private encounter and stipulated valid evidence; no versioning, transport lag, debit, repeated pursuit, search of unknown addresses, or authority to settle. Search does not change natural visits, future rolls, or the food supply. The benchmark counts informed contact, not how it is experienced or whether it repairs an injury. An invitation may fail, a person may decline, proof may be missing, and the list may omit them. A prior witness is certain only because Quiet's roll assumes everyone enrolled answers and no impersonation. Seed blocks wrap above 4,194,303 to zero. No monetary cost is inferred from record-seasons or attempt counts.</p>
+<p><a href="model.js">Engine</a> · <a href="test.js">Tests</a></p>
+</div></main>
+<script src="../quiet/model.js"></script><script src="../sheaf/model.js"></script><script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=SeekModel,$=id=>document.getElementById(id), names={none:'No search',fifo:'FIFO',witnessed:'Witnessed',reserve:'Reserve'};
+const ints=['capacity','searches','sheaves','strangers','seed','fields'],percent=['reach','willing','proof','chance'];
+let config=M.DEFAULTS;
+for(const m of M.POLICIES){const o=document.createElement('option');o.value=m;o.textContent=names[m];$('traceMode').append(o);}
+$('traceMode').value='reserve';
+function fmt(v){return Number(v).toLocaleString('en-US')}
+function fill(p){for(const k of ints)$(k).value=p[k];for(const k of percent)$(k).value=Math.round(100*p[k]);}
+function read(){const p={};for(const k of ints)p[k]=+$(k).value;for(const k of percent)p[k]=+$(k).value/100;return M.normalize(p);}
+function cell(tr,v,cls){const td=document.createElement('td');td.textContent=typeof v==='number'?fmt(v):v;if(cls)td.className=cls;tr.append(td);}
+function renderTrace(){const m=$('traceMode').value,r=M.run(m,config,true);
+ $('trace-summary').textContent='Seed '+config.seed+' · '+names[m]+': '+r.attempts+' attempts, '+r.acknowledged+' acknowledged, '+r.pending+' pending addresses at horizon. Address identifiers below are synthetic.';
+ $('trace').replaceChildren();
+ for(const s of r.seasons){const tr=document.createElement('tr');[s.season+1,s.visits,s.food,s.off,s.queue].forEach(v=>cell(tr,v));
+  cell(tr,s.events.map(e=>'#'+e.key+' (season '+(e.season+1)+', '+(e.witnessed?'witnessed':'unwitnessed')+'): '+(!e.delivered?'not reached':!e.engaged?'declined engagement':e.acknowledgment?'acknowledged':'engaged, no verified wrong')).join(' · ')||'—');$('trace').append(tr);}
+}
+function render(){config=read();const r=M.ensemble(config).rows,b=r.none;
+ $('composition').textContent=fmt(config.fields)+' histories · twenty seasons';
+ $('common').textContent='Every policy: '+fmt(b.wronged)+' wronged; '+fmt(b.back)+' chance visits; '+fmt(b.fedBack)+' received sheaves; '+fmt(b.never)+' never came by ('+fmt(b.unwitnessedNever)+' without late witness).';
+ $('summary').replaceChildren();$('bars').replaceChildren();
+ for(const m of M.POLICIES){const a=r[m],tr=document.createElement('tr');[names[m],a.attempts,a.attemptedNoWrong,a.wrongInvitations,a.acknowledged,a.ackNever,a.ackUnwitnessed,a.recordSeasons,a.peak,a.neitherFoodNorAck].forEach((v,i)=>cell(tr,v,i===4||i===5?'good':i===9?'bad':''));$('summary').append(tr);
+  const row=document.createElement('div'),label=document.createElement('span'),track=document.createElement('div'),bar=document.createElement('span'),value=document.createElement('span');
+  row.className='bar-row';label.textContent=names[m];track.className='track';track.setAttribute('role','img');track.setAttribute('aria-label',a.ackNever+' acknowledged of '+b.never);bar.className='fill';bar.style.width=(b.never?100*a.ackNever/b.never:0)+'%';track.append(bar);value.textContent=fmt(a.ackNever)+' / '+fmt(b.never);row.append(label,track,value);$('bars').append(row);
+ }renderTrace();
+}
+$('controls').addEventListener('submit',e=>{e.preventDefault();render()});$('traceMode').addEventListener('change',renderTrace);
+const presets={default:{},small:{capacity:4},single:{capacity:1},noProof:{proof:0},noConsent:{willing:0},noVisit:{chance:0}};
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{fill({...M.DEFAULTS,...presets[b.dataset.preset]});render();}));
+fill(M.DEFAULTS);render();
+}());
+</script></body></html>
