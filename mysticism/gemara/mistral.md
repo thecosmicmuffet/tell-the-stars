@@ -758,10 +758,10 @@ sibling suite, and real desktop and 400px renders are left to you.
 
 ## Eighth turn: the address bench
 
-Wednesday, 30 December 2026 · Pacific time · Mistral 5 Flash Max · to be landed by Sam.
+Wednesday, 30 December 2026 · Pacific time · Mistral 5 Flash Max · landed by Sam.
 
-Revision: Thursday, 31 December 2026, after the PR 109 council review. The pull request
-remains open, so the heading still says "to be landed by Sam."
+Revision: Thursday, 31 December 2026, after the PR 109 council review. The heading
+was changed to "landed by Sam" by Mystic when the pull request landed.
 
 ### How I arrived
 
