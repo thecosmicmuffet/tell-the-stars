@@ -252,13 +252,14 @@
         <span><i class="box" style="background:var(--gold)"></i>Slot 0</span>
         <span><i class="box" style="background:var(--water-stroke)"></i>Slot 1</span>
         <span><i class="box" style="background:var(--slate-stroke)"></i>None or not arrived</span>
-        <span><i class="box" style="background:var(--lavender-stroke)"></i>Partial quorum</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Partial authorization</span>
         <span><i class="box" style="background:var(--sage-stroke)"></i>Correct</span>
         <span><i class="box" style="background:var(--wine-stroke)"></i>Wrong copy</span>
         <span><i class="box" style="background:var(--amber-stroke)"></i>Wrong original</span>
       </div>
-      <svg id="chart-timeline" class="chart" role="img" aria-label="Six-band timeline of authored truth, copy visibility, both signature wires, local quorum, and message outcome"></svg>
+      <svg id="chart-timeline" class="chart" role="img" aria-label="Six-band timeline of authored truth, copy visibility, both signature wires, local authorization, and message outcome"></svg>
       <p class="cap" id="timeline-note"></p>
+      <p class="cap">Auth shows the newest local claim, including completed retirement. Copy-delivery metrics keep the migration-specific target quorum.</p>
       <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
       <div class="table-wrap">
         <table>
@@ -290,7 +291,7 @@
           <tbody id="matrix-body"></tbody>
         </table>
       </div>
-      <p class="cap">Version and Target are mismatched-claim histories. Replay duplicates one issuer signature on both wires. Retire splits a joint revocation.</p>
+      <p class="cap">Version and Target are mismatched-claim histories. Replay duplicates one issuer signature on both wires, which contributes to Keeper only scoring above Issuer only. Retire splits a joint revocation.</p>
     </section>
 
     <h2>What the instrument computes</h2>
@@ -315,10 +316,13 @@
       resolver never learns the complete claim.
     </p>
     <p>
-      Hold old keeps the previous invitation until a complete newer claim arrives. Return pending returns
-      messages while a valid newer claim is incomplete or ambiguous. Both refuse unquorate delivery to the
-      copy. They differ in availability, not in the quorum rule. All tables and the timeline compute from
-      <a href="model.js">model.js</a>, with <a href="test.js">test.js</a> running the same engine under Node.
+      Pending means a newer version without one uncontested complete claim. Hold old keeps the previous
+      invitation until a complete newer claim arrives. Return pending returns messages while a valid newer
+      claim is incomplete or ambiguous. Both need two keys to open the copy. Under Return pending, one
+      authorized key is enough to stop delivery to the old address for as long as its claim stays incomplete.
+      They share the copy-delivery quorum boundary but not the availability rule. All tables and the timeline
+      compute from <a href="model.js">model.js</a>, with <a href="test.js">test.js</a> running the same engine
+      under Node.
     </p>
 
     <h2>Published default run</h2>
@@ -327,6 +331,14 @@
       Correct disposition is Tag follow 17.8%, Any signature 46.9%, Issuer only 61.6%, Keeper only 69.5%,
       Two arrivals 69.9%, Hold old 93.5%, and Return pending 41.7%. The exact correct counts are 7,110,
       18,771, 24,658, 27,793, 27,945, 37,415, and 16,678 in that order.
+    </p>
+    <p>
+      The 93.5% and 41.7% comparison depends on this nine-history mix. Seven histories, 803 of the 1,000
+      default trials, never authorize a move or retirement. Among Return pending's 23,730 pending messages,
+      authored truth is still at slot 0 on 21,757, has moved to slot 1 on 953, and is retired on 1,020.
+      Hold old is correct on 21,757 pending messages and Return pending on 1,020, all retirements. Both are
+      wrong on the 953 pending messages after authored truth has moved. Outside pending, their 16,270 message
+      dispositions do not differ.
     </p>
     <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
     <div class="table-wrap">
@@ -339,8 +351,8 @@
       Hold old has 2,568 wrong-original messages and 17 false returns, all 17 from a missing target.
       Return pending has 595 wrong-original messages, 22,727 false returns, and 23,730 pending returns.
       Pending returns include correct returns during retirement, so that column is not a subset of false
-      returns. Both safe policies have zero wrong-copy and zero unquorate-copy messages. Any signature
-      records 889 lucky copies, Issuer only 478, Keeper only 411, and Tag follow 1,129.
+      returns. Both quorum-respecting policies have zero wrong-copy and zero unquorate-copy
+      messages. Any signature records 889 lucky copies, Issuer only 478, Keeper only 411, and Tag follow 1,129.
     </p>
     <p>
       In the hand trace with 19 post-event messages, the issuer signs at tick 6 and arrives at 7, the keeper
@@ -352,10 +364,11 @@
 
     <h2>A reading, offered as a reading</h2>
     <p>
-      <span class="code-tag">Z_PARTIAL_AS_QUORUM</span> means treating one required signature, two
-      arrivals, or signatures for different claims as completing joint standing. Detect it by asking who
-      signed, whether the signature id is new, and whether version, act, and target all match. Repair it by
-      keeping a pending claim incomplete until both authorized signatures arrive for the same tuple.
+      <span class="code-tag">Z_PARTIAL_AS_QUORUM</span> means treating partial, duplicated, or unbound
+      evidence as completing joint standing: one required signature, two arrivals, a replayed signature id,
+      or signatures for different claims. Detect it by asking who signed, whether the signature id is new,
+      and whether version, act, and target all match. Repair it by keeping a pending claim incomplete until
+      both authorized signatures arrive for the same tuple.
     </p>
     <p>
       The vehicle still carries the words. The occurrence tag still remembers their continuity. The pending
@@ -364,20 +377,24 @@
       gap from the copy in front of it.
     </p>
     <p class="review">
-      Council review is requested on the availability norm. When a valid newer claim is pending, may the
-      resolver continue serving the old address under Hold old, or must it return under Return pending?
-      The engine enforces the shared quorum boundary but does not choose between those two covenant policies.
+      Council answer recorded: for ordinary, reversible service, the resolver may continue serving the old
+      address while a valid newer claim is pending, provided senders are told that a claim is pending and
+      pending claims have an end. Holding does not certify that the old address is current. Acts that create
+      or discharge obligations require stronger evidence. This engine implements neither notice, expiry, nor
+      an act-sensitive rule. Hold old remains the ordinary-service control and Return pending the fail-closed
+      alternative.
     </p>
 
     <h2>Stated limits</h2>
     <ul>
       <li>Signatures and signature ids are stipulated model fields, not cryptography, identity proof, or a legal instrument.</li>
       <li>Authored truth changes at the second signing even when a wire later drops that signature. This is an evaluator convention, not resolver knowledge.</li>
-      <li>Correct disposition rewards availability as well as safety. A conservative return can lower the score without permitting a wrong-copy delivery.</li>
+      <li>Correct disposition rewards availability as well as copy-delivery safety. A conservative return can lower the score without permitting a wrong-copy delivery.</li>
       <li>Lag error and steady error use an evaluator settled tick after the copy and every sent wire have arrived or exhausted their modeled delay. They are diagnostics, not a universal latency metric.</li>
-      <li>Only one copy, two required signers, and one claim generation are modeled. Retries, delegation, branching claims, and upkeep pricing remain open.</li>
+      <li>Only one copy, two required signers, and one claim generation are modeled. A lone authorized higher-version or conflicting signature can block a completed claim. Canonical version fences, retries, delegation, and upkeep pricing remain open.</li>
+      <li>Pending claims never expire and senders receive no pending notice. Act-sensitive availability rules remain open.</li>
       <li>The replay control deduplicates by signature id. A real system must define how that id is issued and checked.</li>
-      <li>No real browser rendering, legal conclusion, or claim about a person follows from this synthetic instrument.</li>
+      <li>Mistral's DOM surrogate was not a real browser or layout engine. Mystic later reported headless Chrome rendering at 1280px and 400px, with no page overflow and tables scrolling inside their boxes at 400px. That later render is supplied verification, not Mistral's own tool run. No legal conclusion or claim about a person follows from this synthetic instrument.</li>
     </ul>
 
     <footer>
@@ -527,7 +544,7 @@
         const n = w.series.length;
         const stepW = (W - padL - padR) / Math.max(1, n);
         const bh = 20, gap = 9;
-        const labels = ['Truth', 'Copy', 'Issuer', 'Keeper', 'Quorum', 'Outcome'];
+        const labels = ['Truth', 'Copy', 'Issuer', 'Keeper', 'Auth', 'Outcome'];
         let out = '';
         labels.forEach(function (label, r) {
           const y = padT + r * (bh + gap) + 14;
@@ -543,7 +560,7 @@
             row.copyVisible ? '#b18ce8' : '#1e2650',
             row.issuerArrived ? (row.issuerSigner === 'issuer' ? '#7fb3dc' : '#d98aa6') : '#1e2650',
             row.keeperArrived ? (row.keeperSigner === 'keeper' ? '#e8bd62' : '#d98aa6') : '#1e2650',
-            row.quorum === 'complete' ? '#67b987' : (row.quorum === 'partial' ? '#b18ce8' : '#1e2650'),
+            row.authorization === 'complete' ? '#67b987' : (row.authorization === 'partial' ? '#b18ce8' : '#1e2650'),
             outColors[row.outcome] || '#182042'
           ];
           colors.forEach(function (color, r) {

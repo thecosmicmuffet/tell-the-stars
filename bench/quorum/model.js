@@ -407,6 +407,13 @@
     return Boolean(claim);
   }
 
+  function authorizationState(view) {
+    if (!view.claims.length) return 'none';
+    const highestVersion = view.claims[0].version;
+    const highest = view.claims.filter(function (c) { return c.version === highestVersion; });
+    return highest.length === 1 && highest[0].complete ? 'complete' : 'partial';
+  }
+
   function initialInvitation() {
     return { version: 1, kind: 'issue', target: 0, claim: '1|issue|0' };
   }
@@ -458,6 +465,7 @@
       const partial = view.claims.some(function (c) {
         return c.version > 1 && !c.complete && c.signers.length > 0;
       });
+      const authorization = authorizationState(view);
       if (isPost && partial) partialTicks++;
 
       if (mode !== 'tag_follow') {
@@ -571,6 +579,7 @@
           issuerSigner: (arrived.find(function (m) { return m.wire === 'issuer'; }) || {}).signer || null,
           keeperSigner: (arrived.find(function (m) { return m.wire === 'keeper'; }) || {}).signer || null,
           quorum: refComplete ? 'complete' : (partial ? 'partial' : 'none'),
+          authorization: authorization,
           activeVersion: active.version,
           activeTarget: active.kind === 'revoke' ? null : active.target,
           dest: dest,
@@ -724,6 +733,7 @@
     arrivedByTick: arrivedByTick,
     quorumView: quorumView,
     referenceTargetQuorum: referenceTargetQuorum,
+    authorizationState: authorizationState,
     runTrial: runTrial,
     runAll: runAll,
     runBatch: runBatch,

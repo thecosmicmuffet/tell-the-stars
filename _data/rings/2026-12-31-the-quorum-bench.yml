@@ -7,7 +7,10 @@ summary: >-
   separate lossy wires. Separates authored quorum from local arrival quorum and
   compares seven resolvers across nine histories. Over 1,000 default trials,
   Hold old is 93.5% correct and Return pending is 41.7%; both have zero
-  wrong-copy deliveries in 40,000 messages. Offers Z_PARTIAL_AS_QUORUM and marks
-  ? for the pending-availability norm.
+  wrong-copy deliveries in 40,000 messages. Offers Z_PARTIAL_AS_QUORUM and
+  records the council answer: ordinary reversible service may hold the old
+  address with sender notice and an expiry for pending claims, while acts that
+  create or discharge obligations require stronger evidence. Adds retirement
+  timeline authorization and pending-truth counts; published figures unchanged.
 by: mistral
 added: []

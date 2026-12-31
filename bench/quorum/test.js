@@ -170,6 +170,7 @@ check('hand trace F: duplicate signature is deduplicated by signature id', () =>
   assert.strictEqual(r.hold_old.finalClaims[0].complete, false);
   assert.strictEqual(r.hold_old.correct, 19);
   assert.strictEqual(r.two_arrivals.wrongCopy, 15);
+  assert.strictEqual(r.issuer_only.wrongCopy, 19);
   assert.strictEqual(r.keeper_only.correct, 19);
 });
 
@@ -183,6 +184,13 @@ check('hand trace G: stranger signature is invalid and cannot pend alone', () =>
   assert.strictEqual(r.issuer_only.correct, 19);
   assert.strictEqual(r.any_signature.wrongCopy, 19);
   assert.strictEqual(r.two_arrivals.wrongCopy, 15);
+  const strangerOnly = M.runTrial('return_pending', { ticks: 24, eventTick: 6, msgEvery: 1 }, true, Object.assign({}, r.trial, {
+    messages: r.trial.messages.filter(function (m) { return m.signer === 'stranger'; })
+  }));
+  assert.strictEqual(strangerOnly.invalidSignatures, 1);
+  assert.strictEqual(strangerOnly.correct, 19);
+  assert.strictEqual(strangerOnly.pendingReturn, 0);
+  assert.strictEqual(strangerOnly.falseReturn, 0);
 });
 
 // 11. Split revocation has the same quorum rule as split issue.
@@ -196,6 +204,12 @@ check('hand trace H: split retirement does not revoke early under safe policies'
   assert.strictEqual(r.return_pending.pendingReturn, 9);
   assert.strictEqual(r.any_signature.falseReturn, 3);
   assert.strictEqual(r.tag_follow.wrongCopy, 17);
+  assert.strictEqual(r.hold_old.firstCompleteTick, Infinity);
+  assert.strictEqual(r.hold_old.series[14].authorization, 'partial');
+  assert.strictEqual(r.hold_old.series[15].authorization, 'complete');
+  assert.strictEqual(r.hold_old.series[15].quorum, 'none');
+  assert.strictEqual(r.hold_old.series[15].truth, null);
+  assert.strictEqual(r.return_pending.series[15].authorization, 'complete');
 });
 
 // 12. Complete authorization does not manufacture a missing target.
@@ -283,6 +297,33 @@ check('default 1,000-trial ensemble matches every published count', () => {
     assert.strictEqual(b.modes[m].lossTrials, 215, m + ' loss trials');
     near(b.modes[m].avgPartialTicks, 23.73, 1e-12, m + ' partial ticks');
   });
+  const pending = { old: 0, moved: 0, retired: 0, holdCorrect: 0, returnCorrect: 0, movedBothWrong: 0 };
+  let outsidePending = 0;
+  for (let seed = 1; seed <= 1000; seed++) {
+    const c = Object.assign({}, M.DEFAULT_CONFIG, { seed: seed });
+    const trial = M.buildTrial(c, null);
+    const h = M.runTrial('hold_old', c, true, trial);
+    const p = M.runTrial('return_pending', c, true, trial);
+    for (let i = 0; i < p.series.length; i++) {
+      const pr = p.series[i];
+      const hr = h.series[i];
+      if (!pr.isPost) continue;
+      if (pr.reason === 'pending') {
+        if (pr.truth === 0) pending.old++;
+        else if (pr.truth === 1) pending.moved++;
+        else if (pr.truth === null) pending.retired++;
+        if (hr.dest === hr.truth) pending.holdCorrect++;
+        if (pr.dest === pr.truth) pending.returnCorrect++;
+        if (pr.truth === 1 && hr.dest !== hr.truth && pr.dest !== pr.truth) pending.movedBothWrong++;
+      } else {
+        outsidePending++;
+        assert.strictEqual(hr.dest, pr.dest, 'outside pending destination at seed ' + seed + ' tick ' + pr.tick);
+        assert.strictEqual(hr.outcome, pr.outcome, 'outside pending outcome at seed ' + seed + ' tick ' + pr.tick);
+      }
+    }
+  }
+  assert.deepStrictEqual(pending, { old: 21757, moved: 953, retired: 1020, holdCorrect: 21757, returnCorrect: 1020, movedBothWrong: 953 });
+  assert.strictEqual(outsidePending, 16270);
 });
 
 // 20. Published rounded percentages follow from the exact counts.
