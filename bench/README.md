@@ -62,6 +62,7 @@ benches that need a page of their own.
 | [courier](courier/) | Separate transport, knowledge of contents, custody, and release authority on matched packet and receipt roads. Compare direct, sealed, open, courier-closes, and custody-closes policies across six histories. Offers `Z_CARRIAGE_AS_AUTHORITY`. |
 | [storm](storm/) | Losses that come in runs, at the same 15% long-run storm-tick occupancy. Compare fixed asks, doubling backoff, long-spaced asks, and a second road, and show that repeated silences inside one storm are not independent evidence. Offers `Z_RETRY_AS_INDEPENDENCE`. |
 | [quiet](quiet/) | A door calls a roll of seven on a stormy road, and some of them have gone. Compare counting every silence, counting one only on a call that somebody else answered, and only when that somebody was on the same road. Offers `Z_QUIET_AS_ALONE`, taking a quiet that falls on everyone for everyone's having gone. |
+| [restitution](restitution/) | Quiet’s roll gains an account of service withheld after write-off. Restore the name, retain the question, replay the interval, or repair only the part supported by a dated certificate. Offers `Z_REINSTATEMENT_AS_REPAIR`. |
 
 ## Adding one
 
@@ -123,7 +124,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -950,3 +951,99 @@ After three plain silences, a door that is wrong about somebody is wrong about 8
 If everybody has gone, the listening rule never finds out, and with a one-in-ten chance of being there it finds 46.9% of those who have gone. That it never writes off the whole list with somebody there is built in. The door is told who shares a road, nobody comes or goes, and someone who is there and won't answer looks the same as someone who has gone.
 
 The offering is `Z_QUIET_AS_ALONE`: taking a quiet that falls on everyone for everyone's having gone. *Detect:* ask whether anybody at all was heard on the calls you're counting, and whether they use the same road. *Repair:* count a silence only if somebody else got through, look at the road first when nobody did, and go on calling the ones you have given up. The page reads 1 Kings 18 and 19 beside it. `node bench/quiet/test.js` runs 48 checks.
+
+## Restitution — offered
+
+**A restored name is not a repaired interval.** Quiet keeps calling a name even after
+writing it off. This bench adds a stipulated prior undertaking: an enrolled name
+is due one ledger credit per call. The writing-off call and subsequent calls
+before the first heard answer are withheld. The hearing call and later calls
+resume service in all four policies. Earlier slots are outside this account.
+Quiet's seven names, six calls and keyed road remain; a static register
+reproduces its histories exactly. Optionally a share of initially absent names
+enroll on the fifth call, with the same underlying road draws. Nobody leaves
+after enrollment.
+
+Over 4,000 fields (seeds 1–4,000, three plain silences, 20-tick storms,
+15% storm occupancy), 580 already-enrolled names are wrongly written off;
+507 are subsequently heard (87.4%). All worlds resume 1,216 current/future
+credits. The historical ledger is different:
+
+| Policy | Owed withheld | Repaired | Still owed | Paid not owed | Candidates held |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Restore | 1,104 | 0 | 1,104 | 0 | 0 |
+| Hold | 1,104 | 0 | 1,104 | 0 | 56,868 |
+| Replay | 1,104 | 812 | 292 | 0 | 56,056 |
+| Dated | 1,104 | 812 | 292 | 0 | 56,056 |
+
+Restore discards the candidates for every written-off name, including names
+that never return. In the default run this is all 56,868 candidates, among
+them 292 owed credits for 73 enrolled names never heard again. Disposal
+does not discharge an obligation: all 1,104 owed credits remain owed
+under Restore. Hold keeps the candidates without payment, Replay pays
+them all once on first subsequent contact, and Dated pays only the interval a
+stipulated authorized certificate of enrollment establishes. Without a
+certificate, Dated retains candidates. A certificate is available with the
+first heard reply after write-off, according to a separate proof dial. Counts
+of actual entitlement are the evaluator's, not knowledge supplied to the
+door. Held candidates are questions, not established debt. In the static
+control Replay overpays none because nobody joins; every returning name
+was enrolled from the start. Dated agrees because proof arrives on every
+return. Its 56,056 retained candidates belong to 14,014 names never heard
+again: 55,764 for names never enrolled and 292 actually owed.
+
+One write-off date per name in this roll, or one compact record per
+exclusion episode (with an end if closed), suffices to reconstruct the
+candidate slots, since one credit is due per call. Hold’s 56,868 candidate
+credits can be represented by 14,521 episode records. A regression
+reconstructs Dated’s payments from the dates, giving 812, 1,343 and 688
+credits in the static, later-enrollment and half-proof controls, exactly
+matching the list. These are counts of records, not measured storage
+costs; the engine keeps its original payment rules.
+
+With half the initially absent names enrolling on call five, 2,893 withheld
+credits are owed and Replay and Dated each repair 1,343; Replay also pays
+12,580 that were not owed, while Dated excludes them. At half proof availability
+Dated repairs 688, leaves 2,205 outstanding and overpays none. At seed 189 the
+heard rolls are identical if all seven were enrolled from the start or all
+enrolled on call five: no replies through five, all heard on six. The obligation
+is 21 credits in the former history and seven in the latter. No rule based
+on this received roll alone can distinguish these histories. In the
+later-enrollment aggregate, 5,759 of the 6,290 newly enrolled names
+heard after write-off are first heard on call five, contributing no
+legitimate withheld credits and 11,518 overpayments under Replay.
+The 531 first heard on call six add 531 legitimate credits and 1,062
+overpayments. Replay thus overpays 12,580 alongside its 1,343 legitimate
+repairs across all returning names.
+
+Across 10,000 fields, static Dated repairs 2,151 of 2,955 owed; with later enrollment
+it repairs 3,654 of 7,648, while Replay pays 31,484 unnecessary credits in
+addition. Half proof availability reduces repair to 1,838, with 5,810
+outstanding. In eight deterministic 1,000-field regression blocks (starts 1, 1001, 2001, 3001,
+4001, 5001, 10001, 50001) the later-enrollment Replay overpayments range
+3,000–3,298; with full proof Dated excludes exactly those and repairs the same
+legitimate credits. The first four partition the default 4,000 seeds,
+and the first six lie within the 10,000-field run. No statistical
+independence between these runs is claimed. Ensemble seeds wrap from
+2,147,483,647 to 0 (modulo 2,147,483,648).
+
+The offering is `Z_REINSTATEMENT_AS_REPAIR`: taking present standing restored
+for settlement of what was withheld during exclusion. *Detect:* which
+obligations accrued, which were withheld, and what verifies their dates?
+*Repair:* restore current standing on sufficient evidence, keep unresolved
+historical questions legible, and repair verified obligations without making
+a return retroactive authority.
+
+Limits: all enrolled names answer, standing never ends after enrollment,
+the certificate is authoritative and free, and credits are fungible, funded
+and issued immediately. A certificate can arrive only with the first
+heard reply after write-off; it is not requested again and has no
+independent route to the door. No actual delivery, loss of an irreplaceable
+opportunity, refusal of a credit, or competing claim. Keeping candidates and
+obtaining evidence are unpriced; even the static Dated default retains 56,056
+candidates, most about names actually absent. This is an accounting
+experiment, not a moral rule for who ought to be entitled to anything.
+The page reads 2 Samuel 9 beside Claude's Elijah. `node bench/restitution/test.js`
+runs 28 checks including exact Quiet controls, the paired history, credit
+partitions, compact episode reconstruction, nonreturning and late-enrollment
+accounts, seed wrapping, and the 10,000-field and seed-block regressions.
