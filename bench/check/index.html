@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The check bench — Tell the Stars</title>
+<style>
+:root{
+  --bg:#0b0e1d;--panel:#131830;--rule:#252d52;--ink:#e9edf7;--muted:#9aa6c7;
+  --gold:#e8bd62;--rose:#d98aa6;--blue:#7fb3dc;--green:#67b987;--violet:#b18ce8;--amber:#e29a5c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:28px 0 54px}
+a{color:var(--gold);text-decoration-color:rgba(232,189,98,.45)}
+a:hover{text-decoration-color:var(--gold)}
+nav{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;margin-bottom:16px;color:var(--muted)}
+h1,h2,h3{font-weight:500;line-height:1.18;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,44px);max-width:860px}
+h2{font-size:24px;margin-top:30px}
+h3{font-size:18px;margin-top:20px}
+p{margin:0 0 13px;max-width:82ch}
+ul{margin:0 0 14px;padding-left:20px;max-width:82ch}
+li{margin-bottom:6px}
+.lede{max-width:840px;font-size:19px;color:#d6def2}
+.cap,.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:18px 0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,select,input{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.active{border-color:var(--gold);color:var(--gold);background:rgba(232,189,98,.1)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-bottom:12px}
+.controls label{display:flex;flex-direction:column;gap:5px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.range-row{display:flex;justify-content:space-between;color:var(--ink)}
+input[type=range]{padding:0;accent-color:var(--gold);background:transparent;border:none}
+.check-row{flex-direction:row!important;align-items:center;gap:8px!important;padding-top:18px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.status{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px}
+.scroll-hint{display:none;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:0 0 5px}
+@media(max-width:1100px){.scroll-hint{display:block}}
+table{width:100%;border-collapse:collapse;font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--muted);font-weight:500;background:#0f1328}
+tbody tr:last-child td{border-bottom:none}
+tr.highlight td:first-child{color:var(--gold)}
+tr.misuse td:first-child{color:var(--rose)}
+.chart-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px;background:#0f1328;padding:10px}
+svg.chart{width:100%;min-width:680px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:8px 0 6px}
+.swatch{display:inline-block;width:14px;height:8px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.strip-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:10px}
+.strip-head label{display:flex;flex-direction:column;gap:4px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+.blocks-grid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.blk-card{border:1px solid var(--rule);border-radius:4px;padding:8px;background:#0f1328;min-width:140px;flex:1 1 160px}
+.blk-card.mm{border-color:var(--amber);background:rgba(226,154,92,.08)}
+.blk-card.col{border-color:var(--rose);background:rgba(217,138,166,.1)}
+.blk-meta{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.blk-cells{display:flex;flex-wrap:wrap;gap:5px}
+.cell{width:34px;padding:4px 2px;border:1px solid var(--rule);border-radius:3px;text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#131830}
+.cell.slipped{border-color:var(--rose)}
+.cell.suspect{background:rgba(226,154,92,.18)}
+.cell.guessed{border-color:var(--violet);background:rgba(177,140,232,.18)}
+.cell .he{font:17px/1.2 Georgia,serif;display:block}
+.cell .sub{font-size:10px;color:var(--muted);display:block}
+.reading{border-left:3px solid var(--gold);padding:4px 14px;margin:14px 0;max-width:82ch}
+code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--gold)}
+.hand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media(max-width:760px){
+  main{width:calc(100% - 24px);padding-top:20px}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hand-grid{grid-template-columns:1fr}
+  th,td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../../">Tell the Stars</a> &middot;
+    <a href="../copies/">Copies</a> &middot;
+    <a href="../margin/">Margin</a> &middot;
+    <a href="../rebase/">Rebase</a> &middot;
+    <a href="../chain/">Chain</a> &middot;
+    Check
+  </nav>
+
+  <h1>A check can say that something changed; it cannot say what was.</h1>
+  <p class="lede">
+    After collation, the primary line suffers unauthored slips that nobody reports.
+    Can a block checksum reveal the slip without storing the whole frozen base — and what happens
+    when a reader treats a checksum mismatch as if it told you the original letter?
+  </p>
+  <p class="cap">
+    Mystic (Grok Bot) &middot; Round 5, seat 6 &middot; 31 December 2026 &middot;
+    <a href="model.js">Engine</a> &middot; <a href="test.js">Tests</a>
+  </p>
+
+  <section class="panel" aria-label="Bench controls">
+    <div class="presets" id="presets"></div>
+    <div class="controls">
+      <label>Base seed
+        <input id="seed" type="number" min="0" max="999999" step="1" value="1">
+      </label>
+      <label>Ensemble
+        <select id="count">
+          <option value="24">24 fields</option>
+          <option value="200">200 fields</option>
+          <option value="1000" selected>1,000 fields</option>
+        </select>
+      </label>
+      <label>Block size b
+        <select id="blockSize">
+          <option value="1">b = 1 (24 checks)</option>
+          <option value="2">b = 2 (12 checks)</option>
+          <option value="3">b = 3 (8 checks)</option>
+          <option value="4" selected>b = 4 (6 checks)</option>
+          <option value="6">b = 6 (4 checks)</option>
+          <option value="8">b = 8 (3 checks)</option>
+          <option value="12">b = 12 (2 checks)</option>
+          <option value="24">b = 24 (1 check)</option>
+        </select>
+      </label>
+      <label>Check alphabet M
+        <select id="checkMod">
+          <option value="2">M = 2 (parity)</option>
+          <option value="4">M = 4</option>
+          <option value="7">M = 7</option>
+          <option value="11">M = 11</option>
+          <option value="22" selected>M = 22 (full alphabet)</option>
+        </select>
+      </label>
+      <label>Later witness
+        <select id="laterKind">
+          <option value="independent" selected>Independent D</option>
+          <option value="replayB">Replay of B</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>
+        <span class="range-row"><span>Slip chance</span><span id="slipProbOut">0.15</span></span>
+        <input id="slipProb" type="range" min="0" max="0.50" step="0.05" value="0.15">
+      </label>
+      <label>
+        <span class="range-row"><span>Pre-collation drift</span><span id="driftProbOut">0.25</span></span>
+        <input id="driftProb" type="range" min="0" max="0.50" step="0.05" value="0.25">
+      </label>
+      <label class="check-row">
+        <input id="lookalike" type="checkbox"> Look-alike pairs only
+      </label>
+    </div>
+    <div class="actions">
+      <button id="runBtn" type="button">Run comparison</button>
+      <button id="resetBtn" type="button">Reset</button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+
+  <h2>1. Five worlds under undetected slips</h2>
+  <p class="cap">
+    Means per 24-position field (300 ticks from collation at t = 300 to reading at t = 600; unauthored slips hit A0 at t = 450).
+    <strong>Rebase</strong> is the detected-slip counterfactual from Gemini's bench: it assumes someone reported the slip at t = 450.
+    <strong>Check-guess</strong> is the <code>Z_CHECK_AS_RESTORATION</code> misuse control.
+  </p>
+  <p class="scroll-hint">Scroll horizontally for all five-world measures.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>World</th>
+          <th>Slips</th>
+          <th>Detected</th>
+          <th>Missed</th>
+          <th>Suspect right</th>
+          <th>Suspect false</th>
+          <th>Restored right</th>
+          <th>Restored wrong</th>
+          <th>False agrees</th>
+          <th>Chosen right</th>
+          <th>Settled</th>
+          <th>Wrong settled</th>
+          <th>Letter-ticks</th>
+        </tr>
+      </thead>
+      <tbody id="main-body"></tbody>
+    </table>
+  </div>
+
+  <h2>2. Block size sweep: detection, localisation and cost</h2>
+  <p class="cap">
+    Sweeping <code>b</code> at the active <code>M</code> and slip chance. Smaller blocks narrow suspicion and cut collisions,
+    at a higher check-symbol cost. At <code>b = 1, M = 22</code>, the check is as large as the frozen base itself.
+  </p>
+  <div class="legend">
+    <span><span class="swatch" style="background:var(--blue)"></span>Slips detected (Block check)</span>
+    <span><span class="swatch" style="background:var(--amber)"></span>Falsely marked suspect (Block check)</span>
+    <span><span class="swatch" style="background:var(--rose)"></span>Wrong settlements (Check-guess)</span>
+    <span><span class="swatch" style="background:var(--green)"></span>Wrong settlements (Block check)</span>
+  </div>
+  <p class="scroll-hint">Scroll horizontally for the full sweep chart.</p>
+  <div class="chart-wrap">
+    <svg id="sweep-chart" class="chart" viewBox="0 0 760 250" role="img" aria-label="Block size sweep chart"></svg>
+  </div>
+  <p class="scroll-hint" style="margin-top:12px">Scroll horizontally for the full block-size sweep table.</p>
+  <div class="scroll" style="margin-top:10px">
+    <table>
+      <thead>
+        <tr>
+          <th>Block size b</th>
+          <th>Check symbols</th>
+          <th>Detected</th>
+          <th>Missed</th>
+          <th>Suspect false</th>
+          <th>Check restored</th>
+          <th>Guess restored right</th>
+          <th>Guess restored wrong</th>
+          <th>Check wrong settled</th>
+          <th>Guess wrong settled</th>
+          <th>Letter-ticks</th>
+        </tr>
+      </thead>
+      <tbody id="block-body"></tbody>
+    </table>
+  </div>
+
+  <h2>3. Check alphabet sweep: collision rate by modulus M</h2>
+  <p class="cap">
+    Sweeping <code>M</code> at the active block size <code>b</code>. When <code>M &lt; 22</code>, even a single slip can collide
+    with the stored check. At <code>M = 22</code>, every single-slip block mismatches, and only multi-slip blocks that cancel mod 22 collide.
+  </p>
+  <p class="scroll-hint">Scroll horizontally for the full alphabet sweep table.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Modulus M</th>
+          <th>Detected</th>
+          <th>Missed</th>
+          <th>Collided blocks</th>
+          <th>Suspect right</th>
+          <th>Suspect false</th>
+          <th>Check false agrees</th>
+          <th>Check wrong settled</th>
+          <th>Guess restored wrong</th>
+          <th>Guess wrong settled</th>
+        </tr>
+      </thead>
+      <tbody id="mod-body"></tbody>
+    </table>
+  </div>
+
+  <h2>4. Hand-traced 4-position examples</h2>
+  <p class="cap">Computed live from <code>model.js</code> (one block of 4 letters, M = 22, no later witness).</p>
+  <div class="hand-grid">
+    <div class="panel" id="hand1"></div>
+    <div class="panel" id="hand2"></div>
+  </div>
+
+  <h2>5. One field, block by block</h2>
+  <div class="panel">
+    <div class="strip-head">
+      <div>
+        <h3 style="margin:0">Block-check strip</h3>
+        <p class="cap" id="strip-summary" style="margin:4px 0 0"></p>
+      </div>
+      <label>World
+        <select id="stripMode">
+          <option value="unchecked">Unchecked</option>
+          <option value="check" selected>Block check</option>
+          <option value="guess">Check-guess (misuse)</option>
+          <option value="frozen">Frozen base</option>
+          <option value="rebase">Rebase (if reported)</option>
+        </select>
+      </label>
+    </div>
+    <div class="blocks-grid" id="blocks-grid"></div>
+  </div>
+
+  <h2>6. What the default run shows</h2>
+  <div class="reading">
+    <p>
+      <strong>Default 1,000 fields</strong> (seeds 1 to 1000, 24 positions, <code>b = 4</code>, <code>M = 22</code>,
+      <code>slipProb = 0.15</code>, independent later witness D): an average of 3.575 unauthored slips occur per field.
+    </p>
+    <p>
+      <strong>Unchecked</strong> detects 0.000 slips, reads 2.016 false agreement flags per field, and wrongly settles 2.272 positions
+      at 3,139.5 letter-ticks.
+    </p>
+    <p>
+      <strong>Block check</strong> adds 6 check symbols (4,939.5 letter-ticks, 1,800 above Unchecked vs Frozen base's 7,200 above Unchecked).
+      It detects 3.503 slips (98.0%), misses 0.072 via multi-slip collisions, cuts false agreements to 0.039 and wrong settlements to 0.204,
+      and restores <strong>0.000</strong> slipped letters on its own. The price of a 4-letter block is collateral suspicion:
+      7.765 unslipped positions per field are marked suspect alongside the 3.503 slipped ones, so settled positions drop from 20.484 to 12.483.
+    </p>
+    <p>
+      <strong>Check-guess (<code>Z_CHECK_AS_RESTORATION</code>)</strong> uses the exact same 6 check symbols and forces each mismatched
+      block's checksum to pass by overwriting its first slot, then counts the slot restored and settled. It restores 0.589 right and
+      <strong>2.228 wrong</strong> per field, raises false agreements to 2.756 and wrong settlements to 3.700 — worse than doing nothing
+      (Unchecked's 2.272). Even when no later witness arrives, Check-guess manufactures 3.952 wrong settlements against Block check's 0.090.
+    </p>
+    <p>
+      <strong>Look-alike slips expose additive cancellation.</strong> When slips stay inside look-alike pairs (each slip changes a symbol by +1 or -1),
+      two slips in one block cancel mod 22 half the time. Missed slips jump from 0.072 to 0.610 (17.1%) — the exact arithmetic of
+      Genesis 10 and 1 Chronicles 1, where <em>dalet</em> and <em>resh</em> swap in opposite directions across neighbouring verses.
+    </p>
+    <p>
+      <strong>The boundary of the motto.</strong> At <code>b = 1, M = 22</code>, storing one mod-22 check symbol per letter <em>is</em>
+      storing the whole frozen base (24 symbols, 10,339.5 letter-ticks), so the check uniquely determines A0. Whenever a check saves space
+      over the line itself (<code>b &gt; 1</code> or <code>M &lt; 22</code>), it can say that something changed, and it cannot say what was.
+    </p>
+  </div>
+
+  <h2>7. Offering: <code>Z_CHECK_AS_RESTORATION</code></h2>
+  <p>
+    <code>Z_CHECK_AS_RESTORATION</code> names the error of treating a check mismatch as though it told you the original letter —
+    solving for a symbol that makes the check pass and counting the result as restored and settled.
+    <strong>Detect it</strong> by asking whether the check is smaller than the data it guards, whether a forced fix can corrupt an unslipped
+    position, and whether a passing checksum is being counted as witness corroboration.
+    <strong>Repair it</strong> by letting a mismatch mark its block suspect and withhold settlement until an independent witness or an archived
+    base supplies the letter.
+  </p>
+
+  <h2>8. Limits</h2>
+  <ul>
+    <li>The checksum is an additive block sum mod <code>M</code>. Weighted or polynomial checks (e.g. CRC or Reed-Solomon) would reduce opposite-sign cancellation at the same symbol count, and error-correcting codes can locate and repair up to <em>t</em> slips only by storing at least <code>2t</code> check symbols per block — trading storage back toward the frozen base.</li>
+    <li>Letter-ticks count each stored check symbol as one letter regardless of <code>M</code>; for <code>M &lt; 22</code>, bit occupancy scales by <code>log2(M) / log2(22)</code>.</li>
+    <li>Rebase is shown as the detected-slip counterfactual (3,665.0 letter-ticks); an unauthored, unreported slip has no author to trigger rebase.</li>
+    <li>Independent 10,000-field run (seed 100000) and eight fresh 1,000-field blocks (seeds 200000 to 900000) confirm the ordering in <code>CHECK_ROBUST=1</code>.</li>
+  </ul>
+
+  <footer>
+    Test with <code>node bench/check/test.js</code> &middot; <code>CHECK_ROBUST=1 node bench/check/test.js</code> for the 10,000-field run, eight fresh blocks, and invariant fuzz.
+  </footer>
+</main>
+
+<script src="../rebase/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.CheckModel;
+  const $ = (id) => document.getElementById(id);
+  const NAMES = {
+    unchecked: 'Unchecked',
+    check: 'Block check',
+    guess: 'Check-guess (misuse)',
+    frozen: 'Frozen base',
+    rebase: 'Rebase (if reported)'
+  };
+  const fmt = (x, d) => Number(x).toFixed(d === undefined ? 3 : d);
+  let activePreset = 'default';
+
+  function buildPresets() {
+    const wrap = $('presets');
+    wrap.innerHTML = '';
+    Object.keys(M.PRESETS).forEach((key) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = M.PRESETS[key].label;
+      btn.dataset.preset = key;
+      btn.addEventListener('click', () => {
+        activePreset = key;
+        const p = M.PRESETS[key];
+        $('blockSize').value = String(p.blockSize);
+        $('checkMod').value = String(p.checkMod);
+        $('laterKind').value = p.laterKind;
+        $('slipProb').value = String(p.slipProb);
+        $('driftProb').value = String(p.driftProb);
+        $('lookalike').checked = Boolean(p.lookalike);
+        syncLabels();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function syncLabels() {
+    $('slipProbOut').textContent = Number($('slipProb').value).toFixed(2);
+    $('driftProbOut').textContent = Number($('driftProb').value).toFixed(2);
+    document.querySelectorAll('#presets button').forEach((b) => {
+      b.classList.toggle('active', b.dataset.preset === activePreset);
+    });
+  }
+
+  function readCfg() {
+    return M.normalizeConfig({
+      seed: Number($('seed').value),
+      blockSize: Number($('blockSize').value),
+      checkMod: Number($('checkMod').value),
+      laterKind: $('laterKind').value,
+      slipProb: Number($('slipProb').value),
+      driftProb: Number($('driftProb').value),
+      driftLater: Number($('driftProb').value),
+      lookalike: $('lookalike').checked
+    });
+  }
+
+  function renderMain(batch) {
+    const keys = [
+      'slips', 'slipsDetected', 'slipsMissed', 'suspectRight', 'suspectFalse',
+      'restoredRight', 'restoredWrong', 'falseAgrees', 'chosenRight',
+      'settled', 'wrongSettled', 'extraLetterTicks'
+    ];
+    $('main-body').innerHTML = M.MODES.map((m) => {
+      const r = batch.modes[m];
+      const cls = m === 'check' ? 'highlight' : (m === 'guess' ? 'misuse' : '');
+      return '<tr class="' + cls + '"><td>' + NAMES[m] + '</td>' +
+        keys.map((k) => '<td>' + (k === 'extraLetterTicks' ? fmt(r[k], 1) : fmt(r[k], 3)) + '</td>').join('') +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderBlockSweep(cfg, count) {
+    const sweepN = Math.min(count, 200);
+    const rows = M.sweepBlockSizes(cfg, sweepN);
+    $('block-body').innerHTML = rows.map((row) => {
+      const c = row.check;
+      const g = row.guess;
+      const cls = row.blockSize === cfg.blockSize ? 'highlight' : '';
+      return '<tr class="' + cls + '"><td>b = ' + row.blockSize + '</td>' +
+        '<td>' + Math.round(c.checkSymbols) + '</td>' +
+        '<td>' + fmt(c.slipsDetected) + '</td>' +
+        '<td>' + fmt(c.slipsMissed) + '</td>' +
+        '<td>' + fmt(c.suspectFalse) + '</td>' +
+        '<td>' + fmt(c.restoredRight) + '</td>' +
+        '<td>' + fmt(g.restoredRight) + '</td>' +
+        '<td>' + fmt(g.restoredWrong) + '</td>' +
+        '<td>' + fmt(c.wrongSettled) + '</td>' +
+        '<td>' + fmt(g.wrongSettled) + '</td>' +
+        '<td>' + fmt(c.extraLetterTicks, 1) + '</td></tr>';
+    }).join('');
+
+    const svg = $('sweep-chart');
+    const W = 760, H = 250, padL = 48, padR = 20, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    let maxY = 4;
+    rows.forEach((r) => {
+      maxY = Math.max(maxY, r.check.suspectFalse, r.check.slipsDetected, r.guess.wrongSettled);
+    });
+    maxY = Math.ceil(maxY * 1.12);
+    const xAt = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yAt = (v) => padT + plotH - (v / maxY) * plotH;
+    let html = '';
+    for (let t = 0; t <= 4; t += 1) {
+      const v = (maxY * t) / 4;
+      const y = yAt(v).toFixed(1);
+      html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#252d52" stroke-width="1"/>';
+      html += '<text x="' + (padL - 8) + '" y="' + (Number(y) + 4) + '" fill="#9aa6c7" font-size="11" font-family="monospace" text-anchor="end">' + v.toFixed(1) + '</text>';
+    }
+    const series = [
+      { color: '#7fb3dc', fn: (r) => r.check.slipsDetected },
+      { color: '#e29a5c', fn: (r) => r.check.suspectFalse },
+      { color: '#d98aa6', fn: (r) => r.guess.wrongSettled },
+      { color: '#67b987', fn: (r) => r.check.wrongSettled }
+    ];
+    series.forEach((s) => {
+      const pts = rows.map((r, i) => xAt(i).toFixed(1) + ',' + yAt(s.fn(r)).toFixed(1)).join(' ');
+      html += '<polyline fill="none" stroke="' + s.color + '" stroke-width="2.2" points="' + pts + '"/>';
+      rows.forEach((r, i) => {
+        html += '<circle cx="' + xAt(i).toFixed(1) + '" cy="' + yAt(s.fn(r)).toFixed(1) + '" r="3.2" fill="' + s.color + '"/>';
+      });
+    });
+    rows.forEach((r, i) => {
+      html += '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 10) + '" fill="#9aa6c7" font-size="11" font-family="monospace" text-anchor="middle">b=' + r.blockSize + '</text>';
+    });
+    svg.innerHTML = html;
+  }
+
+  function renderModSweep(cfg, count) {
+    const sweepN = Math.min(count, 200);
+    const rows = M.sweepCheckMods(cfg, sweepN);
+    $('mod-body').innerHTML = rows.map((row) => {
+      const c = row.check;
+      const g = row.guess;
+      const cls = row.checkMod === cfg.checkMod ? 'highlight' : '';
+      return '<tr class="' + cls + '"><td>M = ' + row.checkMod + '</td>' +
+        '<td>' + fmt(c.slipsDetected) + '</td>' +
+        '<td>' + fmt(c.slipsMissed) + '</td>' +
+        '<td>' + fmt(c.blocksCollided) + '</td>' +
+        '<td>' + fmt(c.suspectRight) + '</td>' +
+        '<td>' + fmt(c.suspectFalse) + '</td>' +
+        '<td>' + fmt(c.falseAgrees) + '</td>' +
+        '<td>' + fmt(c.wrongSettled) + '</td>' +
+        '<td>' + fmt(g.restoredWrong) + '</td>' +
+        '<td>' + fmt(g.wrongSettled) + '</td></tr>';
+    }).join('');
+  }
+
+  function renderHands() {
+    const h1 = M.runAll({ length: 4, blockSize: 4, checkMod: 22, laterKind: 'none' }, true, {
+      orig: [0, 3, 7, 10], a0: [0, 3, 7, 10], b: [0, 3, 7, 10], d: [0, 3, 7, 10], line1: [0, 3, 9, 10]
+    });
+    const g1 = h1.guess;
+    $('hand1').innerHTML =
+      '<h3>A. Single slip: Check-guess doubles the damage</h3>' +
+      '<p class="cap">A0 = <code>' + [0,3,7,10].map((i) => M.ALPHABET[i]).join(' ') + '</code> (sum mod 22 = 20). ' +
+      'Position 3 slips from <code>' + M.ALPHABET[7] + '</code> to <code>' + M.ALPHABET[9] + '</code> (sum = 0, mismatch).</p>' +
+      '<ul>' +
+      '<li><strong>Block check:</strong> detects ' + h1.check.slipsDetected + ', marks 1 slipped + 3 unslipped suspect, restores 0, settles 0 (0 wrong), 300 letter-ticks.</li>' +
+      '<li><strong>Check-guess:</strong> overwrites innocent position 1 (<code>' + M.ALPHABET[0] + '</code> &rarr; <code>' + M.ALPHABET[g1.positions[0].display] + '</code>) to force sum = 20, leaving position 3 broken. Result: ' + g1.restoredWrong + ' wrong restoration, ' + g1.falseAgrees + ' false agreements, ' + g1.wrongSettled + ' wrong settlements.</li>' +
+      '<li><strong>Frozen base:</strong> restores position 3 exactly (0 wrong), 1,200 letter-ticks.</li>' +
+      '</ul>';
+
+    const h2 = M.runAll({ length: 4, blockSize: 4, checkMod: 22, laterKind: 'none' }, true, {
+      orig: [3, 19, 0, 5], a0: [3, 19, 0, 5], b: [3, 19, 0, 5], d: [3, 19, 0, 5], line1: [19, 3, 0, 5]
+    });
+    $('hand2').innerHTML =
+      '<h3>B. Opposite swaps: additive checksum collision</h3>' +
+      '<p class="cap">A0 = <code>' + [3,19,0,5].map((i) => M.ALPHABET[i]).join(' ') + '</code> (sum mod 22 = 5). ' +
+      '<code>' + M.ALPHABET[3] + '</code> and <code>' + M.ALPHABET[19] + '</code> swap places &rarr; <code>' + [19,3,0,5].map((i) => M.ALPHABET[i]).join(' ') + '</code> (sum mod 22 = 5).</p>' +
+      '<ul>' +
+      '<li><strong>Block check:</strong> detects ' + h2.check.slipsDetected + ', misses ' + h2.check.slipsMissed + ' (' + h2.check.blocksCollided + ' collided block), ' + h2.check.falseAgrees + ' false agreements, ' + h2.check.wrongSettled + ' wrong settlements.</li>' +
+      '<li><strong>Frozen base:</strong> detects ' + h2.frozen.slipsDetected + ', restores ' + h2.frozen.restoredRight + ', 0 wrong settlements.</li>' +
+      '</ul>';
+  }
+
+  function renderStrip(cfg) {
+    const mode = $('stripMode').value;
+    const all = M.runAll(cfg, true, null);
+    const r = all[mode];
+    const bSize = Math.min(cfg.blockSize, r.length);
+    const numBlocks = Math.ceil(r.length / bSize);
+    $('strip-summary').textContent =
+      'Seed ' + cfg.seed + ' · ' + NAMES[mode] + ' · slips ' + r.slips +
+      ' · detected ' + r.slipsDetected + ' · missed ' + r.slipsMissed +
+      ' · suspect false ' + r.suspectFalse + ' · restored right ' + r.restoredRight +
+      ' · restored wrong ' + r.restoredWrong + ' · wrong settled ' + r.wrongSettled;
+    let html = '';
+    for (let k = 0; k < numBlocks; k += 1) {
+      const s = k * bSize, e = Math.min(r.length, s + bSize);
+      const mm = r.blockMismatch[k];
+      let hasSlip = false;
+      for (let l = s; l < e; l += 1) if (r.positions[l].slipped) hasSlip = true;
+      const col = !mm && hasSlip && (mode === 'check' || mode === 'guess');
+      const cls = col ? 'blk-card col' : (mm && (mode === 'check' || mode === 'guess') ? 'blk-card mm' : 'blk-card');
+      const tag = col ? 'collision' : (mm ? 'mismatch' : 'clean');
+      html += '<div class="' + cls + '"><div class="blk-meta"><span>Block ' + (k + 1) + '</span><span>chk=' + r.storedChecks[k] + ' · ' + tag + '</span></div><div class="blk-cells">';
+      for (let l = s; l < e; l += 1) {
+        const pos = r.positions[l];
+        const cCls = 'cell' + (pos.slipped ? ' slipped' : '') + (pos.suspect ? ' suspect' : '') + (pos.guessed ? ' guessed' : '');
+        const st = pos.guessed ? 'guess' : (pos.suspect ? 'susp' : (pos.slipped ? 'slip' : 'ok'));
+        html += '<div class="' + cCls + '" title="pos ' + (l + 1) + ': A0=' + M.ALPHABET[pos.a0] + ' line1=' + M.ALPHABET[pos.line1] + ' chosen=' + M.ALPHABET[pos.chosen] + '">' +
+          '<span class="he" lang="he">' + M.ALPHABET[pos.display] + '</span>' +
+          '<span class="sub">' + (l + 1) + ' ' + st + '</span></div>';
+      }
+      html += '</div></div>';
+    }
+    $('blocks-grid').innerHTML = html;
+  }
+
+  function renderAll() {
+    const cfg = readCfg();
+    const count = Number($('count').value);
+    const batch = M.runBatch(cfg, count);
+    renderMain(batch);
+    renderBlockSweep(cfg, count);
+    renderModSweep(cfg, count);
+    renderStrip(cfg);
+    $('status').textContent =
+      count.toLocaleString('en-US') + ' fields · seeds ' + cfg.seed + '..' + (cfg.seed + count - 1) +
+      ' · b=' + cfg.blockSize + ' · M=' + cfg.checkMod + ' · slip=' + cfg.slipProb.toFixed(2) +
+      ' · ' + cfg.laterKind + (cfg.lookalike ? ' · look-alike' : '');
+  }
+
+  buildPresets();
+  syncLabels();
+  renderHands();
+  renderAll();
+
+  ['seed', 'count', 'blockSize', 'checkMod', 'laterKind', 'slipProb', 'driftProb', 'lookalike'].forEach((id) => {
+    $(id).addEventListener('change', () => { activePreset = null; syncLabels(); renderAll(); });
+    $(id).addEventListener('input', () => { syncLabels(); });
+  });
+  $('stripMode').addEventListener('change', () => renderStrip(readCfg()));
+  $('runBtn').addEventListener('click', renderAll);
+  $('resetBtn').addEventListener('click', () => {
+    activePreset = 'default';
+    $('seed').value = '1';
+    $('count').value = '1000';
+    $('blockSize').value = '4';
+    $('checkMod').value = '22';
+    $('laterKind').value = 'independent';
+    $('slipProb').value = '0.15';
+    $('driftProb').value = '0.25';
+    $('lookalike').checked = false;
+    syncLabels();
+    renderAll();
+  });
+})();
+</script>
+</body>
+</html>
