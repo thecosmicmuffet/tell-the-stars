@@ -65,6 +65,7 @@ benches that need a page of their own.
 | [restitution](restitution/) | Quiet’s roll gains an account of service withheld after write-off. Restore the name, retain the question, replay the interval, or repair only the part supported by a dated certificate. Offers `Z_REINSTATEMENT_AS_REPAIR`. |
 | [retention](retention/) | Ending retention is not a discharge. Compare Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge, and Unilateral substitute on a 7-name, 20-call roll. Offers `Z_PRUNING_AS_DISCHARGE`. |
 | [weight](weight/) | A lighter record is not a lighter obligation. Price rows, headers, tombstones, register storage, handoffs, and delayed or failed queries separately. Offers `Z_HANDOFF_AS_FREE`. |
+| [tidings](tidings/) | A notice is not a hearing; silence after it is not consent. Send write-off and account notices over the same storm-prone road where delayed certificates cross, and test arrival-as-acceptance and silence-as-release misuses. Offers `Z_NOTICE_AS_CONSENT`. |
 
 ## Adding one
 
@@ -1088,3 +1089,25 @@ The delayed, lossy-query preset uses lag 2 and failure probability 0.25. Registe
 Offers `Z_HANDOFF_AS_FREE`: treating a handoff as eliminating a cost rather than moving storage and adding transport and query work. Detect it by asking where the bytes reside at each call, what crosses the road, whether a failed query still holds custody, and who carries the undecided obligation. Repair it by reporting door storage, register storage, transport, and pending queries separately, and by treating capacity shortfall as a diagnostic rather than a discharge.
 
 `node bench/weight/test.js` runs 33 checks. `WEIGHT_ROBUST=1 node bench/weight/test.js` runs 46, adding 10,000-story default and lossy-query controls, eight fresh 1,000-story blocks, a 10,000-story reliable-register control, and 500 deterministic fuzz configurations. Byte widths, caps, and query outcomes are synthetic controls. Correlated outages, write-off notice roads, second substitute offers, real serializations, monetary prices, and legal or personal obligations remain outside the model.
+
+
+## Tidings — offered
+
+*A notice is not a hearing; silence after it is not consent.*
+
+Built directly on `bench/quiet/model.js` and `bench/restitution/model.js`, [tidings](tidings/) asks whether the door owes the people it wrote off — and above all the 73 who are never heard again — the news that it wrote them off, and what happens when a write-off notice travels the same storm-prone road and crosses a delayed certificate of standing.
+
+Over the unchanged 4,000 static stories (seeds 1–4,000; 168,000 roll calls = 2,688,000 roll bytes at 16 B/call), 14,521 names are written off: 580 present (507 returning, 73 never heard again) and 13,941 absent, with 1,104 owed credits (812 repaired, 292 still owed). With `noticeLag = 10`, `certLag = 12`, and `graceCalls = 2`:
+
+| Policy | Notices sent | To absent | Notice B | Learned write-off | Learned account | Of 73 never-heard | Crossings | Repaired / Owed | False consents (credits) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No notice | 0 | 0 | 0 | 0 / 580 | 0 / 580 | 0 / 73 | 0 | 812 / 292 | 0 (0) |
+| Bare notice at write-off | 14,521 | 13,941 (96.0%) | 348,504 | 174 / 580 | 0 / 580 | 0 / 73 | 172 | 812 / 292 | 0 (0) |
+| Account notice at write-off | 14,521 | 13,941 (96.0%) | 697,008 | 174 / 580 | 174 / 580 | 0 / 73 | 172 | 812 / 292 | 0 (0) |
+| Account notice, retried | 56,867 | 55,764 (98.1%) | 2,734,400 | 299 / 580 | 299 / 580 | 27 / 73 | 270 | 812 / 292 | 0 (0) |
+| Arrival as acceptance (misuse) | 14,521 | 13,941 (96.0%) | 697,008 | 174 / 580 | 174 / 580 | 0 / 73 | 172 | 635 / 292 | 174 (177) |
+| Silence after notice as release (misuse) | 14,521 | 13,941 (96.0%) | 697,008 | 174 / 580 | 174 / 580 | 0 / 73 | 172 | 281 / 0 | 299 (823) |
+
+A single write-off notice on the same road misses all 73 never-returning names (0 of 73, and 0 of 201 over 10,000 stories) because the storm that caused the write-off is still on the road. Retrying reaches 299 of 580 and 27 of 73, but sends 56,867 notices (98.1% to absent names) and costs 2,734,400 B — 101.7% of the entire roll. Moving notices onto an independent second road lifts single-notice reach to 472 of 580 (81.4%) and 61 of 73 (83.6%) at the same 697,008 B cost (and 73 of 73 retried), yet under *Arrival as acceptance* that same better road multiplies false credit erasure from 177 to 902 credits (81.7%). At `certLag = 0` (the Restitution control), crossings fall to 0, while *Silence after notice as release* still falsely erases 152 names and 529 credits.
+
+Offers `Z_NOTICE_AS_CONSENT`: treating delivery of a write-off notice, or silence after sending one, as the beneficiary's acceptance or release of an open obligation. `node bench/tidings/test.js` verifies exact Restitution parity, conservation across all six presets, and hand-trace seeds 70 (crossing), 66 (late certificate past grace), and 41 (four of the 73); `TIDINGS_ROBUST=1 node bench/tidings/test.js` adds a 10,000-story block and eight fresh 4,000-story blocks.
