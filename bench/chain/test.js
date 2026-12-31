@@ -44,6 +44,39 @@ function twoPositionCustom() {
   };
 }
 
+function loadModelVariant(needle, replacement) {
+  const modelPath = path.join(__dirname, 'model.js');
+  let source = fs.readFileSync(modelPath, 'utf8');
+  assert.strictEqual(source.split(needle).length - 1, 1, 'variant needle count');
+  source = source.replace(needle, replacement);
+  const mod = { exports: {} };
+  const localRequire = (id) => (
+    id === '../rebase/model.js' ? require(path.join(__dirname, '../rebase/model.js')) : require(id)
+  );
+  new Function('module', 'exports', 'require', source)(mod, mod.exports, localRequire);
+  return mod.exports;
+}
+
+function voteWinners(position) {
+  const groups = {};
+  Object.keys(position.sources).forEach((key) => {
+    const value = position.sources[key];
+    if (!groups[value]) groups[value] = [];
+    groups[value].push(key);
+  });
+  const values = Object.keys(groups).map(Number).sort((a, b) => a - b);
+  const max = values.reduce((best, value) => Math.max(best, groups[value].length), 0);
+  return values.filter((value) => groups[value].length === max);
+}
+
+function seededField(raw, index) {
+  const base = M.normalizeConfig(raw);
+  const p = JSON.parse(JSON.stringify(base));
+  p.seed = (base.seed + 1000003 * index) % 1000000;
+  const ps = M.buildPassages(p, null);
+  return { p, ps };
+}
+
 check('alphabet has 22 unique symbols and slips stay in range', () => {
   assert.strictEqual(M.ALPHABET.length, 22);
   assert.strictEqual(new Set(M.ALPHABET).size, 22);
@@ -340,6 +373,170 @@ check('published default 1,000-field ensemble matches every quoted figure', () =
   });
 });
 
+check('default replace makes K equal D and the D-vote control exact', () => {
+  const D = loadModelVariant(
+    "if (mode === 'keeper') sources.K = rec.current;",
+    "if (mode === 'keeper') sources.K = ps.d[l];"
+  );
+  let positions = 0;
+  for (let i = 0; i < 1000; i += 1) {
+    const field = seededField({ seed: 1 }, i);
+    const all = M.runAll(field.p, true, field.ps);
+    const dField = D.runField('keeper', field.p, true, field.ps);
+    for (let l = 0; l < 24; l += 1) {
+      const k = all.keeper.positions[l];
+      const d = dField.positions[l];
+      assert.strictEqual(k.line1, field.ps.c[l]);
+      assert.strictEqual(k.line2, field.ps.d[l]);
+      assert.strictEqual(k.current, field.ps.d[l]);
+      assert.strictEqual(k.sources.K, field.ps.d[l]);
+      assert.strictEqual(d.chosen, k.chosen);
+      assert.strictEqual(d.support, k.support);
+      assert.strictEqual(d.settled, k.settled);
+      assert.strictEqual(d.wrongSettled, k.wrongSettled);
+      assert.deepStrictEqual(d.sources, k.sources);
+      positions += 1;
+    }
+  }
+  assert.strictEqual(positions, 24000);
+});
+
+check('settlement rules cover tied maxima and lossless abstention', () => {
+  const hand = M.runAll({ length: 1, seed: 19 }, true, onePositionCustom());
+  assert.deepStrictEqual(voteWinners(hand.keeper.positions[0]), [0, 1]);
+  assert.strictEqual(hand.keeper.positions[0].settled, true);
+  assert.strictEqual(hand.keeper.positions[0].chosen, 1);
+  let changed = 0;
+  let tiedChanged = 0;
+  let keeperTied = 0;
+  let rebaseTied = 0;
+  let abstainRuleMismatches = 0;
+  let abstainSettled = 0;
+  let abstainSettledRight = 0;
+  let abstainSettledWrong = 0;
+  let abstained = 0;
+  let provisionalRight = 0;
+  let newlySettled = 0;
+  let newlySettledRight = 0;
+  let newlySettledWrong = 0;
+  let newlySettledKeptChoice = 0;
+  for (let i = 0; i < 1000; i += 1) {
+    const field = seededField({ seed: 1 }, i);
+    const all = M.runAll(field.p, true, field.ps);
+    for (let l = 0; l < 24; l += 1) {
+      const k = all.keeper.positions[l];
+      const r = all.rebase.positions[l];
+      const a = all.abstain.positions[l];
+      if (k.chosen !== r.chosen) {
+        changed += 1;
+        if (voteWinners(k).length > 1) tiedChanged += 1;
+      }
+      if (k.settled && voteWinners(k).length > 1) keeperTied += 1;
+      if (r.settled && voteWinners(r).length > 1) rebaseTied += 1;
+      if (k.settled && !r.settled) {
+        newlySettled += 1;
+        if (k.chosenRight) newlySettledRight += 1;
+        if (k.wrongSettled) newlySettledWrong += 1;
+        if (k.chosen === r.chosen) newlySettledKeptChoice += 1;
+      }
+      const allAgree = field.ps.a0[l] === field.ps.b[l] && field.ps.b[l] === field.ps.e[l];
+      if (a.settled !== allAgree) abstainRuleMismatches += 1;
+      if (a.settled) {
+        abstainSettled += 1;
+        if (a.chosenRight) abstainSettledRight += 1;
+        if (a.wrongSettled) abstainSettledWrong += 1;
+      }
+      if (a.abstained) {
+        abstained += 1;
+        if (a.chosenRight) provisionalRight += 1;
+      }
+    }
+  }
+  assert.deepStrictEqual({
+    changed, tiedChanged, keeperTied, rebaseTied, abstainRuleMismatches,
+    abstainSettled, abstainSettledRight, abstainSettledWrong, abstained, provisionalRight,
+    newlySettled, newlySettledRight, newlySettledWrong, newlySettledKeptChoice
+  }, {
+    changed: 235, tiedChanged: 235, keeperTied: 235, rebaseTied: 0,
+    abstainRuleMismatches: 0, abstainSettled: 10049, abstainSettledRight: 10048,
+    abstainSettledWrong: 1, abstained: 13951, provisionalRight: 10492,
+    newlySettled: 2427, newlySettledRight: 2341, newlySettledWrong: 86,
+    newlySettledKeptChoice: 2427
+  });
+  const tieOpen = loadModelVariant(
+    'if (corroborated) {',
+    "if (corroborated && (mode !== 'keeper' || winners.length === 1)) {"
+  );
+  const diagnostic = tieOpen.runBatch({ seed: 1 }, 1000);
+  expectRounded(diagnostic.rebase, { settled: 20.545, wrongSettled: 0.230 }, 'tie-open rebase');
+  expectRounded(diagnostic.keeper, {
+    chosenRight: 22.937, settled: 22.737, wrongSettled: 0.182
+  }, 'tie-open keeper');
+});
+
+check('evaluator moves and detected slips retain their stated limits', () => {
+  function majorityHanded(c) {
+    const p = M.normalizeConfig({ length: 1, editRule: 'majority', laterKind: 'independent', seed: 1 });
+    const custom = { orig: [0], a0: [0], b: [0], c: [c], d: [1], e: [0] };
+    const ps = M.buildPassages(p, custom);
+    const records = [M.initialRecord('keeper', ps.a0[0], ps.b[0])];
+    M.applyMove(records, ps.line1, 'L1', p.edit1Tick, 'C', 'keeper', ps.edit1Count > 0);
+    const handed = M.handoff(records, p).records;
+    const beforeSecond = JSON.parse(JSON.stringify(handed));
+    M.applyMove(handed, ps.line2, 'L2', p.edit2Tick, 'D', 'keeper', ps.edit2Count > 0);
+    return { ps, beforeSecond, afterSecond: handed };
+  }
+  const c1 = majorityHanded(1);
+  const c2 = majorityHanded(2);
+  assert.strictEqual(JSON.stringify(c1.beforeSecond), JSON.stringify(c2.beforeSecond));
+  assert.strictEqual(c1.afterSecond[0].current, 1);
+  assert.strictEqual(c2.afterSecond[0].current, 0);
+  const detected = [M.initialRecord('rebase', 0, 1)];
+  M.applyMove(detected, [2], 'L1', 450, 'C', 'rebase', true);
+  assert.strictEqual(M.resolve(detected[0], 'L0'), 0);
+  assert.strictEqual(detected[0].current, 2);
+  assert.strictEqual(detected[0].edges[0].editor, 'C');
+  assert.strictEqual(detected[0].edges[0].changed, true);
+  let edgeCount = 0;
+  for (let seed = 1; seed <= 10; seed += 1) {
+    const all = M.runAll({ seed, editRule: 'unauthored' }, true, null);
+    all.rebase.positions.forEach((position) => position.edges.forEach((edge) => {
+      edgeCount += 1;
+      assert.ok(edge.editor === 'C' || edge.editor === 'D');
+    }));
+  }
+  assert.strictEqual(edgeCount, 480);
+});
+
+check('seed captions and frozen controls use their stated inputs', () => {
+  const expectedSeeds = [1, 4, 7, 10, 13, 16, 19, 22, 25, 28];
+  const actualSeeds = expectedSeeds.map((unused, i) => (1 + 1000003 * i) % 1000000);
+  assert.deepStrictEqual(actualSeeds, expectedSeeds);
+  assert.strictEqual((1 + 1000003 * 999) % 1000000, 2998);
+  assert.strictEqual(M.normalizeConfig({}).seed, 1);
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.ok(html.includes('seed step 3 modulo 1,000,000'));
+  assert.ok(!html.includes('seed step 1,000,003'));
+  assert.ok(html.includes("frozen:{seed:7,editRule:'none'}"));
+  let positions = 0;
+  for (let i = 0; i < 1000; i += 1) {
+    const field = seededField({ seed: 7, editRule: 'none' }, i);
+    const all = M.runAll(field.p, true, field.ps);
+    for (let l = 0; l < 24; l += 1) {
+      const k = all.keeper.positions[l];
+      assert.strictEqual(k.current, field.ps.a0[l]);
+      assert.strictEqual(k.sources.K, field.ps.a0[l]);
+      positions += 1;
+    }
+  }
+  assert.strictEqual(positions, 24000);
+  const seed1 = M.runBatch({ seed: 1, editRule: 'none' }, 1000);
+  expectRounded(seed1.rebase, { chosenRight: 21.373 }, 'frozen seed 1 rebase');
+  expectRounded(seed1.keeper, {
+    chosenRight: 18.077, wrongSettled: 5.923
+  }, 'frozen seed 1 keeper');
+});
+
 check('published frozen control matches every quoted figure', () => {
   const out = M.runBatch({ seed: 7, editRule: 'none' }, 1000);
   expectRounded(out.rebase, {
@@ -420,6 +617,12 @@ check('live page has computed regions, narrow hints, valid script, and no emphas
   ['reading-body', 'storage-body', 'occupancy', 'letters', 'ledger-body', 'record', 'mode', 'position']
     .forEach((id) => assert.ok(html.includes('id="' + id + '"'), id));
   assert.ok(html.includes('Z_KEEPER_AS_WITNESS'));
+  assert.ok(html.includes("K is therefore D's reading under K's name."));
+  assert.ok(html.includes('All 0.235 changed choices are tied maxima.'));
+  assert.ok(html.includes('The evaluator supplies both editorial moves.'));
+  assert.ok(html.includes('Unauthored slips model detected changes'));
+  assert.ok(html.includes('Tied maxima. Current display'));
+  assert.ok(!html.includes('Current display is not an independent witness'));
   assert.ok(html.includes('finalSources'));
   assert.ok(html.includes('@media(max-width:1100px)'));
   assert.ok(html.includes('@media(max-width:620px)'));
@@ -451,20 +654,29 @@ if (ROBUST) {
     assert.strictEqual(rounded(out.keeper.wrongSettled - out.rebase.wrongSettled), 0.084);
   });
 
-  check('eight fresh blocks preserve support and wrong-settlement directions', () => {
+  check('eight fresh blocks preserve canonical directions and reverse with ties open', () => {
+    const tieOpen = loadModelVariant(
+      'if (corroborated) {',
+      "if (corroborated && (mode !== 'keeper' || winners.length === 1)) {"
+    );
     const chosenDeltas = [];
     const wrongDeltas = [];
+    const tieOpenWrong = [];
     const supportDeltas = [];
     const newlySettled = [];
     for (let i = 0; i < 8; i += 1) {
-      const out = M.runBatch({ seed: 200000 + i * 100000 }, 1000);
+      const raw = { seed: 200000 + i * 100000 };
+      const out = M.runBatch(raw, 1000);
+      const adjusted = tieOpen.runBatch(raw, 1000);
       chosenDeltas.push(out.keeper.chosenRight - out.rebase.chosenRight);
       wrongDeltas.push(out.keeper.wrongSettled - out.rebase.wrongSettled);
+      tieOpenWrong.push(adjusted.keeper.wrongSettled);
       supportDeltas.push(out.keeper.supportDeltaVsRebase);
       newlySettled.push(out.keeper.newlySettledVsRebase);
       assert.ok(out.keeper.supportDeltaVsRebase > 0);
       assert.ok(out.keeper.newlySettledVsRebase > 0);
       assert.ok(out.keeper.wrongSettled > out.rebase.wrongSettled);
+      assert.ok(adjusted.keeper.wrongSettled < out.rebase.wrongSettled);
       assert.strictEqual(out.keeper.extraLetterTicks, out.rebase.extraLetterTicks);
       ['falseAgrees', 'staleDiffers', 'a0Errors', 'bErrors', 'historyLost', 'provenanceGaps']
         .forEach((key) => assert.strictEqual(out.keeper[key], 0));
@@ -473,6 +685,8 @@ if (ROBUST) {
     assert.ok(chosenDeltas.some((x) => x > 0));
     assert.strictEqual(rounded(Math.min.apply(null, wrongDeltas)), 0.068);
     assert.strictEqual(rounded(Math.max.apply(null, wrongDeltas)), 0.109);
+    assert.strictEqual(rounded(Math.min.apply(null, tieOpenWrong)), 0.171);
+    assert.strictEqual(rounded(Math.max.apply(null, tieOpenWrong)), 0.198);
     assert.strictEqual(rounded(Math.min.apply(null, supportDeltas)), 17.551);
     assert.strictEqual(rounded(Math.max.apply(null, supportDeltas)), 17.782);
     assert.strictEqual(rounded(Math.min.apply(null, newlySettled)), 2.470);
@@ -488,6 +702,9 @@ if (ROBUST) {
     expectRounded(unauthored.rebase, {
       chosenRight: 20.965, wrongSettled: 0.230, extraLetterTicks: 4464.3
     }, 'unauthored rebase');
+    ['provenanceGaps', 'a0Errors', 'bErrors', 'historyLost'].forEach((key) => {
+      assert.strictEqual(unauthored.rebase[key], 0, 'unauthored rebase ' + key);
+    });
     expectRounded(unauthored.keeper, {
       chosenRight: 18.949, wrongSettled: 3.724,
       supportDeltaVsRebase: 11.809, choiceDeltaVsRebase: 2.107

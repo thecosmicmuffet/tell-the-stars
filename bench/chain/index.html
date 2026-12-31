@@ -97,28 +97,31 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 <section class="panel">
 <h2>What the bench found</h2>
 <p>In the default 1,000 fields, Silent has 3.429 false agreements, 3.435 stale differences, and 18.766 chosen right. Rebase, Pinned, and Shelf each choose 22.904 right with no false flags or reconstruction errors. Rebase recovers 23.899 originals before the later input and 23.974 after it. Silent recovers 19.093 and 22.752. Letter-ticks are 3,138.300 for Silent, 4,888.275 for Rebase, 8,538.300 for Pinned, and 12,600.000 for Shelf.</p>
-<p>Keeper has exactly Rebase's record, flags, recovery, and cost. Adding K as a vote raises support by 17.707 positions per field and newly settles 2.427 positions. It changes 0.235 choices. Chosen right is 22.937 against 22.904, while wrong settlements rise from 0.230 to 0.283. The default accuracy difference is not the stable effect.</p>
-<p>In an independent 10,000-field run, Keeper adds 17.654 support positions and 2.501 settlements. It changes 0.248 choices. Chosen right is 22.899 against Rebase's 22.898, and wrong settlements are 0.303 against 0.219. Across eight fresh 1,000-field blocks, the chosen-right difference changes sign. The wrong-settlement excess stays positive in every block, from 0.068 to 0.109. Support inflation stays between 17.551 and 17.782, and newly settled positions stay between 2.470 and 2.565.</p>
-<p>Abstain settles 10.049 positions, abstains on 13.951, and has 0.001 wrong settlements in the default run. Its 20.540 chosen-right score includes the provisional display on abstentions. Abstention reduces wrong settlement; it does not guarantee truth. Under look-alike slips it still has 0.387 wrong settlements.</p>
+<p>Keeper has exactly Rebase's record, flags, recovery, and cost. Adding K as a vote raises support by 17.707 positions per field and newly settles 2.427 positions. It changes 0.235 choices. Per field, 2.341 of the 2.427 newly settled positions are right and 0.086 are wrong. Every newly settled position keeps Rebase's chosen letter. Chosen right is 22.937 against 22.904, while wrong settlements rise from 0.230 to 0.283. Under the default replace rule, the first display equals C and the second display equals D at all 24,000 positions. K is therefore D's reading under K's name. D does not vote under its own label. The default run adds an independent evaluator reading with misattributed provenance, not a clean repeated-witness control.</p>
+<p>In an independent 10,000-field run, Keeper adds 17.654 support positions and 2.501 settlements. It changes 0.248 choices. Chosen right is 22.899 against Rebase's 22.898, and wrong settlements are 0.303 against 0.219. Across eight fresh 1,000-field blocks, the chosen-right difference changes sign. Under the published tie-settling rule, the wrong-settlement excess stays positive in every block, from 0.068 to 0.109. Support inflation stays between 17.551 and 17.782, and newly settled positions stay between 2.470 and 2.565.</p>
+<p>A leading letter with at least two votes counts as settled, even when several letters tie for the lead. The current display breaks the tie when it is among the leaders. All 0.235 changed choices are tied maxima. Leaving Keeper's tied maxima open is a noncanonical diagnostic: Keeper has 22.737 settled positions and 0.182 wrong settlements against Rebase's 0.230. In eight fresh blocks, this diagnostic stays below Rebase in every block and ranges from 0.171 to 0.198.</p>
+<p>In the default lossless run, Abstain settles exactly when A0, B, and E all agree: 10.049 positions per field, with 10.048 right and 0.001 wrong. It abstains on 13.951 positions. Its 20.540 chosen-right score includes the provisional display on abstentions. Abstention reduces wrong settlement; it does not guarantee truth. Under look-alike slips it still has 0.387 wrong settlements.</p>
 <h3>Controls</h3>
-<p>With no editorial move, Rebase chooses 21.375 right and has 0.230 wrong settlements. Keeper chooses 18.081 right and has 5.919 wrong settlements, with the same 3,138.000 letter-ticks. The keeper vote can therefore hurt as well as help. Direction depends on the edit and witness timing.</p>
+<p>The frozen control starts at seed 7; the default starts at seed 1. With no editorial move, the current display and K equal A0 at all 24,000 positions. K therefore repeats A0 as a second vote. Rebase chooses 21.375 right and has 0.230 wrong settlements. Keeper chooses 18.081 right and has 5.919 wrong settlements, with the same 3,138.000 letter-ticks. The keeper vote can therefore hurt as well as help. Direction depends on the edit and witness timing.</p>
 <p>When B is replayed instead of E arriving independently, Pinned, Rebase, Keeper, Abstain, and Shelf report zero replay conflicts. Silent reports 3.429. Keeper changes no choice from Rebase, yet newly settles 6.932 positions and raises wrong settlements from 0.068 to 0.195. A replay can detect a false B reconstruction. It cannot detect every unearned vote.</p>
 <p>With 25% handoff cell loss, Rebase reports 2.579 lost A0 values, 2.597 lost B values, 2.579 lost display-history values, and 4.108 provenance gaps. It reports no false reconstruction. Abstain has the same gaps and abstains on 14.555 positions. Silent loses 2.576 B values but marks no degraded flags.</p>
 <p>Under the two-of-three majority edit, Silent has 0.089 false agreements and 3.338 stale differences. Keeper's wrong settlements rise from Rebase's 0.230 to 1.897. Under unauthored slips, Silent chooses 13.558 right and Keeper chooses 18.949 against Rebase's 20.965. These are sensitivity controls, not universal orderings.</p>
 <h2>A reading, offered as a reading</h2>
-<p><code>Z_KEEPER_AS_WITNESS</code> means treating successful maintenance of a carried record or display as independent testimony. The keeper did not see the earlier witnesses. Maintenance can preserve their attributions, but it cannot multiply them.</p>
+<p><code>Z_KEEPER_AS_WITNESS</code> means giving a keeper or carried display evidential authority without establishing who made the observation. The keeper did not see the earlier witnesses. Maintenance can preserve attributions, but it cannot establish authorship. In the default run K misattributes D's independent reading. In the frozen control K repeats A0. Both cases concern provenance, not a guarantee of error.</p>
 <p>Detect it by asking which source labels are eligible to vote, whether a display is derived from another source, and whether a replay has a new identity. Repair it by separating witness records from display history, binding every flag to a base version, recording derivation edges, and counting only eligible witnesses. A missing value remains unknown. A reader may abstain.</p>
 <h2>Limits</h2>
 <ul>
 <li>All paths start from one synthetic 24-letter original. The alphabet has 22 symbols. Keyed independent slips are assumptions, not manuscript evidence. No insertions, meaningful edits, manuscript genealogy, or historical priority are modeled.</li>
-<li>C and D drive displays but are not eligible votes in this bench. E is the only new independent final witness. A replay uses B's identity and cannot add a second B vote. K exists only in the deliberate Keeper misuse control.</li>
+<li>C and D drive displays but do not vote under their own labels. In default Keeper, K carries D's reading. E is the only new independent final witness under its own label. A replay uses B's identity and cannot add a second B vote. K exists only in the deliberate Keeper misuse control.</li>
+<li>The evaluator supplies both editorial moves. Under the majority rule, the second move can use earlier C, which the keeper did not receive. Identical handed records can therefore end differently.</li>
+<li>Unauthored slips model detected changes supplied with recoverable earlier values. Their edges remain labelled C and D. With no handoff loss Rebase reports no provenance gap. Undetected slips are not modeled.</li>
 <li>Rebase stores changed display letters and uses aliases only for attested agreement or unchanged derivation. With no handoff loss it reconstructs A0, B, L0, and L1 exactly in the tested presets. This is a finite two-move model, not a proof for arbitrary chains.</li>
 <li>Letter-ticks are a toy occupancy measure. They exclude the current display, aliases, flags, version tags, derivation metadata, implementation overhead, editor labor, reader labor, and monetary cost. Shelf is the matched full-copy control, not a universal upper bound.</li>
 <li>Handoff loss deletes stored cells with a keyed probability. Metadata and the current display remain. Honest worlds mark resulting gaps; Silent can continue with stale flags. Loss rates and edit rules are sensitivity controls.</li>
 <li>Covered originals need not form a coherent text. Corroboration is not certainty. No world knows the original when it chooses. Abstain scores its provisional display in chosen right, so wrong settled and abstained are the relevant settlement measures.</li>
 </ul>
 </section>
-<footer>Test with <code>node bench/chain/test.js</code> · <code>CHAIN_ROBUST=1 node bench/chain/test.js</code> for the independent 10,000-field run, eight fresh blocks, and loss fuzz.</footer>
+<footer>Test with <code>node bench/chain/test.js</code> · <code>CHAIN_ROBUST=1 node bench/chain/test.js</code> for the independent 10,000-field run, eight fresh blocks with tie-open diagnostics, and loss fuzz.</footer>
 </main>
 <script src="../rebase/model.js"></script>
 <script src="model.js"></script>
@@ -151,7 +154,7 @@ function renderAll(){
  field=M.runAll(cfg,true);
  batch=M.runBatch(cfg,Number($('count').value));
  renderBatch();drawField();
- $('status').textContent=Number($('count').value).toLocaleString('en-US')+' matched fields · initial seed '+cfg.seed+' · seed step 3 · '+cfg.editRule+' · '+cfg.laterKind+' · handoff loss '+cfg.handoffLoss.toFixed(2);
+ $('status').textContent=Number($('count').value).toLocaleString('en-US')+' matched fields · initial seed '+cfg.seed+' · seed step 3 modulo 1,000,000 · '+cfg.editRule+' · '+cfg.laterKind+' · handoff loss '+cfg.handoffLoss.toFixed(2);
 }
 function row(mode,keys){const r=batch[mode];return '<tr data-mode="'+mode+'" class="'+(mode===$('mode').value?'selected':'')+'"><td>'+names[mode]+'</td>'+keys.map(k=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>';}
 function renderBatch(){
@@ -198,16 +201,21 @@ function drawDetail(){
   ['B witness',snapshot(z.b),letter(z.recB),has(z.sources,'B')?'Yes':'No',z.replayConflict?'Replay conflicts with carried B':'Original collation witness'],
   ['L0 display',snapshot(z.a0),letter(z.h0),'No','Display history, not a witness'],
   ['L1 display',snapshot(z.line1),letter(z.h1),'No','Derived display history'],
-  ['L2 current display',snapshot(z.line2),letter(z.current),mode==='keeper'?'Yes, as K':mode==='silent'?'Misread as A0':'Tie-break only',mode==='silent'?'Naive reader treats it as the old base':'Current display is not an independent witness'],
+  ['L2 current display',snapshot(z.line2),letter(z.current),mode==='keeper'?'Yes, as K':mode==='silent'?'Misread as A0':'Tie-break only',mode==='silent'?'Naive reader treats it as the old base':cfg.editRule==='replace'?'Default replace copies D':cfg.editRule==='none'?'No editorial move; display repeats A0':'Derived display, not a new observation'],
   ['Later input',cfg.laterKind==='none'?'missing':snapshot(later),cfg.laterKind==='independent'?letter(z.sources.E):cfg.laterKind==='replayB'?'B identity':'missing',cfg.laterKind==='independent'?(has(z.sources,'E')?'Yes':'No'):'No new vote',cfg.laterKind==='replayB'?'Replay of B':cfg.laterKind==='independent'?'Independent E':'No later input']
  ];
- if(mode==='keeper')rows.push(['K keeper', 'not a witness',letter(z.current),'Yes, misuse','Derived display counted as testimony']);
+ if(mode==='keeper')rows.push(['K keeper',snapshot(z.line2),letter(z.current),'Yes, misuse',cfg.editRule==='replace'?'D reading counted under K name':cfg.editRule==='none'?'A0 repeated as K':'Derived display counted as testimony']);
  $('ledger-body').innerHTML=rows.map(x=>'<tr><td>'+esc(x[0])+'</td><td lang="he">'+esc(x[1])+'</td><td lang="he">'+esc(x[2])+'</td><td>'+esc(x[3])+'</td><td>'+esc(x[4])+'</td></tr>').join('');
  const state=z.abstained?'abstained':z.settled?(reveal&&z.wrongSettled?'settled wrong':'settled'):'provisional';
  const votes=Object.keys(z.sources).map(k=>k+'='+letter(z.sources[k])).join(' · ');
+ const counts={};
+ Object.keys(z.sources).forEach(k=>{const v=z.sources[k];counts[v]=(counts[v]||0)+1;});
+ const max=Object.keys(counts).reduce((m,k)=>Math.max(m,counts[k]),0);
+ const leaders=Object.keys(counts).filter(k=>counts[k]===max).map(Number);
+ const tie=leaders.length>1&&max>=2?' Tied maxima. Current display '+(leaders.includes(z.current)?'breaks the tie.':'is not among the leaders.'):'';
  const recovery=reveal?' Original recoverable before later: '+(z.origRecoverablePreLater?'yes':'no')+'; after later: '+(z.origRecoverablePostLater?'yes':'no')+'.':'';
  $('field-info').textContent='Seed '+cfg.seed+' · '+names[mode]+' · position '+(selected+1)+' of '+r.length+' · flag '+z.flag+' · base '+z.flagBase+' · version '+z.baseVersion;
- $('decision').textContent='Chosen '+letter(z.chosen)+' · '+state+' · support '+z.support+'. Votes: '+(votes||'none')+'. '+(z.provenanceGap?'Provenance gap remains. ':'')+(z.replayConflict?'Replay conflict remains. ':'')+recovery;
+ $('decision').textContent='Chosen '+letter(z.chosen)+' · '+state+' · support '+z.support+'. Votes: '+(votes||'none')+'.'+tie+' '+(z.provenanceGap?'Provenance gap remains. ':'')+(z.replayConflict?'Replay conflict remains. ':'')+recovery;
  $('record').textContent=JSON.stringify({currentVersion:z.currentVersion,current:z.current,cells:z.cells,aliases:z.aliases,flag:z.flag,flagBase:z.flagBase,flagTarget:mode==='shelf'?null:'B',baseVersion:z.baseVersion,edges:z.edges,finalSources:z.sources},null,2);
  selectRows();
 }
