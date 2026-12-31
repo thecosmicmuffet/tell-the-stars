@@ -145,4 +145,78 @@ check('eight seed blocks: dated repair preserves legitimate replay but rejects b
     assert.equal(r.dated.excludedByProof,r.replay.overpaid);
   });
 });
+check('Restore discards nonreturning episodes without releasing what is owed',()=>{
+  let never=0,neverEnrolled=0,heldAbsent=0,heldOwed=0,discardedOwed=0;
+  for(let seed=1;seed<=4000;seed++){
+    const h=M.history({seed}),restore=M.apply('restore',h,true),dated=M.apply('dated',h,true);
+    for(const a of restore.people){
+      if(a.off===null||a.first!==null)continue;
+      const d=dated.people[a.person];
+      never++;
+      assert.ok(a.slots.every(x=>x.status==='discarded'));
+      assert.ok(d.slots.every(x=>x.status==='held'));
+      if(a.start===null){neverEnrolled++;heldAbsent+=d.slots.length;}
+      else{heldOwed+=d.slots.filter(x=>x.owed).length;discardedOwed+=a.slots.filter(x=>x.owed).length;}
+    }
+  }
+  assert.deepEqual([never,never-neverEnrolled,heldAbsent,heldOwed,discardedOwed],
+    [14014,73,55764,292,292]);
+  const r=canonical.rows.restore,d=canonical.rows.dated;
+  assert.deepEqual([r.discarded,r.discardedOwed,r.outstanding,d.held],
+    [56868,1104,1104,56056]);
+});
+check('compact dated exclusion episodes reconstruct the same Dated payments',()=>{
+  for(const [p,expected] of [[{},812],[{join:.5},1343],[{join:.5,proof:.5},688]]){
+    let episodes=0,candidates=0,paid=0;
+    for(let seed=1;seed<=4000;seed++){
+      const h=M.history(Object.assign({seed},p)),d=M.apply('dated',h,true);
+      let fieldPaid=0;
+      for(let i=0;i<Q.PEOPLE;i++){
+        if(h.off[i]===null)continue;
+        // One episode records its start, end (if heard), and available proof.
+        // Reconstruct a count using dates alone, with no per-call ledger.
+        const episode={off:h.off[i],end:h.first[i],certificate:h.certificates[i]};
+        episodes++;
+        candidates+=(episode.end===null?Q.CALLS:episode.end)-episode.off;
+        const eligible=episode.end!==null&&episode.certificate!==null
+          ? Math.max(0,episode.end-Math.max(episode.off,episode.certificate)) : 0;
+        assert.equal(eligible,d.people[i].slots.filter(x=>x.status==='paid').length);
+        fieldPaid+=eligible;
+      }
+      assert.equal(fieldPaid,d.repaired+d.overpaid);
+      assert.equal(d.overpaid,0);
+      paid+=fieldPaid;
+    }
+    const ref=p.proof===.5?partial.rows.dated:p.join===.5?joined.rows.dated:canonical.rows.dated;
+    assert.equal(episodes,ref.off);
+    assert.equal(candidates,ref.withheld);
+    assert.equal(paid,expected);
+    if(!p.join) assert.deepEqual([episodes,candidates],[14521,56868]);
+  }
+});
+check('new enrollment: fifth-call and sixth-call returns explain Replay overpayment',()=>{
+  const counts={5:[0,0,0],6:[0,0,0]};
+  for(let seed=1;seed<=4000;seed++){
+    const r=M.run('replay',{seed,join:.5},true);
+    for(const a of r.people){
+      if(a.start!==M.JOIN_CALL||a.off===null||a.first===null)continue;
+      const c=counts[a.first+1];
+      c[0]++;
+      c[1]+=a.slots.filter(x=>x.status==='paid'&&x.owed).length;
+      c[2]+=a.slots.filter(x=>x.status==='paid'&&!x.owed).length;
+    }
+  }
+  assert.deepEqual(counts,{5:[5759,0,11518],6:[531,531,1062]});
+  assert.equal(counts[5][0]+counts[6][0],joined.rows.replay.newReturned);
+  assert.equal(counts[5][2]+counts[6][2],joined.rows.replay.overpaid);
+});
+check('ensemble seeds wrap from the largest signed 31-bit value to zero',()=>{
+  const p={seed:0x7ffffffe,fields:4,join:.5,proof:.5};
+  const combined=M.ensemble(p).rows;
+  const seeds=[0x7ffffffe,0x7fffffff,0,1];
+  for(const mode of M.MODES){
+    const individual=seeds.map(seed=>M.run(mode,Object.assign({},p,{seed})));
+    for(const k of M.METRICS)assert.equal(combined[mode][k],individual.reduce((n,r)=>n+r[k],0));
+  }
+});
 console.log('restitution bench: '+checks+' checks passed');

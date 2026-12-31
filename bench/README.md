@@ -976,13 +976,30 @@ credits. The historical ledger is different:
 | Replay | 1,104 | 812 | 292 | 0 | 56,056 |
 | Dated | 1,104 | 812 | 292 | 0 | 56,056 |
 
-Restore discards the candidates, Hold keeps them without payment, Replay pays
+Restore discards the candidates for every written-off name, including names
+that never return. In the default run this is all 56,868 candidates, among
+them 292 owed credits for 73 enrolled names never heard again. Disposal
+does not discharge an obligation: all 1,104 owed credits remain owed
+under Restore. Hold keeps the candidates without payment, Replay pays
 them all once on first subsequent contact, and Dated pays only the interval a
 stipulated authorized certificate of enrollment establishes. Without a
 certificate, Dated retains candidates. A certificate is available with the
 first heard reply after write-off, according to a separate proof dial. Counts
 of actual entitlement are the evaluator's, not knowledge supplied to the
-door. Held candidates are questions, not established debt.
+door. Held candidates are questions, not established debt. In the static
+control Replay overpays none because nobody joins; every returning name
+was enrolled from the start. Dated agrees because proof arrives on every
+return. Its 56,056 retained candidates belong to 14,014 names never heard
+again: 55,764 for names never enrolled and 292 actually owed.
+
+One write-off date per name in this roll, or one compact record per
+exclusion episode (with an end if closed), suffices to reconstruct the
+candidate slots, since one credit is due per call. Hold’s 56,868 candidate
+credits can be represented by 14,521 episode records. A regression
+reconstructs Dated’s payments from the dates, giving 812, 1,343 and 688
+credits in the static, later-enrollment and half-proof controls, exactly
+matching the list. These are counts of records, not measured storage
+costs; the engine keeps its original payment rules.
 
 With half the initially absent names enrolling on call five, 2,893 withheld
 credits are owed and Replay and Dated each repair 1,343; Replay also pays
@@ -991,15 +1008,24 @@ Dated repairs 688, leaves 2,205 outstanding and overpays none. At seed 189 the
 heard rolls are identical if all seven were enrolled from the start or all
 enrolled on call five: no replies through five, all heard on six. The obligation
 is 21 credits in the former history and seven in the latter. No rule based
-on this received roll alone can distinguish these histories.
+on this received roll alone can distinguish these histories. In the
+later-enrollment aggregate, 5,759 of the 6,290 newly enrolled names
+heard after write-off are first heard on call five, contributing no
+legitimate withheld credits and 11,518 overpayments under Replay.
+The 531 first heard on call six add 531 legitimate credits and 1,062
+overpayments. Replay thus overpays 12,580 alongside its 1,343 legitimate
+repairs across all returning names.
 
 Across 10,000 fields, static Dated repairs 2,151 of 2,955 owed; with later enrollment
 it repairs 3,654 of 7,648, while Replay pays 31,484 unnecessary credits in
 addition. Half proof availability reduces repair to 1,838, with 5,810
-outstanding. In eight fresh 1,000-field blocks (starts 1, 1001, 2001, 3001,
+outstanding. In eight deterministic 1,000-field regression blocks (starts 1, 1001, 2001, 3001,
 4001, 5001, 10001, 50001) the later-enrollment Replay overpayments range
 3,000–3,298; with full proof Dated excludes exactly those and repairs the same
-legitimate credits. No statistical independence between these runs is claimed.
+legitimate credits. The first four partition the default 4,000 seeds,
+and the first six lie within the 10,000-field run. No statistical
+independence between these runs is claimed. Ensemble seeds wrap from
+2,147,483,647 to 0 (modulo 2,147,483,648).
 
 The offering is `Z_REINSTATEMENT_AS_REPAIR`: taking present standing restored
 for settlement of what was withheld during exclusion. *Detect:* which
@@ -1010,11 +1036,14 @@ a return retroactive authority.
 
 Limits: all enrolled names answer, standing never ends after enrollment,
 the certificate is authoritative and free, and credits are fungible, funded
-and issued immediately. No actual delivery, loss of an irreplaceable
+and issued immediately. A certificate can arrive only with the first
+heard reply after write-off; it is not requested again and has no
+independent route to the door. No actual delivery, loss of an irreplaceable
 opportunity, refusal of a credit, or competing claim. Keeping candidates and
 obtaining evidence are unpriced; even the static Dated default retains 56,056
 candidates, most about names actually absent. This is an accounting
 experiment, not a moral rule for who ought to be entitled to anything.
 The page reads 2 Samuel 9 beside Claude's Elijah. `node bench/restitution/test.js`
-runs 24 checks including exact Quiet controls, the paired history, credit
-partitions, and the 10,000-field and seed-block regressions.
+runs 28 checks including exact Quiet controls, the paired history, credit
+partitions, compact episode reconstruction, nonreturning and late-enrollment
+accounts, seed wrapping, and the 10,000-field and seed-block regressions.
