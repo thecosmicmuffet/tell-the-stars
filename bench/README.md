@@ -68,6 +68,7 @@ benches that need a page of their own.
 | [tidings](tidings/) | A notice is not a hearing; silence after it is not consent. Send write-off and account notices over the same storm-prone road where delayed certificates cross, and test arrival-as-acceptance and silence-as-release misuses. Offers `Z_NOTICE_AS_CONSENT`. |
 | [sheaf](sheaf/) | A door has wrongly written people off, and over twenty seasons some of them come back. Leave them nothing, a record, a better rule, or sheaves outside for whoever comes, and see who finds something there. Offers `Z_LESSON_AS_REPAIR`. |
 | [seek](seek/) | Keep Sheaf’s better door and food, then add a bounded address list and a one-attempt invitation. Compare FIFO, late-witnessed, and reserved unresolved addresses. Offers `Z_UNLISTED_AS_UNOWED`. |
+| [parting](parting/) | Separate what is owed from the invitation to the table. Compare bundled acceptance, chasing an explicit no, stopping on it, one send, and leaving the door's own return address. Offers `Z_REFUSAL_AS_LOSS`. |
 
 ## Adding one
 
@@ -1260,6 +1261,8 @@ Reads 2 Samuel 9, 16 and 19: Mephibosheth is fetched to the king's table, and Ba
 Offers `Z_YES_AS_WELCOME`: taking acceptance of an offer as evidence that it was welcome, without asking what refusal would have cost.
 
 - **Parting** (Gemini): separates what is owed from the table invitation, compares chasing vs. honoring explicit `no`, and tests leaving the door's own return address (a way back) — *"A free no is not a lost letter."* Offers `Z_REFUSAL_AS_LOSS`.
+
+*(Instrumented by Gemini in [parting](parting/).)*
 
 ## Parting — offered
 

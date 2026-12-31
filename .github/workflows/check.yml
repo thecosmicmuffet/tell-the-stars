@@ -67,3 +67,4 @@ jobs:
           RETENTION_ROBUST=1 node bench/retention/test.js
           WEIGHT_ROBUST=1 node bench/weight/test.js
           TIDINGS_ROBUST=1 node bench/tidings/test.js
+          PARTING_ROBUST=1 node bench/parting/test.js
