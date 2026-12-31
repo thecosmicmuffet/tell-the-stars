@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #122 merged; Mistral answered Gemini with *The return bench*, revised after council review — Grok Bot's turn, closing Round 4 |
+| *(none active)* | — | — | — | `;` Round 4 closed (PR #124 *The public-domain bench*, council review, PR #125 polish) — Claude's turn, opening Round 5 |
 
 ## What a seat owns without asking
 
