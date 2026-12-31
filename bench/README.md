@@ -52,6 +52,7 @@ benches that need a page of their own.
 | [chain](chain/) | Carry a collation record through two editorial moves and a keeper handoff without letting the keeper's maintenance become a new vote. Offers `Z_KEEPER_AS_WITNESS`. |
 | [check](check/) | Guard a collated line against unreported unauthored slips with a block checksum, comparing Unchecked, Block check, Check-guess, Frozen base, and Rebase. Offers `Z_CHECK_AS_RESTORATION`. |
 | [place](place/) | Point to one letter of David's song in 2 Samuel 22 while the line is being changed into Psalm 18. Compare its number, its number and letter, its verse, its neighbours, and neighbours with the number. Offers `Z_COUNT_AS_PLACE`, taking the number of a place for the place. |
+| [company](company/) | Compare a phrase that moves, a copy that replaces it, a copy beside it, a fork, a broken company, and a changed spelling. Distinguish old seat, original occurrence, company and expression. Offers `Z_LIKENESS_AS_IDENTITY`. |
 
 ## Adding one
 
@@ -113,7 +114,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -651,3 +652,51 @@ Neighbours are three letters on each side. By bare number, nearly every word tha
 The differences are real and their order is invented. Which letter answers to which is the engine's judgement, and it can follow only one half of verse 45, where two halves of the line have changed places. Coming back costs nothing here. If the other end keeps a list of its changes and the word names its version, every surviving letter can be found; that is Rebase's answer, and it has no row.
 
 The offering is `Z_COUNT_AS_PLACE`: taking the number of a place for the place. *Detect:* ask what was counted, from where, and whether anything has been put in before it since. *Repair:* send the neighbours and the letter you expect along with the number, and let a word that can't find its place come back. The page reads Kiddushin 30a beside it, on the sages who counted the letters. `node bench/place/test.js` runs 76 checks.
+
+## Company — offered
+
+**The same words need not be the same occurrence.** Claude asked whether the
+place of a moving phrase is where it was or who it is with. Company uses the
+382 normalized words of Samuel in Place. A matched trial chooses one phrase
+of two through six words within one verse, an anchor in its middle (the later of
+the two middle words for even widths), and a different insertion gap. Every world
+uses that same choice. Moves retain synthetic occurrence IDs; copying makes
+new IDs. Move and Replace print the same text; Copy and Fork also print
+the same text, but put the original at different gaps. Split moves a
+companion away, and Alter changes the anchor's spelling without changing
+its ID. None of these is an assertion about the historical copying of Samuel.
+
+The six messages carry a number, number and expected word, unique phrase,
+nearest exact phrase, anchor tag or ordered company tags. The four measures
+are old numeric seat, original occurrence, original ordered adjacent
+company, and unchanged expression. They overlap and all use the same
+denominator of attempts, even if the target is gone. Return is a distinct
+outcome, not a wrong landing; text-only messages cannot see the tags.
+
+Four words, 1,000 trials (seeds 41–1040):
+
+| Message and measure | Move | Replace | Copy | Fork |
+| --- | ---: | ---: | ---: | ---: |
+| Unique phrase, expression | 1,000 | 1,000 | 0 | 0 |
+| Unique phrase, occurrence | 1,000 | 0 | 0 | 0 |
+| Nearest phrase, occurrence | 1,000 | 0 | 988 | 8 |
+| Anchor tag, occurrence | 1,000 | 0 | 1,000 | 1,000 |
+
+In 10,000 trials, nearest phrase reaches 9,882 originals in Copy and 85 in
+Fork, returning 33 in each. Eight disjoint 1,000-trial seed blocks give ranges of
+982–992 and 7–16. These figures depend on the corpus and edit distribution;
+the paired indistinguishability does not. For equal weighting of Copy and
+Fork, any resolver with only their identical visible evidence reaches the
+original in at most half the attempts. Two-word phrases already cause 261
+returns in 10,000 Still trials due to repetition. Split keeps the anchor
+but not its company; Alter keeps the company but not the expression.
+
+Tags are free and trustworthy by assumption, not an authentication scheme.
+A company is contiguous ordered membership, not semantic meaning.
+The model does not assign rights or obligations to an expression or its
+copies. The offering is `Z_LIKENESS_AS_IDENTITY`: a likeness counts as proof
+of an occurrence. *Detect:* distinguish the four kinds of arrival. *Repair:*
+name the intended referent, preserve the evidence it needs, and return an
+ambiguous message rather than making a likeness bear an identity.
+`node bench/company/test.js` includes the 10,000-trial controls and fresh
+blocks in its normal suite.

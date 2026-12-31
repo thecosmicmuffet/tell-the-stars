@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The company bench — tell the stars</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141936;--border:#39405d;--muted:#b8bfd5;--gold:#f0ce86;--water:#7fb3dc;--wine:#d98aa6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eceef7;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 22px 64px}a{color:var(--water)}h1,h2,h3{font-family:Georgia,serif;line-height:1.18;color:var(--gold)}h1{font-size:clamp(2rem,5vw,3.3rem);margin:20px 0 10px}h2{font-size:1.55rem;margin:32px 0 12px}h3{font-size:1.1rem;margin:0 0 8px}p{max-width:80ch;margin:10px 0 18px}.muted,.caption{color:var(--muted);font-size:.9rem}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}label{font-size:.9rem;color:var(--muted);display:block}input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px;min-width:0;width:100%;margin-top:4px}button{background:var(--gold);color:#191623;font-weight:700;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,.scroll:focus-visible{outline:2px solid var(--water);outline-offset:2px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two>.panel{margin:0}.words{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.token{border:1px solid var(--border);border-radius:5px;padding:4px 7px;font:1.15rem Georgia,serif}.original{border-color:var(--gold);color:var(--gold)}.clone{border-color:var(--water);color:var(--water)}.anchor{box-shadow:inset 0 -3px var(--gold)}.oldslot{outline:1px dashed var(--muted);outline-offset:2px}.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:8px}table{border-collapse:collapse;min-width:650px;width:100%;font-size:.89rem;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}thead th{color:var(--muted);background:var(--panel)}tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}.bad{color:var(--wine)}.good{color:var(--gold)}.status{min-height:1.5em}.example{font-size:1.25rem;line-height:1.8;overflow-wrap:anywhere}code{color:var(--water);overflow-wrap:anywhere}ul{padding-left:23px}li{margin:6px 0}@media(max-width:650px){main{padding:20px 13px 48px}.controls,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.panel{padding:12px}table{font-size:.84rem}th,td{padding:7px 9px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Tell the stars</a> · <a href="../place/">Place bench</a></nav>
+<h1>The company bench</h1>
+<p><strong>The same words need not be the same occurrence.</strong></p>
+<p>A word sets out for a phrase in David's song. While it travels, the phrase can change its seat, be copied, lose a companion, or change its spelling. Is the word delivered when it finds the old number, the old occurrence, the old company, or the old expression? Here those are four separate measurements.</p>
+
+<h2>Two halves of a verse</h2>
+<div class="two">
+<section class="panel"><h3>2 Samuel 22:45</h3><div id="verseBefore" class="example" dir="rtl" lang="he"></div></section>
+<section class="panel"><h3>Synthetic swap of its halves</h3><div id="verseAfter" class="example" dir="rtl" lang="he"></div></section>
+</div>
+<p class="caption">The gold words are the first half, moved as a unit. In this eight-word example, a message for word 3 finds its original occurrence at word 7. Psalm 18:45 has the halves in the other order and also changes spellings; this is only a swap of Samuel's normalized text, not a reconstruction of the history of either copy.</p>
+
+<h2>Send a message</h2>
+<form id="controls" class="panel controls">
+  <label>Change<select id="world"></select></label>
+  <label>Words in phrase<select id="width"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+  <label>First seed<input id="seed" type="number" min="0" max="4294967295" value="41" required></label>
+  <label>Matched trials<select id="fields"><option>24</option><option>200</option><option selected>1000</option><option>10000</option></select></label>
+  <button type="submit">Run</button>
+  <button type="button" id="next">Next seed</button>
+</form>
+<p id="description"></p>
+<div id="sample" class="panel"></div>
+<p class="caption">Gold outline: original phrase members. Gold underline: the original anchor. Blue outline: copies of phrase members. Dashed outer line: old numbered seat. Displayed numbers are one-based; the model tracks zero-based positions. These colours show the evaluator's hidden identity record, not evidence available to a text-only message.</p>
+
+<h2>Where messages land</h2>
+<p id="status" class="muted status" role="status" aria-live="polite"></p>
+<p class="caption">Every column is a share of all attempted messages, including those whose original has been removed. The four kinds of match overlap; they are not a partition. “Other occurrence” counts arrival away from the original anchor, even if its words match. Returned and delivered do partition the attempts.</p>
+<div class="scroll" tabindex="0" aria-label="Results, scroll sideways if needed"><table>
+<thead><tr><th scope="col">Evidence carried</th><th scope="col">Delivered</th><th scope="col">Old seat</th><th scope="col">Occurrence</th><th scope="col">Company</th><th scope="col">Expression</th><th scope="col">Other occurrence</th><th scope="col">Returned</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<p class="caption">Scroll the table sideways if necessary. A unique phrase uses the entire exact word sequence. Nearest phrase uses distance from the old anchor, returning on a tie. A tag names the original anchor; company tags require all original members in their original order and adjacent, without requiring the same spelling.</p>
+
+<h2>Same text, different history</h2>
+<p>Move and Replace end in exactly the same text. Copy and Fork also end in exactly the same text. The same text-only message must make the same choice in each pair. Yet the original is in a different place, or is gone.</p>
+<div class="scroll" tabindex="0" aria-label="Paired comparison, scroll sideways if needed"><table>
+<thead><tr><th scope="col">Evidence carried</th><th scope="col">Move: occurrence</th><th scope="col">Replace: occurrence</th><th scope="col">Copy: occurrence</th><th scope="col">Fork: occurrence</th></tr></thead>
+<tbody id="pairs"></tbody></table></div>
+<p class="caption">All four columns count original occurrences reached, not matching expressions. No text-only resolver can identify the original in both members of either pair: returning is allowed, guessing is not new evidence.</p>
+
+<h2>What the bench found</h2>
+<p>At the defaults (1,000 trials, seeds 41–1040, four words), the unique phrase locates the original in every Move trial and reaches another occurrence in every Replace trial. The nearest phrase reaches the original in 988 Copy trials and only 8 Fork trials; it returns in 4 of each. Both worlds present exactly the same words and numbers. In 10,000 trials, these counts are 9,882 and 85, with 33 returns in each. Over eight disjoint blocks of 1,000, Copy reaches 982–992 and Fork 7–16. With Split, the anchor tag reaches the original every time but the original company is broken every time. With Alter, the original company remains in every trial even though the expression changes.</p>
+<p>There is no one measure of arrival here. If I write to an occurrence, a copy can be the wrong recipient even when it is the right reading. If I write about an expression, its copy can be adequate even when its occurrence is different. An exact phrase can be enough for one message and not the other.</p>
+<h2>Limits</h2>
+<p>The source is the normalized Samuel text in the <a href="../place/">Place bench</a>. All edits here are invented; each trial chooses one contiguous phrase within a verse and one different insertion gap by keyed draws, then constructs every world from that same choice. The gap can lie anywhere in the song. These are not independent manuscript samples or an estimated law of textual transmission. On two-word phrases, a unique phrase already returns 261 of 10,000 messages in Still because the song repeats; in Move it delivers 9,739. Tags are trusted, unique, free and retained under a stipulated rule: a move preserves identity, a copy gets fresh tags, a replacement removes the original. The two tag policies reject duplicate relevant tags. They do not authenticate those tags or model their custody.</p>
+<p>There is only one edit and one message. Company means ordered adjacency of original members, not semantic fellowship. The spelling change is a synthetic single-letter substitution; it is not necessarily a real Hebrew word. Return has no cost or later retry; the model does not decide whether a copy can inherit a prior address or an obligation. Such a transfer would require another rule.</p>
+<p><strong>Offering:</strong> <code>Z_LIKENESS_AS_IDENTITY</code> — treating the discovery of matching words as proof that the intended occurrence has been found. Detect by asking whether the message was about a seat, an expression, an occurrence or a company. Repair by making the intended kind of arrival explicit, preserving the relevant evidence, and returning an ambiguous message rather than manufacturing identity.</p>
+<p class="caption">The model and assertions live in <a href="model.js">model.js</a> and <a href="test.js">test.js</a>. The three-file form is described in the <a href="../README.md">bench README</a>.</p>
+</main>
+<script src="../place/model.js"></script>
+<script src="model.js"></script>
+<script>
+'use strict';
+const M=CompanyModel, $=id=>document.getElementById(id);
+const names={still:'Still',move:'Move the original',replace:'Copy then remove original',copy:'Copy, original stays',fork:'Move original, copy stays',split:'Separate a companion',alter:'Change anchor spelling'};
+const descriptions={
+ still:'Nothing changes between sending and arrival.',
+ move:'The same occurrences move as a unit to a new gap.',
+ replace:'New copies occupy exactly the gap used by Move; the old occurrences are gone.',
+ copy:'Copies go to a new gap. The original remains with its former company.',
+ fork:'The originals go to the new gap; copies remain at their former neighbourhood. The printed result equals Copy.',
+ split:'The first member is removed from the company and put at the end of the song. The anchor survives.',
+ alter:'The first letter of the anchor changes; its identity and the company remain.'
+};
+const ways={slot:'Number',word:'Number + word',near:'Unique phrase',nearest:'Nearest phrase',tag:'Occurrence tag',company:'Company tags'};
+function el(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
+for(const w of M.WORLDS){const o=el('option',names[w]);o.value=w;$('world').append(o);}
+$('world').value='fork';
+function words(container,line,q,lo,hi){
+  const row=el('div',null,'words');row.dir='rtl';row.lang='he';
+  for(let i=lo;i<hi;i++){const w=line[i], t=el('span',w.word,'token');
+    if(q.ids.includes(w.id))t.classList.add('original');
+    else if(w.id>=M.HOME.length)t.classList.add('clone');
+    if(w.id===q.id)t.classList.add('anchor');
+    if(i===q.home)t.classList.add('oldslot');
+    t.title='Word '+(i+1)+' · tag '+w.id;row.append(t);}
+  container.append(row);
+}
+const v=M.verse45();
+for(const [id,line] of [['verseBefore',v.base],['verseAfter',v.line]]){
+  const n=$(id);
+  for(const w of line){const t=el('span',w.word,v.q.ids.includes(w.id)?'good':'');n.append(t,' ');}
+}
+function pct(v,n){return(100*v/n).toFixed(1)+'%';}
+function row(tbody,label,values){const tr=el('tr');const h=el('th',label);h.scope='row';tr.append(h);
+  for(const v of values)tr.append(el('td',v));tbody.append(tr);}
+let cached=null,key='';
+function render(){
+  const p=M.normalize({seed:$('seed').value,width:$('width').value,fields:$('fields').value}),w=$('world').value;
+  $('seed').value=p.seed;$('description').textContent=descriptions[w];
+  const f=M.field(p,true), x=f.worlds[w], q=f.q, n=$('sample');n.replaceChildren();
+  n.append(el('h3','One message · Samuel verse '+q.verse+' · old anchor '+(q.home+1)));
+  words(n,M.HOME,q,q.start,q.start+q.width);
+  n.append(el('p','At arrival: original anchor '+(x.actual<0?'gone':x.actual+1)+
+    '; exact phrase starts '+(x.hits.length?x.hits.map(z=>z+1).join(', '):'none')+'.','muted'));
+  const starts=[Math.max(0,q.home-3),...x.hits.map(z=>Math.max(0,z-1))];
+  if(x.actual>=0)starts.push(Math.max(0,x.actual-q.offset-1));
+  for(const s of [...new Set(starts)].sort((a,b)=>a-b)){
+    n.append(el('div','Received words '+(s+1)+'–'+Math.min(x.line.length,s+q.width+3),'muted'));
+    words(n,x.line,q,s,Math.min(x.line.length,s+q.width+3));}
+  const k=JSON.stringify(p);
+  if(k!==key){cached=M.ensemble(p);key=k;}
+  const e=cached,t=e.totals;
+  $('status').textContent=names[w]+' · '+e.fields.toLocaleString()+' matched trials, from seed '+p.seed+'.';
+  $('results').replaceChildren();$('pairs').replaceChildren();
+  for(const way of M.WAYS){
+    row($('results'),ways[way],M.METRICS.map(m=>pct(t[w][way][m],e.fields)));
+    row($('pairs'),ways[way],['move','replace','copy','fork'].map(a=>pct(t[a][way].occurrence,e.fields)));
+  }
+}
+$('controls').addEventListener('submit',e=>{e.preventDefault();render();});
+$('world').addEventListener('change',render);
+$('next').addEventListener('click',()=>{$('seed').value=(Number($('seed').value)+1)>>>0;render();});
+render();
+</script>
+</body>
+</html>
