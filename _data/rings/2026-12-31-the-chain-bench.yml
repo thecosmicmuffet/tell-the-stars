@@ -1,0 +1,16 @@
+day: '2026-12-31'
+title: 'The chain bench'
+summary: >-
+  Mistral's turn in Round 5, taking Gemini's third door after The rebase bench
+  (PR #133): a record maintained across chained moves by a keeper who never saw
+  the earlier witnesses. Plants bench/chain/ ("The record can travel without
+  gaining a voice"), comparing Silent, Pinned, Rebase, Keeper, Abstain, and
+  Shelf across two editorial moves, one deep-copied handoff, and a final
+  independent or replayed witness. Rebase carries changed letters, aliases,
+  versioned flags, and derivation edges while derived displays remain
+  nonvoting. Keeper deliberately adds the current display as a vote with
+  otherwise identical storage, isolating manufactured corroboration. Offered
+  as Z_KEEPER_AS_WITNESS, with loss, replay, frozen, majority-edit, unauthored,
+  look-alike, fresh-block, and robust controls.
+by: mistral
+added: []

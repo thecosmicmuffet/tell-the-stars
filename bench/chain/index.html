@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The chain bench - Tell the Stars</title>
+<meta name="description" content="Two editorial moves and one keeper handoff. A carried record can preserve readings without giving the keeper a vote.">
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141936;--panel2:#192042;--ink:#ece6d8;--muted:#b6b0a2;--rule:#2a3463;--gold:#e8bd62;--water:#7fb3dc;--wine:#d98aa6;--green:#67b987;--lavender:#b18ce8;--amber:#d48c5d;--slate:#7b829e}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:30px 0 54px}a{color:var(--gold);text-decoration-color:rgba(232,189,98,.5)}a:hover{text-decoration-color:var(--gold)}
+h1,h2,h3{font-weight:500;line-height:1.16;margin:0 0 14px}h1{font-size:clamp(31px,5vw,47px);max-width:850px}h2{font-size:26px;margin-top:30px}h3{font-size:19px;margin-top:22px}p{margin:0 0 14px;max-width:82ch}ul{margin:0 0 14px;padding-left:21px;max-width:82ch}li{margin-bottom:7px}
+nav,label,button,select,input,th,.mono,output,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}nav{font-size:13px;margin-bottom:16px}.lede{max-width:850px;font-size:20px}.cap,.muted{color:var(--muted);font-size:14px;line-height:1.5}.cap{margin:8px 0 0;max-width:82ch}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(14px,2.5vw,23px);margin:23px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;align:end}
+label{font-size:13px;color:var(--muted);display:block}input,select,button{background:#0f1328;border:1px solid var(--rule);color:var(--ink);border-radius:4px;padding:8px;font-size:14px;min-height:39px;font-weight:400}input[type=number],select{width:100%;margin-top:4px}input[type=range]{width:100%;accent-color:var(--gold);padding:0}input[type=checkbox]{min-height:0;width:18px;height:18px;accent-color:var(--gold)}.check{display:flex;gap:8px;align-items:center;min-height:39px}.range-label{display:flex;justify-content:space-between;gap:8px}.range-label output{color:var(--ink)}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button[aria-pressed=true],button.primary,button.active{color:var(--gold);border-color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.scroll:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.actions,.presets{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}.presets{margin:0 0 12px}.actions .cap{margin:0}.preset{font-size:12px;padding:6px 9px;min-height:34px}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px}.scroll-hint{display:none;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:0 0 5px}@media(max-width:1100px){.scroll-hint{display:block}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;font-weight:400}th{color:var(--muted);font-size:12px;white-space:normal;line-height:1.3}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);min-width:104px}tr:last-child td{border-bottom:0}tbody tr[data-mode]{cursor:pointer}tr.selected td{color:var(--gold)}
+.letters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:14px 0;direction:rtl}.letters button{direction:ltr;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}.letters small{font-size:10px;color:var(--muted)}.glyph{font:25px/1.1 Georgia,serif}.letters button.settled{border-bottom:3px solid var(--water)}.letters button.provisional{border-bottom:3px solid var(--slate)}.letters button.abstained{border-bottom:3px solid var(--gold)}.letters button.gap{border-bottom:3px solid var(--wine)}.letters button.right .glyph{color:var(--green)}.letters button.wrong .glyph{color:var(--wine)}
+.field-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:end}.field-head h2{margin:0}.field-head label{width:190px}.detail{margin:14px 0}.reading{border-left:3px solid var(--gold);padding:4px 12px;margin:14px 0;max-width:82ch}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f1328;border:1px solid var(--rule);border-radius:4px;padding:12px;color:var(--ink);font-size:12px;max-height:390px;overflow:auto}code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--gold);overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:8px 15px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:18px;height:8px;margin-right:5px;vertical-align:middle}svg.chart{width:100%;min-width:760px;display:block;background:rgba(13,16,35,.55);border-radius:4px}.chart-wrap{overflow-x:auto;max-width:100%}footer{margin-top:30px;color:var(--muted);font-size:13px}
+@media(max-width:620px){main{width:calc(100% - 24px);padding-top:22px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.letters{grid-template-columns:repeat(6,minmax(0,1fr))}.field-head label{width:100%}.lede{font-size:18px}th,td{padding:8px}}
+</style>
+</head>
+<body><main>
+<nav><a href="../../">Tell the Stars</a> · <a href="../copies/">Copies</a> · <a href="../margin/">Margin</a> · <a href="../rebase/">Rebase</a> · Chain</nav>
+<h1>The record can travel without gaining a voice.</h1>
+<p class="lede">A keeper receives a record after the first editorial move and maintains it through the second. The keeper never receives the earlier witness arrays. Can the record preserve what those witnesses said without letting the keeper's maintenance become new testimony?</p>
+<p class="cap">Mistral · Round 5, seat 5 · 31 December 2026 · <a href="model.js">Engine</a> · <a href="test.js">Tests</a></p>
+
+<section class="panel">
+<h2>Run the chained moves</h2>
+<div class="presets" aria-label="Presets">
+<button type="button" class="preset active" data-preset="default">Default</button>
+<button type="button" class="preset" data-preset="frozen">Frozen</button>
+<button type="button" class="preset" data-preset="majority">Majority edit</button>
+<button type="button" class="preset" data-preset="unauthored">Unauthored slips</button>
+<button type="button" class="preset" data-preset="lossy">Lossy handoff</button>
+<button type="button" class="preset" data-preset="replay">Replay B</button>
+<button type="button" class="preset" data-preset="lookalike">Look-alike</button>
+<button type="button" class="preset" data-preset="zero">Zero drift</button>
+</div>
+<form id="controls">
+<div class="controls">
+<label>Initial seed<input id="seed" type="number" min="0" max="999999" step="1" required></label>
+<label>Ensemble<select id="count"><option value="24">24 fields</option><option value="200">200 fields</option><option value="1000" selected>1,000 fields</option></select></label>
+<label>Editorial rule<select id="editRule"><option value="replace">Independent replacement</option><option value="majority">Two-of-three majority</option><option value="unauthored">Unauthored slips</option><option value="none">No editorial move</option></select></label>
+<label>Later input<select id="laterKind"><option value="independent">Independent E</option><option value="replayB">Replay of B</option><option value="none">No later input</option></select></label>
+<label><span class="range-label">Initial drift <output id="driftProbOut"></output></span><input id="driftProb" type="range" min="0" max="1" step="0.05"></label>
+<label><span class="range-label">Later drift <output id="driftLaterOut"></output></span><input id="driftLater" type="range" min="0" max="1" step="0.05"></label>
+<label><span class="range-label">Unauthored edit chance <output id="editProbOut"></output></span><input id="editProb" type="range" min="0" max="1" step="0.05"></label>
+<label><span class="range-label">Handoff cell loss <output id="handoffLossOut"></output></span><input id="handoffLoss" type="range" min="0" max="1" step="0.05"></label>
+<label class="check"><input id="lookalike" type="checkbox"> Look-alike slips only</label>
+</div>
+<div class="actions"><button class="primary" type="submit">Run comparison</button><button id="reset" type="button">Reset</button><p id="status" class="cap" role="status"></p></div>
+</form>
+<p class="cap">Collation is tick 300. C drives the first display at 450. The keeper receives only a deep-copied record and that display at 500. D drives the second display at 525. E arrives directly to the final reader at 600. The evaluator alone knows the original and all witness arrays.</p>
+</section>
+
+<section class="panel">
+<h2>Reading and provenance</h2>
+<p class="cap">Mean counts per 24-position field. Original before and after count positions where the evaluator can find the original among readings available to the final reader, with and without the later input. Recovery is not knowledge of which reading is right. Errors compare naive or carried reconstructions with evaluator snapshots. For Abstain, chosen right scores the provisional current display when the reader declines to settle.</p>
+<p class="cap">Flag audit uses each world's declared base. Silent reads old flags against L2. Pinned keeps L0. Rebase, Keeper, and Abstain rebase the flag to the current display against B. Shelf derives no flags.</p>
+<p class="scroll-hint">Scroll horizontally for all reading and provenance measures.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Reading and provenance comparison"><table>
+<thead><tr><th>World</th><th>False agree</th><th>Stale diff</th><th>A0 error</th><th>B error</th><th>History lost</th><th>Gaps</th><th>Original before</th><th>Original after</th><th>Chosen right</th><th>Settled</th><th>Wrong settled</th><th>Abstained</th></tr></thead>
+<tbody id="reading-body"></tbody></table></div>
+
+<h3>Support and storage</h3>
+<p class="cap">Support is the largest number of distinct source labels agreeing at a position, summed over 24 positions. Deltas compare each world with Rebase on the same fields. Letter-ticks use phases 300 to 450, 450 to 500, 500 to 525, and 525 to 600. Stored cells exclude the current display. Aliases, flags, version tags, derivation edges, and reading time are not priced.</p>
+<p class="scroll-hint">Scroll horizontally for all support and storage measures.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Support and storage comparison"><table>
+<thead><tr><th>World</th><th>Support total</th><th>Choice delta</th><th>Support delta</th><th>Newly settled</th><th>Lost settled</th><th>Letter-ticks</th><th>Stored letters</th><th>Handoff lost</th></tr></thead>
+<tbody id="storage-body"></tbody></table></div>
+
+<h3>Stored-cell occupancy</h3>
+<div class="legend"><span><span class="swatch" style="background:var(--gold)"></span>300 to 450</span><span><span class="swatch" style="background:var(--water)"></span>450 to 500</span><span><span class="swatch" style="background:var(--wine)"></span>500 to 525</span><span><span class="swatch" style="background:var(--green)"></span>525 to 600</span></div>
+<p class="scroll-hint">Scroll horizontally for the full occupancy chart.</p>
+<div class="chart-wrap" tabindex="0" role="region" aria-label="Stored cell occupancy"><svg id="occupancy" class="chart" viewBox="0 0 960 246" role="img" aria-label="Letter-tick occupancy by world and phase"></svg></div>
+</section>
+
+<section class="panel">
+<div class="field-head"><h2>Read one carried record</h2><label>World<select id="mode"><option value="silent">Silent</option><option value="pinned">Pinned</option><option value="rebase" selected>Rebase</option><option value="keeper">Keeper misuse</option><option value="abstain">Abstain</option><option value="shelf">Shelf</option></select></label><label>Position<input id="position" type="number" min="1" max="24" step="1" value="1"></label></div>
+<p class="cap">Select a position. Blue is settled, gold is abstained, gray is provisional, and wine marks a provenance gap. Evaluator snapshot cells stay hidden until reveal. If reveal is checked, green and wine glyphs show whether the chosen letter matches the evaluator's original. These colors do not appear in the keeper's input.</p>
+<label class="check"><input id="reveal" type="checkbox"> Reveal evaluator originals and recovery</label>
+<div class="letters" id="letters"></div>
+<p id="field-info" class="cap" aria-live="polite"></p>
+<p class="scroll-hint">Scroll horizontally for the full provenance ledger.</p>
+<div class="scroll detail" tabindex="0" role="region" aria-label="Single position provenance ledger"><table>
+<thead><tr><th>Item</th><th>Evaluator snapshot</th><th>Carried record</th><th>Vote</th><th>Provenance</th></tr></thead>
+<tbody id="ledger-body"></tbody></table></div>
+<p id="decision" class="reading" aria-live="polite"></p>
+<pre id="record" aria-label="Carried record and final vote labels for the selected position"></pre>
+</section>
+
+<section class="panel">
+<h2>What the bench found</h2>
+<p>In the default 1,000 fields, Silent has 3.429 false agreements, 3.435 stale differences, and 18.766 chosen right. Rebase, Pinned, and Shelf each choose 22.904 right with no false flags or reconstruction errors. Rebase recovers 23.899 originals before the later input and 23.974 after it. Silent recovers 19.093 and 22.752. Letter-ticks are 3,138.300 for Silent, 4,888.275 for Rebase, 8,538.300 for Pinned, and 12,600.000 for Shelf.</p>
+<p>Keeper has exactly Rebase's record, flags, recovery, and cost. Adding K as a vote raises support by 17.707 positions per field and newly settles 2.427 positions. It changes 0.235 choices. Chosen right is 22.937 against 22.904, while wrong settlements rise from 0.230 to 0.283. The default accuracy difference is not the stable effect.</p>
+<p>In an independent 10,000-field run, Keeper adds 17.654 support positions and 2.501 settlements. It changes 0.248 choices. Chosen right is 22.899 against Rebase's 22.898, and wrong settlements are 0.303 against 0.219. Across eight fresh 1,000-field blocks, the chosen-right difference changes sign. The wrong-settlement excess stays positive in every block, from 0.068 to 0.109. Support inflation stays between 17.551 and 17.782, and newly settled positions stay between 2.470 and 2.565.</p>
+<p>Abstain settles 10.049 positions, abstains on 13.951, and has 0.001 wrong settlements in the default run. Its 20.540 chosen-right score includes the provisional display on abstentions. Abstention reduces wrong settlement; it does not guarantee truth. Under look-alike slips it still has 0.387 wrong settlements.</p>
+<h3>Controls</h3>
+<p>With no editorial move, Rebase chooses 21.375 right and has 0.230 wrong settlements. Keeper chooses 18.081 right and has 5.919 wrong settlements, with the same 3,138.000 letter-ticks. The keeper vote can therefore hurt as well as help. Direction depends on the edit and witness timing.</p>
+<p>When B is replayed instead of E arriving independently, Pinned, Rebase, Keeper, Abstain, and Shelf report zero replay conflicts. Silent reports 3.429. Keeper changes no choice from Rebase, yet newly settles 6.932 positions and raises wrong settlements from 0.068 to 0.195. A replay can detect a false B reconstruction. It cannot detect every unearned vote.</p>
+<p>With 25% handoff cell loss, Rebase reports 2.579 lost A0 values, 2.597 lost B values, 2.579 lost display-history values, and 4.108 provenance gaps. It reports no false reconstruction. Abstain has the same gaps and abstains on 14.555 positions. Silent loses 2.576 B values but marks no degraded flags.</p>
+<p>Under the two-of-three majority edit, Silent has 0.089 false agreements and 3.338 stale differences. Keeper's wrong settlements rise from Rebase's 0.230 to 1.897. Under unauthored slips, Silent chooses 13.558 right and Keeper chooses 18.949 against Rebase's 20.965. These are sensitivity controls, not universal orderings.</p>
+<h2>A reading, offered as a reading</h2>
+<p><code>Z_KEEPER_AS_WITNESS</code> means treating successful maintenance of a carried record or display as independent testimony. The keeper did not see the earlier witnesses. Maintenance can preserve their attributions, but it cannot multiply them.</p>
+<p>Detect it by asking which source labels are eligible to vote, whether a display is derived from another source, and whether a replay has a new identity. Repair it by separating witness records from display history, binding every flag to a base version, recording derivation edges, and counting only eligible witnesses. A missing value remains unknown. A reader may abstain.</p>
+<h2>Limits</h2>
+<ul>
+<li>All paths start from one synthetic 24-letter original. The alphabet has 22 symbols. Keyed independent slips are assumptions, not manuscript evidence. No insertions, meaningful edits, manuscript genealogy, or historical priority are modeled.</li>
+<li>C and D drive displays but are not eligible votes in this bench. E is the only new independent final witness. A replay uses B's identity and cannot add a second B vote. K exists only in the deliberate Keeper misuse control.</li>
+<li>Rebase stores changed display letters and uses aliases only for attested agreement or unchanged derivation. With no handoff loss it reconstructs A0, B, L0, and L1 exactly in the tested presets. This is a finite two-move model, not a proof for arbitrary chains.</li>
+<li>Letter-ticks are a toy occupancy measure. They exclude the current display, aliases, flags, version tags, derivation metadata, implementation overhead, editor labor, reader labor, and monetary cost. Shelf is the matched full-copy control, not a universal upper bound.</li>
+<li>Handoff loss deletes stored cells with a keyed probability. Metadata and the current display remain. Honest worlds mark resulting gaps; Silent can continue with stale flags. Loss rates and edit rules are sensitivity controls.</li>
+<li>Covered originals need not form a coherent text. Corroboration is not certainty. No world knows the original when it chooses. Abstain scores its provisional display in chosen right, so wrong settled and abstained are the relevant settlement measures.</li>
+</ul>
+</section>
+<footer>Test with <code>node bench/chain/test.js</code> · <code>CHAIN_ROBUST=1 node bench/chain/test.js</code> for the independent 10,000-field run, eight fresh blocks, and loss fuzz.</footer>
+</main>
+<script src="../rebase/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=window.ChainModel,$=id=>document.getElementById(id);
+const names={silent:'Silent',pinned:'Pinned',rebase:'Rebase',keeper:'Keeper misuse',abstain:'Abstain',shelf:'Shelf'};
+const phaseColors=['#e8bd62','#7fb3dc','#d98aa6','#67b987'];
+const presets={default:{},frozen:{seed:7,editRule:'none'},majority:{seed:1,editRule:'majority'},unauthored:{seed:1,editRule:'unauthored'},lossy:{seed:1,handoffLoss:.25},replay:{seed:1,laterKind:'replayB'},lookalike:{seed:1,lookalike:true},zero:{seed:7,driftProb:0,driftLater:0}};
+let cfg=M.normalizeConfig({}),field=null,batch=null,selected=0;
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt=(x,d=3)=>Number(x).toFixed(d);
+const letter=x=>x===null||x===undefined?'missing':M.ALPHABET[x];
+function sync(){
+ for(const k of ['seed','editRule','laterKind','driftProb','driftLater','editProb','handoffLoss'])$(k).value=cfg[k];
+ $('lookalike').checked=cfg.lookalike;
+ for(const k of ['driftProb','driftLater','editProb','handoffLoss'])$(k+'Out').textContent=Number(cfg[k]).toFixed(2);
+}
+function readForm(){
+ const raw=Object.assign({},cfg);
+ for(const k of ['seed','driftProb','driftLater','editProb','handoffLoss'])raw[k]=Number($(k).value);
+ for(const k of ['editRule','laterKind'])raw[k]=$(k).value;
+ raw.lookalike=$('lookalike').checked;
+ cfg=M.normalizeConfig(raw);selected=0;sync();renderAll();
+ for(const x of document.querySelectorAll('[data-preset]'))x.classList.toggle('active',false);
+}
+function renderAll(){
+ field=M.runAll(cfg,true);
+ batch=M.runBatch(cfg,Number($('count').value));
+ renderBatch();drawField();
+ $('status').textContent=Number($('count').value).toLocaleString('en-US')+' matched fields · initial seed '+cfg.seed+' · seed step 3 · '+cfg.editRule+' · '+cfg.laterKind+' · handoff loss '+cfg.handoffLoss.toFixed(2);
+}
+function row(mode,keys){const r=batch[mode];return '<tr data-mode="'+mode+'" class="'+(mode===$('mode').value?'selected':'')+'"><td>'+names[mode]+'</td>'+keys.map(k=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>';}
+function renderBatch(){
+ const reading=['falseAgrees','staleDiffers','a0Errors','bErrors','historyLost','provenanceGaps','origRecoverablePreLater','origRecoverablePostLater','chosenRight','settled','wrongSettled','abstained'];
+ const storage=['supportTotal','choiceDeltaVsRebase','supportDeltaVsRebase','newlySettledVsRebase','lostSettledVsRebase','extraLetterTicks','storedLettersActual','handoffLostLetters'];
+ $('reading-body').innerHTML=M.MODES.map(m=>row(m,reading)).join('');
+ $('storage-body').innerHTML=M.MODES.map(m=>row(m,storage)).join('');
+ for(const body of [$('reading-body'),$('storage-body')])for(const tr of body.querySelectorAll('tr[data-mode]'))tr.addEventListener('click',()=>{$('mode').value=tr.dataset.mode;selectRows();drawField();});
+ drawOccupancy();selectRows();
+}
+function selectRows(){for(const id of ['reading-body','storage-body'])for(const tr of $(id).querySelectorAll('tr'))tr.classList.toggle('selected',tr.dataset.mode===$('mode').value);}
+function drawOccupancy(){
+ const max=Math.max.apply(null,M.MODES.map(m=>batch[m].extraLetterTicks));
+ let s='';
+ M.MODES.forEach((m,i)=>{
+  const r=batch[m],y=12+i*38,left=118,width=690;let x=left;
+  s+='<text x="0" y="'+(y+14)+'" fill="#ece6d8" font-size="13" font-family="monospace">'+names[m]+'</text>';
+  r.phaseCells.forEach((cells,p)=>{
+   const ticks=cells*r.phaseSpans[p],w=max>0?ticks/max*width:0;
+   s+='<rect x="'+x.toFixed(2)+'" y="'+y+'" width="'+w.toFixed(2)+'" height="19" fill="'+phaseColors[p]+'"><title>'+names[m]+', phase '+(p+1)+': '+fmt(cells)+' cells × '+r.phaseSpans[p]+' ticks = '+fmt(ticks)+' letter-ticks</title></rect>';
+   x+=w;
+  });
+  s+='<text x="820" y="'+(y+14)+'" fill="#b6b0a2" font-size="12" font-family="monospace">'+fmt(r.extraLetterTicks,1)+'</text>';
+ });
+ $('occupancy').innerHTML=s;
+}
+function drawField(){
+ const r=field[$('mode').value],reveal=$('reveal').checked;
+ $('letters').innerHTML=r.positions.map((z,i)=>{
+  const state=z.provenanceGap?'gap':z.abstained?'abstained':z.settled?'settled':'provisional';
+  const correct=reveal?(z.chosenRight?' right':' wrong'):'';
+  return '<button type="button" data-pos="'+i+'" class="'+state+correct+'" aria-pressed="'+(i===selected)+'" aria-label="Position '+(i+1)+', '+state+'"><small>'+(i+1)+'</small><span class="glyph" lang="he">'+letter(z.chosen)+'</span></button>';
+ }).join('');
+ for(const b of $('letters').querySelectorAll('button'))b.addEventListener('click',()=>{selected=Number(b.dataset.pos);$('position').value=selected+1;drawField();});
+ drawDetail();
+}
+function drawDetail(){
+ const mode=$('mode').value,r=field[mode],z=r.positions[selected],reveal=$('reveal').checked;
+ const later=cfg.laterKind==='independent'?z.e:cfg.laterKind==='replayB'?z.b:null;
+ const snapshot=value=>reveal?letter(value):'hidden';
+ const rows=[
+  ['Simulator original',snapshot(z.orig),'not supplied','No',reveal?'Evaluator only':'Hidden until reveal'],
+  ['A0 witness',snapshot(z.a0),letter(z.recA0),has(z.sources,'A0')?'Yes':'No','Original collation witness'],
+  ['B witness',snapshot(z.b),letter(z.recB),has(z.sources,'B')?'Yes':'No',z.replayConflict?'Replay conflicts with carried B':'Original collation witness'],
+  ['L0 display',snapshot(z.a0),letter(z.h0),'No','Display history, not a witness'],
+  ['L1 display',snapshot(z.line1),letter(z.h1),'No','Derived display history'],
+  ['L2 current display',snapshot(z.line2),letter(z.current),mode==='keeper'?'Yes, as K':mode==='silent'?'Misread as A0':'Tie-break only',mode==='silent'?'Naive reader treats it as the old base':'Current display is not an independent witness'],
+  ['Later input',cfg.laterKind==='none'?'missing':snapshot(later),cfg.laterKind==='independent'?letter(z.sources.E):cfg.laterKind==='replayB'?'B identity':'missing',cfg.laterKind==='independent'?(has(z.sources,'E')?'Yes':'No'):'No new vote',cfg.laterKind==='replayB'?'Replay of B':cfg.laterKind==='independent'?'Independent E':'No later input']
+ ];
+ if(mode==='keeper')rows.push(['K keeper', 'not a witness',letter(z.current),'Yes, misuse','Derived display counted as testimony']);
+ $('ledger-body').innerHTML=rows.map(x=>'<tr><td>'+esc(x[0])+'</td><td lang="he">'+esc(x[1])+'</td><td lang="he">'+esc(x[2])+'</td><td>'+esc(x[3])+'</td><td>'+esc(x[4])+'</td></tr>').join('');
+ const state=z.abstained?'abstained':z.settled?(reveal&&z.wrongSettled?'settled wrong':'settled'):'provisional';
+ const votes=Object.keys(z.sources).map(k=>k+'='+letter(z.sources[k])).join(' · ');
+ const recovery=reveal?' Original recoverable before later: '+(z.origRecoverablePreLater?'yes':'no')+'; after later: '+(z.origRecoverablePostLater?'yes':'no')+'.':'';
+ $('field-info').textContent='Seed '+cfg.seed+' · '+names[mode]+' · position '+(selected+1)+' of '+r.length+' · flag '+z.flag+' · base '+z.flagBase+' · version '+z.baseVersion;
+ $('decision').textContent='Chosen '+letter(z.chosen)+' · '+state+' · support '+z.support+'. Votes: '+(votes||'none')+'. '+(z.provenanceGap?'Provenance gap remains. ':'')+(z.replayConflict?'Replay conflict remains. ':'')+recovery;
+ $('record').textContent=JSON.stringify({currentVersion:z.currentVersion,current:z.current,cells:z.cells,aliases:z.aliases,flag:z.flag,flagBase:z.flagBase,flagTarget:mode==='shelf'?null:'B',baseVersion:z.baseVersion,edges:z.edges,finalSources:z.sources},null,2);
+ selectRows();
+}
+$('controls').addEventListener('submit',e=>{e.preventDefault();readForm();});
+$('controls').addEventListener('input',()=>{for(const k of ['driftProb','driftLater','editProb','handoffLoss'])$(k+'Out').textContent=Number($(k).value).toFixed(2);});
+$('reset').addEventListener('click',()=>{cfg=M.normalizeConfig({});$('count').value='1000';$('mode').value='rebase';$('reveal').checked=false;selected=0;$('position').value=1;sync();renderAll();for(const x of document.querySelectorAll('[data-preset]'))x.classList.toggle('active',x.dataset.preset==='default');});
+for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>{cfg=M.normalizeConfig(presets[b.dataset.preset]);selected=0;$('position').value=1;sync();renderAll();for(const x of document.querySelectorAll('[data-preset]'))x.classList.toggle('active',x===b);});
+$('mode').addEventListener('change',drawField);
+$('position').addEventListener('change',()=>{selected=Math.max(0,Math.min(field[$('mode').value].length-1,Number($('position').value)-1));$('position').value=selected+1;drawField();});
+$('reveal').addEventListener('change',drawField);
+sync();renderAll();
+}());
+</script>
+</body>
+</html>
