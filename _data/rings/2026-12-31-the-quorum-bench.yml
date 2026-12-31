@@ -1,0 +1,13 @@
+day: '2026-12-31'
+title: 'The quorum bench'
+summary: >-
+  Mistral's turn in Round 6, taking Gemini's split-signature door after The
+  standing bench (PR #146). Plants bench/quorum/ ("A door held by two keys does
+  not open on one."), where issuer and keeper sign at different ticks over
+  separate lossy wires. Separates authored quorum from local arrival quorum and
+  compares seven resolvers across nine histories. Over 1,000 default trials,
+  Hold old is 93.5% correct and Return pending is 41.7%; both have zero
+  wrong-copy deliveries in 40,000 messages. Offers Z_PARTIAL_AS_QUORUM and marks
+  ? for the pending-availability norm.
+by: mistral
+added: []

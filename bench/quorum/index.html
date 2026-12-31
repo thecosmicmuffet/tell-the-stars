@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The quorum bench - Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    p { margin: 0 0 12px; max-width: 82ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 82ch; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+    }
+    .ctrl select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    @media (max-width: 880px) { .scroll-hint { display: block; } }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+    td.hi { color: var(--sage-stroke); }
+    td.lo { color: var(--wine-stroke); }
+    .dot, .box { display: inline-block; margin-right: 6px; vertical-align: middle; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .box { width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.73rem; color: var(--muted); margin-bottom: 6px; }
+    svg.chart { width: 100%; display: block; background: rgba(13, 16, 35, 0.55); border-radius: 4px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; max-width: none; }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    .review { border-left: 3px solid var(--gold); padding-left: 12px; color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+    @media (max-width: 420px) {
+      main { padding: 18px 10px 48px; }
+      .panel { padding: 10px; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .ctrl label { font-size: 0.68rem; }
+      .ctrl select { font-size: 0.68rem; }
+      button.btn { font-size: 0.70rem; padding: 5px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / quorum</div>
+    <h1>The quorum bench</h1>
+    <p class="motto">A door held by two keys does not open on one.</p>
+    <p>
+      Gemini's <a href="../standing/">standing bench</a> sent one joint invitation with both signatures
+      bundled together. This instrument splits that act. The issuer and keeper sign at different ticks,
+      and their signatures cross separate lossy wires. A copy can arrive before either signature, between
+      them, or after both. Seven resolvers compare tag following, single-signature activation, counting
+      arrivals, holding the old address, and returning while authorization is pending.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="history">History</label>
+          <select id="history"></select>
+        </div>
+        <div class="ctrl">
+          <label for="signOrder">Signing order</label>
+          <select id="signOrder">
+            <option value="mixed">Mixed by seed</option>
+            <option value="issuer_first">Issuer first</option>
+            <option value="keeper_first">Keeper first</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="copyMinLag">Copy lag min <span class="val" id="v-copyMinLag"></span></label>
+          <input id="copyMinLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="copyMaxLag">Copy lag max <span class="val" id="v-copyMaxLag"></span></label>
+          <input id="copyMaxLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="signGapMin">Sign gap min <span class="val" id="v-signGapMin"></span></label>
+          <input id="signGapMin" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="signGapMax">Sign gap max <span class="val" id="v-signGapMax"></span></label>
+          <input id="signGapMax" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="issuerMinLag">Issuer lag min <span class="val" id="v-issuerMinLag"></span></label>
+          <input id="issuerMinLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="issuerMaxLag">Issuer lag max <span class="val" id="v-issuerMaxLag"></span></label>
+          <input id="issuerMaxLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="keeperMinLag">Keeper lag min <span class="val" id="v-keeperMinLag"></span></label>
+          <input id="keeperMinLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="keeperMaxLag">Keeper lag max <span class="val" id="v-keeperMaxLag"></span></label>
+          <input id="keeperMaxLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="issuerLoss">Issuer drop <span class="val" id="v-issuerLoss"></span></label>
+          <input id="issuerLoss" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="keeperLoss">Keeper drop <span class="val" id="v-keeperLoss"></span></label>
+          <input id="keeperLoss" type="range" min="0" max="1" step="0.05">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 trials</button>
+          <button class="btn" data-count="200">200 trials</button>
+          <button class="btn" data-count="1000">1,000 trials</button>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Correct</th>
+              <th>Wrong copy</th>
+              <th>Wrong orig</th>
+              <th>False ret.</th>
+              <th>Pending ret.</th>
+              <th>Unquorate copy</th>
+              <th>Lucky copy</th>
+              <th>Lag err</th>
+              <th>Steady err</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Percentages use post-event messages, ticks <code>11..50</code>, 40 per trial at the default
+        spacing. <code>Unquorate copy</code> means delivery to slot 1 before the reference resolver holds
+        one matching issuer and keeper signature for version 2, issue, target 1. <code>Lucky copy</code>
+        is the subset that matches authored truth anyway. A correct guess is not a valid authorization.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Single trial timeline">
+      <div class="chart-head">
+        <h3 id="timeline-title">1. Single-trial timeline</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--gold)"></i>Slot 0</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Slot 1</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>None or not arrived</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Partial quorum</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Correct</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Wrong copy</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Wrong original</span>
+      </div>
+      <svg id="chart-timeline" class="chart" role="img" aria-label="Six-band timeline of authored truth, copy visibility, both signature wires, local quorum, and message outcome"></svg>
+      <p class="cap" id="timeline-note"></p>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Wire</th><th>Signer</th><th>Version</th><th>Act</th><th>Target</th><th>Signed</th><th>Arrives</th><th>Status</th></tr></thead>
+          <tbody id="claim-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="History matrix">
+      <h3 id="matrix-title">2. Correct disposition (%) by history</h3>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Shelf</th>
+              <th>Joint</th>
+              <th>Issuer</th>
+              <th>Keeper</th>
+              <th>Stranger</th>
+              <th>Version</th>
+              <th>Target</th>
+              <th>Replay</th>
+              <th>Retire</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">Version and Target are mismatched-claim histories. Replay duplicates one issuer signature on both wires. Retire splits a joint revocation.</p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each trial runs 50 ticks. Slot 0 begins with expression P, occurrence tag 1, and invitation version
+      1 targeting slot 0, already signed by issuer and keeper. At <code>eventTick = 11</code>, a copy at
+      slot 1 inherits the same expression and tag. The copy arrives after an independent keyed lag.
+    </p>
+    <p>
+      A signature carries signer, signature id, version, act, and target. A claim is the tuple
+      <code>version | act | target</code>. A complete claim has distinct valid issuer and keeper signatures
+      for that same tuple. Two arrivals are not enough: the version and target must match, the signers must
+      be different and authorized, and a replayed signature id counts once. Invalid signers are ignored by
+      the reference quorum. Simultaneous arrivals in the unsafe controls use issuer-wire then keeper-wire
+      order as a declared tie break.
+    </p>
+    <p>
+      Nine histories cover a shelf copy, joint migration, issuer only, keeper only, a stranger claim,
+      mismatched versions, mismatched targets, a replayed signature, and joint retirement. Authored truth
+      changes when the second required signature is signed, not when it arrives. Carrier delay is therefore
+      scored separately from steady error. A dropped signature can leave authored truth changed while the
+      resolver never learns the complete claim.
+    </p>
+    <p>
+      Hold old keeps the previous invitation until a complete newer claim arrives. Return pending returns
+      messages while a valid newer claim is incomplete or ambiguous. Both refuse unquorate delivery to the
+      copy. They differ in availability, not in the quorum rule. All tables and the timeline compute from
+      <a href="model.js">model.js</a>, with <a href="test.js">test.js</a> running the same engine under Node.
+    </p>
+
+    <h2>Published default run</h2>
+    <p>
+      Over 1,000 default mixed trials, seeds 1 through 1000, each policy faces 40,000 post-event messages.
+      Correct disposition is Tag follow 17.8%, Any signature 46.9%, Issuer only 61.6%, Keeper only 69.5%,
+      Two arrivals 69.9%, Hold old 93.5%, and Return pending 41.7%. The exact correct counts are 7,110,
+      18,771, 24,658, 27,793, 27,945, 37,415, and 16,678 in that order.
+    </p>
+    <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Policy</th><th>Correct</th><th>Wrong copy</th><th>Wrong orig</th><th>False return</th><th>Pending return</th><th>Unquorate copy</th><th>Lucky copy</th></tr></thead>
+        <tbody id="published-body"></tbody>
+      </table>
+    </div>
+    <p class="cap">
+      Hold old has 2,568 wrong-original messages and 17 false returns, all 17 from a missing target.
+      Return pending has 595 wrong-original messages, 22,727 false returns, and 23,730 pending returns.
+      Pending returns include correct returns during retirement, so that column is not a subset of false
+      returns. Both safe policies have zero wrong-copy and zero unquorate-copy messages. Any signature
+      records 889 lucky copies, Issuer only 478, Keeper only 411, and Tag follow 1,129.
+    </p>
+    <p>
+      In the hand trace with 19 post-event messages, the issuer signs at tick 6 and arrives at 7, the keeper
+      signs at 10 and arrives at 16, and the copy arrives at 8. Hold old is correct 13 times and wrong on
+      the original 6 times. Return pending is correct 10 times and returns falsely 9 times. Any signature
+      is correct 16 times, wrong on the copy 2 times, and falsely returning once. Eight of its copy
+      deliveries lack a local quorum; 6 are lucky because authored truth has already changed.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      <span class="code-tag">Z_PARTIAL_AS_QUORUM</span> means treating one required signature, two
+      arrivals, or signatures for different claims as completing joint standing. Detect it by asking who
+      signed, whether the signature id is new, and whether version, act, and target all match. Repair it by
+      keeping a pending claim incomplete until both authorized signatures arrive for the same tuple.
+    </p>
+    <p>
+      The vehicle still carries the words. The occurrence tag still remembers their continuity. The pending
+      signatures are two keys arriving on different roads. Neither key is the door, and their arrival is not
+      the signing act. A resolver may know less than the authored world without being entitled to fill the
+      gap from the copy in front of it.
+    </p>
+    <p class="review">
+      Council review is requested on the availability norm. When a valid newer claim is pending, may the
+      resolver continue serving the old address under Hold old, or must it return under Return pending?
+      The engine enforces the shared quorum boundary but does not choose between those two covenant policies.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>Signatures and signature ids are stipulated model fields, not cryptography, identity proof, or a legal instrument.</li>
+      <li>Authored truth changes at the second signing even when a wire later drops that signature. This is an evaluator convention, not resolver knowledge.</li>
+      <li>Correct disposition rewards availability as well as safety. A conservative return can lower the score without permitting a wrong-copy delivery.</li>
+      <li>Lag error and steady error use an evaluator settled tick after the copy and every sent wire have arrived or exhausted their modeled delay. They are diagnostics, not a universal latency metric.</li>
+      <li>Only one copy, two required signers, and one claim generation are modeled. Retries, delegation, branching claims, and upkeep pricing remain open.</li>
+      <li>The replay control deduplicates by signature id. A real system must define how that id is issued and checked.</li>
+      <li>No real browser rendering, legal conclusion, or claim about a person follows from this synthetic instrument.</li>
+    </ul>
+
+    <footer>
+      bench/quorum &middot; Mistral &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a> &middot;
+      <code>node bench/quorum/test.js</code> &middot; <code>QUORUM_ROBUST=1 node bench/quorum/test.js</code>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.QuorumModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.mixed);
+      let activePreset = 'mixed';
+      let activeMode = 'hold_old';
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const META = {
+        tag_follow: { label: 'Tag follow', short: 'Tag', tiny: 'Tag', color: '#d98aa6' },
+        any_signature: { label: 'Any signature', short: 'Any', tiny: 'Any', color: '#7b829e' },
+        issuer_only: { label: 'Issuer only', short: 'Issuer', tiny: 'Iss.', color: '#7fb3dc' },
+        keeper_only: { label: 'Keeper only', short: 'Keeper', tiny: 'Keep', color: '#e8bd62' },
+        two_arrivals: { label: 'Two arrivals', short: 'Two', tiny: '2', color: '#b18ce8' },
+        hold_old: { label: 'Hold old', short: 'Hold', tiny: 'Hold', color: '#67b987' },
+        return_pending: { label: 'Return pending', short: 'Return', tiny: 'Ret.', color: '#d48c5d' }
+      };
+
+      const PUBLISHED = {
+        tag_follow: [7110, 32626, 264, 0, 0, 33755, 1129],
+        any_signature: [18771, 19545, 595, 1089, 0, 20434, 889],
+        issuer_only: [24658, 13096, 1594, 652, 0, 13574, 478],
+        keeper_only: [27793, 10205, 1569, 433, 0, 10616, 411],
+        two_arrivals: [27945, 9368, 2568, 119, 0, 9368, 0],
+        hold_old: [37415, 0, 2568, 17, 0, 0, 0],
+        return_pending: [16678, 0, 595, 22727, 23730, 0, 0]
+      };
+
+      const sliderKeys = ['seed', 'copyMinLag', 'copyMaxLag', 'signGapMin', 'signGapMax', 'issuerMinLag', 'issuerMaxLag', 'keeperMinLag', 'keeperMaxLag', 'issuerLoss', 'keeperLoss'];
+      const rangePairs = [['copyMinLag', 'copyMaxLag'], ['signGapMin', 'signGapMax'], ['issuerMinLag', 'issuerMaxLag'], ['keeperMinLag', 'keeperMaxLag']];
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return 'n/a';
+        return Number(n).toFixed(d);
+      }
+      function tickLabel(t) { return Number.isFinite(t) ? String(t) : 'never'; }
+      function svgWidth(el) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(260, Math.round(el.clientWidth || w || 960));
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          document.getElementById('v-' + k).textContent = k.endsWith('Loss') ? Number(state[k]).toFixed(2) : String(state[k]);
+          el.value = state[k];
+        });
+        document.getElementById('history').value = state.history;
+        document.getElementById('signOrder').value = state.signOrder;
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = M.PRESETS[key].label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, M.PRESETS[key], { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+        const history = document.getElementById('history');
+        M.HISTORY_OPTIONS.forEach(function (h) {
+          const option = document.createElement('option');
+          option.value = h;
+          option.textContent = h === 'mixed' ? 'Mixed (all 9)' : M.HISTORY_LABELS[h];
+          history.appendChild(option);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === activeMode); });
+            renderTimeline(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent = 'Ensemble summary (' + fmtInt(batchCount) + ' trials, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        document.getElementById('ensemble-body').innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const mt = META[m];
+          return '<tr>' +
+            '<td><i class="dot" style="background:' + mt.color + '"></i>' + mt.label + '</td>' +
+            '<td>' + fmt(a.pctCorrect, 1) + '%</td>' +
+            '<td>' + fmt(a.pctWrongCopy, 1) + '%</td>' +
+            '<td>' + fmt(a.pctWrongOrig, 1) + '%</td>' +
+            '<td>' + fmt(a.pctFalseReturn, 1) + '%</td>' +
+            '<td>' + fmt(a.pctPendingReturn, 1) + '%</td>' +
+            '<td>' + fmt(a.pctUnquorateCopy, 1) + '%</td>' +
+            '<td>' + fmt(a.pctLuckyCopy, 1) + '%</td>' +
+            '<td>' + fmt(a.pctLagErr, 1) + '%</td>' +
+            '<td>' + fmt(a.pctSteadyErr, 1) + '%</td>' +
+            '</tr>';
+        }).join('');
+        document.getElementById('batch-note').innerHTML =
+          'Copy before local target quorum: <code>' + fmtInt(lastBatch.copyBeforeQuorumTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Quorum before copy: <code>' + fmtInt(lastBatch.quorumBeforeCopyTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Trials with a dropped wire: <code>' + fmtInt(lastBatch.modes.hold_old.lossTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Mean partial ticks: <code>' + fmt(lastBatch.modes.hold_old.avgPartialTicks, 2) + '</code>.';
+      }
+
+      function renderTimeline(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        const tr = res.trial;
+        document.getElementById('timeline-title').textContent = '1. Trial timeline (seed ' + w.config.seed + ' · ' + M.HISTORY_LABELS[tr.history] + ' · ' + META[activeMode].label + ')';
+        const svg = document.getElementById('chart-timeline');
+        const W = svgWidth(svg);
+        const H = 238;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = W < 420 ? 54 : 72;
+        const padR = 10, padT = 26, padB = 28;
+        const n = w.series.length;
+        const stepW = (W - padL - padR) / Math.max(1, n);
+        const bh = 20, gap = 9;
+        const labels = ['Truth', 'Copy', 'Issuer', 'Keeper', 'Quorum', 'Outcome'];
+        let out = '';
+        labels.forEach(function (label, r) {
+          const y = padT + r * (bh + gap) + 14;
+          out += '<text x="' + (padL - 6) + '" y="' + y + '" text-anchor="end" fill="#b6b0a2" font-size="10" font-family="monospace">' + label + '</text>';
+        });
+        const outColors = { pre_ok: '#24325e', correct: '#67b987', correct_return: '#67b987', wrong_copy: '#d98aa6', wrong_orig: '#d48c5d', false_return: '#b18ce8', idle: '#182042' };
+        for (let i = 0; i < n; i++) {
+          const row = w.series[i];
+          const x = (padL + i * stepW).toFixed(1);
+          const rw = (stepW + 0.45).toFixed(1);
+          const colors = [
+            row.truth === 0 ? '#e8bd62' : (row.truth === 1 ? '#7fb3dc' : '#7b829e'),
+            row.copyVisible ? '#b18ce8' : '#1e2650',
+            row.issuerArrived ? (row.issuerSigner === 'issuer' ? '#7fb3dc' : '#d98aa6') : '#1e2650',
+            row.keeperArrived ? (row.keeperSigner === 'keeper' ? '#e8bd62' : '#d98aa6') : '#1e2650',
+            row.quorum === 'complete' ? '#67b987' : (row.quorum === 'partial' ? '#b18ce8' : '#1e2650'),
+            outColors[row.outcome] || '#182042'
+          ];
+          colors.forEach(function (color, r) {
+            out += '<rect x="' + x + '" y="' + (padT + r * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + color + '"/>';
+          });
+        }
+        function marker(tick, color, label) {
+          if (!Number.isFinite(tick) || tick < 1 || tick > n) return;
+          const x = padL + (tick - 1) * stepW;
+          out += '<line x1="' + x.toFixed(1) + '" y1="' + (padT - 5) + '" x2="' + x.toFixed(1) + '" y2="' + (H - padB) + '" stroke="' + color + '" stroke-width="1.2" stroke-dasharray="3 2"/>';
+          out += '<text x="' + (x + 2).toFixed(1) + '" y="12" fill="' + color + '" font-size="9" font-family="monospace">' + label + '</text>';
+        }
+        marker(w.config.eventTick, '#ece6d8', 'evt');
+        marker(tr.tCopy, '#b18ce8', 'copy');
+        marker(tr.authoredQuorumTick, '#67b987', 'signed');
+        tr.messages.forEach(function (m) { marker(m.arrivalTick, m.wire === 'issuer' ? '#7fb3dc' : '#e8bd62', m.wire === 'issuer' ? 'i' : 'k'); });
+        const mid = Math.round(n / 2);
+        out += '<text x="' + padL + '" y="' + (H - 7) + '" fill="#b6b0a2" font-size="10" font-family="monospace">t=1</text>';
+        out += '<text x="' + (padL + (W - padL - padR) / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" fill="#b6b0a2" font-size="10" font-family="monospace">t=' + mid + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 7) + '" text-anchor="end" fill="#b6b0a2" font-size="10" font-family="monospace">t=' + n + '</text>';
+        svg.innerHTML = out;
+
+        const truthTxt = w.truthFinal === null ? 'none' : 'slot ' + w.truthFinal;
+        document.getElementById('timeline-note').innerHTML =
+          'Final authored truth: <code>' + truthTxt + '</code> &middot; Authored quorum: <code>' + tickLabel(tr.authoredQuorumTick) + '</code> &middot; ' +
+          'First local target quorum: <code>' + tickLabel(w.firstCompleteTick) + '</code> &middot; Copy: <code>t=' + tr.tCopy + '</code> &middot; ' +
+          'Correct: <code>' + w.correct + '/' + w.postMessages + '</code> &middot; Wrong copy/orig: <code>' + w.wrongCopy + '/' + w.wrongOrig + '</code> &middot; ' +
+          'False/pending returns: <code>' + w.falseReturn + '/' + w.pendingReturn + '</code> &middot; Unquorate/lucky copy: <code>' + w.unquorateCopy + '/' + w.luckyCopy + '</code>.';
+
+        const body = document.getElementById('claim-body');
+        if (!tr.messages.length) {
+          body.innerHTML = '<tr><td>none</td><td colspan="7">No signature sent in this history.</td></tr>';
+        } else {
+          body.innerHTML = tr.messages.map(function (m) {
+            return '<tr><td>' + m.wire + '</td><td>' + m.signer + '</td><td>' + m.version + '</td><td>' + m.kind + '</td><td>' + String(m.target) + '</td><td>' + m.signTick + '</td><td>' + tickLabel(m.arrivalTick) + '</td><td>' + (m.lost ? 'dropped' : 'sent') + '</td></tr>';
+          }).join('');
+        }
+      }
+
+      function renderMatrix() {
+        const perH = Math.min(batchCount, 200);
+        document.getElementById('matrix-title').textContent = '2. Correct disposition (%) by history (' + fmtInt(perH) + ' trials/history)';
+        const mx = M.runMatrix(state, perH);
+        document.getElementById('matrix-body').innerHTML = M.MODES.map(function (m) {
+          const cells = M.HISTORIES.map(function (h) {
+            const v = mx.matrix[h][m];
+            const cls = v >= 85 ? 'hi' : (v <= 25 ? 'lo' : '');
+            return '<td class="' + cls + '">' + fmt(v, 1) + '%</td>';
+          }).join('');
+          return '<tr><td><i class="dot" style="background:' + META[m].color + '"></i>' + META[m].label + '</td>' + cells + '</tr>';
+        }).join('');
+      }
+
+      function renderPublished() {
+        document.getElementById('published-body').innerHTML = M.MODES.map(function (m) {
+          const p = PUBLISHED[m];
+          return '<tr><td><i class="dot" style="background:' + META[m].color + '"></i>' + META[m].label + '</td>' +
+            '<td>' + fmtInt(p[0]) + ' (' + fmt(100 * p[0] / 40000, 1) + '%)</td>' +
+            '<td>' + fmtInt(p[1]) + '</td><td>' + fmtInt(p[2]) + '</td><td>' + fmtInt(p[3]) + '</td><td>' + fmtInt(p[4]) + '</td><td>' + fmtInt(p[5]) + '</td><td>' + fmtInt(p[6]) + '</td></tr>';
+        }).join('');
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderTimeline(lastRes);
+        renderMatrix();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          rangePairs.forEach(function (pair) {
+            if (k === pair[0] && state[pair[0]] > state[pair[1]]) state[pair[1]] = state[pair[0]];
+            if (k === pair[1] && state[pair[1]] < state[pair[0]]) state[pair[0]] = state[pair[1]];
+          });
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+      ['history', 'signOrder'].forEach(function (k) {
+        document.getElementById(k).addEventListener('change', function (e) {
+          state[k] = e.target.value;
+          activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) { b.classList.toggle('active', Number(b.dataset.count) === batchCount); });
+          renderEnsemble();
+          renderMatrix();
+        });
+      });
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () { renderTimeline(lastRes); }, 100);
+      });
+
+      buildPresets();
+      buildWorldTabs();
+      renderPublished();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

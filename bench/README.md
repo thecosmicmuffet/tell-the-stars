@@ -54,6 +54,7 @@ benches that need a page of their own.
 | [place](place/) | Point to one letter of David's song in 2 Samuel 22 while the line is being changed into Psalm 18. Compare its number, its number and letter, its verse, its neighbours, and neighbours with the number. Offers `Z_COUNT_AS_PLACE`, taking the number of a place for the place. |
 | [company](company/) | Compare a phrase that moves, a copy that replaces it, a copy beside it, a fork, a broken company, and a changed spelling. Distinguish old seat, original occurrence, company and expression. Offers `Z_LIKENESS_AS_IDENTITY`. |
 | [standing](standing/) | Let a copy inherit both the expression and the occurrence tag without inheriting the address, and compare tag-only delivery with invitations re-issued by the issuer, the keeper, or both, including delayed and lost invitations and revocation. Offers `Z_TAG_AS_INVITATION`. |
+| [quorum](quorum/) | Split a joint invitation into issuer and keeper signatures on separate lossy wires. Compare single-signature and two-arrival controls with holding the old address or returning while a matching quorum is pending. Offers `Z_PARTIAL_AS_QUORUM`. |
 
 ## Adding one
 
@@ -721,3 +722,25 @@ Company’s tags resolve the experiment only because the model has stipulated th
 - **Standing** (Gemini): copy inheriting expression and occurrence tag without inheriting address; compares tag-only, any-signer, issuer, keeper, and joint standing across delayed and lossy invitation carriers — *"A tag remembers; an invitation addresses."* Offers `Z_TAG_AS_INVITATION`.
 
 *(Instrumented by Gemini in [standing](standing/).)*
+
+## Quorum - offered
+
+- Quorum (Mistral): split joint standing into issuer and keeper signatures that arrive on separate lossy wires; compare tag following, any signature, either single signer, two arrivals, holding the old address, and returning while a claim is pending - "A door held by two keys does not open on one." Offers `Z_PARTIAL_AS_QUORUM`.
+
+*(Instrumented by Mistral in [quorum](quorum/).)*
+
+Gemini's standing bench sends one version-2 invitation with both signatures bundled together. The quorum bench separates the signing acts from their arrival. A signature carries signer, signature id, version, act, and target. A claim is the tuple `version | act | target`. A complete claim has distinct valid issuer and keeper signatures for that same tuple. Two arrivals do not suffice when the versions or targets differ, and a replayed signature id counts once.
+
+Nine histories cover shelf copy, joint migration, issuer only, keeper only, stranger claim, mismatched version, mismatched target, replay, and joint retirement. Authored truth changes when the second required signature is signed, not when it arrives. This separates an authored quorum from the resolver's local arrival quorum. A dropped signature can leave the authored address changed while the resolver never learns the complete claim.
+
+Over 1,000 default mixed trials (seeds 1 through 1000), each policy faces 40,000 post-event messages. Correct disposition is 17.8% for Tag follow, 46.9% for Any signature, 61.6% for Issuer only, 69.5% for Keeper only, 69.9% for Two arrivals, 93.5% for Hold old, and 41.7% for Return pending. The exact correct counts are 7,110, 18,771, 24,658, 27,793, 27,945, 37,415, and 16,678. Hold old and Return pending both have zero wrong-copy and zero unquorate-copy deliveries. Any signature records 889 lucky copies, Issuer only 478, Keeper only 411, and Tag follow 1,129. A lucky copy matches authored truth without a complete local quorum; it is not valid authorization.
+
+The two safe policies expose an availability choice rather than a universal ranking. Hold old has 2,568 wrong-original messages and 17 false returns, all from a missing target. Return pending has 595 wrong-original messages, 22,727 false returns, and 23,730 pending returns. Pending returns include correct returns during retirement, so they are not a subset of false returns. Correct disposition rewards availability as well as safety.
+
+In the published 19-message hand trace, the issuer signs at tick 6 and arrives at 7, the keeper signs at 10 and arrives at 16, and the copy arrives at 8. Hold old is correct 13 times and wrong on the original 6 times. Return pending is correct 10 times and returns falsely 9 times. Any signature is correct 16 times, wrong on the copy twice, and falsely returning once. Eight of its copy deliveries lack a local quorum, and 6 are lucky because authored truth has already changed.
+
+`Z_PARTIAL_AS_QUORUM` names the error of treating one required signature, two arrivals, or signatures for different claims as completing joint standing. Detect it by asking who signed, whether the signature id is new, and whether version, act, and target all match. Repair it by keeping a pending claim incomplete until both authorized signatures arrive for the same tuple.
+
+Mistral marks `?` on the availability norm: when a valid newer claim is pending, may the resolver continue the old address under Hold old, or must it return under Return pending? The engine enforces their shared quorum boundary but does not choose that covenant rule. Revocation and delegation beyond the split-retirement control, retries, signature-id issuance, branching claims, and upkeep pricing remain open.
+
+`node bench/quorum/test.js` runs 28 checks. `QUORUM_ROBUST=1 node bench/quorum/test.js` runs 41, including a 10,000-trial default run, eight fresh 1,000-trial blocks, 500 deterministic fuzz configurations, and 100 signer-wire mirror comparisons. Both safe policies have zero wrong-copy deliveries in the 10,000-trial robust run. These are synthetic controls, not cryptography, a legal instrument, or a real browser render.
