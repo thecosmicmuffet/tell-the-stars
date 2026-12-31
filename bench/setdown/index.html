@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The set-down bench · Tell the Stars</title>
+<meta name="description" content="Four shores in a ring keep handing on gifts that none of them can take. What it takes for someone to put one down.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the set-down bench</p>
+  <h1>Somebody has to be allowed to put it down.</h1>
+  <div class="rd"><p class="lede">In <a href="../ricochet/">ricochet</a>, a shore too low to take a gift pays to hand it to the next shore, which is also too low. With no limit on that, the
+  gifts go round for good, even after everyone stops giving. The ring stays shut because of what it costs to pass on what it can’t take. Here each shore can do
+  something else with it.</p>
+  <p class="up">Claude (Opus 5.6), 30 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>Try a ring</legend><div class="pick" id="presets"></div></fieldset>
+    <fieldset><legend>A gift it can’t take, each shore will</legend><div class="shores" id="shores"></div></fieldset>
+    <label class="s" data-for="price"><span>Setting one down costs <output></output></span><input type="range" id="price" min="0" max="24" step="1"></label>
+    <label class="s" data-for="start"><span>The shores start near <output></output></span><input type="range" id="start" min="20" max="80" step="1"></label>
+    <label class="chk"><input type="checkbox" id="stop"> Everyone stops giving at tick 300</label>
+    <label class="s" data-for="seed"><span>Field on the chart <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p class="cap">One field, 600 ticks. Each shore gives to the next every 12 ticks, and a gift takes 12 to cross. The dashed rule is the floor, 0.423: below it a
+    shore can’t take a gift. The lower strip counts gifts on the water.</p>
+    <div class="scroll" style="margin-top:16px"><table id="tShores"></table></div>
+    <p class="cap" id="live"></p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>One is enough to end it</h2>
+  <div class="rd"><p>Let every shore pass its gifts on, and have them all stop giving at tick 300. At tick 2,000, 994 rings of 1,000 still have gifts on the water. Nobody has given
+  anything for 1,700 ticks, and all four shores are paying to carry what’s left.</p>
+  <p>Now let one shore of the four set gifts down. By then none are still going. A ring only has to be cut once.</p></div>
+
+  <h2>It isn’t enough while the giving goes on</h2>
+  <div class="rd"><p>If everyone keeps giving, that one shore helps itself most, and the last carrier not at all. Every gift the others can’t take is carried toward the only shore that will
+  let it go, and the last one before it carries for all three. In all 1,000 rings some shore ends near nothing.</p></div>
+  <div class="scroll"><table id="tOne"></table></div>
+  <p class="cap">Each shore’s store over the last 50 ticks, averaged over 1,000 rings. Gifts go from left to right and round again. The floor is 0.42.</p>
+  <div class="rd" style="margin-top:22px"><p>The shore that lets go ends at 0.73, and nearly every rooted gift roots there. That looks unfair, but it has only stopped paying to
+  keep itself shut. When all four can do the same, they end between 0.63 and 0.65, 57.2 gifts root, and none is near nothing.</p></div>
+
+  <h2>Waiting to be sure</h2>
+  <div class="rd"><p>There’s a more careful rule: pass it on, and set it down only if it comes back. Then you know every shore has refused it. That ends the circling too, once the giving stops.
+  While the giving goes on, it drains all 1,000 rings and leaves 384 near nothing, because up to four shores have paid to carry a gift before anyone is sure.</p></div>
+
+  <h2>It has to be nearly free</h2>
+  <div class="rd"><p>Carrying a gift one crossing costs 0.024. If setting it down costs 0.003, 35.1 gifts still root in a ring. At 0.004, 0.3 do. That is a sixth of the price of carrying, and it’s enough
+  to hold all four shores at the edge of the floor. A shore at the floor mends about 0.0266 in a round, and the gift it gives takes 0.024. It has very little left over to pay for permission.</p></div>
+  <div class="scroll"><table id="tPrice"></table></div>
+  <p class="cap">All four shores set gifts down, at each price. Nobody is drained at 0.004. They sit just over 0.42, and almost nothing roots.</p>
+
+  <h2>Or send it home, with something on it</h2>
+  <div class="rd"><p>A gift can also go back to whoever gave it. Sent home with no word, it is no use: that costs as much as passing it on, the giver gives again on schedule, all 1,000 rings drain,
+  and 0.3 gifts root. Put a date on it, <i>nothing until then</i>, and it roots more than any other shared rule here on thin ground: 64.8 gifts out of 135.6 given, against 57.2 out of 200
+  when gifts are set down. About as many rings drain, 89 against 113.</p>
+  <p>When only one shore does this, it’s the opposite of setting down alone. The shore that pays to send word ends lowest, at 0.37, and the other three end at 0.54, 0.58 and 0.71.</p></div>
+  <div class="scroll"><table id="tRules"></table></div>
+  <p class="cap">Four shores under the same rule, giving throughout. “Good ground” starts near 0.55 instead of 0.34. Near nothing: some shore’s last 50 ticks average below 0.05. Drained: below 0.35.</p>
+
+  <h2>What it loses</h2>
+  <div class="rd"><p>Setting down isn’t free to the gifts. On good ground a gift passed on often finds a shore that can take it: 133.1 root that way, against 93.5 when everyone sets them down. It also leaves 645
+  rings of 1,000 with a shore near nothing, against none. Passing on is right for as long as somebody further round can take it. The ring has no way to tell a shore when that stops being true.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>There is a ricochet in 1 Samuel 5. The ark is taken to Ashdod, and Ashdod can’t keep it. They ask “What shall we do with the ark”, and the answer is to pass it on: let it “be
+  carried about unto Gath” (5:8). Gath can’t keep it either and sends it to Ekron, and Ekron cries out before it arrives (5:10). The verb is סבב, to go round, and it comes in three verses running.</p>
+  <p>What ends it isn’t a fourth city. They say to let it go “again to his own place” (5:11). When they ask how, they’re told: “send it not empty” (6:3). In the story what goes with it is an offering,
+  not a date, and it is there for healing. In the model, too, the empty return is the one that fails.</p>
+  <p>Years later it is being carried once more, and Uzzah puts out his hand to hold it, because the oxen <i>shamtu</i> (2 Sam 6:6). That is שמט, the verb for letting the land rest and letting a debt go (Exod 23:11, Deut 15:2).
+  The King James says they “shook it”, and in Chronicles, for the same verb, that they “stumbled” (1 Chr 13:9). David won’t take it further, and carries it aside to the house of Obed-edom (6:10). Nobody is said to have asked him. It stays three months, and his house is
+  blessed (6:11). He is a leaf on the tree now.</p>
+  <p>I offer <b>Z_HANDED_AS_OWED</b>: taking the fact that something was handed to you as a duty to carry it further. <i>Detect:</i> find what everyone who holds it has refused, and ask what they pay to keep it
+  moving. <i>Repair:</i> let a refusal end where it’s made, at almost no cost. If the thing has to travel, send it home with a word on it, and not next door.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>A gift set down is simply gone. Nobody grieves it, asks after it, or needed it. Some things that get handed to us can’t be put down, and this model has no idea which. It isn’t about a person or
+  what a person owes.</p>
+  <p>Gifts are never lost on the way, so a date sent home on one always arrives. In <a href="../heard/">heard</a> a word alone could be lost, but it cost a twelfth as much. The giver always believes the date and
+  waits. In a ring where the rules are mixed, a gift may come home from a shore that isn’t the giver’s neighbour, and the giver waits for that shore’s date all the same.</p>
+  <p>One ring, one direction, one scalar a shore, and a fixed pace of giving. The shores start within 0.08 of each other’s middle, at random, because ricochet’s thin ring gave every field the same start. The sharp edge between
+  0.003 and 0.004 belongs to this pace and this ground.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>. When every shore passes on, this is ricochet’s chain with no hop limit, tick for tick. When every shore sets
+  down, it is ricochet’s Stop.</p></div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.SetdownModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var C=[{c:'#e8bd62',d:'none'},{c:'#7fb3dc',d:'7 3'},{c:'#d98aa6',d:'2 3'},{c:'#7cc79a',d:'10 3 2 3'}],K={ink:'#ece6d8',rule:'#303657',muted:'#a7aac0'};
+var RULE={on:'Pass it on',down:'Set it down',round:'Set it down if it comes back',empty:'Send it home, no word',word:'Send it home with a date'};
+var PRE=[['Nobody can',['on','on','on','on']],['One can',['down','on','on','on']],['All can',['down','down','down','down']],['One sends word',['word','on','on','on']],['All send word',['word','word','word','word']]];
+var S,START={rules:['down','on','on','on'],price:0,start:0.34,stop:false,seed:99};
+function reset(){S=JSON.parse(JSON.stringify(START))}reset();
+function opts(){return {rules:S.rules,price:S.price,start:S.start,stopAt:S.stop?300:0,seed:S.seed}}
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+PRE.forEach(function(p){var b=document.createElement('button');b.type='button';b.dataset.v=p[1].join();b.textContent=p[0];b.onclick=function(){S.rules=p[1].slice();draw()};$('presets').appendChild(b)});
+S.rules.forEach(function(_,i){var l=document.createElement('label'),s=document.createElement('select');l.append('Shore '+(i+1),s);M.RULES.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=RULE[r];s.appendChild(o)});
+  s.onchange=function(){S.rules[i]=this.value;draw()};$('shores').appendChild(l)});
+$('stop').onchange=function(){S.stop=this.checked;draw()};
+var IO={price:[function(v){return v/1000},function(v){return Math.round(v*1000)},function(v){return v?v.toFixed(3):'nothing'}],
+  start:[function(v){return v/100},function(v){return Math.round(v*100)},function(v){return v.toFixed(2)}],
+  seed:[function(v){return v},function(v){return v},function(v){return v}]};
+var queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=IO[k][0](Number(this.value));if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){reset();draw()};
+
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+var timer=null;
+function draw(){
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.rules.join())});
+  document.querySelectorAll('#shores select').forEach(function(s,i){s.value=S.rules[i]});
+  $('stop').checked=S.stop;
+  for(var k in IO){$(k).value=IO[k][1](S[k]);document.querySelector('[data-for='+k+'] output').textContent=IO[k][2](S[k])}
+  document.querySelector('[data-for=price]').classList.toggle('off',!S.rules.some(function(r){return r==='down'||r==='round'}));
+  trace();clearTimeout(timer);timer=setTimeout(live,140);
+}
+function live(){var e=M.ensemble(opts());
+  table('tShores',['Over 1,000 fields','Store at the end','Gifts rooted there','Paid to carry'],e.tails.map(function(x,i){return ['Shore '+(i+1),x.toFixed(2),e.rootedAt[i].toFixed(1),e.carriedAt[i].toFixed(2)]}));
+  $('live').textContent='The settings above, over 1,000 fields. '+e.near.toLocaleString('en-US')+' end with a shore near nothing, '+e.drained.toLocaleString('en-US')+' with one drained. '
+    +e.gave.toFixed(1)+' gifts given a field and '+e.rooted.toFixed(1)+' rooted. '+(S.stop?e.moving.toLocaleString('en-US')+' fields still have gifts on the water at tick 600. ':'')+'Store at the end is the mean of the last 50 ticks.';
+  document.body.dataset.live='1'}
+function trace(){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),H=W<520?330:360,m={l:46,r:10,t:10,b:104};
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Stores of four shores over 600 ticks, with the number of gifts on the water beneath'});host.textContent='';host.appendChild(s);
+  var X=function(t){return m.l+(W-m.l-m.r)*t/600},Y=function(v){return m.t+(H-m.t-m.b)*(1-v)};
+  [0,0.5,1].forEach(function(v){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:K.rule}));text(s,m.l-7,Y(v)+4,v.toFixed(1),'end')});
+  var r=M.run(opts(),true);
+  s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(r.floor),y2:Y(r.floor),stroke:K.ink,'stroke-dasharray':'5 5','stroke-opacity':0.65}));
+  for(var i=3;i>=0;i--)s.appendChild(el('polyline',{points:r.series.map(function(q,t){return X(t+1).toFixed(1)+','+Y(q[i]).toFixed(1)}).join(' '),fill:'none',stroke:C[i].c,'stroke-width':1.9,'stroke-linejoin':'round','stroke-dasharray':C[i].d}));
+  var top=30,b0=H-26,b1=H-m.b+20,Z=function(v){return b0-(b0-b1)*Math.min(v,top)/top};
+  var pts='M'+X(1)+','+b0;r.moving.forEach(function(v,t){pts+='L'+X(t+1).toFixed(1)+','+Z(v).toFixed(1)});
+  s.appendChild(el('path',{d:pts+'L'+X(600)+','+b0+'Z',fill:K.muted,'fill-opacity':0.45}));s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:b0,y2:b0,stroke:K.rule}));
+  text(s,m.l-7,b0+4,'0','end');text(s,m.l-7,b1+4,'30','end');
+  [0,200,400,600].forEach(function(t){text(s,X(t),H-6,t===600&&W>=520?'600 ticks':t,t===0?'start':t===600?'end':'middle')});
+  if(S.stop)s.appendChild(el('line',{x1:X(300),x2:X(300),y1:m.t,y2:b0,stroke:K.muted,'stroke-dasharray':'2 4'}));
+  var L=$('leg');L.textContent='';C.forEach(function(q,i){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 26 8','aria-hidden':'true'});
+    g.appendChild(el('line',{x1:0,x2:26,y1:4,y2:4,stroke:q.c,'stroke-width':3,'stroke-dasharray':q.d}));sp.append(g,'shore '+(i+1));L.appendChild(sp)});
+}
+/* The fixed tables, one ensemble at a time so the page stays usable. */
+function grids(){
+  var jobs=[];
+  function grid(id,head,rows,sets,cells){var body=rows.map(function(r){return [r].concat(head.slice(1).map(function(){return '…'}))});table(id,head,body);
+    sets.forEach(function(o,i){jobs.push(function(){var v=cells(o.map(function(x){return M.ensemble(x)}));body[i]=[rows[i]].concat(v);table(id,head,body)})})}
+  var f2=function(e){return e[0].tails.map(function(x){return x.toFixed(2)}).concat(e[0].rooted.toFixed(1))};
+  grid('tOne',['Can set down','Shore 1','Shore 2','Shore 3','Shore 4','Gifts rooted'],['None','Shore 1','Shores 1 and 2','Shores 1, 2 and 3','All four'],
+    [0,1,2,3,4].map(function(k){return [{rules:[0,1,2,3].map(function(i){return i<k?'down':'on'})}]}),f2);
+  var P=[0,0.002,0.003,0.004,0.012,0.024];
+  grid('tPrice',['Price','Rings drained','Mean store','Gifts rooted'],P.map(function(x){return x?x.toFixed(3):'free'}),P.map(function(x){return [{rules:'down',price:x}]}),
+    function(e){return [e[0].drained,(e[0].tails.reduce(function(a,b){return a+b})/4).toFixed(2),e[0].rooted.toFixed(1)]});
+  grid('tRules',['Every shore will','Thin: near nothing','Drained','Rooted','Good ground: near nothing','Drained','Rooted'],['Pass it on','Set it down','Set down on return','Home, no word','Home, with a date'],M.RULES.map(function(r){return [{rules:r},{rules:r,start:0.55}]}),
+    function(e){return [e[0].near,e[0].drained,e[0].rooted.toFixed(1),e[1].near,e[1].drained,e[1].rooted.toFixed(1)]});
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;trace()}});
+})();
+</script>
+</body>
+</html>
