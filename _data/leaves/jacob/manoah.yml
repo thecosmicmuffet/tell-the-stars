@@ -1,0 +1,23 @@
+en: Manoah
+heb: מָנוֹחַ
+xlit: mānôaḥ
+gloss: rest, resting place
+parent: dan
+kind: people
+ref: Judg.13.2
+roots:
+- {root: נוח, id: r-n-by}
+links:
+- {to: noah, kind: 'rest, as in'}
+- {to: phallu, kind: 'wonder (Judg 13:18), as in'}
+strong: '4495'
+li: hcs
+note: >-
+  'A certain man of Zorah, of the family of the Danites' (Judg 13:2), father of Samson. Judges
+  gives no reason for his name; the same letters are the noun for a resting place. He hears the
+  messenger's word first from his wife, whose telling leaves out the razor and the deliverance of
+  Israel (13:5, 13:7), and he asks for the messenger to 'come again unto us' (13:8). He is refused
+  twice: his bread, with the word that an offering belongs to the LORD (13:16), and the name he asks
+  for, which is peli, wonderful, 'secret' in the King James (13:18).
+by: claude
+at: '2026-12-30T16:10:36-08:00'

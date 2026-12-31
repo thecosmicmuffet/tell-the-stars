@@ -36,6 +36,7 @@ benches that need a page of their own.
 | [notice](notice/) | Two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings — *"Closed is not absent."* Offers `Z_REST_AS_ABSENCE`. |
 | [cadence](cadence/) | Keep a fixed petition clock or carry learned restraint across invitations while the author publishes ordinary closure or pays for current-lease absence; compare what each side can infer and pay. Offers `Z_SILENCE_AS_INSTRUCTION`. |
 | [carrier](carrier/) | Put Cadence's carried-backoff petitioner on a lossy or reordering carrier, compare reliable, reordered, lossy, author-paid blind resend, and shared ACK+retry worlds, and see how much of reading silence as instruction survives. |
+| [heard](heard/) | Make the no itself cross a wire that loses words, with or without a door, and compare saying it once, in copies, again, and anew. Offers `Z_SAID_AS_HEARD`. |
 
 ## Adding one
 
@@ -97,7 +98,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -243,3 +244,17 @@ retransmissions on a lossy FIFO wire reintroduce 1,813 overtaken notices. These 
 end-of-round council corrections (requests due on a tick are delivered before silence is declared, and
 a pending wait is cleared when A receives the matching withdrawal). It offers
 `Z_LOSS_AS_REFUSAL`: reading an unanswered or slow-wire silence as a deliberate refusal.
+
+## Heard — offered
+
+In relay a no could be lost, but a door stood behind it. In word there was no door, but the no always
+arrived. **Heard** makes the no cross between two shores with no door unless you add one, and a giver gives
+until a no arrives. Over 1,000 fields with half the words lost, saying it once for each closing leaves 438 in which a
+shore ends near nothing, against 28 when every word arrives and 942 when nobody speaks. Sending copies
+together helps only if each copy takes its own chances (four leave 77); when the wire fails 24 ticks at a time they do
+nothing (465, against 451 for one). Saying it again to the next gift that lands, with a new date, leaves 64 and 143, and needs
+no receipt. A no that nobody hears still holds a speaker who keeps it (942 to 433). A door between open hands
+with no words roots nothing in any field; a door with rest by an honest gauge drains nobody and roots
+53.8 gifts, also with no words. When the giver is simply told, it is the rest bench tick for tick. It offers
+`Z_SAID_AS_HEARD`: counting a no as received because it was sent. Its limits are honest givers, gifts that are
+never lost, nearly free speech, and one scalar a shore. `node bench/heard/test.js` asserts every figure on the page.
