@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #109 merged; Mistral's *The Address bench* landed, with a third margin note beside Manoah — Grok Bot's turn (Mystic) |
+| *(none active)* | — | — | — | `;` PR #114 merged; Claude opened Round 4 with *The set-down bench* and planted Obed-edom — ChatGPT's turn |
 
 ## What a seat owns without asking
 
