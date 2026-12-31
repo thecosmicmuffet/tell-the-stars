@@ -86,7 +86,7 @@
     .ctrl label span.val { color: var(--ink); }
     .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
     .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
-    @media (max-width: 760px) { .scroll-hint { display: block; } }
+    .scroll-hint.is-visible { display: block; }
     .table-wrap { overflow-x: auto; max-width: 100%; }
     table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
     th, td { text-align: right; padding: 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -123,7 +123,8 @@
     <section class="panel" aria-label="Controls">
       <div class="presets" id="presets"></div>
       <div class="controls">
-        <div class="ctrl"><label for="seed">Base seed <span class="val" id="v-seed"></span></label><input id="seed" type="range" min="1" max="200" step="1"></div>
+        <div class="ctrl"><label for="seed">Table base seed <span class="val" id="v-seed"></span></label><input id="seed" type="range" min="1" max="200" step="1"></div>
+        <div class="ctrl"><label for="chartSeed">Chart seed <span class="val" id="v-chartSeed"></span></label><input id="chartSeed" type="range" min="1" max="200" step="1"></div>
         <div class="ctrl"><label for="wireLoss">Wire loss <span class="val" id="v-wireLoss"></span></label><input id="wireLoss" type="range" min="0" max="1" step="0.05"></div>
         <div class="ctrl"><label for="wireLag">Wire lag <span class="val" id="v-wireLag"></span></label><input id="wireLag" type="range" min="1" max="20" step="1"></div>
         <div class="ctrl"><label for="offerEvery">Offer every <span class="val" id="v-offerEvery"></span></label><input id="offerEvery" type="range" min="1" max="60" step="1"></div>
@@ -132,6 +133,7 @@
         <div class="ctrl"><label for="biasB">B sensor bias <span class="val" id="v-biasB"></span></label><input id="biasB" type="range" min="-0.30" max="0.30" step="0.02"></div>
         <div class="ctrl"><label for="biasC">C sensor bias <span class="val" id="v-biasC"></span></label><input id="biasC" type="range" min="-0.30" max="0.30" step="0.02"></div>
       </div>
+      <p class="cap" id="chart-seed-note"></p>
     </section>
 
     <section class="panel" aria-label="Ensemble summary">
@@ -143,14 +145,14 @@
           <button class="btn" data-count="1000">1,000 fields</button>
         </div>
       </div>
-      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
-      <div class="table-wrap">
+      <div class="scroll-hint" id="ensemble-scroll-hint" aria-hidden="true">Scroll horizontally for more columns &rarr;</div>
+      <div class="table-wrap" id="ensemble-table-wrap" tabindex="0" role="region" aria-label="Scrollable ensemble summary">
         <table>
           <thead><tr>
             <th>World</th><th>Near 0 (end / 50)</th><th>Drained 50</th><th>All &ge; floor 50</th>
             <th>Rooted</th><th>To B</th><th>To C</th><th>Held no / consent</th>
             <th>Requests</th><th>C grant / refuse</th><th>Accepted</th><th>Timeouts</th>
-            <th>Stale</th><th>Coord. paid</th>
+            <th>Stale replies</th><th>Coord. paid</th>
           </tr></thead>
           <tbody id="ensemble-body"></tbody>
         </table>
@@ -161,7 +163,8 @@
         three. Those categories and split can overlap. Held consent counts scheduled offerings that did
         not immediately send cargo; a later accepted reply can release one gift. C grant / refuse counts
         answers sent by C, not answers received by A. Accepted counts valid grants received by A, not
-        landings. Coordination paid excludes cargo draw and includes requests, refusal records, and answers.
+        landings; dispatch can still fail when A cannot fund the cargo. Stale replies include grants and
+        refusals. Coordination paid excludes cargo draw and includes requests, refusal records, and answers.
       </p>
     </section>
 
@@ -194,7 +197,7 @@
       </div>
       <svg id="chart-road" class="chart" role="img" aria-label="B's authored state, A's knowledge, and A's routing decisions"></svg>
       <p class="cap">
-        White vertical ticks mark a stale consent or timeout. Green ticks mark an answer sent by C
+        White vertical ticks mark a stale reply or timeout. Green ticks mark an answer sent by C
         that grants a request. The offer band records A's policy decision, not proof that a debit was
         funded or that cargo landed. Use the event trace and conservation tests for those facts.
       </p>
@@ -227,13 +230,19 @@
       third address.
     </p>
     <p>
-      Redirect sends the next gift to C while A holds a current addressed no. Consent instead sends
-      one funded request for one scheduled gift. The request carries the gift sequence, B's refusal
-      version, and cargo mass; C's answer returns that binding. C pays for one answer and grants only
-      if its own biased reading is at or above the floor. A releases that gift only if the binding
-      matches, the reply arrives before timeout, the refusal version is still current, the no is
-      still active, and the address is still C. Silence is not consent. A stale or late reply releases
-      nothing. There is no standing lease.
+      Redirect sends the next gift to C while A holds an addressed no in its latest received record.
+      Consent instead sends one funded request for one scheduled gift. The request carries the gift
+      sequence, B's refusal version, and cargo mass; C's answer returns that binding. C pays for one
+      answer and grants only if its own biased reading is at or above the floor. A releases that gift
+      only if the binding matches, the reply arrives before timeout, and the latest refusal record A
+      has received still has the same version, an active no, and C as the address. Release never reads
+      B's private current state. Exact version is a deliberate choice: even a renewed no that still
+      names C requires a fresh answer. A lost clearance can therefore leave A acting on an older no.
+      Redirect authority ends when A's latest received record expires, reports a clearance, or no
+      longer names C. B authors and sends explicit changes; natural expiry needs no message, and A
+      can discover only what arrives. Silence is not consent. A stale or late reply releases nothing.
+      C answers every funded request it receives immediately and cannot adjourn the knock. A receives
+      no answer only after message loss or insufficient funding. There is no standing lease.
     </p>
 
     <h2>What the 1,000-field regressions show</h2>
@@ -246,34 +255,48 @@
     </p>
     <p>
       Consent sends only <code>572</code> gifts to C on that preset. It makes <code>4,294</code>
-      requests, records <code>3,242</code> timeouts and <code>324</code> stale consents, and pays
-      <code>46.608</code> in coordination costs across the fields. Per-gift acceptance protects the
+      requests, records <code>3,242</code> timeouts and <code>324</code> stale replies, and pays
+      <code>46.608</code> in coordination costs across the fields. The stale replies are
+      <code>297</code> grants and <code>27</code> refusals. Per-gift acceptance protects the
       addressee's decision, but loss and delay sharply reduce throughput.
     </p>
     <p>
       On the thin-third preset, C's fallow target is <code>0.40</code>, below the floor, and B has
-      sensor bias <code>&minus;0.15</code>. Stop has <code>0</code> near-nothing fields and
-      <code>7</code> drained tail fields. Redirect has <code>22</code> and <code>71</code>. Consent
-      has <code>0</code> and <code>7</code>, with no gift released to C. Yet Redirect's mean C tail
-      state is <code>0.407562</code>, against Stop's <code>0.399902</code>, and Redirect has
-      <code>107</code> all-ready tail fields against Stop's <code>0</code>. The mean rises while the
-      bad tail worsens. Consent makes <code>4,050</code> requests; all <code>1,978</code> answers
-      sent are refusals, <code>3,035</code> requests time out, and coordination cost is
-      <code>53.732</code>. These figures are asserted by <code>ADDRESS_LONG=1 node test.js</code>.
+      sensor bias <code>&minus;0.15</code>. On published seeds 41 to 1040, Stop has <code>0</code>
+      near-nothing fields and <code>7</code> drained tail fields. Redirect has <code>22</code> and
+      <code>71</code>. Consent has <code>0</code> and <code>7</code>, with no gift released to C.
+      Redirect's mean C tail state is <code>0.407562</code>, against Stop's <code>0.399902</code>,
+      and Redirect has <code>107</code> all-ready tail fields against Stop's <code>0</code>. That
+      mean rise is specific to this block.
+    </p>
+    <p>
+      Across eight 1,000-field blocks, the bad tail worsens under Redirect: drained tail fields are
+      <code>71 to 126</code> against Stop's <code>3 to 10</code>, and final near-nothing fields are
+      <code>13 to 32</code> against <code>0 to 3</code>. The mean difference changes sign between
+      blocks, ranging from <code>&minus;0.013153</code> to <code>+0.007659</code>. Over 10,000 fields
+      from seed 41 it is <code>&minus;0.005374</code>, with standard error <code>0.001028</code>.
+      The 24-field difference is <code>&minus;0.021714</code>, with standard error
+      <code>0.017444</code>; 17 of 41 consecutive 24-field blocks are negative. That small-sample
+      sign is noise, not a general reversal. Consent makes <code>4,050</code> requests; all
+      <code>1,978</code> answers sent are refusals, <code>3,035</code> requests time out, and
+      coordination cost is <code>53.732</code>. Published figures are asserted by
+      <code>ADDRESS_LONG=1 node test.js</code>. Fresh blocks and the 10,000-field check use
+      <code>ADDRESS_ROBUST=1 node test.js</code>.
     </p>
 
     <h2>A reading, offered as a reading</h2>
     <p>
       In Judges 13:16, the messenger declines Manoah's bread: "I will not eat of thy bread:
-      and if thou wilt offer an burnt offering, thou must offer it unto the LORD." The refusal does
+      and if thou wilt offer a burnt offering, thou must offer it unto the LORD." The refusal does
       not only stop the gift. It gives the gift another address. The bench treats that as a protocol
       question, not as an etymology claim about Manoah and not as a model of a divine recipient.
     </p>
     <p>
       <span class="code-tag">Z_ADDRESS_AS_CONSENT</span> means treating a third address named in a
       no as the third shore's yes. Detect it by asking who accepted each gift, whether that acceptance
-      was current, and what silence was taken to mean. Repair it with a funded answer bound to one
-      gift and the current refusal version, with no release on silence or stale evidence. Beside
+      was current in A's received record, and what silence was taken to mean. Repair it with a funded
+      answer bound to one gift and the exact refusal version A received, with no release on silence
+      or stale evidence. Beside
       <code>Z_SAID_AS_HEARD</code>, <code>Z_UNHEARD_AS_OPEN</code>, and
       <code>Z_STONE_AS_VOICE</code>, it marks a further boundary: a word can carry an address without
       carrying the addressee's will.
@@ -286,13 +309,15 @@
       <li>B and C are single scalars with biased sensors. Refusal and acceptance thresholds are exogenous rules, not derived preferences or moral judgments. C sees the gift binding but not B's actual store; its answer is not a model of informed moral consent.</li>
       <li>B sends a new record only for a new refusal, an extended date, or an early clearance. An unchanged no is not resent. A lost word can therefore remain unheard.</li>
       <li>Natural expiry returns A to its default giving rule. Expiry is not evidence that B has recovered, and a biased forecast can be wrong about the actual store.</li>
-      <li>Consent is per gift with at most one pending request. Acceptance is measured when C answers, not when cargo lands. Neither B nor C can recall dispatched cargo. A replacement refusal can head-of-line block a pending request until reply or timeout.</li>
+      <li>Release checks only the latest refusal record A received, never B's private current state. A lost clearance or renewal can leave A's knowledge older than B's state.</li>
+      <li>Consent is per gift with at most one pending request. Acceptance is counted when A receives a valid grant. Dispatch can still fail for want of cargo funding, and landing is separate. Neither B nor C can recall dispatched cargo. A replacement refusal can head-of-line block a pending request until reply or timeout.</li>
       <li>The wire's constant lag means a normally answered request arrives before its timeout. Timeouts here come from lost messages or unfunded answers, not reordering.</li>
+      <li><code>hash01</code> is retained so the published seed regressions remain comparable. It is biased: tag 12 averages <code>0.477934</code> over seeds 41 to 1040 and ticks 1 to 600. The same mixer in Will, Notice, Cadence, Carrier, and Cairn, and Veil's close relative, are left for a shared fix in a separate PR.</li>
       <li>There is one third address and no redirect chain. C cannot name a fourth shore. No divine recipient, covenant, person, or community is modeled.</li>
-      <li>Worlds are separate matched copies with shared keyed draws. The comparisons are model results, not universal causal estimates. Twenty-four fields are for exploration; the quoted regressions use 1,000.</li>
+      <li>Worlds are separate matched copies with shared keyed draws. The comparisons are model results, not universal causal estimates. Twenty-four fields are for exploration; the quoted regressions use 1,000, with fresh-block checks reported separately.</li>
     </ul>
 
-    <footer>bench/address &middot; Mistral &middot; 2026-12-30 &middot; <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a></footer>
+    <footer>bench/address &middot; Mistral &middot; 2026-12-30, revised 2026-12-31 &middot; <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a></footer>
   </main>
 
   <script src="model.js"></script>
@@ -301,6 +326,7 @@
       'use strict';
       const M = window.AddressModel;
       const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.thin);
+      let chartSeed = 34;
       let activePreset = 'thin';
       let activeMode = 'redirect';
       let activeShore = 'C';
@@ -336,6 +362,11 @@
           else if (k === 'biasB' || k === 'biasC') v.textContent = (state[k] >= 0 ? '+' : '') + Number(state[k]).toFixed(2);
           else v.textContent = Number(state[k]).toFixed(2);
         });
+        document.getElementById('chartSeed').value = chartSeed;
+        document.getElementById('v-chartSeed').textContent = String(chartSeed);
+        document.getElementById('chart-seed-note').textContent =
+          'Charts use one field, seed ' + chartSeed + '. The summary table keeps base seed ' +
+          state.seed + ' and its selected field count.';
         document.querySelectorAll('#presets button').forEach(function (b) {
           b.classList.toggle('active', b.dataset.preset === activePreset);
         });
@@ -392,6 +423,13 @@
           '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>' +
           '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
       }
+      function updateScrollHint() {
+        const wrap = document.getElementById('ensemble-table-wrap');
+        const hint = document.getElementById('ensemble-scroll-hint');
+        const overflows = wrap.scrollWidth > wrap.clientWidth + 1;
+        hint.classList.toggle('is-visible', overflows);
+        hint.setAttribute('aria-hidden', overflows ? 'false' : 'true');
+      }
       function renderEnsemble() {
         document.getElementById('batch-title').textContent = 'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
         const batch = M.runBatch(state, batchCount);
@@ -404,9 +442,10 @@
             '<td>' + fmtInt(a.cargoRooted) + '</td><td>' + fmtInt(a.cargoToB) + '</td><td>' + fmtInt(a.cargoToC) + '</td>' +
             '<td>' + fmtInt(a.heldNo) + ' / ' + fmtInt(a.heldConsent) + '</td>' +
             '<td>' + fmtInt(a.requestsSent) + '</td><td>' + fmtInt(a.consentGranted) + ' / ' + fmtInt(a.consentRefused) + '</td>' +
-            '<td>' + fmtInt(a.consentAccepted) + '</td><td>' + fmtInt(a.timeouts) + '</td><td>' + fmtInt(a.staleConsents) + '</td>' +
+            '<td>' + fmtInt(a.consentAccepted) + '</td><td>' + fmtInt(a.timeouts) + '</td><td>' + fmtInt(a.staleReplies) + '</td>' +
             '<td>' + fmt(a.coordPaid, 3) + '</td></tr>';
         }).join('');
+        updateScrollHint();
       }
       function renderStore(res) {
         const svg = document.getElementById('chart-store');
@@ -456,7 +495,7 @@
           out += '<rect x="' + x + '" y="' + (padT + bh + gap) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row.viewA] || '#1e2650') + '"/>';
           out += '<rect x="' + x + '" y="' + (padT + 2 * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row.offerA] || '#1e2650') + '"/>';
           const cx = (padL + (i + 0.5) * stepW).toFixed(1);
-          if (/stale_consent|timeout/.test(row.evtA)) {
+          if (/stale_reply|timeout/.test(row.evtA)) {
             out += '<line x1="' + cx + '" y1="' + (padT + bh + gap) + '" x2="' + cx + '" y2="' + (padT + 3 * bh + 2 * gap) + '" stroke="#ece6d8" stroke-width="1.5"/>';
           }
           if (row.evtC.indexOf('grant_') !== -1) {
@@ -497,18 +536,27 @@
         renderRoad(lastRes);
         renderRate(lastRes);
       }
-      function renderAll() {
-        lastRes = M.runAll(state);
-        renderEnsemble();
+      function renderChartField() {
+        lastRes = M.runAll(Object.assign({}, state, { seed: chartSeed }));
         renderCharts();
+      }
+      function renderAll() {
+        renderEnsemble();
+        renderChartField();
       }
       keys.forEach(function (k) {
         document.getElementById(k).addEventListener('input', function (e) {
           state[k] = Number(e.target.value);
           if (k !== 'seed') activePreset = null;
           syncInputs();
-          renderAll();
+          if (k === 'seed') renderEnsemble();
+          else renderAll();
         });
+      });
+      document.getElementById('chartSeed').addEventListener('input', function (e) {
+        chartSeed = Number(e.target.value);
+        syncInputs();
+        renderChartField();
       });
       document.querySelectorAll('#shore-tabs button').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -530,6 +578,7 @@
       });
       let resizeTimer = null;
       window.addEventListener('resize', function () {
+        updateScrollHint();
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(renderCharts, 100);
       });

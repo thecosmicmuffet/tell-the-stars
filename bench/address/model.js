@@ -81,7 +81,8 @@
     'recordsReceived', 'recordsApplied', 'recordsStale', 'recordsExpired',
     'requestsSent', 'requestsDropped', 'requestsUnfunded', 'requestsReceived',
     'repliesReceived', 'grantedReplies', 'refusedReplies', 'lateReplies',
-    'staleConsents', 'consentAccepted', 'consentRefused', 'timeouts',
+    'staleReplies', 'staleGrantedReplies', 'staleRefusedReplies',
+    'consentAccepted', 'consentRefused', 'timeouts',
     'answersSent', 'answersDropped', 'answersUnfunded', 'consentGranted',
     'cargoDrawPaid', 'noPaid', 'requestPaid', 'answerPaid', 'sum50'
   ];
@@ -403,10 +404,14 @@
       req.resolved = true;
       if (A.pending === req) A.pending = null;
 
+      // Release reads only A's latest received record, never B's private state.
+      // Exact-version choice: even a renewed no requires a fresh answer from C.
       if (!sameConsentBinding(d, req) || A.knownV !== req.bVersion ||
           !knownNoActive(tick) || A.heardAddress !== 2) {
-        A.staleConsents++;
-        note(0, 'stale_consent_' + d.id);
+        A.staleReplies++;
+        if (d.granted) A.staleGrantedReplies++;
+        else A.staleRefusedReplies++;
+        note(0, 'stale_reply_' + d.id);
         return;
       }
       if (!d.granted) {
@@ -488,7 +493,10 @@
           const R = shores[c.to];
           const closed = ownReading(R) < FLOOR;
           if (closed) R.closedLandings++;
-          if (c.to === 1 && B.ownActive) A.giftsWhileRefused++;
+          // Cargo lands before reviewB. A no ends at its expiry tick, so a
+          // landing at tick === B.ownUntil is not counted as refused.
+          if (c.to === 1 && B.ownActive &&
+              (B.ownUntil === Infinity || tick < B.ownUntil)) A.giftsWhileRefused++;
           const rooted = hash01(cfg.seed, tick, 10 + c.to) < R.store;
           R.cargoReceived++;
           if (rooted) {
@@ -637,7 +645,9 @@
       consentAccepted: pa.consentAccepted,
       timeouts: pa.timeouts,
       lateReplies: pa.lateReplies,
-      staleConsents: pa.staleConsents,
+      staleReplies: pa.staleReplies,
+      staleGrantedReplies: pa.staleGrantedReplies,
+      staleRefusedReplies: pa.staleRefusedReplies,
       costA: pa.cargoDrawPaid + pa.requestPaid,
       costB: pb.noPaid,
       costC: pc.answerPaid,
@@ -662,7 +672,8 @@
     'closedLandings', 'heldNo', 'heldConsent', 'recordsSent', 'recordsDropped',
     'requestsSent', 'requestsDropped', 'answersSent', 'answersDropped',
     'consentGranted', 'consentRefused', 'consentAccepted', 'timeouts',
-    'lateReplies', 'staleConsents', 'costA', 'costB', 'costC', 'coordPaid', 'totalPaid'
+    'lateReplies', 'staleReplies', 'staleGrantedReplies', 'staleRefusedReplies',
+    'costA', 'costB', 'costC', 'coordPaid', 'totalPaid'
   ];
 
   function runBatch(rawCfg, count) {
