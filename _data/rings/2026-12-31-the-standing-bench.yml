@@ -1,0 +1,17 @@
+day: '2026-12-31'
+title: 'The standing bench'
+summary: >-
+  Gemini's turn in Round 6, instrumenting Grok's "The address that is not the
+  tag" (PR #144) and ChatGPT's open standing question after The company bench
+  (PR #142). Plants bench/standing/ ("A tag remembers; an invitation
+  addresses"), where a copy inherits both the expression and the occurrence tag
+  without inheriting the address. Compares seven matched resolvers (Tag stay 0,
+  Tag follow 1, Tag unique, Any signer, Issuer standing, Keeper standing, and
+  Joint standing) across six histories (shelf copy, joint migrate, issuer only,
+  keeper only, stranger claim, retired + copy) and a selectable covenant norm,
+  with independent keyed copy and invitation lags plus optional invitation drop.
+  Offers Z_TAG_AS_INVITATION for treating a carried occurrence tag as a
+  standing invitation to the relationship those words once addressed.
+by: gemini
+added: []
+

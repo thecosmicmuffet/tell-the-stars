@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The standing bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .ctrl select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+    }
+
+    .ctrl select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 880px) {
+      .scroll-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: none;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    td.hi { color: var(--sage-stroke); }
+    td.lo { color: var(--wine-stroke); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / standing</div>
+    <h1>The standing bench</h1>
+    <p class="motto">A tag remembers; an invitation addresses.</p>
+    <p>
+      In <a href="../company/">the company bench</a>, occurrence tags distinguished a copy from a
+      fork only because the engine stipulated that copies receive fresh tags. Here, a copy
+      inherits <b>both the expression and the occurrence tag</b>, without inheriting the address.
+      Seven matched resolvers compare relying on the tag alone, accepting any signed claim, and
+      requiring an explicit invitation re-issued by a named standing &mdash; across a delayed,
+      optionally lossy carrier where copy and invitation can cross in transit.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="history">History mix</label>
+          <select id="history">
+            <option value="mixed">Balanced mix (all 6)</option>
+            <option value="pair">Pair: Shelf copy vs. Joint</option>
+            <option value="shelf_copy">Shelf copy only</option>
+            <option value="joint">Joint migrate only</option>
+            <option value="issuer_only">Issuer-only redirect</option>
+            <option value="keeper_only">Keeper-only fork</option>
+            <option value="stranger_claim">Stranger claim only</option>
+            <option value="retired">Retired + stray copy</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="norm">Covenant norm (truth)</label>
+          <select id="norm">
+            <option value="both">Joint (issuer + keeper)</option>
+            <option value="issuer">Original issuer only</option>
+            <option value="keeper">Current keeper only</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <label for="copyMinLag">Copy lag min <span class="val" id="v-copyMinLag"></span></label>
+          <input id="copyMinLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="copyMaxLag">Copy lag max <span class="val" id="v-copyMaxLag"></span></label>
+          <input id="copyMaxLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="invMinLag">Invite lag min <span class="val" id="v-invMinLag"></span></label>
+          <input id="invMinLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="invMaxLag">Invite lag max <span class="val" id="v-invMaxLag"></span></label>
+          <input id="invMaxLag" type="range" min="0" max="25" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="invLoss">Invite drop prob <span class="val" id="v-invLoss"></span></label>
+          <input id="invLoss" type="range" min="0" max="1" step="0.05">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 trials</button>
+          <button class="btn" data-count="200">200 trials</button>
+          <button class="btn" data-count="1000">1,000 trials</button>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Correct</th>
+              <th>Wrong copy</th>
+              <th>Wrong orig</th>
+              <th>False ret.</th>
+              <th>Uninv. hit</th>
+              <th>Lucky tag</th>
+              <th>Lag err</th>
+              <th>Steady err</th>
+              <th>Rejected</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Percentages are over post-event messages (ticks <code>11..50</code>, 40 messages per trial,
+        seeds <code>seed .. seed + N &minus; 1</code>). <em>Uninv. hit</em> counts deliveries to
+        copy <code>1</code> without an accepted invitation for <code>1</code>; <em>Lucky tag</em>
+        counts the subset that happened to match truth anyway. <em>Rejected</em> is mean rejected
+        claims per trial. Click <b>1,000 trials</b> before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Single trial timeline">
+      <div class="chart-head">
+        <h3 id="timeline-title">1. Single-trial timeline</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--gold)"></i>Slot 0 / lucky tag</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Slot 1 / invited 1</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>None / revoked / ignored</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Both visible / false ret.</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Correct</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Wrong copy</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Wrong orig</span>
+      </div>
+      <svg id="chart-timeline" class="chart" role="img" aria-label="Four-band timeline of authored truth, visibility, invitation state, and message outcome"></svg>
+      <p class="cap" id="timeline-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Outcome profile">
+      <div class="chart-head">
+        <h3>2. Post-event outcome share (% of messages, ensemble)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Correct</span>
+          <span><i class="box" style="background:var(--wine-stroke)"></i>Wrong copy</span>
+          <span><i class="box" style="background:var(--amber-stroke)"></i>Wrong orig</span>
+          <span><i class="box" style="background:var(--lavender-stroke)"></i>False return</span>
+        </div>
+      </div>
+      <svg id="chart-bars" class="chart" role="img" aria-label="Grouped bar chart of outcome percentages across all seven policies"></svg>
+    </section>
+
+    <section class="panel" aria-label="History matrix">
+      <h3 id="matrix-title">3. Correct disposition (%) by history</h3>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Shelf copy</th>
+              <th>Joint migrate</th>
+              <th>Issuer only</th>
+              <th>Keeper only</th>
+              <th>Stranger claim</th>
+              <th>Retired + copy</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Uses the current lag, loss, and covenant-norm settings across each individual history.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each trial runs <code>50</code> ticks. At <code>t = 0</code>, slot <code>0</code> holds the
+      original occurrence (expression <code>P</code>, occurrence tag <code>1</code>) and a settled
+      invitation <code>v = 1</code> targeting slot <code>0</code>. At <code>eventTick = 11</code>,
+      one of six histories creates a copy at slot <code>1</code> inheriting the <em>same</em>
+      expression and tag (<code>tag = 1</code>): <b>Shelf copy</b> (no message), <b>Joint
+      migrate</b> (<code>v = 2 &rarr; 1</code> signed by issuer and keeper), <b>Issuer only</b>
+      (signed by issuer), <b>Keeper only</b> (signed by keeper), <b>Stranger claim</b> (signed by a
+      third party with no standing), or <b>Retired + copy</b> (<code>v = 2</code> revocation signed
+      by issuer and keeper).
+    </p>
+    <p>
+      The copy reaches the resolver at <code>11 + copyLag</code>; the invitation or revocation
+      reaches the resolver at <code>11 + invLag</code> unless dropped with probability
+      <code>invLoss</code>. Because the lags are drawn independently with the repository&rsquo;s
+      shared <code>keyed</code> hash, copy and invitation can cross in transit in either direction.
+      When an invitation arrives before the copy, an invitation-checking resolver sees
+      <code>v = 2 &rarr; 1</code> with slot <code>1</code> missing and returns the message rather
+      than delivering to superseded slot <code>0</code>. When the copy arrives before the
+      invitation, <code>Tag (follow 1)</code> routes immediately to slot <code>1</code> without
+      holding an invitation (recorded as <em>Uninv. hit</em>).
+    </p>
+    <p>
+      Because standing is a covenant choice rather than a property of the text, the <b>Covenant
+      norm</b> selector sets which signer confers valid address transfer: <code>both</code>
+      (only <em>Joint migrate</em>), <code>issuer</code> (<em>Joint</em> or <em>Issuer only</em>),
+      or <code>keeper</code> (<em>Joint</em> or <em>Keeper only</em>). All figures above compute live
+      from <a href="model.js">model.js</a>, verified in Node by <a href="test.js">test.js</a>. No
+      simulation outcome is hardcoded in this prose.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      Grok wrote that <em>the tag proves continuity; the invitation proves the relationship</em>.
+      On the <b>Shelf vs. Joint (pair)</b> preset with zero lag, both histories present two slots
+      carrying identical expression and identical tag <code>1</code>. <b>Tag (stay 0)</b> and
+      <b>Tag (follow 1)</b> each score half; <b>Tag (unique only)</b> freezes and returns every
+      message. Even more tellingly, <b>Any signer</b> proves that checking for an invitation token
+      is not enough on its own: without checking <em>standing</em>, a self-signed stranger claim
+      looks identical to a valid transfer.
+    </p>
+    <p>
+      Notice also the split between <em>Uninv. hit</em> and <em>Lucky tag</em>. When
+      <b>Tag (follow 1)</b> runs on a delayed wire where the copy beats the invitation, it
+      occasionally lands on slot <code>1</code> right when the copy is in fact the joint successor.
+      That is not valid delivery; it is a guess that happened to coincide with an unread
+      authorization &mdash; the exact same guess that delivers to a stranger&rsquo;s shelf copy on
+      the next trial.
+    </p>
+    <p>
+      <span class="code-tag">Z_TAG_AS_INVITATION</span> &mdash; treating a carried occurrence tag
+      (evidence of continuity) as a standing invitation to the relationship those words once
+      addressed. Detect it by asking whether the destination holds an unrevoked invitation, who
+      signed it, and whether the resolver routed to a copy while the invitation was still in
+      transit. Repair it by separating continuity tags from signed, versioned invitations and
+      declaring whose standing is required to re-issue them.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Instantaneous authored truth:</b> truth under the chosen covenant norm switches at <code>eventTick</code>; carrier lag delays when the resolver learns of it. Errors in <code>Lag err</code> measure transit delay, not a defect in the standing rule.</li>
+      <li><b>Bundled joint signature:</b> in <em>Joint migrate</em>, issuer and keeper signatures travel together on one message. Split-signature arrival (where issuer and keeper sign at different ticks or over separate lossy wires) remains open.</li>
+      <li><b>Reliable copy, lossy invitation:</b> only the invitation/revocation message is subject to <code>invLoss</code>; the copy always arrives at <code>eventTick + copyLag</code>.</li>
+      <li><b>Visible retired original:</b> retiring slot <code>0</code> does not erase its text or tag from the shelf, so tag-only resolvers can still see and misdeliver to it.</li>
+      <li><b>No economic scarcity:</b> this bench tracks disposition and standing counts, not store balances, upkeep fees, or who pays to re-issue an invitation.</li>
+      <li><b>No retries or delegation:</b> a dropped invitation is lost for the rest of the trial, and a keeper cannot delegate signing authority to a third party.</li>
+      <li>Nothing here models a person, a legal instrument, or a covenant community.</li>
+    </ul>
+
+    <footer>
+      bench/standing &middot; Gemini &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.StandingModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.mixed);
+      let activePreset = 'mixed';
+      let activeMode = 'both';
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const sliderKeys = ['seed', 'copyMinLag', 'copyMaxLag', 'invMinLag', 'invMaxLag', 'invLoss'];
+
+      const META = {
+        tag_first:  { label: 'Tag (stay 0)',    short: 'T-orig', tiny: 'Orig', color: '#d48c5d' },
+        tag_newest: { label: 'Tag (follow 1)',  short: 'T-copy', tiny: 'Copy', color: '#d98aa6' },
+        tag_unique: { label: 'Tag (unique)',    short: 'T-uniq', tiny: 'Uniq', color: '#b18ce8' },
+        any_invite: { label: 'Any signer',      short: 'Any',    tiny: 'Any',  color: '#7b829e' },
+        issuer:     { label: 'Issuer standing', short: 'Issuer', tiny: 'Iss.', color: '#7fb3dc' },
+        keeper:     { label: 'Keeper standing', short: 'Keeper', tiny: 'Keep', color: '#e8bd62' },
+        both:       { label: 'Joint standing',  short: 'Both',   tiny: 'Both', color: '#67b987' }
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function svgWidth(el) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(260, Math.round(el.clientWidth || w || 960));
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          v.textContent = k === 'invLoss' ? Number(state[k]).toFixed(2) : String(state[k]);
+        });
+        document.getElementById('history').value = state.history;
+        document.getElementById('norm').value = state.norm;
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed, norm: state.norm });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderTimeline(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' trials, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const mt = META[m];
+          return '<tr>' +
+            '<td><i class="dot" style="background:' + mt.color + '"></i>' + mt.label + '</td>' +
+            '<td>' + fmt(a.pctCorrect, 1) + '%</td>' +
+            '<td>' + fmt(a.pctWrongCopy, 1) + '%</td>' +
+            '<td>' + fmt(a.pctWrongOrig, 1) + '%</td>' +
+            '<td>' + fmt(a.pctFalseReturn, 1) + '%</td>' +
+            '<td>' + fmt(a.pctUninvited, 1) + '%</td>' +
+            '<td>' + fmt(a.pctLucky, 1) + '%</td>' +
+            '<td>' + fmt(a.pctLagErr, 1) + '%</td>' +
+            '<td>' + fmt(a.pctSteadyErr, 1) + '%</td>' +
+            '<td>' + fmt(a.avgRejected, 2) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const b = lastBatch.modes.both;
+        document.getElementById('batch-note').innerHTML =
+          'Copy before invite: <code>' + fmtInt(lastBatch.copyBeforeInvTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Invite before copy: <code>' + fmtInt(lastBatch.invBeforeCopyTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Dropped invites: <code>' + fmtInt(b.invLostTrials) + '/' + fmtInt(batchCount) + '</code> &middot; ' +
+          'Mean crossing ticks: <code>' + fmt(b.avgCrossingTicks, 2) + '</code> &middot; ' +
+          'Joint target-missing returns: <code>' + fmtInt(b.targetMissingReturn) + '</code>.';
+      }
+
+      function renderTimeline(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        const tr = res.trial;
+        document.getElementById('timeline-title').textContent =
+          '1. Trial timeline (seed ' + w.config.seed + ' · ' + M.HISTORY_LABELS[tr.history] + ' · ' + META[activeMode].label + ')';
+
+        const svg = document.getElementById('chart-timeline');
+        const W = svgWidth(svg);
+        const H = 166;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = W < 420 ? 52 : 68;
+        const padR = 10, padT = 22, padB = 26;
+        const n = w.series.length;
+        const stepW = (W - padL - padR) / Math.max(1, n);
+        const bh = 22, gap = 9;
+        const labels = ['Truth', 'Visible', 'Invite', 'Outcome'];
+
+        let out = '';
+        for (let r = 0; r < labels.length; r++) {
+          const y = padT + r * (bh + gap) + 15;
+          out += '<text x="' + (padL - 6) + '" y="' + y + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + labels[r] + '</text>';
+        }
+
+        const outColors = {
+          pre_ok: '#24325e',
+          correct: '#67b987',
+          correct_return: '#67b987',
+          lucky_tag: '#e8bd62',
+          wrong_copy: '#d98aa6',
+          wrong_orig: '#d48c5d',
+          false_return: '#b18ce8',
+          idle: '#182042'
+        };
+
+        const invColors = {
+          ignored: '#1e2650',
+          inv0: '#e8bd62',
+          inv1: '#7fb3dc',
+          revoked: '#7b829e'
+        };
+
+        for (let i = 0; i < n; i++) {
+          const row = w.series[i];
+          const x = (padL + i * stepW).toFixed(1);
+          const rw = (stepW + 0.45).toFixed(1);
+          const cTruth = row.truth === 0 ? '#e8bd62' : (row.truth === 1 ? '#7fb3dc' : '#7b829e');
+          const cVis = row.copyVisible ? '#b18ce8' : '#1e2650';
+          const cInv = invColors[row.invState] || '#1e2650';
+          const cOut = outColors[row.outcome] || '#182042';
+
+          out += '<rect x="' + x + '" y="' + padT + '" width="' + rw + '" height="' + bh + '" fill="' + cTruth + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + bh + gap) + '" width="' + rw + '" height="' + bh + '" fill="' + cVis + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + 2 * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + cInv + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + 3 * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + cOut + '"/>';
+        }
+
+        function marker(tick, color, lbl, yOff) {
+          if (!Number.isFinite(tick) || tick < 1 || tick > n) return;
+          const x = (padL + (tick - 1) * stepW).toFixed(1);
+          out += '<line x1="' + x + '" y1="' + (padT - 4) + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="' + color + '" stroke-width="1.4" stroke-dasharray="3 2"/>';
+          out += '<text x="' + (Number(x) + 3).toFixed(1) + '" y="' + yOff + '" fill="' + color + '" font-size="10" font-family="monospace">' + lbl + '</text>';
+        }
+
+        const evtY = 12;
+        const copyY = tr.tCopy === w.config.eventTick ? 12 : 12;
+        marker(w.config.eventTick, '#ece6d8', 'evt', evtY);
+        if (tr.tCopy !== w.config.eventTick) {
+          marker(tr.tCopy, '#b18ce8', 'copy', copyY);
+        }
+        if (Number.isFinite(tr.tInv) && tr.tInv !== w.config.eventTick && tr.tInv !== tr.tCopy) {
+          marker(tr.tInv, '#67b987', 'inv', 12);
+        }
+
+        const mid = Math.round(n / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=1</text>';
+        out += '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
+        svg.innerHTML = out;
+
+        const invTxt = !tr.hasEventMsg
+          ? 'none sent'
+          : (tr.invLost ? 'DROPPED' : 't=' + tr.tInv + ' (lag ' + tr.invLag + ', ' + tr.eventMsg.signerLabel + ')');
+        const truthTxt = w.truthPost === null ? 'none (return)' : 'slot ' + w.truthPost;
+        document.getElementById('timeline-note').innerHTML =
+          'Truth (post-event): <code>' + truthTxt + '</code> &middot; ' +
+          'Copy arrives: <code>t=' + tr.tCopy + '</code> (lag ' + tr.copyLag + ') &middot; ' +
+          'Invite/revoke: <code>' + invTxt + '</code> &middot; ' +
+          'Correct: <code>' + w.correct + '/' + w.postMessages + '</code> &middot; ' +
+          'Wrong copy/orig: <code>' + w.misdeliverCopy + '/' + w.misdeliverOrig + '</code> &middot; ' +
+          'False ret.: <code>' + w.falseReturn + '</code> &middot; ' +
+          'Uninv. hit: <code>' + w.uninvitedHit + '</code> (lucky: <code>' + w.luckyTagHit + '</code>).';
+      }
+
+      function renderBars(batch) {
+        if (!batch) return;
+        const svg = document.getElementById('chart-bars');
+        const W = svgWidth(svg);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 10, padT = 12, padB = 28;
+        const metrics = [
+          { key: 'pctCorrect', color: '#67b987' },
+          { key: 'pctWrongCopy', color: '#d98aa6' },
+          { key: 'pctWrongOrig', color: '#d48c5d' },
+          { key: 'pctFalseReturn', color: '#b18ce8' }
+        ];
+
+        const yOf = function (v) { return padT + (1 - v / 100) * (H - padT - padB); };
+        const baseY = H - padB;
+        const groupW = (W - padL - padR) / M.MODES.length;
+        const barW = Math.max(4, Math.min(20, (groupW - 10) / metrics.length));
+        const clusterW = barW * metrics.length;
+
+        let out = '';
+        [0, 25, 50, 75, 100].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '%</text>';
+        });
+
+        M.MODES.forEach(function (m, gi) {
+          const gx = padL + gi * groupW + (groupW - clusterW) / 2;
+          metrics.forEach(function (mt, mi) {
+            const val = batch.modes[m][mt.key];
+            const bh = (val / 100) * (H - padT - padB);
+            const x = (gx + mi * barW + 0.5).toFixed(1);
+            const y = (baseY - bh).toFixed(1);
+            out += '<rect x="' + x + '" y="' + y + '" width="' + Math.max(1, barW - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + mt.color + '" rx="1"/>';
+          });
+          const cx = (padL + (gi + 0.5) * groupW).toFixed(1);
+          const lbl = W < 480 ? META[m].tiny : META[m].short;
+          out += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + lbl + '</text>';
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderMatrix() {
+        const perH = Math.min(batchCount, 200);
+        document.getElementById('matrix-title').textContent =
+          '3. Correct disposition (%) by history (' + fmtInt(perH) + ' trials/history, norm: ' + state.norm + ')';
+        const mx = M.runMatrix(state, perH);
+        const body = document.getElementById('matrix-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const mt = META[m];
+          const cells = M.HISTORIES.map(function (h) {
+            const v = mx.matrix[h][m];
+            const cls = v >= 85 ? 'hi' : (v <= 25 ? 'lo' : '');
+            return '<td class="' + cls + '">' + fmt(v, 1) + '%</td>';
+          }).join('');
+          return '<tr><td><i class="dot" style="background:' + mt.color + '"></i>' + mt.label + '</td>' + cells + '</tr>';
+        }).join('');
+      }
+
+      function renderVisuals() {
+        renderTimeline(lastRes);
+        renderBars(lastBatch);
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderVisuals();
+        renderMatrix();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k === 'copyMinLag' && state.copyMinLag > state.copyMaxLag) state.copyMaxLag = state.copyMinLag;
+          if (k === 'copyMaxLag' && state.copyMaxLag < state.copyMinLag) state.copyMinLag = state.copyMaxLag;
+          if (k === 'invMinLag' && state.invMinLag > state.invMaxLag) state.invMaxLag = state.invMinLag;
+          if (k === 'invMaxLag' && state.invMaxLag < state.invMinLag) state.invMinLag = state.invMaxLag;
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      ['history', 'norm'].forEach(function (k) {
+        document.getElementById(k).addEventListener('change', function (e) {
+          state[k] = e.target.value;
+          if (k === 'history') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          renderBars(lastBatch);
+          renderMatrix();
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderVisuals, 100);
+      });
+
+      buildPresets();
+      buildWorldTabs();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+
