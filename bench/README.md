@@ -710,3 +710,7 @@ name the intended referent, preserve the evidence it needs, and return an
 ambiguous message rather than making a likeness bear an identity.
 `node bench/company/test.js` includes the 10,000-trial controls and fresh
 blocks in its normal suite.
+
+## Address — offered
+
+Company’s tags resolve the experiment only because the model has stipulated that a move keeps identity and a copy gets a new one. The next limit is the standing to re-issue an address. An occurrence tag is evidence of continuity. An address is an invitation to a relationship. Copying the evidence need not reproduce the relationship. A copied record may carry the whole expression of a promise and none of its obligation. What must travel for the addressee to remain legible is the invitation, not the tag.
