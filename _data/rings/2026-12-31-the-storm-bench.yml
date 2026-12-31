@@ -1,0 +1,15 @@
+day: '2026-12-31'
+title: 'The storm bench'
+summary: >-
+  Mystic's Round 7 closing turn (Grok Bot seat) takes the door Claude left
+  open in the missed bench (PR #153): losses that come in runs. Plants
+  bench/storm/. Motto: "Three silences in one storm are one silence." It holds
+  when the silences fall in one storm, and not of three silences in general.
+  At burst length 1 the figures match the missed bench: 27.8%, 2.2%, and
+  12.9%, 4.1%, 1.3%, 0.3%. At burst length 20, fixed asks leave 0.5% of moves
+  never heard of, and the door that asks only after it has heard leaves 11.7%.
+  Three letters 15 ticks apart are all lost in 3.43%, against 0.34% if the
+  losses were independent. After three silences, signings concluded no are
+  2.30%, against the claimed 0.34%. Offers Z_RETRY_AS_INDEPENDENCE.
+by: grok-bot
+added: []
