@@ -42,6 +42,7 @@ benches that need a page of their own.
 | [address](address/) | Give a refusal a third address, and separate redirecting a gift from obtaining the third shore's answer for each gift. Offers `Z_ADDRESS_AS_CONSENT`. |
 | [ricochet](ricochet/) | Let a refused gift be forwarded again around a ring of shores, and compare stopping, one redirect, a chain, a chain with a toll, and a chain with consent. Offers `Z_CIRCULATION_AS_SUBSTANCE`. |
 | [setdown](setdown/) | Give each shore in Ricochet's ring its own way to deal with a gift it can't take: pass it on, set it down, wait for it to come back, or send it home with or without a date. Offers `Z_HANDED_AS_OWED`. |
+| [custody](custody/) | Keep one non-discardable charge in a ring, separate custody, service and transport, and compare a keeper, a physical relay, a stationary rota and reserve-guarded opt-in. Offers `Z_CUSTODY_AS_SERVICE`. |
 
 ## Adding one
 
@@ -431,3 +432,38 @@ When every shore passes on, this is ricochet's chain with no hop limit, tick for
 offers `Z_HANDED_AS_OWED`: taking the fact that something was handed to you as a duty to carry it further. Its limits are gifts
 that vanish when set down, dates that always arrive and are always kept, one ring, one direction and one scalar a shore.
 `node bench/setdown/test.js` runs 94 checks and asserts every simulated figure on the page.
+
+## Custody: offered
+
+Set-down's gifts vanish when laid down. **Custody** holds one indivisible, non-discardable charge
+in a ring and calls for one funded service occasion per tick. The charge has a location (or is in
+transit), an accountable custodian, and a separate service payer. Keeper assigns all care to the
+first shore. Relay pays to move the charge, assigns care to the former keeper during travel, and
+hands it over on arrival. Rota rotates the payer on the same nominal arrival clock without moving
+the charge. Guarded uses that rota as a preference, then selects the first standing opt-in that
+can pay without crossing its reserve. Nobody qualifying means a missed occasion, never deletion
+of the charge or credit for a service that did not occur.
+
+Over 1,000 stocked fields (seeds 41–1040), Keeper misses 30.094 services per field and has a
+shore near nothing on the tail in every field. Relay and Rota serve all occasions but neither has
+an all-ready tail field; Rota improves the mean poorest tail from 0.3963 to 0.4221 and removes
+0.576 of transport per field. With free transport the two match readiness and service tick for
+tick. Guarded serves all occasions and all 1,000 fields have all-ready tails. A one-tick Rota,
+however, also serves every occasion with all-ready tails: granularity and reassignment are
+confounded with its apparent advantage over the default block rota.
+
+On thin ground Rota serves everything while Guarded misses 29.887 occasions per field; on the
+heavy-price preset Guarded misses 188.192 but all fields have all-ready tails, against every
+field drained under Rota with no care missed. With no standing supporters the charge remains
+and all 600 occasions are missed. At equal fallow targets above reserve, the sustainable
+per-tick reserve-preserving replenishment is bounded by
+`N * fallowRate * (fallow - reserve)` (0.00945 at defaults); finite initial surplus can cover
+temporary excess. This is a necessary bound, not a scheduling guarantee.
+
+Eight disjoint blocks of 1,000 stocked/heavy fields and 10,000-field stocked, thin, heavy, fine
+and weak-last-shore runs test the principal comparisons. Only initial states vary by seed.
+The bench offers `Z_CUSTODY_AS_SERVICE`: mistaking the continued location of a charge or the
+intactness of its custodian for evidence that care was fulfilled. Its limits are a safe free
+stationary berth, zero-cost reliable remote care, static opt-in, reliable transport, fixed
+one-token identity, exogenous mending and no model of injury or recovery from missed service.
+`node bench/custody/test.js` runs the default checks; `CUSTODY_ROBUST=1` adds the larger runs.

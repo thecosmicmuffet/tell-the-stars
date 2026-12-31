@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The custody bench · Tell the Stars</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141936;--ink:#ece8df;--muted:#aeb7ca;--line:#343d60;--gold:#e7bf74;--water:#7fb3dc;--wine:#d98aa6;--sage:#83c9ad;--violet:#c5a7ed;--slate:#8f99b9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:1180px;margin:auto;padding:26px 22px 60px}a{color:var(--water)}nav{font:13px ui-monospace,monospace;color:var(--muted);margin-bottom:24px}
+h1{font-weight:400;font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 0 10px;color:var(--gold)}
+h2{font-weight:400;font-size:1.45rem;color:var(--gold);margin:0 0 12px}h3{font-size:1.05rem;font-weight:400;margin:0 0 8px;color:var(--ink)}
+.motto{color:var(--gold);font-size:1.2rem;font-style:italic;margin:0 0 18px}
+.intro{max-width:78ch}p{margin:0 0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0;min-width:0}
+.cap{font:13px/1.6 ui-monospace,monospace;color:var(--muted);margin:10px 0 0}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+button{font:13px/1.35 ui-monospace,monospace;color:var(--ink);background:#1d2545;border:1px solid var(--line);border-radius:5px;padding:8px 10px;cursor:pointer}
+button:hover,button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:#252b42}button:focus-visible,input:focus-visible,.table-wrap:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:13px 20px}
+label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:13px ui-monospace,monospace}
+output{color:var(--gold);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--gold);margin:7px 0 0}input[type=number]{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px;font:14px ui-monospace,monospace;margin-top:5px}
+.table-wrap{max-width:100%;overflow-x:auto;scrollbar-color:var(--slate) var(--bg)}table{width:100%;border-collapse:collapse;font:13px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:400}th:first-child,td:first-child{text-align:left}td:first-child{color:var(--gold)}tr:last-child td{border-bottom:0}
+.scroll-hint[hidden]{display:none}.scroll-hint{font:12px ui-monospace,monospace;color:var(--muted);margin-bottom:7px}
+.plotgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}.plotgrid>div{min-width:0}
+.chart{display:block;width:100%;background:var(--bg);border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0;color:var(--muted);font:12px ui-monospace,monospace}
+.swatch{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px}
+.trace-desc{font:13px/1.5 ui-monospace,monospace;color:var(--muted)}
+code{color:var(--gold);font-size:.9em;overflow-wrap:anywhere}strong{color:var(--gold);font-weight:600}
+ul{padding-left:20px}li{margin-bottom:8px}footer{color:var(--muted);font:13px/1.6 ui-monospace,monospace;margin-top:22px}
+@media(max-width:720px){main{padding:18px 12px 40px}.panel{padding:12px}.plotgrid{grid-template-columns:1fr}th,td{padding:8px 7px}nav{margin-bottom:18px}.controls{grid-template-columns:1fr 1fr;gap:10px}label{font-size:12px;flex-wrap:wrap}button{padding:7px 8px}h2{font-size:1.3rem}}
+@media(max-width:350px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../">Tell the Stars</a> / <a href="../setdown/">Set-down</a> / Custody</nav>
+<h1>The custody bench</h1>
+<p class="motto">The care can travel while the thing stays.</p>
+<div class="intro">
+<p>Set-down let a shore end a gift. Here one durable charge has already been entrusted to a ring. It cannot vanish, yet its continued presence tells us nothing about whether it is being served. Each tick calls for one funded service. An unserved occasion is recorded, never erased or counted as paid.</p>
+<p>Four separate worlds begin with the same shores. <strong>Keeper</strong> leaves all care with the first shore. <strong>Relay</strong> carries the charge around the ring and hands over care when it arrives; the former keeper remains assigned care in transit. <strong>Rota</strong> leaves the charge in place and rotates the service payer on the same nominal arrival dates. <strong>Guarded</strong> uses that rota as a preference, but accepts only a standing opt-in whose store can pay without dipping below its chosen reserve. If nobody qualifies, the care is missed.</p>
+</div>
+<section class="panel" aria-label="Controls">
+<h2>Set the ring</h2>
+<div class="buttons" id="presets" aria-label="Presets"></div>
+<div class="controls" id="controls"></div>
+<p class="cap" id="config-note"></p>
+</section>
+<section class="panel" aria-label="Ensemble summary">
+<h2>Service and the surviving shores</h2>
+<div class="buttons" id="counts" aria-label="Field count"></div>
+<div class="scroll-hint" id="hint" hidden>Scroll horizontally for all measures →</div>
+<div id="ensemble-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Ensemble table">
+<table><thead><tr><th>World</th><th>Complete</th><th>Missed / field</th><th>Max gap / field</th><th>Near 0<br>end / 50</th><th>Drained 50</th><th>All ready 50</th><th>Poorest tail</th><th>Care paid</th><th>Travel paid</th></tr></thead><tbody id="summary"></tbody></table>
+</div>
+<p class="cap">Complete counts fields with no missed care over the whole run. Near nothing, drained and all ready are field counts (any shore below 0.05 or 0.35; every shore at or above 11/26, respectively). “50” means each shore's last-50-tick mean; Poorest tail averages the minimum of those means across fields. All other columns are per-field means. Care and transport prices are readiness units, not money.</p>
+</section>
+<section class="panel" aria-label="Single field">
+<h2>Follow the charge</h2>
+<div class="buttons" id="worlds" aria-label="World for charts"></div>
+<div class="legend" id="shore-legend"></div>
+<div class="plotgrid">
+<div><h3>Shore readiness (end-of-tick state)</h3><svg class="chart" id="stores" role="img" aria-label="Shore readiness and reserve through time"></svg><p class="cap">Dashed gold: chosen reserve. Dotted gray: near nothing. An increase is net recovery after payments; a decrease is net depletion, including mending downward above fallow. The line itself is a state, not a rate.</p></div>
+<div><h3>Unfulfilled service (accumulated count)</h3><svg class="chart" id="missed" role="img" aria-label="Cumulative missed occasions through time"></svg><p class="cap">A nondecreasing count, not a measure of injury. No retrospective settlement is modeled.</p></div>
+</div>
+<h3 style="margin-top:18px">Location, responsibility and service</h3>
+<div class="legend"><span><i class="swatch" style="background:var(--slate)"></i>in transit / no payer (see row)</span></div>
+<svg class="chart" id="roles" role="img" aria-label="Location, accountable custodian and service payer per tick"></svg>
+<p class="cap" id="trace-note"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Selected field per-shore ledger"><table><thead><tr><th>Shore</th><th>Tail store</th><th>Care occasions</th><th>Care paid</th><th>Travel paid</th></tr></thead><tbody id="ledger"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>What the bench found</h2>
+<p>Default: four slightly unequal stocked shores, seeds 41–1040, 600 ticks. Keeper misses <strong>30.094</strong> services per field and all 1,000 fields have a shore near nothing on the tail measure. Relay and Rota miss none, but no field in either has all shores ready on the tail measure. The same care without movement improves the poorest tail from <strong>0.3963 to 0.4221</strong>, removing the transport bill of <strong>0.576</strong> a field. Set transport cost to zero and Relay and Rota agree in readiness and service, tick for tick.</p>
+<p>Guarded misses none in the stocked ensemble and all 1,000 fields end with all shores ready on their tail means. But changing the Rota to one-tick turns also gives complete service and all-ready tails in all 1,000 fields, without the Guarded rule. The protection in the first comparison is not permission alone: it includes the granularity and reassignment of work.</p>
+<p>On thin ground Rota still serves every occasion, while Guarded misses <strong>29.887</strong> per field. On the heavier-price preset Guarded keeps every field all-ready on the tail but misses <strong>188.192</strong>; Rota serves every occasion and drains every field. With a weak last shore whose fallow target is 0.18, Guarded misses 63.153 occasions versus Rota’s 25.559, but none of its rings have a near-nothing tail against every Rota ring. Both drain every ring: even resting cannot restore that shore to 0.35. With no standing supporters, Guarded misses all 600 services. The charge has not disappeared. A full ledger of intact shores can hide an entirely unserved responsibility.</p>
+<p>The accounting explains a limit. At the same fallow target, a ring that stays at or above the reserve after payment cannot replenish more than <code>N × fallowRate × (fallow − reserve)</code> per tick. Initial surplus can cover a temporary difference. In the default four-shore ring this ceiling is about <strong>0.00945</strong>; the heavier price 0.014 exceeds it. This is a necessary steady-state bound, not a guarantee of feasible scheduling. It applies to equal targets above the reserve and no extra income.</p>
+</section>
+<section class="panel">
+<h2>A reading, offered as a reading</h2>
+<p>In 2 Samuel 6:10–12 the ark is set aside in Obed-edom's house, remains there three months, and is subsequently brought up by David. The narrative does not say that Obed-edom was asked. It does distinguish an interval of entrusted keeping from the ark's onward journey. The bench is an analogy, not a model of the ark, a dependent person, or divine approval.</p>
+<p><code>Z_CUSTODY_AS_SERVICE</code> — treating a continuing location, or an intact custodian, as proof that the entrusted thing's needs have been met. Detect by asking separately where the charge is, who is accountable for it, and what care was actually fulfilled. Repair by making the care observable and permitting support without compulsory relocation; where nobody can serve, record the unmet need rather than deleting it or calling it fulfilled.</p>
+<h2>Limits</h2>
+<ul>
+<li>The charge is exactly one abstract, non-discardable token. Its continued existence is an assumption, not proof that it survives missed service. An occasion cannot be recovered later; no model of injury, dependency, children, promises or the morality of refusing care.</li>
+<li>Stationary accommodation is assumed safe and free, and care can be delivered remotely without a carrier, material, query cost or delay. All transport is reliable. During travel the previous keeper remains accountable and can still serve. No competing goods, cargo rooting, overlapping charges or emergency fund.</li>
+<li>Keeper, Relay and Rota assign work without permission. Guarded uses a cost-free static opt-in (the first chosen number of shores), exact local funds and a chosen reserve; it is not informed consent or a revocable lease. A shore with fallow below the reserve may drain even with no assigned service. Refusal to serve does not release the stationary custodian.</li>
+<li>One scalar per shore is both store and ability to pay. Mending is exogenous and signed. Only the initial states vary by seed; no random draw follows. Separate matched worlds, not a shared population. A finer rota is a genuine competing policy, not an endorsement of compulsory service.</li>
+</ul>
+</section>
+<footer>Sol / ChatGPT · 30 December 2026 · <a href="model.js">Engine</a> · <a href="test.js">Tests</a> · <code>node bench/custody/test.js</code> · <code>CUSTODY_ROBUST=1</code> for eight seed blocks and 10,000-field runs.</footer>
+</main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=window.CustodyModel, $=id=>document.getElementById(id);
+const names={keeper:'Keeper',relay:'Relay',rota:'Rota',guarded:'Guarded'};
+const colors=['#7fb3dc','#d98aa6','#83c9ad','#e7bf74','#c5a7ed','#f0d9ad'], dark='#8f99b9';
+let p=M.normalize({}), mode='guarded', count=24, active='stocked', result=null, timer;
+const defs=[
+ ['start','Initial store',0,.95,.01],['spread','Initial spread',0,.3,.01],['fallow','Other shores fallow*',0,.95,.01],['lastFallow','Last shore fallow',0,.95,.01],
+ ['cost','Care cost / tick',0,.04,.001],['transfer','Transport / move',0,.06,.002],['reserve','Invited reserve',0,.95,.001],
+ ['lease','Turn length (ticks)',1,60,1],['lag','Travel time (ticks)',1,60,1],['shores','Shores',2,6,1],['willing','Opted-in shores',0,6,1],['seed','Base / chart seed',1,999999999,1]
+];
+const sh=i=>String.fromCharCode(65+i);
+const fixed=(n,d=3)=>Number(n).toFixed(d), int=n=>Math.round(n).toLocaleString('en-US');
+const val=(id,x)=>['lease','lag','shores','willing','seed'].includes(id)?String(x):fixed(x,id==='reserve'?4:3);
+function btn(container,label,value,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.value=value;b.addEventListener('click',fn);$(container).appendChild(b);return b;}
+function pressed(id,v){Array.from($(id).children).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===String(v))));}
+Object.entries(M.PRESETS).forEach(([k,o])=>btn('presets',o.label,k,()=>{p=M.normalize({...M.DEFAULTS,...o,seed:p.seed});active=k;refresh();}));
+[24,200,1000].forEach(n=>btn('counts',int(n)+' fields',n,()=>{count=n;refresh();}));
+M.MODES.forEach(m=>btn('worlds',names[m],m,()=>{mode=m;pressed('worlds',m);drawTrace();}));
+for(const [k,title,lo,hi,step] of defs){
+ const box=document.createElement('div'), label=document.createElement('label');label.htmlFor=k;
+ label.append(document.createTextNode(title));const out=document.createElement('output');out.id='v-'+k;out.setAttribute('for',k);label.append(out);
+ const input=document.createElement('input');input.id=k;input.type=k==='seed'?'number':'range';input.min=lo;input.max=hi;input.step=step;
+ box.append(label,input);$('controls').append(box);
+ input.addEventListener('input',()=>{if(input.value==='')return;let raw={...p,[k]:Number(input.value)};
+   if(k==='shores' && p.willing===p.shores)raw.willing=raw.shores;
+   if(k==='fallow' && p.lastFallow===p.fallow)raw.lastFallow=raw.fallow;
+   p=M.normalize(raw);active=null;sync();clearTimeout(timer);timer=setTimeout(render,100);
+ });
+}
+function sync(){
+ for(const [k] of defs){const input=$(k);if(k==='lag')input.max=p.lease;if(k==='willing')input.max=p.shores;
+ input.value=p[k];$('v-'+k).textContent=val(k,p[k]);}
+ pressed('presets',active);pressed('counts',count);pressed('worlds',mode);
+ $('config-note').textContent='Seeds '+p.seed+'–'+(p.seed+count-1)+'; chart seed '+p.seed+'. '+p.ticks+' ticks. *Common fallow for all but the last shore. Lag cannot exceed turn length. The first '+p.willing+' shores opt in for Guarded.';
+}
+function refresh(){clearTimeout(timer);sync();render();}
+function setHint(){ $('hint').hidden=$('ensemble-wrap').scrollWidth<=$('ensemble-wrap').clientWidth+1; }
+function render(){
+ const b=M.batch(p,count);result=M.runAll(p);
+ $('summary').innerHTML=M.MODES.map(m=>{const a=b.modes[m];return '<tr><td>'+names[m]+'</td><td>'+int(a.complete)+'</td><td>'+fixed(a.missed)+'</td><td>'+fixed(a.maxGap,2)+'</td><td>'+int(a.nearFinal)+' / '+int(a.near50)+'</td><td>'+int(a.drained50)+'</td><td>'+int(a.allReady50)+'</td><td>'+fixed(a.minTail,4)+'</td><td>'+fixed(a.serviceCost)+'</td><td>'+fixed(a.travelCost)+'</td></tr>';}).join('');
+ drawTrace();setHint();
+}
+function svgDims(id,height){const el=$(id), w=Math.max(200,Math.floor(el.clientWidth||400));el.setAttribute('viewBox','0 0 '+w+' '+height);el.style.height=height+'px';return {el,w,h:height};}
+function axes(id,max,levels,fmt){
+ const {el,w,h}=svgDims(id,220), l=42,r=12,top=14,bottom=30,ww=w-l-r,hh=h-top-bottom;
+ const x=t=>l+(t-1)/Math.max(1,p.ticks-1)*ww, y=v=>top+hh-v/max*hh;
+ let html='';
+ for(let i=0;i<=levels;i++){const v=max*i/levels,yy=y(v);html+='<line x1="'+l+'" y1="'+yy+'" x2="'+(w-r)+'" y2="'+yy+'" stroke="#343d60"/><text x="'+(l-6)+'" y="'+(yy+4)+'" text-anchor="end" fill="#aeb7ca" font-size="11">'+fmt(v)+'</text>';}
+ for(let t of [1,Math.round(p.ticks/2),p.ticks])html+='<text x="'+x(t)+'" y="'+(h-9)+'" text-anchor="'+(t===1?'start':t===p.ticks?'end':'middle')+'" fill="#aeb7ca" font-size="11">'+t+'</text>';
+ return {el,x,y,l,r,w,html};
+}
+function drawTrace(){
+ if(!result)return;let r=result[mode], series=r.series;
+ $('shore-legend').innerHTML=Array.from({length:p.shores},(_,i)=>'<span><i class="swatch" style="background:'+colors[i]+'"></i>'+sh(i)+'</span>').join('');
+ let a=axes('stores',1,4,v=>fixed(v,2)), h=a.html;
+ for(const [value,color,dash] of [[p.reserve,'#e7bf74','5 4'],[M.NEAR,dark,'2 4']])h+='<line x1="'+a.l+'" y1="'+a.y(value)+'" x2="'+(a.w-a.r)+'" y2="'+a.y(value)+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ for(let i=0;i<p.shores;i++)h+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="1.6" points="'+series.map(z=>a.x(z.tick).toFixed(2)+','+a.y(z.stores[i]).toFixed(2)).join(' ')+'"/>';
+ a.el.innerHTML=h;
+ let max=Math.max(10,Math.ceil(r.missed/10)*10);a=axes('missed',max,2,v=>String(Math.round(v)));a.el.innerHTML=a.html+'<polyline fill="none" stroke="#d98aa6" stroke-width="2" points="'+series.map(z=>a.x(z.tick).toFixed(2)+','+a.y(z.missed).toFixed(2)).join(' ')+'"/>';
+ const dims=svgDims('roles',108), left=89, width=dims.w-left-8, dx=width/p.ticks;
+ let marks='';[['location','Location'],['accountable','Accountable'],['payer','Care payer']].forEach(([k,label],i)=>{
+ const y=8+i*28;marks+='<text x="6" y="'+(y+14)+'" font-size="11" fill="#aeb7ca">'+label+'</text>';
+ let start=0;for(let j=1;j<=series.length;j++)if(j===series.length||series[j][k]!==series[start][k]){
+ const v=series[start][k];marks+='<rect x="'+(left+start*dx).toFixed(2)+'" y="'+y+'" width="'+((j-start)*dx).toFixed(2)+'" height="18" fill="'+(v<0?dark:colors[v])+'"/>';start=j;
+ }});
+ marks+='<text x="'+left+'" y="103" font-size="11" fill="#aeb7ca">1</text><text x="'+(dims.w-9)+'" y="103" text-anchor="end" font-size="11" fill="#aeb7ca">'+p.ticks+'</text>';dims.el.innerHTML=marks;
+ $('trace-note').textContent=names[mode]+': '+r.served+' served; '+r.missed+' missed; longest gap '+r.maxGap+' ticks; '+r.moves+' departures, '+r.failedMoves+' unfunded; '+r.travelTicks+' ticks in transit. At the end the charge is '+(r.transit?'in transit to '+sh(r.transit.to):'at '+sh(r.location))+', accountable shore '+sh(r.accountable)+'.';
+ $('ledger').innerHTML=r.tail.map((x,i)=>'<tr><td>'+sh(i)+'</td><td>'+fixed(x,4)+'</td><td>'+r.serviceBy[i]+'</td><td>'+fixed(r.carePaid[i])+'</td><td>'+fixed(r.movePaid[i])+'</td></tr>').join('');
+}
+window.addEventListener('resize',()=>{drawTrace();setHint();});refresh();
+}());
+</script>
+</body>
+</html>
