@@ -46,6 +46,68 @@ check('a margin cap records first disputed positions, not the truth',()=>{
   assert.equal(c.used,2);assert.deepEqual(c.records.map(r=>r.b),[null,2,3,null]);
   assert.deepEqual(c.records.map(r=>r.flag),['agrees','differs','differs','differs']);
 });
+// Deliberate misuse controls: read consumes an attributed, frozen A record.
+// A returned choice is not another witness, and writing it into record.a is
+// outside the canonical engine. These tests expose that boundary rather than
+// require read to infer a version or source identity that it was not given.
+check('canonical read preserves the frozen base and second witness',()=>{
+  const w=M.witnesses({seed:41});
+  const a=w.a.slice(), b=w.b.slice();
+  for(const mode of M.MODES){
+    const archive=M.collate(w.a,w.b,mode,8);
+    const before=structuredClone(archive);
+    for(const [i,record] of archive.records.entries()){
+      Object.freeze(record);
+      const observed=M.read(record,{source:w.later.source,value:w.later.letters[i]});
+      assert.equal(record.a,a[i]);
+      if(mode==='complete'||mode==='shelf')assert.equal(observed.sources.B,b[i]);
+      assert.equal(M.read(record,null).chosen,a[i]);
+    }
+    assert.deepEqual(archive,before);
+  }
+  assert.deepEqual(w.a,a);assert.deepEqual(w.b,b);
+});
+check('overwriting a differing base makes the old difference flag stale',()=>{
+  const rec=M.collate([2],[3],'complete',8).records[0];
+  const result=M.read(rec,{source:'C',value:3});
+  assert.equal(result.chosen,3);
+  const overwritten={...rec,a:result.chosen};
+  assert.equal(overwritten.flag,'differs');
+  assert.equal(overwritten.a,overwritten.b);
+  // B's explicit letter still survives, but the historical relation to A
+  // has been lost unless its base or independently attributed value survives.
+  assert.equal(M.read(overwritten,null).sources.B,3);
+  assert.notEqual(overwritten.a,rec.a);
+});
+check('replacing an agreed base with C manufactures a false B reading',()=>{
+  const rec=M.collate([2],[2],'complete',8).records[0];
+  const later={source:'C',value:3};
+  const original=M.read(rec,later);
+  assert.deepEqual(original.sources,{A:2,B:2,C:3});
+  assert.equal(original.chosen,2);
+  const wrong=M.read({...rec,a:later.value},later);
+  assert.deepEqual(wrong.sources,{A:3,B:3,C:3});
+  // Rebase the flag and explicitly restore the B letter, but note that
+  // calling the displayed C value A still creates a false majority.
+  const flagRebased=M.read({...rec,a:3,b:2,flag:'differs'},later);
+  assert.deepEqual(flagRebased.sources,{A:3,B:2,C:3});
+  assert.equal(flagRebased.chosen,3);
+  assert.equal(flagRebased.support,2);
+  assert.notEqual(flagRebased.chosen,original.chosen);
+});
+check('a derived display is not a new independent source',()=>{
+  const rec=M.collate([2],[3],'complete',8).records[0];
+  const later={source:'C',value:3};
+  const selected=M.read(rec,later);
+  assert.equal(selected.chosen,3);assert.equal(selected.support,2);
+  assert.deepEqual(selected.sources,{A:2,B:3,C:3});
+  // The overwritten base now reports a third vote for the value chosen
+  // from B and C. Even recomputing the equality flag cannot fix provenance.
+  const overwritten=M.read({...rec,a:selected.chosen,b:3,flag:'agrees'},later);
+  assert.equal(overwritten.chosen,selected.chosen);
+  assert.equal(overwritten.support,3);
+  assert.equal(M.read(rec,later).support,2);
+});
 check('zero drift: no extra stored symbols needed; echo is not independent',()=>{
   for(const third of M.THIRD){
     const r=M.runAll({rate:0,third}).modes;
@@ -96,6 +158,35 @@ check('published default 1000-field results, exact count regressions',()=>{
   near(5*b.complete.slots+b.complete.flags,77.2);
   near((5*b.complete.slots+b.complete.flags)*300,23160);
   near(5*b.shelf.slots,120);near(5*b.shelf.slotTicks,36000);
+});
+check('complete-margin changes reconcile without mutating the base',()=>{
+  let changes=0,repairs=0,undone=0,wrongToWrong=0,changedFields=0;
+  for(let seed=1;seed<=1000;seed++){
+    const r=M.runAll({seed},true).modes.complete;
+    let n=0;
+    for(const row of r.rows){
+      const {record,truth,before,after}=row;
+      assert.equal(before.chosen,record.a);
+      assert.equal(before.sources.A,after.sources.A);
+      if(after.chosen===record.a)continue;
+      n++;
+      // A correction can only choose B where A and B differed, with C
+      // supplying the second vote; an agreement flag never changes here.
+      assert.equal(record.flag,'differs');
+      assert.equal(after.chosen,record.b);
+      assert.equal(after.chosen,after.sources.C);
+      assert.equal(after.support,2);
+      if(after.chosen===truth)repairs++;
+      else if(record.a===truth)undone++;
+      else wrongToWrong++;
+    }
+    changes+=n;if(n)changedFields++;
+  }
+  assert.equal(changes,2636);assert.equal(changedFields,932);
+  assert.equal(repairs,2504);assert.equal(undone,93);assert.equal(wrongToWrong,39);
+  assert.equal(changes,repairs+undone+wrongToWrong);
+  near(M.LEN*300,7200);
+  near(B().complete.slotTicks+M.LEN*300,10392);
 });
 check('published no-third and echoed-B controls',()=>{
   for(const third of ['absent','echo']){
