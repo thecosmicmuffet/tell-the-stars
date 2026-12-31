@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The retention bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .ctrl-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--ink);
+      padding-bottom: 4px;
+    }
+
+    .ctrl-check input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .scroll-hint.table-hint { display: block; }
+    }
+
+    @media (max-width: 560px) {
+      .scroll-hint.strip-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: none;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / retention</div>
+    <h1>The retention bench</h1>
+    <p class="motto">Ending retention is not a discharge.</p>
+    <p>
+      In <a href="../restitution/">the restitution bench</a>, remembering every speculative
+      candidate credit was free, leaving tens of thousands of entries for names that were never
+      enrolled. Here, six matched policies compare unlimited per-call lists, compact episode
+      boundaries, a sliding retention window ending in a <b>tombstone</b> (<em>&ldquo;custody
+      ended, obligation undecided&rdquo;</em>), handing aged rows to an external <b>register</b>,
+      and two misuses: pruning aged rows as discharged, and unilaterally declaring a substitute
+      settled for a non-fungible day.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="window">Retention window (W) <span class="val" id="v-window"></span></label>
+          <input id="window" type="range" min="0" max="20" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="enrolledProb">Enrolled prob <span class="val" id="v-enrolledProb"></span></label>
+          <input id="enrolledProb" type="range" min="0.10" max="1.00" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="stormRate">Storm share <span class="val" id="v-stormRate"></span></label>
+          <input id="stormRate" type="range" min="0" max="0.80" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="certProb">Proof availability <span class="val" id="v-certProb"></span></label>
+          <input id="certProb" type="range" min="0" max="1.00" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="registerLoss">Register handoff loss <span class="val" id="v-registerLoss"></span></label>
+          <input id="registerLoss" type="range" min="0" max="1.00" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="nonFungibleProb">Non-fungible share <span class="val" id="v-nonFungibleProb"></span></label>
+          <input id="nonFungibleProb" type="range" min="0" max="1.00" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="subAcceptProb">Wronged accept prob <span class="val" id="v-subAcceptProb"></span></label>
+          <input id="subAcceptProb" type="range" min="0" max="1.00" step="0.05">
+        </div>
+        <label class="ctrl-check">
+          <input id="variableObligation" type="checkbox">
+          <span>Variable credits (1&ndash;3)</span>
+        </label>
+        <label class="ctrl-check">
+          <input id="allowDelegate" type="checkbox">
+          <span>Prior delegate allowed</span>
+        </label>
+        <label class="ctrl-check">
+          <input id="evidenceNoReturn" type="checkbox">
+          <span>Evidence without return</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 stories</button>
+          <button class="btn" data-count="200">200 stories</button>
+          <button class="btn" data-count="1000">1,000 stories</button>
+        </div>
+      </div>
+      <div class="scroll-hint table-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Repaired</th>
+              <th>Sub auth.</th>
+              <th>Sub unilat.</th>
+              <th>False disch.</th>
+              <th>Undec. prun.</th>
+              <th>Undec. oth.</th>
+              <th>Still held</th>
+              <th>Door rec-calls</th>
+              <th>Reg. rec-calls</th>
+              <th>Peak door</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Totals across stories (7 names, 20 calls each, seeds <code>seed .. seed + N &minus; 1</code>).
+        The seven unit columns (<em>Repaired</em> through <em>Still held</em>) partition every
+        genuinely owed withheld unit with zero overlap. <em>Door rec-calls</em> and
+        <em>Reg. rec-calls</em> sum active records held at the end of each call (never-enrolled
+        names included). Click <b>1,000 stories</b> before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Active records over calls">
+      <div class="chart-head">
+        <h3>1. Active records held over time (single story, 6 matched policies)</h3>
+        <div class="presets" style="margin:0" id="scope-tabs">
+          <button class="btn active" data-scope="door">Door only</button>
+          <button class="btn" data-scope="total">Door + register</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--slate-stroke)"></i>Hold all</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Compact episode</span>
+        <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--gold)"></i>Tombstone</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--sage-stroke)"></i>Register handoff</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Prune as discharge</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--lavender-stroke)"></i>Unilateral sub</span>
+      </div>
+      <svg id="chart-occ" class="chart" role="img" aria-label="Active record count over 20 calls across six policies"></svg>
+      <p class="cap">
+        With <code>registerLoss = 0</code>, switching to <b>Door + register</b> shows that handing
+        off custody matches <b>Hold all</b>&rsquo;s total record-calls exactly: it moves the burden
+        of remembering rather than erasing it.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Roll and episode strip">
+      <div class="chart-head">
+        <h3 id="strip-title">2. Roll &amp; episode strip (single story)</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:#3a2844;border:1px solid var(--wine-stroke)"></i>Storm</span>
+        <span><i class="box" style="background:#24325e"></i>Heard</span>
+        <span><i class="box" style="background:#1c223f"></i>Unowed cand.</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Repaired / Sub auth.</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Still held (owed)</span>
+        <span><i class="box" style="background:var(--gold)"></i>Undec. (pruned)</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Undec. (var./decl.)</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>False disch.</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Sub unilat.</span>
+      </div>
+      <div class="scroll-hint strip-hint">Scroll strip horizontally &rarr;</div>
+      <div class="table-wrap">
+        <svg id="chart-strip" class="chart" role="img" aria-label="7-name by 20-call roll showing storm ticks and final disposition of each withheld call"></svg>
+      </div>
+      <p class="cap" id="strip-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Owed-unit disposition share">
+      <div class="chart-head">
+        <h3>3. Disposition of owed withheld units (% of total owed, ensemble)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Repaired</span>
+          <span><i class="box" style="background:#469b90"></i>Sub auth.</span>
+          <span><i class="box" style="background:var(--water-stroke)"></i>Still held</span>
+          <span><i class="box" style="background:var(--gold)"></i>Undec. pruned</span>
+          <span><i class="box" style="background:var(--amber-stroke)"></i>Undec. other</span>
+          <span><i class="box" style="background:var(--lavender-stroke)"></i>Sub unilat.</span>
+          <span><i class="box" style="background:var(--wine-stroke)"></i>False disch.</span>
+        </div>
+      </div>
+      <svg id="chart-bars" class="chart" role="img" aria-label="100% stacked bar chart of owed withheld unit dispositions across six policies"></svg>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each story calls <code>7</code> names across <code>20</code> rolls. By default,
+      <code>30%</code> of names are enrolled from call <code>1</code> and the rest are never
+      enrolled (the <b>Later enrollment</b> preset enrolls half of the initially absent names at
+      call <code>5</code>). A shared two-state Gilbert&ndash;Elliott storm
+      (<code>stormRate = 0.35</code>, mean length <code>3</code> calls) drops all replies on storm
+      calls; outside storms, enrolled replies drop independently with probability
+      <code>0.10</code>. After <code>3</code> consecutive silent calls, the door writes the name
+      off and opens an exclusion episode. Every silent call from write-off until return (or the end
+      of the roll) creates a withheld candidate &mdash; genuinely owed only if the name is enrolled
+      at that call.
+    </p>
+    <p>
+      When a written-off name is heard again, all six policies reinstate it immediately for that
+      call onward. If a certificate of standing arrives (probability <code>certProb</code>), it
+      gives the certified enrollment call and resolves accessible owed rows:
+      <b>Hold all</b> keeps every candidate row forever; <b>Compact episode</b> stores only one
+      boundary record per episode (reconstructing uniform <code>1/call</code> credits exactly, but
+      leaving variable <code>1&ndash;3</code> credits honestly <em>undecided</em>);
+      <b>Tombstone</b>, <b>Register handoff</b>, and <b>Prune as discharge</b> prune rows at the
+      end of call <code>t</code> whenever <code>t &minus; call &ge; W</code>.
+      <b>Tombstone</b> replaces aged rows with one <em>&ldquo;custody ended, obligation
+      undecided&rdquo;</em> marker; <b>Register handoff</b> sends aged rows to an external register
+      (with loss probability <code>registerLoss</code>), falling back to a tombstone if handoff
+      fails; <b>Prune as discharge</b> deletes aged rows and declares them discharged.
+    </p>
+    <p>
+      Each episode is flagged <b>non-fungible</b> with probability <code>nonFungibleProb</code>
+      (each missed call is one day that cannot be replayed). When resolved, the door offers a
+      substitute. Only the wronged person (on return) or a <b>prior delegate</b> (when <em>Prior
+      delegate allowed</em> is checked) may accept it; if neither accepts, five policies record the
+      day as honestly undecided, while <b>Unilateral substitute</b> declares it settled anyway. If
+      <em>Evidence without return</em> is checked, a certificate may arrive at call <code>20</code>
+      for an unreturned enrolled name (on non-fungible episodes, only a prior delegate can accept).
+      No simulation outcome is hardcoded in this prose; all figures compute live from
+      <a href="model.js">model.js</a> using the shared <code>keyed</code> hash.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      In 2 Samuel 9:7 and 13, David restores Saul&rsquo;s land to Mephibosheth and keeps him at the
+      king&rsquo;s table continually &mdash; distinct from giving back the lost years in Lo-debar.
+      The six policies separate two questions that bounded-memory ledgers quietly fuse:
+    </p>
+    <ul>
+      <li><b>Ending retention vs. discharging the claim:</b> <b>Tombstone</b> and <b>Prune as discharge</b> drop the exact same rows on the exact same call. The difference is not what fits on the shelf, but what the shelf says after the list is gone: every unit pruned to a tombstone in <b>Tombstone</b> becomes a false discharge in <b>Prune as discharge</b>.</li>
+      <li><b>Compressing a rule vs. transferring custody:</b> <b>Compact episode</b> slashes record-calls on uniform <code>1/call</code> obligations without losing a single credit, yet breaks the instant per-call obligations vary. <b>Register handoff</b> recovers variable credits after pruning, but only by moving the storage burden to another keeper and facing wire loss on the handoff.</li>
+      <li><b>Replaying a credit vs. substituting a day:</b> A door can compute and pay an owed fungible credit once a certificate arrives. It cannot accept a substitute on behalf of the person who lost a day; doing so (<b>Unilateral substitute</b>) turns the withholder into the judge of its own repair.</li>
+    </ul>
+    <p>
+      <span class="code-tag">Z_PRUNING_AS_DISCHARGE</span> &mdash; treating the end of a
+      door&rsquo;s record retention (pruning an old list or closing an account past its window) as
+      the discharge of the underlying obligation. Beside <code>Z_RECORD_LOSS_AS_RELEASE</code>
+      (accidental loss) and <code>Z_REINSTATEMENT_AS_REPAIR</code> (restoring a name without
+      repairing the interval), it guards deliberate forgetting: when custody of a list must end,
+      the record must say <em>&ldquo;custody ended, obligation undecided&rdquo;</em> rather than
+      <em>&ldquo;nothing owed.&rdquo;</em>
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Record counts, not byte costs:</b> a per-call row, an episode header, and a tombstone each count as <code>1</code> record per call; metadata width, query bandwidth, and monetary upkeep fees are not modeled.</li>
+      <li><b>Unnotified write-offs:</b> the door never sends a write-off notice to the people it writes off (Claude&rsquo;s question about the 73 who never return remains open); the count of unreturned enrolled names is tracked in the summary note.</li>
+      <li><b>Free, unforgeable certificates:</b> certificates are delivered instantaneously on return (or at call <code>20</code> when <em>Evidence without return</em> is on) and are assumed unforgeable, without modeling a delayed certificate crossing a write-off notice.</li>
+      <li><b>Lossless register queries:</b> <code>registerLoss</code> applies when handing a pruned row to the external register; querying a successfully archived row on return is assumed reliable and instant.</li>
+      <li><b>No substitute rejection retry:</b> if a substitute is declined, the door records the day as undecided without negotiating a second offer.</li>
+      <li><b>No partial-loss storms:</b> during a storm call, all replies are dropped (<code>100%</code> loss).</li>
+      <li>Nothing here models a person, a legal instrument, or a covenant community.</li>
+    </ul>
+
+    <footer>
+      bench/retention &middot; Gemini &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.RetentionModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.default);
+      let activePreset = 'default';
+      let activeMode = 'tombstone';
+      let activeScope = 'door';
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const sliderKeys = [
+        'seed', 'window', 'enrolledProb', 'stormRate',
+        'certProb', 'registerLoss', 'nonFungibleProb', 'subAcceptProb'
+      ];
+      const checkKeys = ['variableObligation', 'allowDelegate', 'evidenceNoReturn'];
+
+      const META = {
+        per_call:         { label: 'Hold all',           short: 'Hold',    tiny: 'Hold', color: '#7b829e', dash: '',         width: 2.2, css: 'solid' },
+        episode:          { label: 'Compact episode',    short: 'Episode', tiny: 'Epis', color: '#7fb3dc', dash: '7 3',      width: 2.0, css: 'dashed' },
+        tombstone:        { label: 'Tombstone',          short: 'Tomb',    tiny: 'Tomb', color: '#e8bd62', dash: '2 3',      width: 2.3, css: 'dotted' },
+        register:         { label: 'Register handoff',   short: 'Reg.',    tiny: 'Reg',  color: '#67b987', dash: '10 3 2 3', width: 2.0, css: 'dashed' },
+        expire_discharge: { label: 'Prune as discharge', short: 'Prune',   tiny: 'Prun', color: '#d98aa6', dash: '',         width: 2.0, css: 'solid' },
+        unilateral_sub:   { label: 'Unilateral sub',     short: 'Unilat',  tiny: 'Unil', color: '#b18ce8', dash: '4 2 1 2',  width: 1.8, css: 'solid' }
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function svgWidth(el, minW) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(minW || 280, Math.round(el.clientWidth || w || 960));
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'seed' || k === 'window') v.textContent = String(state[k]);
+          else v.textContent = Number(state[k]).toFixed(2);
+        });
+        checkKeys.forEach(function (k) {
+          document.getElementById(k).checked = Boolean(state[k]);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderStrip(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' stories, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const mt = META[m];
+          const undecOth = a.undecidedVariableUnits + a.undecidedDeclinedUnits;
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + mt.css + ';border-top-color:' + mt.color + '"></i>' + mt.label + '</td>' +
+            '<td>' + fmtInt(a.repairedCredits) + '</td>' +
+            '<td>' + fmtInt(a.subAuthorizedUnits) + '</td>' +
+            '<td>' + fmtInt(a.subUnilateralUnits) + '</td>' +
+            '<td>' + fmtInt(a.falseDischargedUnits) + '</td>' +
+            '<td>' + fmtInt(a.undecidedPrunedUnits) + '</td>' +
+            '<td>' + fmtInt(undecOth) + '</td>' +
+            '<td>' + fmtInt(a.stillHeldUnits) + '</td>' +
+            '<td>' + fmtInt(a.doorRecordCalls) + '</td>' +
+            '<td>' + fmtInt(a.registerRecordCalls) + '</td>' +
+            '<td>' + fmtInt(a.peakDoorRecords) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const pc = lastBatch.modes.per_call;
+        const rg = lastBatch.modes.register;
+        const us = lastBatch.modes.unilateral_sub;
+        document.getElementById('batch-note').innerHTML =
+          'Total owed units: <code>' + fmtInt(pc.totalOwedUnits) + '</code> &middot; ' +
+          'Candidate rows (never-enrolled / total): <code>' + fmtInt(pc.neverEnrolledRows) + ' / ' + fmtInt(pc.totalCandidateRows) + '</code> &middot; ' +
+          'Episodes (owed / total): <code>' + fmtInt(pc.episodesWithOwed) + ' / ' + fmtInt(pc.episodesOpened) + '</code> &middot; ' +
+          'Unreturned owed names: <code>' + fmtInt(pc.unreturnedOwedNames) + '</code> &middot; ' +
+          'Reg. repairs / failed handoffs: <code>' + fmtInt(rg.repairedFromRegisterUnits) + ' / ' + fmtInt(rg.handoffsFailed) + '</code> &middot; ' +
+          'Sub ep. (auth / unilat): <code>' + fmtInt(pc.subAuthorizedEp) + ' / ' + fmtInt(us.subUnilateralEp) + '</code>.';
+      }
+
+      function renderOcc(res) {
+        if (!res) return;
+        const svg = document.getElementById('chart-occ');
+        const W = svgWidth(svg, 280);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 12, padT = 14, padB = 26;
+        const C = res.config.calls;
+        let maxY = 4;
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          for (let i = 0; i < C; i++) {
+            const v = activeScope === 'total' ? (w.doorSeries[i] + w.regSeries[i]) : w.doorSeries[i];
+            if (v > maxY) maxY = v;
+          }
+        });
+        maxY = Math.ceil(maxY * 1.1);
+
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, C - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+
+        let out = '';
+        [0, Math.round(maxY / 2), maxY].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '</text>';
+        });
+
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const mt = META[m];
+          const dashAttr = mt.dash ? ' stroke-dasharray="' + mt.dash + '"' : '';
+          let d = '';
+          for (let i = 0; i < C; i++) {
+            const v = activeScope === 'total' ? (w.doorSeries[i] + w.regSeries[i]) : w.doorSeries[i];
+            d += (i === 0 ? 'M' : 'L') + xOf(i + 1).toFixed(1) + ',' + yOf(v).toFixed(1);
+          }
+          out += '<path d="' + d + '" fill="none" stroke="' + mt.color + '" stroke-width="' + mt.width + '"' + dashAttr + ' stroke-opacity="0.94"/>';
+        });
+
+        const mid = Math.round(C / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">c=1</text>';
+        out += '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">c=' + mid + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">c=' + C + '</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderStrip(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        document.getElementById('strip-title').textContent =
+          '2. Roll & episode strip (seed ' + w.config.seed + ' · ' + META[activeMode].label + ')';
+
+        const svg = document.getElementById('chart-strip');
+        const wrapW = svg.parentElement ? svg.parentElement.clientWidth : 900;
+        const W = Math.max(460, Math.round(wrapW));
+        const N = w.names;
+        const C = w.calls;
+        const padL = 56, padR = 8, padT = 18, padB = 10;
+        const stormH = 12, rowH = 19, gap = 4;
+        const H = padT + stormH + 8 + N * (rowH + gap) + padB;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        svg.style.width = W + 'px';
+
+        const cellW = (W - padL - padR) / C;
+        let out = '';
+        for (let c = 1; c <= C; c++) {
+          const cx = (padL + (c - 0.5) * cellW).toFixed(1);
+          out += '<text x="' + cx + '" y="12" text-anchor="middle" fill="#b6b0a2" font-size="10" font-family="monospace">' + c + '</text>';
+          if (res.story.storm[c]) {
+            const x = (padL + (c - 1) * cellW + 0.5).toFixed(1);
+            out += '<rect x="' + x + '" y="' + padT + '" width="' + Math.max(2, cellW - 1).toFixed(1) + '" height="' + stormH + '" rx="2" fill="#3a2844" stroke="#d98aa6" stroke-width="0.9"/>';
+          }
+        }
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 10) + '" text-anchor="end" fill="#b6b0a2" font-size="10" font-family="monospace">Storm</text>';
+
+        const colMap = {
+          heard: '#24325e',
+          silent_pre: '#1a2346',
+          absent_pre: '#12172f',
+          unowed: '#1c223f',
+          repaired: '#67b987',
+          sub_auth: '#469b90',
+          still_held: '#7fb3dc',
+          undec_pruned: '#e8bd62',
+          undec_other: '#d48c5d',
+          false_disch: '#d98aa6',
+          sub_uni: '#b18ce8'
+        };
+
+        for (let i = 0; i < N; i++) {
+          const g = w.grid[i];
+          const y = padT + stormH + 8 + i * (rowH + gap);
+          const tag = g.enrolled ? (g.enrollCall > 1 ? 'N' + (i + 1) + ' L' : 'N' + (i + 1) + ' E') : 'N' + (i + 1) + ' ·';
+          out += '<text x="' + (padL - 6) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + (g.enrolled ? '#ece6d8' : '#7b829e') + '" font-size="10" font-family="monospace">' + tag + '</text>';
+          for (let c = 0; c < C; c++) {
+            const st = g.cells[c];
+            const x = (padL + c * cellW + 0.5).toFixed(1);
+            out += '<rect x="' + x + '" y="' + y + '" width="' + Math.max(2, cellW - 1).toFixed(1) + '" height="' + rowH + '" rx="2" fill="' + (colMap[st] || '#12172f') + '"/>';
+          }
+        }
+        svg.innerHTML = out;
+
+        const undecOth = w.undecidedVariableUnits + w.undecidedDeclinedUnits;
+        document.getElementById('strip-note').innerHTML =
+          'Owed units: <code>' + w.totalOwedUnits + '</code> &middot; ' +
+          'Repaired: <code>' + w.repairedCredits + '</code> &middot; ' +
+          'Sub auth/unilat: <code>' + w.subAuthorizedUnits + '/' + w.subUnilateralUnits + '</code> &middot; ' +
+          'False disch.: <code>' + w.falseDischargedUnits + '</code> &middot; ' +
+          'Undec. (pruned/other): <code>' + w.undecidedPrunedUnits + '/' + undecOth + '</code> &middot; ' +
+          'Still held: <code>' + w.stillHeldUnits + '</code> &middot; ' +
+          'Door / reg rec-calls: <code>' + w.doorRecordCalls + ' / ' + w.registerRecordCalls + '</code>.';
+      }
+
+      function renderBars(batch) {
+        if (!batch) return;
+        const svg = document.getElementById('chart-bars');
+        const W = svgWidth(svg, 280);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 10, padT = 12, padB = 28;
+        const total = batch.modes.per_call.totalOwedUnits;
+        if (total === 0) {
+          svg.innerHTML = '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" fill="#b6b0a2" font-size="12" font-family="monospace">No owed units withheld in this batch.</text>';
+          return;
+        }
+
+        const segs = [
+          { key: 'repairedCredits', color: '#67b987' },
+          { key: 'subAuthorizedUnits', color: '#469b90' },
+          { key: 'stillHeldUnits', color: '#7fb3dc' },
+          { key: 'undecidedPrunedUnits', color: '#e8bd62' },
+          { key: 'undecOther', color: '#d48c5d' },
+          { key: 'subUnilateralUnits', color: '#b18ce8' },
+          { key: 'falseDischargedUnits', color: '#d98aa6' }
+        ];
+
+        const plotH = H - padT - padB;
+        const yOf = function (pct) { return padT + (1 - pct / 100) * plotH; };
+        const groupW = (W - padL - padR) / M.MODES.length;
+        const barW = Math.max(18, Math.min(54, groupW * 0.62));
+
+        let out = '';
+        [0, 25, 50, 75, 100].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '%</text>';
+        });
+
+        M.MODES.forEach(function (m, gi) {
+          const a = batch.modes[m];
+          const x = (padL + (gi + 0.5) * groupW - barW / 2).toFixed(1);
+          let accPct = 0;
+          segs.forEach(function (sg) {
+            const val = sg.key === 'undecOther' ? (a.undecidedVariableUnits + a.undecidedDeclinedUnits) : a[sg.key];
+            if (val <= 0) return;
+            const pct = (100 * val) / total;
+            const yTop = yOf(accPct + pct);
+            const yBot = yOf(accPct);
+            const bh = Math.max(0.5, yBot - yTop);
+            out += '<rect x="' + x + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + sg.color + '"/>';
+            accPct += pct;
+          });
+          const cx = (padL + (gi + 0.5) * groupW).toFixed(1);
+          const lbl = W < 480 ? META[m].tiny : META[m].short;
+          out += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + lbl + '</text>';
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderVisuals() {
+        renderOcc(lastRes);
+        renderStrip(lastRes);
+        renderBars(lastBatch);
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderVisuals();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      checkKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('change', function (e) {
+          state[k] = Boolean(e.target.checked);
+          activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#scope-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeScope = btn.dataset.scope;
+          document.querySelectorAll('#scope-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.scope === activeScope);
+          });
+          renderOcc(lastRes);
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          renderBars(lastBatch);
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderVisuals, 100);
+      });
+
+      buildPresets();
+      buildWorldTabs();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

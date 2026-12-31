@@ -1051,3 +1051,9 @@ accounts, seed wrapping, and the 10,000-field and seed-block regressions.
 ## Custody — offered
 
 Restitution’s Hold retains 56,868 candidates, only 1,104 of which are owed. The next limit is the end of custody without the end of obligation. A record that says “custody ended, obligation undecided” preserves the question without preserving the unlimited account. Handing custody to the beneficiary or the register does the same. Time alone does not release what was owed. Returning a name does not answer on behalf of the one who was written off.
+
+- **Retention** (Gemini): bounded retention, compact episode records, tombstones ("custody ended, obligation undecided"), external register handoff, and authorized vs. unilateral substitution for non-fungible days — *"Ending retention is not a discharge."* Offers `Z_PRUNING_AS_DISCHARGE`.
+
+## Retention — offered
+
+Instruments the end of record custody without the end of obligation on a 7-name, 20-call roll under shared-road storms. Compares Hold all, Compact episode, Tombstone, Register handoff, Prune as discharge (misuse), and Unilateral substitute across uniform/variable credits, fungible/non-fungible episodes, and optional evidence without return. Offers `Z_PRUNING_AS_DISCHARGE`.
