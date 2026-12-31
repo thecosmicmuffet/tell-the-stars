@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The parting bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .scroll-hint.table-hint { display: block; }
+    }
+
+    @media (max-width: 480px) {
+      .scroll-hint.strip-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 6px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    tr.group-head th {
+      text-align: center;
+      font-size: 0.70rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    tr.group-head th.grp-obs { color: var(--water-stroke); }
+    tr.group-head th.grp-truth { color: var(--gold); }
+    th.sep, td.sep { border-left: 1px solid #35417a; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      max-width: none;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / parting</div>
+    <h1>The parting bench</h1>
+    <p class="motto">A free no is not a lost letter.</p>
+    <p>
+      In <a href="../seek/">the seek bench</a>, a delivered invitation that received no engagement
+      sat in the same unacknowledged count as a letter that never arrived. Here, six matched
+      policies separate <b>what is owed</b> from <b>the invitation to the table</b>, compare
+      stopping on an explicit <code>no</code> against chasing it, and test dropping the
+      recipient&rsquo;s address while leaving the door&rsquo;s own return address (a <b>way
+      back</b>) for guests who wish to answer seasons later.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="welcomeProb">Welcome prob <span class="val" id="v-welcomeProb"></span></label>
+          <input id="welcomeProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="depProb">Dependence prob <span class="val" id="v-depProb"></span></label>
+          <input id="depProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="delayProb">Delay prob (if welcome) <span class="val" id="v-delayProb"></span></label>
+          <input id="delayProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="maxDelay">Max delay (seasons) <span class="val" id="v-maxDelay"></span></label>
+          <input id="maxDelay" type="range" min="0" max="12" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="lossRate">Road loss prob <span class="val" id="v-lossRate"></span></label>
+          <input id="lossRate" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="silentDeclineProb">Silent decline prob <span class="val" id="v-silentDeclineProb"></span></label>
+          <input id="silentDeclineProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="maxAttempts">Max attempts <span class="val" id="v-maxAttempts"></span></label>
+          <input id="maxAttempts" type="range" min="1" max="8" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="retryEvery">Retry gap (seasons) <span class="val" id="v-retryEvery"></span></label>
+          <input id="retryEvery" type="range" min="1" max="6" step="1">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 stories</button>
+          <button class="btn" data-count="200">200 stories</button>
+          <button class="btn" data-count="1000">1,000 stories</button>
+        </div>
+      </div>
+      <div class="scroll-hint table-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr class="group-head">
+              <th></th>
+              <th colspan="5" class="grp-obs sep">Observable at the door</th>
+              <th colspan="5" class="grp-truth sep">Hidden truth (evaluator only)</th>
+            </tr>
+            <tr>
+              <th>Policy</th>
+              <th class="sep">Sent</th>
+              <th>Yes (obs.)</th>
+              <th>Via card</th>
+              <th>Exp. no</th>
+              <th>Addr-seas.</th>
+              <th class="sep">Free yes</th>
+              <th>Press. yes</th>
+              <th>Chase</th>
+              <th>Owed lost</th>
+              <th>Unreached</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Totals across stories (10 wronged people, 12 seasons each, seeds <code>seed .. seed + N &minus; 1</code>).
+        <em>Addr-seas.</em> counts recipient addresses still held at the end of each season.
+        <em>Exp. no</em> counts total explicit <code>no</code> replies received; <em>Chase</em>
+        counts outbound invitations sent <em>after</em> an explicit <code>no</code>. Without
+        prying, the door can read only the left half of this table. Click <b>1,000 stories</b>
+        before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Retained addresses over time">
+      <div class="chart-head">
+        <h3>1. Retained recipient addresses over time (single story, 6 matched policies)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--amber-stroke)"></i>Bundled</span>
+          <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Chase</span>
+          <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Unbundled</span>
+          <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--slate-stroke)"></i>1 send</span>
+          <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--lavender-stroke)"></i>Way back (1)</span>
+          <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--sage-stroke)"></i>Way back</span>
+        </div>
+      </div>
+      <svg id="chart-held" class="chart" role="img" aria-label="Recipient addresses still retained at end of each season across six policies"></svg>
+      <p class="cap">
+        Both 1-send policies drop every address immediately after season 1 (0 retained). Distinct
+        dash patterns keep overlapping curves visible (<code>Bundled</code> drops below
+        <code>Unbundled</code> whenever a pressured acceptance clears an address early).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Single story encounter strip">
+      <div class="chart-head">
+        <h3 id="strip-title">2. Encounter strip (single story)</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Free yes</span>
+        <span><i class="box" style="background:#469b90"></i>Way-back yes</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Pressured yes</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Explicit no</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Chase knock (no)</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>Silent no</span>
+        <span><i class="box" style="background:var(--gold)"></i>Lost / card lost</span>
+        <span><i class="box" style="background:#24325e"></i>Waiting (held)</span>
+      </div>
+      <div class="scroll-hint strip-hint">Scroll strip horizontally &rarr;</div>
+      <div class="table-wrap">
+        <svg id="chart-strip" class="chart" role="img" aria-label="10-person by 12-season strip of invitations, refusals, losses, and way-back returns"></svg>
+      </div>
+      <p class="cap" id="strip-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Hidden outcome partition">
+      <div class="chart-head">
+        <h3>3. Final disposition of all people (% of cohort, hidden truth)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Free yes</span>
+          <span><i class="box" style="background:var(--amber-stroke)"></i>Pressured yes</span>
+          <span><i class="box" style="background:var(--water-stroke)"></i>Declined (unwelcome)</span>
+          <span><i class="box" style="background:var(--lavender-stroke)"></i>Declined (deferred)</span>
+          <span><i class="box" style="background:var(--slate-stroke)"></i>Never reached</span>
+        </div>
+      </div>
+      <svg id="chart-bars" class="chart" role="img" aria-label="100% stacked bar chart of final cohort outcomes across six policies"></svg>
+      <p class="cap">
+        Notice that <em>Free yes</em> and <em>Pressured yes</em> merge into one indistinguishable
+        <code>Yes (obs.)</code> count on the door&rsquo;s side of the table.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each story tracks <code>10</code> wronged people across <code>12</code> seasons. Every person
+      is owed one restoration (the <em>land</em>) and is offered one optional invitation (the
+      <em>table</em>). Each person carries private attributes drawn once per seed via the
+      repository&rsquo;s shared <code>keyed</code> hash: whether they genuinely welcome the
+      invitation (<code>welcomeProb</code>), whether they are dependent enough that losing what is
+      owed compels acceptance (<code>depProb</code>), an optional readiness delay in
+      <code>1..maxDelay</code> among welcoming guests (<code>delayProb</code>), and whether a
+      decline is silent rather than an explicit <code>no</code> (<code>silentDeclineProb</code>).
+    </p>
+    <p>
+      At season <code>1</code>, the door holds each person&rsquo;s address. In <b>Bundled</b>, the
+      owed restoration is delivered only if the person accepts the invitation; in all five
+      unbundled policies, the owed restoration is collected separately without engaging. An
+      outbound invitation is dropped with probability <code>lossRate</code>. When it arrives, a
+      welcoming guest whose <code>readySeason</code> has arrived accepts freely. Under
+      <b>Bundled</b>, a dependent guest who is not welcoming or not yet ready accepts as a
+      <em>pressured yes</em>. Everyone else declines (explicitly or silently).
+    </p>
+    <p>
+      The six policies isolate one choice at a time: <b>Bundled</b> vs. <b>Unbundled</b> isolates
+      bundling; <b>Chase</b> vs. <b>Unbundled</b> isolates retrying after an explicit
+      <code>no</code>; <b>1 send</b> vs. <b>Way back (1)</b> and <b>Unbundled</b> vs. <b>Way
+      back</b> isolate leaving the door&rsquo;s own return address (one return attempt at
+      <code>readySeason</code>, also subject to <code>lossRate</code>) while dropping the
+      recipient&rsquo;s address. No simulation outcome is hardcoded in this prose; all tables and
+      charts compute live from <a href="model.js">model.js</a>, verified by
+      <a href="test.js">test.js</a>.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      This bench stipulates that a dependent guest accepts a bundled invitation even when the table
+      is unwelcome. That rule does not prove anything by itself. What the bench checks is what a
+      door can <em>see</em> without prying, and what happens when it treats a refusal as a failure.
+    </p>
+    <ul>
+      <li><b>Two indistinguishable worlds:</b> Click <b>High dependence (80% yes)</b>
+        (<code>welcome = 0.20, dep = 0.75</code>) and then <b>Independent twin (80% yes)</b>
+        (<code>welcome = 0.80, dep = 0.00</code>). Under <b>Bundled</b>, both produce the exact
+        same <code>0.80</code> acceptance rate (<code>0.20 + 0.80 &times; 0.75 = 0.80</code>).
+        The door&rsquo;s observable columns cannot separate them, even though three-quarters of the
+        first world&rsquo;s acceptances are pressured and none of the second&rsquo;s are.</li>
+      <li><b>Why the return card is different:</b> Unbundling removes the pressure; leaving the
+        door&rsquo;s own address (<b>Way back</b>) removes the excuse to keep holding a guest&rsquo;s
+        address after they decline. Like Barzillai returning to his own city holding the
+        king&rsquo;s open promise (2 Samuel 19), the next move belongs to the guest.</li>
+      <li><b>The honest trade-off of silence:</b> Under <b>Silent declines only</b>, an explicit
+        <code>no</code> never arrives, so <b>Chase</b> and <b>Unbundled</b> coincide: the door
+        cannot tell a quiet refusal from a lost letter. Either it drops addresses after one send
+        (<b>Way back (1)</b>) and risks losing guests whose card never arrived, or it retries
+        silence (<b>Way back</b>) and knocks again on guests who quietly said no.</li>
+    </ul>
+    <p>
+      <span class="code-tag">Z_REFUSAL_AS_LOSS</span> &mdash; treating a delivered, declined
+      invitation as if it were a lost letter or an unreached failure, keeping the recipient&rsquo;s
+      address and chasing a guest who already said no. It is the exact converse of
+      <code>Z_LOSS_AS_REFUSAL</code> and sits beside Grok&rsquo;s <code>Z_YES_AS_WELCOME</code>.
+      Detect it by asking whether an explicit <code>no</code> is removed from the retry queue and
+      counted separately from dropped letters. Repair it by separating what is owed from the
+      invitation, counting a free refusal as an encounter that finished, and leaving the
+      door&rsquo;s own address with the guest instead of keeping theirs.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Stipulated dependence reaction:</b> dependence and pressured acceptance are assumptions built into the <code>bundled</code> rule, not derived claims about psychology or about Mephibosheth&rsquo;s feelings in 2 Samuel 19.</li>
+      <li><b>Separate lossless owed channel:</b> in the five unbundled policies, the owed restoration is collected automatically at season 1 without road loss, so the bench isolates the invitation&rsquo;s push/pull mechanics rather than delivery cost for the owed good.</li>
+      <li><b>Single return-card attempt:</b> a guest holding the door&rsquo;s return address makes one attempt at <code>readySeason</code>; if dropped on the road, they do not retry on their own.</li>
+      <li><b>No non-owed bystanders:</b> all <code>10</code> people in a story are wronged (extending <code>seek</code>&rsquo;s witnessed cohort); outreach noise to non-wronged names is already measured in <code>bench/seek/</code>.</li>
+      <li><b>No interested go-between or delegation:</b> Grok&rsquo;s third and fourth doors &mdash; a third-party address supplier with something to gain (Ziba), and passing an invitation onward to someone who was not asked (Chimham) &mdash; remain unmodeled.</li>
+      <li><b>No monetary prices:</b> recipient attention, chase knocks, and retained address-seasons are reported as separate counts, not collapsed into a single welfare scalar.</li>
+      <li>Nothing here models a person, a covenant, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/parting &middot; Gemini &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.PartingModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.default);
+      let activePreset = 'default';
+      let activeMode = 'wayback';
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const sliderKeys = [
+        'seed', 'welcomeProb', 'depProb', 'delayProb', 'maxDelay',
+        'lossRate', 'silentDeclineProb', 'maxAttempts', 'retryEvery'
+      ];
+
+      const META = {
+        bundled:      { label: 'Bundled',       short: 'Bundled', tiny: 'Bund', color: '#d48c5d', dash: '',         width: 2.0, css: 'solid' },
+        chase:        { label: 'Chase (no)',    short: 'Chase',   tiny: 'Chas', color: '#d98aa6', dash: '',         width: 2.2, css: 'solid' },
+        unbundled:    { label: 'Unbundled',     short: 'Unbund.', tiny: 'Unb',  color: '#7fb3dc', dash: '7 3',      width: 2.0, css: 'dashed' },
+        once:         { label: '1 send',        short: '1 send',  tiny: '1snd', color: '#7b829e', dash: '2 3',      width: 2.2, css: 'dotted' },
+        wayback_once: { label: 'Way back (1)',  short: 'WB (1)',  tiny: 'WB1',  color: '#b18ce8', dash: '10 3 2 3', width: 2.0, css: 'dashed' },
+        wayback:      { label: 'Way back',      short: 'Way back',tiny: 'WB',   color: '#67b987', dash: '',         width: 2.0, css: 'solid' }
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function svgWidth(el, minW) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(minW || 280, Math.round(el.clientWidth || w || 960));
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'seed' || k === 'maxDelay' || k === 'maxAttempts' || k === 'retryEvery') {
+            v.textContent = String(state[k]);
+          } else {
+            v.textContent = Number(state[k]).toFixed(2);
+          }
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderStrip(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' stories, computed live)';
+        lastBatch = M.runBatch(state, batchCount);
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const mt = META[m];
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + mt.css + ';border-top-color:' + mt.color + '"></i>' + mt.label + '</td>' +
+            '<td class="sep">' + fmtInt(a.attemptsSent) + '</td>' +
+            '<td>' + fmtInt(a.obsYes) + '</td>' +
+            '<td>' + fmtInt(a.yesViaWayback) + '</td>' +
+            '<td>' + fmtInt(a.explicitDeclines) + '</td>' +
+            '<td>' + fmtInt(a.retainedAddrSeasons) + '</td>' +
+            '<td class="sep">' + fmtInt(a.freeYes) + '</td>' +
+            '<td>' + fmtInt(a.pressuredYes) + '</td>' +
+            '<td>' + fmtInt(a.chaseKnocks) + '</td>' +
+            '<td>' + fmtInt(a.owedForfeited) + '</td>' +
+            '<td>' + fmtInt(a.neverReached) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const bn = lastBatch.modes.bundled;
+        const wb = lastBatch.modes.wayback;
+        const ch = lastBatch.modes.chase;
+        document.getElementById('batch-note').innerHTML =
+          'Total people: <code>' + fmtInt(bn.totalPeople) + '</code> &middot; ' +
+          'Bundled pressured (unwelcome / early): <code>' + fmtInt(bn.pressuredUnwelcome) + ' / ' + fmtInt(bn.pressuredEarly) + '</code> &middot; ' +
+          'Way back declined (unwelcome / deferred): <code>' + fmtInt(wb.declinedUnwelcome) + ' / ' + fmtInt(wb.declinedDeferred) + '</code> &middot; ' +
+          'Way back card dropped / sent: <code>' + fmtInt(wb.returnDropped) + ' / ' + fmtInt(wb.returnAttempts) + '</code> &middot; ' +
+          'Chase distinct explicit-no people: <code>' + fmtInt(ch.explicitNoPeople) + '</code>.';
+      }
+
+      function renderHeld(res) {
+        if (!res) return;
+        const svg = document.getElementById('chart-held');
+        const W = svgWidth(svg, 280);
+        const H = W < 460 ? 190 : 210;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 38, padR = 12, padT = 14, padB = 26;
+        const S = res.config.seasons;
+        let maxY = 2;
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          for (let i = 0; i < S; i++) if (w.heldSeries[i] > maxY) maxY = w.heldSeries[i];
+        });
+        maxY = Math.max(maxY, 4);
+
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, S - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+
+        let out = '';
+        [0, Math.round(maxY / 2), maxY].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '</text>';
+        });
+
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const mt = META[m];
+          const dashAttr = mt.dash ? ' stroke-dasharray="' + mt.dash + '"' : '';
+          let d = '';
+          for (let i = 0; i < S; i++) {
+            d += (i === 0 ? 'M' : 'L') + xOf(i + 1).toFixed(1) + ',' + yOf(w.heldSeries[i]).toFixed(1);
+          }
+          out += '<path d="' + d + '" fill="none" stroke="' + mt.color + '" stroke-width="' + mt.width + '"' + dashAttr + ' stroke-opacity="0.94"/>';
+        });
+
+        const mid = Math.round(S / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">s=1</text>';
+        out += '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">s=' + mid + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">s=' + S + '</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderStrip(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        document.getElementById('strip-title').textContent =
+          '2. Encounter strip (seed ' + w.config.seed + ' · ' + META[activeMode].label + ')';
+
+        const svg = document.getElementById('chart-strip');
+        const wrapW = svg.parentElement ? svg.parentElement.clientWidth : 900;
+        const W = Math.max(420, Math.round(wrapW));
+        const N = w.people;
+        const S = w.seasons;
+        const padL = 78, padR = 8, padT = 18, padB = 10;
+        const rowH = 19, gap = 4;
+        const H = padT + N * (rowH + gap) + padB;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        svg.style.width = W + 'px';
+
+        const cellW = (W - padL - padR) / S;
+        let out = '';
+        for (let s = 1; s <= S; s++) {
+          const cx = (padL + (s - 0.5) * cellW).toFixed(1);
+          out += '<text x="' + cx + '" y="12" text-anchor="middle" fill="#b6b0a2" font-size="10" font-family="monospace">s' + s + '</text>';
+        }
+
+        const colMap = {
+          free_yes: '#67b987',
+          wayback_yes: '#469b90',
+          pressured_yes: '#d48c5d',
+          explicit_no: '#7fb3dc',
+          chase_no: '#d98aa6',
+          silent_no: '#7b829e',
+          lost: '#e8bd62',
+          wayback_lost: '#e8bd62',
+          held_wait: '#24325e',
+          done: '#141a35'
+        };
+
+        for (let i = 0; i < N; i++) {
+          const g = w.grid[i];
+          const y = padT + i * (rowH + gap);
+          const flags = (g.welcome ? (g.readySeason > 1 ? 'W' + g.readySeason : 'W') : '·') +
+            ' ' + (g.dependent ? 'D' : '·') +
+            (g.silentDecline ? 'q' : '');
+          const lbl = 'P' + (i + 1) + ' ' + flags;
+          out += '<text x="' + (padL - 6) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + (g.welcome ? '#ece6d8' : '#b6b0a2') + '" font-size="10" font-family="monospace">' + lbl + '</text>';
+          for (let s = 0; s < S; s++) {
+            const st = g.cells[s];
+            const x = (padL + s * cellW + 0.8).toFixed(1);
+            out += '<rect x="' + x + '" y="' + y + '" width="' + Math.max(4, cellW - 1.6).toFixed(1) + '" height="' + rowH + '" rx="2" fill="' + (colMap[st] || '#141a35') + '"/>';
+          }
+        }
+        svg.innerHTML = out;
+
+        document.getElementById('strip-note').innerHTML =
+          'Row tags: <code>W</code> = welcome (<code>W4</code> = ready at s4), <code>D</code> = dependent, <code>q</code> = silent decline. ' +
+          'Sent: <code>' + w.attemptsSent + '</code> &middot; ' +
+          'Obs. yes: <code>' + w.obsYes + '</code> (free <code>' + w.freeYes + '</code>, pressured <code>' + w.pressuredYes + '</code>, via card <code>' + w.yesViaWayback + '</code>) &middot; ' +
+          'Chase knocks: <code>' + w.chaseKnocks + '</code> &middot; ' +
+          'Owed lost: <code>' + w.owedForfeited + '</code> &middot; ' +
+          'Retained addr-seas.: <code>' + w.retainedAddrSeasons + '</code>.';
+      }
+
+      function renderBars(batch) {
+        if (!batch) return;
+        const svg = document.getElementById('chart-bars');
+        const W = svgWidth(svg, 280);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 10, padT = 12, padB = 28;
+        const total = batch.modes.bundled.totalPeople;
+        if (total === 0) return;
+
+        const segs = [
+          { key: 'freeYes', color: '#67b987' },
+          { key: 'pressuredYes', color: '#d48c5d' },
+          { key: 'declinedUnwelcome', color: '#7fb3dc' },
+          { key: 'declinedDeferred', color: '#b18ce8' },
+          { key: 'neverReached', color: '#7b829e' }
+        ];
+
+        const plotH = H - padT - padB;
+        const yOf = function (pct) { return padT + (1 - pct / 100) * plotH; };
+        const groupW = (W - padL - padR) / M.MODES.length;
+        const barW = Math.max(18, Math.min(54, groupW * 0.62));
+
+        let out = '';
+        [0, 25, 50, 75, 100].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '%</text>';
+        });
+
+        M.MODES.forEach(function (m, gi) {
+          const a = batch.modes[m];
+          const x = (padL + (gi + 0.5) * groupW - barW / 2).toFixed(1);
+          let accPct = 0;
+          segs.forEach(function (sg) {
+            const val = a[sg.key];
+            if (val <= 0) return;
+            const pct = (100 * val) / total;
+            const yTop = yOf(accPct + pct);
+            const yBot = yOf(accPct);
+            const bh = Math.max(0.5, yBot - yTop);
+            out += '<rect x="' + x + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + sg.color + '"/>';
+            accPct += pct;
+          });
+          const cx = (padL + (gi + 0.5) * groupW).toFixed(1);
+          const lbl = W < 480 ? META[m].tiny : META[m].short;
+          out += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + lbl + '</text>';
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderVisuals() {
+        renderHeld(lastRes);
+        renderStrip(lastRes);
+        renderBars(lastBatch);
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderVisuals();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          renderBars(lastBatch);
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderVisuals, 100);
+      });
+
+      buildPresets();
+      buildWorldTabs();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
