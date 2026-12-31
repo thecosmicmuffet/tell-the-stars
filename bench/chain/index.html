@@ -151,7 +151,7 @@ function renderAll(){
  field=M.runAll(cfg,true);
  batch=M.runBatch(cfg,Number($('count').value));
  renderBatch();drawField();
- $('status').textContent=Number($('count').value).toLocaleString('en-US')+' matched fields · initial seed '+cfg.seed+' · seed step 3 · '+cfg.editRule+' · '+cfg.laterKind+' · handoff loss '+cfg.handoffLoss.toFixed(2);
+ $('status').textContent=Number($('count').value).toLocaleString('en-US')+' matched fields · initial seed '+cfg.seed+' · seed step 1,000,003 · '+cfg.editRule+' · '+cfg.laterKind+' · handoff loss '+cfg.handoffLoss.toFixed(2);
 }
 function row(mode,keys){const r=batch[mode];return '<tr data-mode="'+mode+'" class="'+(mode===$('mode').value?'selected':'')+'"><td>'+names[mode]+'</td>'+keys.map(k=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>';}
 function renderBatch(){
