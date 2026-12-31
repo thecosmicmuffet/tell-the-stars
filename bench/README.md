@@ -489,3 +489,7 @@ the main worlds, zero-cost remote care and instant coordination, static opt-in, 
 transport, fixed one-token identity, exogenous mending, and no separately modeled delivery,
 injury or recovery from missed care. `node bench/custody/test.js` runs 13 named checks;
 `CUSTODY_ROBUST=1` runs 26 including the larger seed ensembles.
+
+## Resignation — offered
+
+Custody’s charge never disappears, and care can travel while the thing stays. The next limit is a keeper that can publish an end date for its responsibility without dissolving the charge. Missed occasions remain visible. Responsibility passes only when a named successor accepts. Until then the former keeper remains accountable. The cost of the place can travel independently of the charge and independently of the authority to end custody. Absence of a current keeper is not the same as the absence of the charge.
