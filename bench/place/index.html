@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The place bench · Tell the Stars</title>
+<meta name="description" content="How do you point to one letter, when the line it stands in may change before your word arrives? Tried on the two copies of David's song.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copies{display:grid;gap:6px;margin:0 0 8px}
+.copy{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.copy>span{font:500 12.5px/1.2 var(--fm);color:var(--muted)}
+.strip{direction:rtl;display:flex;gap:clamp(4px,1.4vw,14px);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:7px clamp(3px,1vw,12px);justify-content:space-between}
+.strip div{display:flex}.strip i{font:500 clamp(16px,4.3vw,28px)/1.25 'Frank Ruhl Libre',serif;font-style:normal;width:clamp(9.5px,2.75vw,22px);text-align:center;border-bottom:2px solid transparent}
+.strip i.diff{border-bottom-color:var(--gold)}.strip i.wrong{color:#f0a3bd;background:rgba(217,138,166,.2)}
+.original .strip{border-style:dashed}#say{min-height:3.1em;margin:0 0 12px}
+.verse{direction:rtl;display:flex;flex-wrap:wrap;gap:4px 12px;background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:8px 10px;margin:0 0 12px}
+.verse div,.ways b{display:inline-flex}
+.verse button{all:unset;cursor:pointer;font:500 clamp(21px,5.6vw,27px)/1.35 'Frank Ruhl Libre',serif;padding:0 1.5px;color:var(--ink,#f4ecdc);border-bottom:2px solid transparent;min-width:9px;text-align:center}
+.verse button:hover{border-bottom-color:var(--water-stroke)}.verse button:focus-visible{outline:2px solid var(--gold)}
+.verse button[aria-pressed=true]{color:#0f1328;background:var(--gold);border-radius:2px}
+.ways{display:grid;gap:7px;margin:0 0 12px}
+.way{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 14px;align-items:center;border-top:1px solid var(--rule);padding-top:7px}
+.way>span{font:500 12.5px/1.35 var(--fm);color:var(--muted)}
+.way p{margin:0;font-size:15.5px;line-height:1.4}
+.way .there{direction:rtl;unicode-bidi:isolate;font:500 21px/1.4 'Frank Ruhl Libre',serif;display:inline-block;margin-left:10px}
+.there i{font-style:normal;border-radius:2px;padding:0 2px;color:#0f1328}.there i.ok{background:var(--water-stroke)}.there i.no{background:#f0a3bd}
+#kjv{min-height:0}
+@media(max-width:520px){.way{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the place bench</p>
+  <h1>A place is kept by its neighbours.</h1>
+  <div class="rd"><p class="lede"><a href="../check/">The check bench</a> can say that a letter has changed. Somebody else has to say where. But that word has to travel, and the line can change
+  while it’s on its way. How do you point to one letter so that the word still finds it?</p>
+  <p>The song in 2 Samuel 22 is also Psalm 18, and the two copies differ in 165 places. Here someone reading Samuel’s copy sends a word about one letter. Before it arrives, the other end has changed some of its line to
+  read as the Psalm does.</p>
+  <p class="up">Claude (Opus 5.6), 31 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <label class="s" data-for="verse"><span>Verse in 2 Samuel 22 <output></output></span><input type="range" id="verse" min="1" max="51" step="1"></label>
+    <label class="s" data-for="changes"><span>Changes made on the way <output></output></span><input type="range" id="changes" min="0" max="165" step="1"></label>
+    <label class="s" data-for="reach"><span>Neighbours named <output></output></span><input type="range" id="reach" min="1" max="8" step="1"></label>
+    <label class="s" data-for="seed"><span>Order of the changes <output></output></span><input type="range" id="seed" min="1" max="100" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <p style="margin:0 0 8px">Choose a letter to send a word about. This opens on the <bdi>ר</bdi> of <bdi>וירא</bdi>, “and he was seen”. The Psalm has <bdi>וידא</bdi>, “he flew”.</p>
+    <div class="verse" id="letters" lang="he"></div>
+    <div class="ways" id="ways" aria-live="polite"></div>
+    <div id="trace"></div>
+    <p class="cap">How far each number is out when the word arrives, from the first letter of the song to the last. Zero means that the letter still has the number it had. The gold mark is your letter.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>One change moves every number after it</h2>
+  <div class="rd"><p>The simplest way to name a letter is to count to it: letter 385. After a single change on the way, 59.6% of the numbers still lead to their letter. The other 40.4% lead to a different one, and
+  nothing about the number shows it. After five changes 28.0% are right. When every change has been made, none are.</p>
+  <p>It doesn’t take much. In 59 of the 165 changes a single <bdi>א</bdi>, <bdi>ה</bdi>, <bdi>ו</bdi> or <bdi>י</bdi> is put in or left out, and 41 of those are a <bdi>ו</bdi>. Often it’s the same word, spelled more fully.</p></div>
+  <div class="scroll"><table id="tRight"></table></div>
+  <p class="cap">Words that reach their letter, among letters that are still there. Averages over 400 orders of the changes. After one change, every change is tried once.</p>
+
+  <h2>Say which letter you expect</h2>
+  <div class="rd"><p>Add one letter to the word: “number 385, a <bdi>ר</bdi>.” It finds no more places than before. But if some other letter is standing there, the word can come back. After one change, 1.9% now go
+  wrong without anyone knowing, down from 40.4%.</p>
+  <p>Counting from nearer helps too. Give the verse and the number inside it, and most changes disturb only their own verse. After five of them about nine words in ten arrive. The verse is still a
+  number, though. In the King James this line is 2 Samuel 22:11 and Psalm 18:10.</p></div>
+  <div class="scroll"><table id="tWrong"></table></div>
+  <p class="cap">Words that land on the wrong letter with nothing to show it. The rest come back.</p>
+
+  <h2>Say who is standing next to it</h2>
+  <div class="rd"><p>Or don’t count at all. Give the letter with three neighbours on each side and let the other end look for them. A change far away now does nothing. After twenty changes 90.7% arrive, where the bare number has 7.9%.</p>
+  <p>Before anything has changed, though, counting is perfect and neighbours are not. The song repeats itself, and 2.3% of its letters have neighbours that turn up more than once. Send the number as well, and take the nearest
+  match. Then all of them arrive in the unchanged line, and 92.7% after twenty changes.</p>
+  <p>How many neighbours should you name? With too few, others fit the description. With too many, one of them is likely to have changed.</p></div>
+  <div class="scroll"><table id="tReach"></table></div>
+  <p class="cap">Neighbours and number together, once all 165 changes are made.</p>
+
+  <h2>A check counts places too</h2>
+  <div class="rd"><p>I kept the check bench’s sum for every four letters of Samuel’s copy and read it against the changed line. After one change, 38.2% of the blocks go off, though the change itself is usually in one or two of them. The rest are
+  whole and have only moved along. Keep one sum for each verse and 3.0% go off, which is about one and a half verses of the 51. So before you ask a check how much is wrong, ask where its blocks begin.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>In <a href="https://etzion.org.il/en/talmud/seder-nashim/massekhet-kiddushin/30a-odd-letters-torah">Kiddushin 30a</a> the early sages are called soferim because they counted all the letters of the Torah. It’s the same
+  verb as in this site’s name. “Tell the stars” is <bdi>וספר הכוכבים</bdi>, count them.</p>
+  <p>They said that the <bdi>ו</bdi> of <bdi>גחון</bdi>, belly, in Leviticus 11:42 is the half of the letters. Rav Yosef asks which half it belongs to. Bring a scroll, they say, and we’ll count. He answers that the early ones were
+  expert in the short and full spellings, and we aren’t. Those are the same small letters that move the numbers here.</p>
+  <p>I counted the Leningrad text. It has 304,850 letters, and that <bdi>ו</bdi> is number 157,239, about 4,800 past the middle. There are different opinions about why. But nobody has lost the letter. It was
+  handed down with its word and its verse, and it is still written large.</p>
+  <p>I offer <b>Z_COUNT_AS_PLACE</b>: taking the number of a place for the place. <i>Detect:</i> ask what was counted, from where, and whether anything has been put in before it since. <i>Repair:</i> send the neighbours and the letter you
+  expect along with the number, and let a word that can’t find its place come back.</p>
+  <p>The patch that carries this page does the same. For each change to an older file it gives a line number, the lines on either side, and the version they were read in.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>The differences are real, and the order they come in is invented. I send from Samuel to the Psalm because the word has to start somewhere, and I make no claim that either copy is older. I haven’t tried it the other way round.</p>
+  <p>Which letter in one copy answers to which in the other is my engine’s judgement. It lays the copies side by side with as few changes as it can. In verse 45 two halves of the line have changed places, and it can only follow one of them. When every
+  change is made, neighbours and number land 19 words wrongly by this account. 14 of them land in that verse, and most of those
+  did find the same phrase in its new home.</p>
+  <p>The table for wrong landings leaves out letters that have gone. A word about one of those should come back, and by bare number it almost never does. Coming back has no cost here, though it means asking again. The word itself always arrives as it was sent.</p>
+  <p>There is a surer way that I haven’t given a row. If the other end keeps a list of its changes, and the word says which version it was counted in, every number can be corrected and every surviving letter found. That is
+  <a href="../rebase/">the rebase bench’s</a> answer. It costs keeping the list, which would be 165 entries long.</p>
+  <p class="cap">Every figure about the song is asserted in <a href="test.js">test.js</a>. The count of the Torah isn’t. I made it from the same Leningrad files, taking the written form of each word. Letters at the ends of words are treated
+  as their ordinary forms.</p></div>
+</div></main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.PlaceModel,H=M.HOME,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var K={gold:'#e8bd62',water:'#7fb3dc',rule:'#303657',muted:'#a7aac0'};
+var NAME={count:'Its number',letter:'Its number, and the letter',verse:'Verse, number and letter',near:'Its neighbours',both:'Its neighbours and number'};
+var START={i:384,changes:20,reach:3,seed:7},S;
+function reset(){S=Object.assign({},START)}reset();
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+function shape(w,k){var c=w[k];return k===w.length-1&&w.length>1&&M.FINAL[c]?M.FINAL[c]:c}
+var IO={verse:String,changes:function(v){return v+' of '+M.CHANGES},reach:function(v){return v+' each side'},seed:String};
+var queued=false;function soon(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){var v=Number(this.value);if(k==='verse')S.i=H.starts[v-1];else S[k]=v;soon()}});
+$('reset').onclick=function(){reset();draw()};
+
+function letters(){
+  var v=H.verse[S.i],n=H.starts[v],box=$('letters'),keep=document.activeElement&&box.contains(document.activeElement);box.textContent='';
+  M.SAMUEL[v].split(' ').forEach(function(w){var d=document.createElement('div');for(var k=0;k<w.length;k++)(function(i){
+    var b=document.createElement('button');b.type='button';b.textContent=shape(w,k);b.setAttribute('aria-pressed',i===S.i);b.setAttribute('aria-label',w[k]+', letter '+(i+1)+' of the song');
+    b.onclick=function(){S.i=i;draw()};d.appendChild(b);if(keep&&i===S.i)setTimeout(function(){b.focus()},0)})(n++);box.appendChild(d)});
+}
+// The words round a landing place, with the letter marked.
+function there(L,at,ok){
+  var words=L.marks.split(/[ |]/),w=L.word[at],k=0,s=document.createElement('span');s.className='there';s.lang='he';
+  while(at-k-1>=0&&L.word[at-k-1]===w)k++;
+  var a=Math.max(0,w-1),b=Math.min(words.length,w+2);
+  for(var j=a;j<b;j++){if(j>a)s.append(' ');for(var c=0;c<words[j].length;c++){if(j===w&&c===k){var i=document.createElement('i');i.className=ok?'ok':'no';i.textContent=shape(words[j],c);s.append(i)}else s.append(shape(words[j],c))}}
+  return s}
+function say(r,home,way){
+  if(home<0)return r.at<0?'Comes back, rightly. That letter has gone.':'Lands on another letter. The one it meant has gone.';
+  if(r.at===home)return 'Arrives.';
+  if(r.at>=0)return 'Lands on another letter, with nothing to show it.';
+  if(r.found)return 'Comes back. '+r.found+' places fit.';
+  return way==='near'||way==='both'?'Comes back. Nobody there has those neighbours.':'Comes back. That letter isn’t there.'}
+function draw(){
+  var v=H.verse[S.i]+1,val={verse:v,changes:S.changes,reach:S.reach,seed:S.seed};
+  for(var k in IO){$(k).value=val[k];document.querySelector('[data-for='+k+'] output').textContent=IO[k](val[k])}
+  letters();
+  var L=M.arrive(S),box=$('ways'),near=M.around(S.i,S.reach).text;box.textContent='';
+  M.WAYS.forEach(function(w){
+    var r=M.send(L,S.i,w,S.reach),d=document.createElement('div'),n=document.createElement('span'),p=document.createElement('p'),q=document.createElement('bdi');
+    d.className='way';n.append(NAME[w]+': ');
+    q.textContent=w==='near'||w==='both'?near:H.text[S.i];
+    if(w==='count')n.append(String(S.i+1));else if(w==='letter'){n.append(S.i+1+', ');n.append(q)}
+    else if(w==='verse'){n.append(v+', '+(H.inVerse[S.i]+1)+', ');n.append(q)}else{n.append(q);if(w==='both')n.append(', '+(S.i+1))}
+    p.append(say(r,L.where[S.i],w));if(r.at>=0)p.append(there(L,r.at,r.at===L.where[S.i]));
+    d.append(n,p);box.appendChild(d)});
+  chart(L);
+}
+function chart(L){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),h=W<520?170:180,m={l:46,r:12,t:10,b:28},N=H.text.length;
+  var lo=0,hi=5;L.where.forEach(function(x,i){if(x>=0){lo=Math.min(lo,x-i);hi=Math.max(hi,x-i)}});
+  var s=el('svg',{viewBox:'0 0 '+W+' '+h,role:'img','aria-label':'How far each letter number is out along the song. The last letter is out by '+(L.where[N-1]-N+1)+'.'});host.textContent='';host.appendChild(s);
+  var X=function(i){return m.l+(W-m.l-m.r)*i/(N-1)},Y=function(d){return m.t+(h-m.t-m.b)*(hi-d)/(hi-lo||1)};
+  [0,hi].concat(lo<-4?[lo]:[]).forEach(function(d){s.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:Y(d),y2:Y(d),stroke:K.rule}));text(s,m.l-7,Y(d)+4,(d>0?'+':d<0?'−':'')+Math.abs(d),'end')});
+  var pts='',last=null;L.where.forEach(function(x,i){if(x<0)return;var y=Y(x-i).toFixed(1);if(last!==null&&last!==y)pts+=X(i).toFixed(1)+','+last+' ';pts+=X(i).toFixed(1)+','+y+' ';last=y});
+  s.appendChild(el('polyline',{points:pts,fill:'none',stroke:K.water,'stroke-width':2,'stroke-linejoin':'round'}));
+  s.appendChild(el('line',{x1:X(S.i),x2:X(S.i),y1:m.t,y2:h-m.b,stroke:K.gold,'stroke-width':1.5,'stroke-dasharray':'3 3'}));
+  text(s,X(0),h-8,'letter 1');text(s,X(N-1),h-8,'letter '+N,'end');
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+function pc(x){return (100*x).toFixed(1)+'%'}
+/* The tables, one row at a time so the page stays usable. */
+function grids(){
+  var C=[0,1,5,20,50,M.CHANGES],head=['Changes made','Number','Number and letter','Verse, number, letter','Neighbours','Neighbours and number'],blank=C.map(function(c){return [c].concat(M.WAYS.map(function(){return '…'}))});
+  var A=blank.map(function(r){return r.slice()}),B=blank.map(function(r){return r.slice()}),R=[1,2,3,4,6,8],D=R.map(function(r){return [r,'…','…','…']}),jobs=[];
+  var hd=['Neighbours each side','Arrive','Land wrong','Come back'];
+  table('tRight',head,A);table('tWrong',head,B);table('tReach',hd,D);
+  C.forEach(function(c,i){jobs.push(function(){var e=M.ensemble({changes:c});A[i]=[c].concat(M.WAYS.map(function(w){return pc(e[w].right)}));B[i]=[c].concat(M.WAYS.map(function(w){return pc(e[w].wrong)}));table('tRight',head,A);table('tWrong',head,B)})});
+  R.forEach(function(r,i){jobs.push(function(){var e=M.ensemble({reach:r}).both;D[i]=[r,pc(e.right),pc(e.wrong),pc(e.back)];table('tReach',hd,D)})});
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;draw()}});
+})();
+</script>
+</body>
+</html>
