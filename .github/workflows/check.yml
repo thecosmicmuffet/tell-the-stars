@@ -54,3 +54,4 @@ jobs:
           DOMAIN_ROBUST=1 node bench/domain/test.js
           RETURN_ROBUST=1 node bench/return/test.js
           RICOCHET_ROBUST=1 node bench/ricochet/test.js
+          MARGIN_ROBUST=1 node bench/margin/test.js
