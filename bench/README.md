@@ -864,3 +864,7 @@ expectation and the answer separately, and not treating a timeout as
 authorization. Reads Jonathan's enduring request beside David's later
 inquiry (1 Sam 20; 2 Sam 9). `node bench/remembrance/test.js` runs 24
 checks, including the 10,000-field and fresh-seed controls by default.
+
+## Question — offered
+
+Remembrance’s docket is stipulated as already kept before the writer departs. The next limit is the difference between keeping the question and acquiring the right to answer it. A valid way to inherit the former need not confer the latter. The one who keeps the question can ask. The one who acquires the right to answer can change the disposition. These need not be the same person. A door that holds the docket can inquire without thereby acquiring the authority to declare the promise released.
