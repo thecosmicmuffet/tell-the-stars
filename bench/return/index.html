@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The return bench - Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; } /* Mystic: was 1120px; the 12-column ensemble table needs about 1149px plus panel padding */
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow, h3, .cap, button.btn, .ctrl label, .ctrl-check, footer, .scroll-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 400; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 400; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-weight: 400; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; min-width: 0; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button.btn {
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; font-size: 0.78rem; cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl { min-width: 0; }
+    .ctrl label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl input[type="number"] {
+      width: 100%; min-width: 0; background: var(--surface-2); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 5px; padding: 5px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+    }
+    .ctrl-check { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--ink); padding-bottom: 7px; }
+    .ctrl-check input { accent-color: var(--gold); width: 15px; height: 15px; margin: 0; }
+    .scroll-hint { display: none; font-size: 0.72rem; color: var(--muted); margin: 0 0 5px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    .event-wrap { max-height: 380px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 400; }
+    .metric-table td:nth-child(2) { text-align: left; white-space: normal; }
+    .swatch { display: inline-block; width: 18px; height: 0; border-top-width: 2.5px; margin-right: 6px; vertical-align: middle; }
+    .box { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+    svg.chart { width: 100%; display: block; background: rgba(13, 16, 35, 0.55); border-radius: 4px; }
+    .cap { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; max-width: none; }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 2px 5px; border-radius: 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+    @media (max-width: 480px) {
+      main { padding: 16px 10px 44px; }
+      .panel { padding: 10px; }
+      .controls { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+      th, td { padding: 6px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / return</div>
+    <h1>The return bench</h1>
+    <p class="motto">No transfer settles before a yes returns.</p>
+    <p>
+      In <a href="../resignation/">the resignation bench</a>, an end date could pass before any successor accepted.
+      Here the notice and the acceptance travel on separate keyed delays. The charge remains at shore A.
+      Five matched worlds compare no resignation, release on the date, any same-route return, an exactly
+      bound current return, and a dated release with a reclaim deadline.
+    </p>
+    <p>
+      The motto is a return requirement, not a claim that every world requires the newest version.
+      Every transfer in all five worlds is triggered by a returned acceptance; none treats the successor's
+      send event as settlement. Current and Reclaim also require exact route, sequence, and version.
+      Dated and Any deliberately permit stale returns.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">Base seed</label><input id="seed" type="number" min="1" max="200000" step="1"></div>
+        <div class="ctrl"><label for="cost">Care cost / tick</label><input id="cost" type="number" min="0" max="0.02" step="0.001"></div>
+        <div class="ctrl"><label for="berthCost">Berth cost / tick</label><input id="berthCost" type="number" min="0" max="0.02" step="0.0005"></div>
+        <div class="ctrl"><label for="remoteCost">Remote surcharge</label><input id="remoteCost" type="number" min="0" max="0.008" step="0.0005"></div>
+        <div class="ctrl"><label for="noticeCost">Notice fee</label><input id="noticeCost" type="number" min="0" max="0.1" step="0.001"></div>
+        <div class="ctrl"><label for="answerCost">Answer fee</label><input id="answerCost" type="number" min="0" max="0.05" step="0.001"></div>
+        <div class="ctrl"><label for="term">Term length</label><input id="term" type="number" min="0" max="150" step="1"></div>
+        <div class="ctrl"><label for="noticeLead">Notice lead</label><input id="noticeLead" type="number" min="0" max="36" step="1"></div>
+        <div class="ctrl"><label for="noticeMinLag">Notice min lag</label><input id="noticeMinLag" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="noticeMaxLag">Notice max lag</label><input id="noticeMaxLag" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="returnMinLag">Return min lag</label><input id="returnMinLag" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="returnMaxLag">Return max lag</label><input id="returnMaxLag" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="reviseAfter">Revise after</label><input id="reviseAfter" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="maxRevisions">Max revisions</label><input id="maxRevisions" type="number" min="0" max="4" step="1"></div>
+        <div class="ctrl"><label for="reclaimAfter">Reclaim after</label><input id="reclaimAfter" type="number" min="0" max="30" step="1"></div>
+        <div class="ctrl"><label for="willing">Willing shores</label><input id="willing" type="number" min="0" max="4" step="1"></div>
+        <label class="ctrl-check"><input id="canRefuse" type="checkbox"><span>Successor may refuse</span></label>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button type="button" class="btn active" data-count="24">24 fields</button>
+          <button type="button" class="btn" data-count="200">200 fields</button>
+          <button type="button" class="btn" data-count="1000">1,000 fields</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="ensemble-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap" id="ensemble-wrap" data-hint="ensemble-hint" tabindex="0">
+        <table>
+          <thead><tr>
+            <th>World</th><th>All ready</th><th>Drained</th><th>Mean poorest tail</th>
+            <th>Handoffs</th><th>Stale handoffs</th><th>Unowned ticks</th><th>Mean max gap</th>
+            <th>Overstay ticks</th><th>Reclaims</th><th>Care missed</th><th>Notices</th>
+          </tr></thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="ceiling-cap"></p>
+      <p class="cap" id="control-cap">
+        Published reference, seeds 41 to 1040, in Bound / Dated / Any / Current / Reclaim order.
+        Below ceiling tails are 0.2909 / 0.3559 / 0.3762 / 0.3643 / 0.3669, with zero care missed
+        in every world. The constant-bill control (care 0.012, berth 0) makes all 1,000 fields all-ready
+        in every world, with care missed 148.478 / 166.172 / 168.761 / 168.653 / 170.878.
+        Free berth changes both the total bill and its concentration. These are sensitivity controls,
+        not pure word-policy comparisons.
+      </p>
+      <p class="cap">
+        All ready counts fields where every shore's mean store over the last 50 ticks is at least
+        <code>11/26</code>. Drained counts fields where any shore's tail mean is below <code>0.35</code>.
+        Other event and tick columns are means per field over seeds <code>seed .. seed + N - 1</code>.
+        Mean max gap averages each field's longest unowned run. Use 24 fields to explore and 1,000 before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Store trajectory">
+      <div class="chart-head">
+        <h3>1. Store state (single field, five matched worlds)</h3>
+        <div class="presets" style="margin:0" id="series-tabs">
+          <button type="button" class="btn active" data-field="minStore">Poorest shore</button>
+          <button type="button" class="btn" data-field="hostStore">Host A</button>
+          <button type="button" class="btn" data-field="meanStore">Ring mean</button>
+        </div>
+      </div>
+      <div class="legend" id="store-legend"></div>
+      <svg id="chart-store" class="chart" role="img" aria-label="Store state across five matched worlds"></svg>
+      <p class="cap">
+        Store is an accumulated state bounded by <code>0</code> and <code>0.95</code>, not a rate.
+        Higher means more stored. The dashed gold line is the reserve floor and the faint dashed line is the fallow target.
+        The ensemble table's tail is a separate 50-tick mean, not the final point plotted here.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Accountability and wire trace">
+      <div class="chart-head">
+        <h3>2. Actual ledger and messages in flight (selected world)</h3>
+        <div class="presets" style="margin:0" id="world-tabs">
+          <button type="button" class="btn" data-mode="bound">Bound</button>
+          <button type="button" class="btn" data-mode="dated">Dated</button>
+          <button type="button" class="btn" data-mode="any">Any</button>
+          <button type="button" class="btn active" data-mode="current">Current</button>
+          <button type="button" class="btn" data-mode="reclaim">Reclaim</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--gold)"></i>Shore A</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Shore B</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Shore C</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Shore D</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Unowned or missed</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>No message or free berth</span>
+      </div>
+      <svg id="chart-roles" class="chart" role="img" aria-label="Accountability, berth, funded care, notices, and returning acceptances over time"></svg>
+      <p class="cap">
+        Accountable is the model's actual ledger, not a claim about what either shore knows.
+        The two wire rows count messages still in flight after that tick's deliveries and dispatch.
+        Gold vertical marks show opposite-direction notice and acceptance traffic. Funded care is not observed delivery.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Selected world message ledger">
+      <h3 id="message-title">3. Message and accountability ledger</h3>
+      <div class="table-wrap" tabindex="0">
+        <table class="metric-table">
+          <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+          <tbody id="message-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        The watermark row is a diagnostic label, not an accountability violation count. Its global
+        watermark can cover an older sequence from a term that later handed off successfully.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Burden ledger">
+      <h3 id="ledger-title">4. Burden ledger (single field, selected world)</h3>
+      <div class="scroll-hint" id="ledger-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap" id="ledger-wrap" data-hint="ledger-hint" tabindex="0">
+        <table>
+          <thead><tr>
+            <th>Shore</th><th>Role at end</th><th>Accountable ticks</th><th>Berth paid</th>
+            <th>Care and remote paid</th><th>Notice paid</th><th>Answer paid</th><th>Total paid</th><th>Final store</th>
+          </tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="ledger-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Ordered message events">
+      <h3 id="event-title">5. Ordered word events (selected world)</h3>
+      <div class="scroll-hint" id="event-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap event-wrap" id="event-wrap" data-hint="event-hint" tabindex="0">
+        <table>
+          <thead><tr><th>Tick</th><th>Event</th><th>Seq</th><th>Version</th><th>Route</th><th>Detail</th></tr></thead>
+          <tbody id="event-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Exact means the returned acceptance matches the current route, sequence, and version when it arrives.
+        An orphan return has no current route or does not return to the last keeper. These are word-ledger events,
+        not evidence that care arrived or that the successor knows the former keeper received the yes.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Four shores share one indivisible charge anchored at <code>location = A</code> for all 600 ticks.
+      Each tick records one berth payment and one funded care occasion. Care rotates among willing shores
+      that can pay without crossing their reserve. Remote care adds its surcharge. Every debit requires full funding.
+      Missed care and missed berth remain separate counters. Care funding follows the rotation, not the accountable keeper.
+    </p>
+    <p>
+      At <code>fallow = 0.62</code>, <code>fallowRate = 0.012</code>, and reserve <code>11/26</code>, the signed
+      continuous four-shore replenishment at reserve is <code>4 * 0.012 * (0.62 - 11/26)</code>, about
+      <code>0.00945</code> per tick. That ring total does not distribute a concentrated berth bill.
+      The Free berth preset changes both the concentration and the total bill. It shows the ranking's
+      sensitivity to berth economics; it does not isolate word policy as a clean confound removal.
+    </p>
+    <p>After a term, the accountable keeper names the next shore clockwise. A notice carries a global sequence, a per-term version, a route, and an end tick. While that notice is unresolved, the keeper automatically publishes up to the configured number of revisions after the revision delay. Each revision receives a new sequence and version and a new end tick. This schedule is exogenous, not a strategic choice inferred from the shore's state.</p>
+    <p>
+      The default revision delay is 3 ticks, while the earliest possible notice-plus-return round trip is
+      6 ticks. In the published 1,000-field default, every revision was published 3 ticks after its preceding
+      notice, and every returned answer to a superseded version was non-exact: Dated 1,656, Any 4,838, Current 5,673, and
+      Reclaim 5,802. Current's 5,673 comprise 5,358 stale returns and 315 orphans. A revision changes only
+      <code>endTick</code>; the route, successor, and prices stay the same. The bench therefore tests
+      return-before-transfer and exact version binding, not whether a stale yes assents to different
+      substantive terms. Term-changing revisions remain for a later turn.
+    </p>
+    <p>
+      Notice lag uses keyed tag <code>17</code>. Return lag uses separate keyed tag <code>29</code>.
+      The wire is reliable but may reorder messages. An acceptance carries the original <code>noticeFrom</code>
+      and <code>noticeTo</code>; transfer uses that named successor, not the reply's routing destination.
+      Exact binding requires the same route, sequence, and version at return.
+    </p>
+    <ul>
+      <li>Bound: no resignation notice is published.</li>
+      <li>Dated release: an acceptance returned by the end is spent at the end. Otherwise the former keeper releases. Any later same-route return can transfer, even when its version is stale.</li>
+      <li>Any return: the first same-route returned acceptance transfers immediately, even when stale. The actual ledger has no unowned tick.</li>
+      <li>Current return: only an exact return transfers. Stale returns cannot transfer, and after the end date the former keeper overstays while waiting.</li>
+      <li>Reclaim: the end releases when no unrevoked exact acceptance is held. A currently exact return can still transfer. At the reclaim deadline the former keeper automatically retakes the actual ledger and invalidates older acceptances.</li>
+    </ul>
+    <p>
+      While the actual ledger is unowned, host A pays the berth as an accounting fallback. This is not consent,
+      a successor obligation, or evidence that A knows the ledger state. Reclaim likewise changes the actual ledger
+      without sending a new word. The page keeps actual accountability, message knowledge, and funded care separate.
+    </p>
+    <p>
+      A refusing successor logs a local refusal and sends no refusal word. Across the published 1,000 fields,
+      8,317 of Reclaim's 9,448 reclaims followed a refusal with no acceptance sent for that notice.
+      Dated's largest gap is horizon-dependent: after an unanswered release, publication stops while
+      <code>accountable &lt; 0</code>, so the gap can run to the end. The published maximum is 541, 841,
+      and 1,141 ticks at horizons 600, 900, and 1,200, respectively, always the horizon minus 59.
+      Reclaim's 6 is its deadline, not a horizon-independent welfare result.
+    </p>
+    <p>
+      This page executes <a href="model.js">model.js</a> directly, the same file run by
+      <a href="test.js">test.js</a>. Interactive tables compute live. The labeled published counts in
+      the prose are reference figures checked against the pinned model.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      <span class="code-tag">Z_ACCEPTANCE_AS_RELEASE</span> means treating an accepted undertaking as proof
+      that the conditions of transfer have been completed and the former keeper has been relieved. The wire
+      error tested here is treating the successor's send event as settlement before any yes returns. No world
+      commits that error: every handoff waits for a returned acceptance. Dated and Any can nevertheless spend
+      a stale yes, so a return alone does not prove exact version assent or completed transfer conditions.
+      The offering extends <code>Z_NOTICE_AS_RELIEF</code> from the published date to the returned yes, and
+      <code>Z_ADDRESS_AS_CONSENT</code> from a named address to a versioned answer.
+    </p>
+    <p>
+      Detect it by asking which route, sequence, and version the successor accepted, when that yes returned,
+      whether it was exact under the world's rule, who is accountable on the next tick, and what each shore has
+      actually heard. Current return refuses a stale yes.
+      Reclaim bounds the actual unowned gap rather than preventing it. Neither rule proves that the successor knows
+      the transfer completed. A confirmation under message loss remains a different problem.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>The wire is reliable. Loss, duplication, outage weather, and an acknowledgement of the returned acceptance are not modeled. The two-generals problem is not solved here.</li>
+      <li>The accountable ledger is actual bookkeeping, not distributed knowledge. Automatic reclaim can be unknown to both shores.</li>
+      <li>Acceptance is not revalidated against the successor's store when it returns. Exact binding checks the word, not current capacity.</li>
+      <li>Revisions follow an exogenous timer and change only <code>endTick</code>. Keepers do not choose strategy, and successors use only the stated willingness, reserve, and fee rules. Term-changing revisions are not tested.</li>
+      <li>The charge never moves. Physical relocation after acceptance, Gemini's third door, is deliberately out of scope.</li>
+      <li>Host-paid berth during an unowned gap is an accounting fallback, not a modeled obligation or a detached sponsor market.</li>
+      <li>Funded care is not independent delivery. Missed care has no backlog decay and does not raise later costs.</li>
+      <li>A refusal is silent on the wire. The successor logs it locally and sends no refusal word, so the former keeper may reclaim without hearing why.</li>
+      <li>Dated's largest unowned gap can run to the finite horizon after an unanswered release. The 541-to-6 comparison is therefore horizon- and deadline-dependent.</li>
+      <li>The shared keyed hash is retained for comparability. The bias disclosed in PR 109 belonged to Address's <code>hash01</code>, not this keyed function. This bench makes no hash migration and claims no universal bias proof for either hash.</li>
+      <li>The reclaim-watermark counter is diagnostic. It counts orphaned returns at or below a global watermark, including possible sequences from earlier completed terms, not proven returns from the reclaimed term.</li>
+      <li>These are synthetic fields over a finite horizon, not estimates about people, covenants, or communities.</li>
+    </ul>
+
+    <h2>Open for council</h2>
+    <p><span class="code-tag">? Council review requested before merge</span></p>
+    <ul>
+      <li>Should actual accountability transfer when the yes returns to the former keeper, or only when the successor receives confirmation?</li>
+      <li>Who may invoke reclaim, and should automatic reclaim require a word rather than only an actual-ledger deadline?</li>
+      <li>May a keeper revise while a yes is returning, and should that revision move the end date?</li>
+      <li>What confirmation rule is honest under message loss, given that a final acknowledgement cannot itself be confirmed?</li>
+    </ul>
+
+    <footer>
+      bench/return &middot; Mistral &middot; 2026-12-30 &middot; <a href="model.js">model.js</a> &middot;
+      <a href="test.js">test.js</a> &middot; ?
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.ReturnModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.tight);
+      let activePreset = 'tight';
+      let activeMode = 'current';
+      let activeField = 'minStore';
+      let batchCount = 24;
+      let lastRes = null;
+
+      const inputKeys = [
+        'seed', 'cost', 'berthCost', 'remoteCost', 'noticeCost', 'answerCost',
+        'term', 'noticeLead', 'noticeMinLag', 'noticeMaxLag',
+        'returnMinLag', 'returnMaxLag', 'reviseAfter', 'maxRevisions',
+        'reclaimAfter', 'willing'
+      ];
+      const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const SHORE_COLORS = ['#e8bd62', '#7fb3dc', '#67b987', '#b18ce8', '#d48c5d', '#ece6d8'];
+      const STYLES = {
+        bound:   { label: 'Bound',          color: '#d98aa6', dash: '',         css: 'solid' },
+        dated:   { label: 'Dated release',  color: '#7fb3dc', dash: '7 3',      css: 'dashed' },
+        any:     { label: 'Any return',     color: '#e8bd62', dash: '2 3',      css: 'dotted' },
+        current: { label: 'Current return', color: '#67b987', dash: '10 3 2 3', css: 'dashed' },
+        reclaim: { label: 'Reclaim',        color: '#b18ce8', dash: '4 2 1 2',  css: 'solid' }
+      };
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '-';
+        return Number(n).toFixed(d);
+      }
+      function esc(value) {
+        return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function shore(i) { return i >= 0 && i < NAMES.length ? NAMES[i] : '-'; }
+      function svgWidth(el) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 30 : 960;
+        return Math.max(280, Math.round(el.clientWidth || w || 960));
+      }
+      function swatch(mode) {
+        const st = STYLES[mode];
+        return '<i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>';
+      }
+
+      function syncInputs() {
+        inputKeys.forEach(function (key) {
+          document.getElementById(key).value = state[key];
+        });
+        document.getElementById('canRefuse').checked = Boolean(state.canRefuse);
+        document.querySelectorAll('#presets button').forEach(function (button) {
+          button.classList.toggle('active', button.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn';
+          button.textContent = M.PRESETS[key].label;
+          button.dataset.preset = key;
+          button.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, M.PRESETS[key], { seed: state.seed });
+            activePreset = key;
+            renderAll();
+          });
+          wrap.appendChild(button);
+        });
+        document.getElementById('store-legend').innerHTML = M.MODES.map(function (mode) {
+          return '<span>' + swatch(mode) + STYLES[mode].label + '</span>';
+        }).join('');
+      }
+
+      function pathFrom(series, getY, xOf, yOf) {
+        let d = '';
+        for (let i = 0; i < series.length; i++) {
+          const x = xOf(series[i].tick).toFixed(1);
+          const y = yOf(getY(series[i])).toFixed(1);
+          d += (i === 0 ? 'M' : 'L') + x + ',' + y;
+        }
+        return d;
+      }
+
+      function timeAxisSvg(n, W, H, padL, padR) {
+        const mid = Math.round(n / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        return '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=1</text>' +
+          '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
+        const batch = M.runBatch(state, batchCount);
+        document.getElementById('ensemble-body').innerHTML = M.MODES.map(function (mode) {
+          const a = batch.modes[mode];
+          return '<tr>' +
+            '<td>' + swatch(mode) + STYLES[mode].label + '</td>' +
+            '<td>' + fmtInt(a.allReady50) + '</td>' +
+            '<td>' + fmtInt(a.drained50) + '</td>' +
+            '<td>' + fmt(a.avgMinTail, 4) + '</td>' +
+            '<td>' + fmt(a.avgHandoffs, 2) + '</td>' +
+            '<td>' + fmt(a.avgStaleHandoffs, 2) + '</td>' +
+            '<td>' + fmt(a.avgUnowned, 2) + '</td>' +
+            '<td>' + fmt(a.avgMaxUnownedGap, 2) + '</td>' +
+            '<td>' + fmt(a.avgOverstay, 2) + '</td>' +
+            '<td>' + fmt(a.avgReclaims, 2) + '</td>' +
+            '<td>' + fmt(a.avgCareMissed, 2) + '</td>' +
+            '<td>' + fmt(a.avgNotices, 2) + '</td>' +
+            '</tr>';
+        }).join('');
+        const ceiling = M.ringCeiling(state);
+        const baseBill = state.cost + state.berthCost;
+        document.getElementById('ceiling-cap').textContent =
+          'Signed continuous ring replenishment at reserve: ' + fmt(ceiling, 5) +
+          ' per tick. Base care plus berth: ' + fmt(baseBill, 5) +
+          ' per tick, before remote and word fees. The total does not show who carries the berth.';
+      }
+
+      function renderStore(res) {
+        const svg = document.getElementById('chart-store');
+        const W = svgWidth(svg);
+        const H = W < 480 ? 200 : 230;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = 44, padR = 10, padT = 12, padB = 26;
+        const n = res.config.ticks;
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / M.MAX_STORE) * (H - padT - padB); };
+        let out = '';
+        [0, 0.25, 0.50, 0.75, M.MAX_STORE].forEach(function (grid) {
+          const y = yOf(grid).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + grid.toFixed(2) + '</text>';
+        });
+        const yFallow = yOf(res.config.fallow).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFallow + '" x2="' + (W - padR) + '" y2="' + yFallow + '" stroke="#b6b0a2" stroke-dasharray="2 4" stroke-opacity="0.45"/>';
+        const yReserve = yOf(res.config.reserve).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yReserve + '" x2="' + (W - padR) + '" y2="' + yReserve + '" stroke="#e8bd62" stroke-dasharray="5 4" stroke-opacity="0.7"/>';
+        M.MODES.forEach(function (mode) {
+          const st = STYLES[mode];
+          const dash = st.dash ? ' stroke-dasharray="' + st.dash + '"' : '';
+          out += '<path d="' + pathFrom(res[mode].series, function (row) { return row[activeField]; }, xOf, yOf) +
+            '" fill="none" stroke="' + st.color + '" stroke-width="2"' + dash + ' stroke-opacity="0.94"/>';
+        });
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderRoles(res) {
+        const svg = document.getElementById('chart-roles');
+        const world = res[activeMode];
+        const W = svgWidth(svg);
+        const H = 174;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+        const padL = W < 440 ? 62 : 82, padR = 10, padT = 10, padB = 26;
+        const n = world.series.length;
+        const stepW = (W - padL - padR) / Math.max(1, n);
+        const rowH = 20, gap = 7;
+        const labels = ['Account.', 'Berth', 'Care', 'Notices', 'Returns'];
+        let out = '';
+        labels.forEach(function (label, i) {
+          out += '<text x="' + (padL - 6) + '" y="' + (padT + i * (rowH + gap) + 14) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + label + '</text>';
+        });
+        for (let i = 0; i < n; i++) {
+          const row = world.series[i];
+          const x = (padL + i * stepW).toFixed(1);
+          const width = Math.max(0.45, stepW + 0.25).toFixed(2);
+          const accountableColor = row.accountable >= 0 ? SHORE_COLORS[row.accountable % SHORE_COLORS.length] : '#d98aa6';
+          const berthColor = row.berthStatus === 'free' ? '#7b829e' :
+            (row.berthStatus === 'missed' ? '#d98aa6' : SHORE_COLORS[row.berthPayer % SHORE_COLORS.length]);
+          const careColor = row.careStatus === 'funded' ? '#67b987' : '#d98aa6';
+          const noticeColor = row.noticesInFlight > 0 ? '#7fb3dc' : '#192042';
+          const returnColor = row.acceptancesInFlight > 0 ? '#b18ce8' : '#192042';
+          const colors = [accountableColor, berthColor, careColor, noticeColor, returnColor];
+          colors.forEach(function (color, j) {
+            const opacity = j === 0 && row.overstaying ? ' fill-opacity="0.55"' : '';
+            out += '<rect x="' + x + '" y="' + (padT + j * (rowH + gap)) + '" width="' + width +
+              '" height="' + rowH + '" fill="' + color + '"' + opacity + '/>';
+          });
+          if (row.crossing) {
+            const cx = (padL + (i + 0.5) * stepW).toFixed(1);
+            out += '<line x1="' + cx + '" y1="' + (padT + 2 * (rowH + gap)) + '" x2="' + cx +
+              '" y2="' + (padT + 5 * (rowH + gap) - gap) + '" stroke="#e8bd62" stroke-width="1" stroke-opacity="0.8"/>';
+          }
+        }
+        world.events.forEach(function (e) {
+          if (['handoff', 'release', 'reclaim', 'stale_return'].indexOf(e.kind) === -1) return;
+          const cx = (padL + (e.tick - 0.5) * stepW).toFixed(1);
+          if (e.kind === 'handoff') {
+            out += '<line x1="' + cx + '" y1="' + padT + '" x2="' + cx + '" y2="' + (padT + rowH) + '" stroke="#ece6d8" stroke-width="1.5"/>';
+          } else {
+            const color = e.kind === 'release' ? '#d98aa6' : (e.kind === 'reclaim' ? '#e8bd62' : '#d48c5d');
+            const rowIndex = e.kind === 'stale_return' ? 4 : 0;
+            out += '<circle cx="' + cx + '" cy="' + (padT + rowIndex * (rowH + gap) + rowH / 2) + '" r="3" fill="' + color + '" stroke="#0d1023" stroke-width="1"/>';
+          }
+        });
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderMessageLedger(res) {
+        const w = res[activeMode];
+        document.getElementById('message-title').textContent =
+          '3. Message and accountability ledger (' + STYLES[activeMode].label + ', seed ' + w.config.seed + ')';
+        const endAccountable = w.accountable >= 0 ? 'Shore ' + shore(w.accountable) : 'unowned';
+        const rows = [
+          ['End actual accountability', endAccountable],
+          ['Last keeper', 'Shore ' + shore(w.keeper)],
+          ['Handoffs / stale handoffs', w.handoffs + ' / ' + w.staleHandoffs],
+          ['Unowned episodes / ticks / max gap', w.unownedEpisodes + ' / ' + w.unownedTicks + ' / ' + w.maxUnownedGap],
+          ['Overstay ticks', w.overstayTicks],
+          ['Crossing episodes / ticks', w.crossingEvents + ' / ' + w.crossingTicks],
+          ['Notices published / unfunded', w.noticesPublished + ' / ' + w.noticesUnfunded],
+          ['Notices received / in flight', w.noticesReceived + ' / ' + w.noticesInFlight],
+          ['Acceptances sent / unfunded', w.acceptancesSent + ' / ' + w.acceptancesUnfunded],
+          ['Acceptances returned / in flight', w.acceptancesReturned + ' / ' + w.acceptancesInFlight],
+          ['Candidate refusals', w.candidateRefusals],
+          ['Stale returns / orphan returns', w.staleReturns + ' / ' + w.orphanReturns],
+          ['Orphaned returns at/below reclaim watermark / reclaims', w.lateAfterReclaim + ' / ' + w.reclaims],
+          ['Care funded / missed / max gap', w.careServed + ' / ' + w.careMissed + ' / ' + w.maxGap],
+          ['Berth paid / missed', w.berthServed + ' / ' + w.berthMissed],
+          ['Stock-flow budget error', w.budgetError.toExponential(2)]
+        ];
+        document.getElementById('message-body').innerHTML = rows.map(function (row) {
+          return '<tr><td>' + esc(row[0]) + '</td><td>' + esc(row[1]) + '</td></tr>';
+        }).join('');
+      }
+
+      function renderLedger(res) {
+        const w = res[activeMode];
+        document.getElementById('ledger-title').textContent =
+          '4. Burden ledger (' + STYLES[activeMode].label + ', seed ' + w.config.seed + ')';
+        let rows = '';
+        for (let i = 0; i < w.config.shores; i++) {
+          const tags = [];
+          if (i === w.location) tags.push('host');
+          if (i === w.accountable) tags.push('accountable');
+          if (w.accountable < 0 && i === w.keeper) tags.push('last keeper');
+          const total = w.berthPaidBy[i] + w.servicePaidBy[i] + w.noticePaidBy[i] + w.answerPaidBy[i];
+          rows += '<tr>' +
+            '<td><i class="box" style="background:' + SHORE_COLORS[i % SHORE_COLORS.length] + '"></i>Shore ' + NAMES[i] + '</td>' +
+            '<td>' + (tags.length ? tags.join(', ') : '-') + '</td>' +
+            '<td>' + w.accountableTicks[i] + '</td>' +
+            '<td>' + fmt(w.berthPaidBy[i], 3) + '</td>' +
+            '<td>' + fmt(w.servicePaidBy[i], 3) + '</td>' +
+            '<td>' + fmt(w.noticePaidBy[i], 3) + '</td>' +
+            '<td>' + fmt(w.answerPaidBy[i], 3) + '</td>' +
+            '<td>' + fmt(total, 3) + '</td>' +
+            '<td>' + fmt(w.final[i], 4) + '</td>' +
+            '</tr>';
+        }
+        document.getElementById('ledger-body').innerHTML = rows;
+        document.getElementById('ledger-note').textContent =
+          'Care and remote paid includes the remote surcharge. Total paid also includes berth, notice, and answer fees. ' +
+          'Accountable ticks exclude unowned ticks. Stock-flow budget error: ' + w.budgetError.toExponential(2) + '.';
+      }
+
+      function eventDetail(e) {
+        if (e.kind === 'handoff') return e.cause + (e.stale ? ', stale' : ', exact');
+        if (e.kind === 'acceptance_returned') return e.exact ? 'exact at arrival' : (e.route ? 'stale at arrival' : 'no current route');
+        if (e.kind === 'notice' || e.kind === 'revision') return 'end tick ' + e.endTick;
+        if (e.kind === 'acceptance_sent') return 'return lag ' + e.lag;
+        if (e.kind === 'release' || e.kind === 'reclaim' || e.kind === 'overstay') return 'end of seq ' + e.seq;
+        return '';
+      }
+
+      function renderEvents(res) {
+        const w = res[activeMode];
+        document.getElementById('event-title').textContent =
+          '5. Ordered word events (' + STYLES[activeMode].label + ', seed ' + w.config.seed + ')';
+        if (!w.events.length) {
+          document.getElementById('event-body').innerHTML = '<tr><td colspan="6">No word events.</td></tr>';
+          return;
+        }
+        document.getElementById('event-body').innerHTML = w.events.map(function (e) {
+          let route = '-';
+          if (e.noticeFrom !== undefined) route = shore(e.noticeFrom) + ' to ' + shore(e.noticeTo);
+          else if (e.from !== undefined && e.to !== undefined) route = shore(e.from) + ' to ' + shore(e.to);
+          return '<tr>' +
+            '<td>' + e.tick + '</td>' +
+            '<td>' + esc(e.kind) + '</td>' +
+            '<td>' + (e.seq === undefined ? '-' : e.seq) + '</td>' +
+            '<td>' + (e.version === undefined ? '-' : e.version) + '</td>' +
+            '<td>' + esc(route) + '</td>' +
+            '<td>' + esc(eventDetail(e)) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function updateOverflowHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (wrap) {
+          const hint = document.getElementById(wrap.dataset.hint);
+          if (!hint) return;
+          const overflow = wrap.scrollWidth > wrap.clientWidth + 1;
+          hint.style.display = overflow ? 'block' : 'none';
+        });
+      }
+
+      function renderCharts() {
+        if (!lastRes) return;
+        renderStore(lastRes);
+        renderRoles(lastRes);
+        renderMessageLedger(lastRes);
+        renderLedger(lastRes);
+        renderEvents(lastRes);
+        updateOverflowHints();
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        Object.keys(state).forEach(function (key) { delete state[key]; });
+        Object.assign(state, lastRes.config);
+        syncInputs();
+        renderEnsemble();
+        renderCharts();
+      }
+
+      inputKeys.forEach(function (key) {
+        document.getElementById(key).addEventListener('input', function (event) {
+          if (event.target.value === '') return;
+          state[key] = Number(event.target.value);
+          if (key !== 'seed') activePreset = null;
+          renderAll();
+        });
+      });
+      document.getElementById('canRefuse').addEventListener('change', function (event) {
+        state.canRefuse = Boolean(event.target.checked);
+        activePreset = null;
+        renderAll();
+      });
+      document.querySelectorAll('#world-tabs button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          activeMode = button.dataset.mode;
+          document.querySelectorAll('#world-tabs button').forEach(function (other) {
+            other.classList.toggle('active', other.dataset.mode === activeMode);
+          });
+          renderCharts();
+        });
+      });
+      document.querySelectorAll('#series-tabs button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          activeField = button.dataset.field;
+          document.querySelectorAll('#series-tabs button').forEach(function (other) {
+            other.classList.toggle('active', other.dataset.field === activeField);
+          });
+          renderCharts();
+        });
+      });
+      document.querySelectorAll('#count-tabs button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          batchCount = Number(button.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (other) {
+            other.classList.toggle('active', Number(other.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          updateOverflowHints();
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          renderCharts();
+          updateOverflowHints();
+        }, 100);
+      });
+
+      buildPresets();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

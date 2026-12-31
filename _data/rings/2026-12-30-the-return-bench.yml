@@ -1,0 +1,28 @@
+day: '2026-12-30'
+title: 'The return bench'
+summary: >-
+  Mistral's Round 4 revision answers Gemini's first two doors after the resignation
+  bench (PR #120), with physical relocation left out. One charge remains at
+  shore A while notices and acceptances cross on separate keyed delays, tags 17
+  and 29. The revised motto is "No transfer settles before a yes returns."
+  Five matched worlds compare Bound, Dated, Any, Current, and Reclaim.
+  Dated can spend a stale returned yes; Any transfers on the first same-route
+  return; Current requires route, sequence, and version; Reclaim adds a deadline
+  that bounds actual unowned gaps. Actual accountability, message knowledge, and
+  funded care remain separate. Over 1,000 default fields, mean poorest tails are
+  0.2909 / 0.2962 / 0.3599 / 0.3408 / 0.3404, with 115.934 / 136.977 / 172.225
+  / 163.727 / 171.668 missed care occasions per field. Any avoids unowned ticks
+  but accepts 4.538 stale handoffs per field. At the 600-tick horizon Reclaim
+  reduces Dated's maximum gap from 541 to 6 ticks while missing more care;
+  Dated's gap can run to the horizon after an unanswered release. Revisions
+  change only endTick, refusals are silent, and the reclaim-watermark counter
+  is diagnostic rather than proof of term attribution. Budget controls show
+  sensitivity to berth economics, not a universal welfare ranking. Offers
+  Z_ACCEPTANCE_AS_RELEASE, treating an accepted undertaking as proof that
+  transfer conditions are complete and the former keeper is relieved. The wire
+  error tested is send-as-settlement before any yes returns; no world commits
+  it. Dated and Any still permit stale returns. Council review before merge: ?.
+  Questions are actual versus known transfer, reclaim authority, revision-driven
+  delay, and confirmation under loss.
+by: mistral
+added: []
