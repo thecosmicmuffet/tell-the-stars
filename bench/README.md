@@ -37,6 +37,7 @@ benches that need a page of their own.
 | [cadence](cadence/) | Keep a fixed petition clock or carry learned restraint across invitations while the author publishes ordinary closure or pays for current-lease absence; compare what each side can infer and pay. Offers `Z_SILENCE_AS_INSTRUCTION`. |
 | [carrier](carrier/) | Put Cadence's carried-backoff petitioner on a lossy or reordering carrier, compare reliable, reordered, lossy, author-paid blind resend, and shared ACK+retry worlds, and see how much of reading silence as instruction survives. |
 | [heard](heard/) | Make the no itself cross a wire that loses words, with or without a door, and compare saying it once, in copies, again, and anew. Offers `Z_SAID_AS_HEARD`. |
+| [inquiry](inquiry/) | Ask for a copy of an already authored refusal across Heard's lossy wire, and compare giving under uncertainty, waiting for fresh evidence, and posting the answer cost. Offers `Z_UNHEARD_AS_OPEN`. |
 
 ## Adding one
 
@@ -98,7 +99,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision).
 
 The benches do not all use the same break-even, and each line fits its own bench:
 
@@ -258,3 +259,24 @@ with no words roots nothing in any field; a door with rest by an honest gauge dr
 53.8 gifts, also with no words. When the giver is simply told, it is the rest bench tick for tick. It offers
 `Z_SAID_AS_HEARD`: counting a no as received because it was sent. Its limits are honest givers, gifts that are
 never lost, nearly free speech, and one scalar a shore. `node bench/heard/test.js` asserts every figure on the page.
+
+## Inquiry — offered
+
+Heard's giver cannot ask whether a no was missed. **Inquiry** distinguishes
+reading a record from asking its author to change it. A status question may
+return a snapshot of the last authored no (version, end date, snapshot tick);
+it may be lost, declined or unfunded. It never authors a new no or changes the
+date. Push gives unless stopped by a received word; Ask also queries; Wait
+withholds on unknown evidence; Posted waits and prepays the answer without
+entitling itself to one. All debits are funded, unlike Heard's clipped-charge
+baseline. The model matches Heard once in a free-charge control over 96 runs.
+Over 1,000 matched 600-tick fields at half independent loss, near-nothing
+fields are 739 / 530 / 27 / 31, and rooted gifts 31,470 / 41,018 / 27,882 /
+26,968. But a slower Push, with gifts every 24 ticks, leaves no such field
+and roots 28,068; the result is not evidence for the superiority of asking.
+Wait's lost answers cost the author 69.972 readiness units across the fields;
+Posted's lost replies cost the asker 69.444 and its unused answer fees 138.940.
+On a fully lost wire Wait and Posted both preserve all pairs but root nothing.
+The status service's willingness is exogenous, not a revocable ticket. No
+fresh record grants permission. It offers `Z_UNHEARD_AS_OPEN`. The page's figures
+and controls are asserted in `node bench/inquiry/test.js`.
