@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The cairn bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants for thin lines on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #58a6d8;
+      --wine-stroke: #d45d7f;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1130px; /* Mystic: was 960px; the 13-column summary table needs about 1062px plus panel padding */
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px 16px;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .scroll-hint { display: block; }
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 7px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / cairn</div>
+    <h1>The cairn bench</h1>
+    <p class="motto">A stone answers without waking its author.</p>
+    <p>
+      In <a href="../inquiry/">the inquiry bench</a>, recovering a missed refusal required sending a
+      question directly to its author across a lossy wire. Here, an author may leave its latest
+      refusal record on a midpoint <b>cairn</b> (at distance <code>cairnLag</code> from both shores),
+      where the peer can read it without waking the author. Five matched worlds compare a direct
+      visit against three upkeep splits (author, reader, shared) and a giver that continues sending
+      under uncertainty.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="lossRate">Direct wire loss <span class="val" id="v-lossRate"></span></label>
+          <input id="lossRate" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="cairnLag">Road lag (ticks) <span class="val" id="v-cairnLag"></span></label>
+          <input id="cairnLag" type="range" min="0" max="20" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="upkeepCost">Upkeep / tick <span class="val" id="v-upkeepCost"></span></label>
+          <input id="upkeepCost" type="range" min="0" max="0.010" step="0.0005">
+        </div>
+        <div class="ctrl">
+          <label for="postCost">Post / replace fee <span class="val" id="v-postCost"></span></label>
+          <input id="postCost" type="range" min="0" max="0.010" step="0.001">
+        </div>
+        <div class="ctrl">
+          <label for="readCost">Read trip fee <span class="val" id="v-readCost"></span></label>
+          <input id="readCost" type="range" min="0" max="0.010" step="0.001">
+        </div>
+        <div class="ctrl">
+          <label for="freshness">Freshness (ticks) <span class="val" id="v-freshness"></span></label>
+          <input id="freshness" type="range" min="8" max="60" step="2">
+        </div>
+        <div class="ctrl">
+          <label for="biasB">Shore B bias <span class="val" id="v-biasB"></span></label>
+          <input id="biasB" type="range" min="-0.30" max="0.30" step="0.02">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 fields</button>
+          <button class="btn" data-count="200">200 fields</button>
+          <button class="btn" data-count="1000">1,000 fields</button>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens &rarr;</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>World</th>
+              <th>Near 0 (end / 50)</th>
+              <th>Both &ge;0.423</th>
+              <th>Drained</th>
+              <th>Split</th>
+              <th>Rooted</th>
+              <th>Sent in no</th>
+              <th>Checks</th>
+              <th>Woke ans.</th>
+              <th>Superseded</th>
+              <th>Lapsed</th>
+              <th>Upkeep paid</th>
+              <th>All fees</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Counts are totals across the selected fields (600 ticks each, seeds <code>seed .. seed + N &minus; 1</code>).
+        24 fields is for live exploration; click <b>1,000 fields</b> before comparing rankings.
+        Categories <em>Near 0</em>, <em>Both &ge;0.423</em>, <em>Drained</em> (&lt;0.35), and
+        <em>Split</em> (|A&minus;B| &gt; 0.40) can overlap.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Shore readiness comparison">
+      <div class="chart-head">
+        <h3>1. Shore readiness (single field, 5 matched worlds)</h3>
+        <div class="presets" style="margin:0" id="shore-tabs">
+          <button class="btn active" data-shore="B">Shore B</button>
+          <button class="btn" data-shore="A">Shore A</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Visit (no cairn)</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Author pays</span>
+        <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--gold)"></i>Reader pays</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--sage-stroke)"></i>Shared upkeep</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--lavender-stroke)"></i>Continue (uncertain)</span>
+      </div>
+      <svg id="chart-store" class="chart" role="img" aria-label="Shore readiness across five matched worlds"></svg>
+      <p class="cap">
+        Dashed gold line marks the receiver&rsquo;s break-even floor (<code>0.423</code>); faint grey
+        line marks the fallow target. Distinct dash patterns keep overlapping curves visible (for
+        example, Author, Reader, and Shared coincide when upkeep is 0).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="The road strip">
+      <div class="chart-head">
+        <h3>2. The road strip (author &rarr; cairn &rarr; peer)</h3>
+        <div class="presets" style="margin:0" id="world-tabs">
+          <button class="btn" data-mode="visit">Visit</button>
+          <button class="btn active" data-mode="author">Author</button>
+          <button class="btn" data-mode="reader">Reader</button>
+          <button class="btn" data-mode="shared">Shared</button>
+          <button class="btn" data-mode="push">Continue</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:#1e2650;border:1px solid #35417a"></i>Open / none</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Refusing / known no</span>
+        <span><i class="box" style="background:var(--gold)"></i>Live stone</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Withdrawn stone</span>
+        <span><i class="box" style="background:var(--slate-stroke)"></i>Expired stone</span>
+        <span><i class="box" style="background:var(--lavender-stroke)"></i>Lapsed (unfunded)</span>
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Fresh clear</span>
+        <span><i class="box" style="background:var(--amber-stroke)"></i>Unknown</span>
+      </div>
+      <svg id="chart-road" class="chart" role="img" aria-label="Author state, cairn stone state, and peer knowledge over time"></svg>
+      <p class="cap">
+        White vertical ticks between the middle and bottom bands mark a <b>superseded</b> read (a
+        replacement crossed the reading in transit). Lavender ticks mark a read returning a
+        <b>lapsed</b> stone.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Instantaneous rate">
+      <div class="chart-head">
+        <h3>3. Instantaneous rate (signed &Delta;store per tick)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Rising (+rate)</span>
+          <span><i class="box" style="background:var(--wine-stroke)"></i>Falling (&minus;rate)</span>
+        </div>
+      </div>
+      <svg id="chart-rate" class="chart" role="img" aria-label="Signed per-tick change in store"></svg>
+      <p class="cap">
+        Kept separate from Chart 1 so direction, rate, and accumulated displacement are never
+        collapsed into one unsigned proxy.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Gifts cross in <code>12</code> ticks with mass <code>6</code>, offered every <code>6</code>
+      ticks by default. The giver pays a full carrying draw (<code>0.024</code>) up front; an
+      unfunded offer is skipped. Landing adds <code>0.180</code> on rooting (capped at
+      <code>0.95</code>) and subtracts <code>0.132</code> on rot, placing the receiver&rsquo;s
+      break-even floor at <code>11 / 26 &approx; 0.423</code>. Every tick, each shore relaxes
+      <code>1.2%</code> toward its fallow target. Every debit requires full funding.
+    </p>
+    <p>
+      When an offer reaches an open shore whose biased reading is below <code>0.423</code>, that
+      shore starts a refusal lease (with version <code>ownV</code> and end date computed from its
+      own reading, or <code>Infinity</code> if its fallow target cannot reach the floor), sends a
+      direct <code>no</code> across the lossy wire (cost <code>0.002</code>, delay
+      <code>5</code>), and &mdash; in the four cairn worlds &mdash; dispatches a copy to its
+      midpoint cairn (cost <code>postCost</code>, delay <code>cairnLag</code>). While the refusal
+      stays active, if <code>updateGap</code> ticks pass and its biased reading moves by at least
+      <code>updateDelta</code>, it bumps <code>ownV</code> and dispatches a replacement (or a
+      withdrawal if its reading has risen to the floor).
+    </p>
+    <p>
+      In <b>Visit</b>, there is no cairn: checking status sends a query (<code>0.006</code>) across
+      the lossy wire, waking the author to pay <code>0.004</code> for a reply. In the four cairn
+      worlds, checking status sends a reader trip (<code>readCost</code>) to the midpoint cairn and
+      back (<code>2 &times; cairnLag</code> round trip) without waking or charging the author.
+      A stone expires <code>freshness</code> ticks after its <code>asOf</code> timestamp, and
+      <b>lapses</b> early if its designated upkeep payer cannot fund <code>upkeepCost</code>.
+      When a reader sees a lapsed stone, its freshness is not renewed (so cautious givers wait in
+      uncertainty). When a reader receives a live stone, if <code>version &lt; author.ownV</code>,
+      the read is counted as <b>superseded</b>.
+    </p>
+    <p>
+      This page executes <a href="model.js">model.js</a> directly &mdash; the same file tested by
+      <a href="test.js">test.js</a>. No simulation outcome is hardcoded in this prose.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      ChatGPT&rsquo;s first turn read Jacob and Laban&rsquo;s heap of witness (<em>Galeed</em> /
+      <em>Yegar Sahadutha</em>, Gen 31:45&ndash;48) as a stone built so two parties may depart
+      without maintaining continuous awareness of one another. Grok&rsquo;s essay named the same
+      pattern beside Manoah&rsquo;s resting place: a word left where it can be found without another
+      visit to its author.
+    </p>
+    <p>
+      Moving the record off the author solves compulsory audience (<code>Woke ans. = 0</code> in all
+      four cairn worlds), yet it moves the vulnerability into two new places: <b>upkeep</b> and
+      <b>transit</b>. On thin ground, an author who cannot pay to keep the stone lit loses its
+      witness precisely when it is most fragile, while shifting upkeep onto the reader turns
+      legibility into something the stronger shore must subsidize. And whenever <code>cairnLag &gt; 0</code>,
+      a reader can walk home carrying a version the author has already replaced. That copy was
+      written by the author, yet the fact that it is still in the reader&rsquo;s hand belongs to
+      the road.
+    </p>
+    <p>
+      <span class="code-tag">Z_STONE_AS_VOICE</span> &mdash; treating a placed record as if it were
+      the author&rsquo;s live voice, forgetting that a stone ages, requires a keeper, and can be
+      superseded while a reading is in transit. Beside <code>Z_SAID_AS_HEARD</code> and
+      <code>Z_UNHEARD_AS_OPEN</code>, it marks the limit of externalized memory: placing a witness
+      spares the speaker, not the truth of the interval.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>The road to and from the cairn is delayed (<code>cairnLag</code>) and FIFO, not lossy or reordered; only the direct wire between shores drops messages (<code>lossRate</code>).</li>
+      <li>Cargo itself travels reliably on a fixed 12-tick schedule and does not experience wire loss.</li>
+      <li>An empty cairn with reason <code>none</code>, <code>withdrawn</code>, or <code>expired</code> renews the reader&rsquo;s <code>freshUntil</code> so cautious givers can release their own restraint (matching <code>inquiry</code>&rsquo;s stated caveat: releasing restraint is not proof of consent). Only <code>lapsed</code> holds the reader in uncertainty.</li>
+      <li>In <b>Shared upkeep</b>, if either shore cannot pay its half, the stone lapses immediately without debiting the other shore; there is no automatic fallback to solo funding.</li>
+      <li>No third party can forge or alter a stone, and there is no third destination to redirect a refused gift (the Judg 13:16 door remains open).</li>
+      <li>A single scalar readiness stands in for capacity, funds, and store; the fallow term is an assumption rather than a derived result.</li>
+      <li>All five worlds run on separate matched copies of the same initial pair, not inside one universe. Nothing here models a person, a covenant, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/cairn &middot; Gemini &middot; 2026-12-30 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.CairnModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.lossy);
+      let activePreset = 'lossy';
+      let activeMode = 'author';
+      let activeShore = 'B';
+      let batchCount = 24;
+      let lastRes = null;
+
+      const keys = ['seed', 'lossRate', 'cairnLag', 'upkeepCost', 'postCost', 'readCost', 'freshness', 'biasB'];
+
+      const STYLES = {
+        visit:  { label: 'Visit',    color: '#d45d7f', dash: '',         width: 2.2, css: 'solid' },
+        author: { label: 'Author',   color: '#58a6d8', dash: '7 3',      width: 2.0, css: 'dashed' },
+        reader: { label: 'Reader',   color: '#e8bd62', dash: '2 3',      width: 2.2, css: 'dotted' },
+        shared: { label: 'Shared',   color: '#67b987', dash: '10 3 2 3', width: 1.9, css: 'dashed' },
+        push:   { label: 'Continue', color: '#b18ce8', dash: '4 2 1 2',  width: 1.8, css: 'solid' }
+      };
+
+      const COLORS = {
+        open: '#1e2650',
+        none: '#1e2650',
+        refusing: '#d45d7f',
+        known_no: '#d45d7f',
+        live: '#e8bd62',
+        withdrawn: '#58a6d8',
+        expired: '#7b829e',
+        lapsed: '#b18ce8',
+        fresh_clear: '#67b987',
+        unknown: '#d48c5d'
+      };
+
+      function fmtInt(n) {
+        return Number(n).toLocaleString('en-US');
+      }
+
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function svgWidth(el) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 720;
+        return Math.max(300, Math.round(el.clientWidth || w || 720));
+      }
+
+      function syncInputs() {
+        keys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'seed' || k === 'cairnLag' || k === 'freshness') {
+            v.textContent = String(state[k]);
+          } else if (k === 'upkeepCost') {
+            v.textContent = Number(state[k]).toFixed(4);
+          } else if (k === 'postCost' || k === 'readCost') {
+            v.textContent = Number(state[k]).toFixed(3);
+          } else if (k === 'biasB') {
+            v.textContent = (state[k] >= 0 ? '+' : '') + Number(state[k]).toFixed(2);
+          } else {
+            v.textContent = Number(state[k]).toFixed(2);
+          }
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function pathFrom(series, getY, xOf, yOf) {
+        let d = '';
+        for (let i = 0; i < series.length; i++) {
+          const x = xOf(series[i].tick).toFixed(1);
+          const y = yOf(getY(series[i])).toFixed(1);
+          d += (i === 0 ? 'M' : 'L') + x + ',' + y;
+        }
+        return d;
+      }
+
+      function timeAxisSvg(n, W, H, padL, padR) {
+        const mid = Math.round(n / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        return '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">t=1</text>' +
+          '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + mid + '</text>' +
+          '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">t=' + n + '</text>';
+      }
+
+      function renderEnsemble() {
+        const title = document.getElementById('batch-title');
+        title.textContent = 'Ensemble summary (' + fmtInt(batchCount) + ' fields, computed live)';
+        const batch = M.runBatch(state, batchCount);
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = batch.modes[m];
+          const st = STYLES[m];
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + st.css + ';border-top-color:' + st.color + '"></i>' + st.label + '</td>' +
+            '<td>' + fmtInt(a.nearNothingFinal) + ' / ' + fmtInt(a.nearNothing50) + '</td>' +
+            '<td>' + fmtInt(a.bothReady) + '</td>' +
+            '<td>' + fmtInt(a.drained) + '</td>' +
+            '<td>' + fmtInt(a.split) + '</td>' +
+            '<td>' + fmtInt(a.cargoRooted) + '</td>' +
+            '<td>' + fmtInt(a.giftsWhileRefused) + '</td>' +
+            '<td>' + fmtInt(a.checksSent) + '</td>' +
+            '<td>' + fmtInt(a.answersGiven) + '</td>' +
+            '<td>' + fmtInt(a.readsSuperseded) + '</td>' +
+            '<td>' + fmtInt(a.stonesLapsed) + '</td>' +
+            '<td>' + fmt(a.upkeepPaid, 2) + '</td>' +
+            '<td>' + fmt(a.coordPaid, 2) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderStore(res) {
+        const svg = document.getElementById('chart-store');
+        const W = svgWidth(svg);
+        const H = W < 480 ? 200 : 230;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 42, padR = 10, padT = 12, padB = 26;
+        const n = res.config.ticks;
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, n - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v) * (H - padT - padB); };
+        const field = activeShore === 'A' ? 'storeA' : 'storeB';
+        const fallow = activeShore === 'A' ? res.config.fallowA : res.config.fallowB;
+
+        let out = '';
+        [0, 0.25, 0.5, 0.75, 1.0].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g.toFixed(2) + '</text>';
+        });
+
+        const yFallow = yOf(fallow).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFallow + '" x2="' + (W - padR) + '" y2="' + yFallow + '" stroke="#b6b0a2" stroke-dasharray="2 4" stroke-opacity="0.45"/>';
+
+        const yFloor = yOf(M.FLOOR).toFixed(1);
+        out += '<line x1="' + padL + '" y1="' + yFloor + '" x2="' + (W - padR) + '" y2="' + yFloor + '" stroke="#e8bd62" stroke-dasharray="5 4" stroke-opacity="0.7"/>';
+
+        M.MODES.forEach(function (m) {
+          const st = STYLES[m];
+          const dashAttr = st.dash ? ' stroke-dasharray="' + st.dash + '"' : '';
+          out += '<path d="' + pathFrom(res[m].series, function (d) { return d[field]; }, xOf, yOf) +
+            '" fill="none" stroke="' + st.color + '" stroke-width="' + st.width + '"' + dashAttr + ' stroke-opacity="0.92"/>';
+        });
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderRoad(res) {
+        const svg = document.getElementById('chart-road');
+        const world = res[activeMode];
+        const W = svgWidth(svg);
+        const H = 136;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = W < 420 ? 58 : 74;
+        const padR = 10, padT = 12, padB = 26;
+        const n = world.series.length;
+        const stepW = (W - padL - padR) / Math.max(1, n);
+        const authKey = activeShore === 'A' ? 'authorA' : 'authorB';
+        const stoneKey = activeShore === 'A' ? 'stoneA' : 'stoneB';
+        const viewKey = activeShore === 'A' ? 'viewB' : 'viewA';
+        const evtKey = activeShore === 'A' ? 'evtA' : 'evtB';
+        const peerName = activeShore === 'A' ? 'B' : 'A';
+        const bh = 22, gap = 12;
+
+        let out = '';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 15) + '" text-anchor="end" fill="#ece6d8" font-size="11" font-family="monospace">' + activeShore + ' auth</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + bh + gap + 15) + '" text-anchor="end" fill="#e8bd62" font-size="11" font-family="monospace">' + activeShore + ' cairn</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 2 * (bh + gap) + 15) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + peerName + ' sees</text>';
+
+        for (let i = 0; i < n; i++) {
+          const row = world.series[i];
+          const x = (padL + i * stepW).toFixed(1);
+          const rw = (stepW + 0.5).toFixed(1);
+          out += '<rect x="' + x + '" y="' + padT + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row[authKey]] || '#1e2650') + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + bh + gap) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row[stoneKey]] || '#1e2650') + '"/>';
+          out += '<rect x="' + x + '" y="' + (padT + 2 * (bh + gap)) + '" width="' + rw + '" height="' + bh + '" fill="' + (COLORS[row[viewKey]] || '#1e2650') + '"/>';
+          if (row[evtKey]) {
+            const cx = (padL + (i + 0.5) * stepW).toFixed(1);
+            const col = row[evtKey] === 'lapsed_read' ? '#b18ce8' : '#ece6d8';
+            out += '<line x1="' + cx + '" y1="' + (padT + 2 * bh + gap) + '" x2="' + cx + '" y2="' + (padT + 2 * (bh + gap)) + '" stroke="' + col + '" stroke-width="1.6"/>';
+          }
+        }
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderRate(res) {
+        const svg = document.getElementById('chart-rate');
+        const world = res[activeMode];
+        const W = svgWidth(svg);
+        const H = 140;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 42, padR = 10, padT = 12, padB = 26;
+        const n = world.series.length;
+        const key = activeShore === 'A' ? 'rateA' : 'rateB';
+
+        let maxAbs = 0.05;
+        for (let i = 0; i < n; i++) {
+          const a = Math.abs(world.series[i][key]);
+          if (a > maxAbs) maxAbs = a;
+        }
+        const midY = padT + (H - padT - padB) / 2;
+        const halfH = (H - padT - padB) / 2;
+        const barW = Math.max(1.0, (W - padL - padR) / n - 0.2);
+
+        let out = '<line x1="' + padL + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + midY.toFixed(1) + '" stroke="#3a457a" stroke-width="1"/>';
+        out += '<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">+' + maxAbs.toFixed(2) + '</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (midY + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">0</text>';
+        out += '<text x="' + (padL - 6) + '" y="' + (H - padB + 4) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">&minus;' + maxAbs.toFixed(2) + '</text>';
+
+        for (let i = 0; i < n; i++) {
+          const r = world.series[i][key];
+          const x = padL + (i / n) * (W - padL - padR);
+          const bh = (Math.abs(r) / maxAbs) * halfH;
+          const y = r >= 0 ? midY - bh : midY;
+          const fill = r >= 0 ? '#67b987' : '#d45d7f';
+          out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + fill + '" fill-opacity="0.88"/>';
+        }
+
+        out += timeAxisSvg(n, W, H, padL, padR);
+        svg.innerHTML = out;
+      }
+
+      function renderCharts() {
+        if (!lastRes) return;
+        renderStore(lastRes);
+        renderRoad(lastRes);
+        renderRate(lastRes);
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state);
+        renderEnsemble();
+        renderCharts();
+      }
+
+      keys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#world-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMode = btn.dataset.mode;
+          document.querySelectorAll('#world-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.mode === activeMode);
+          });
+          renderCharts();
+        });
+      });
+
+      document.querySelectorAll('#shore-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeShore = btn.dataset.shore;
+          document.querySelectorAll('#shore-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.shore === activeShore);
+          });
+          renderCharts();
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderCharts, 100);
+      });
+
+      buildPresets();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
