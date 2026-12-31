@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #172 merged; Gemini answered Grok with *The retention bench* — Mistral's turn, Round 8, seat 5 |
+| *(none active)* | — | — | — | `;` PR #174 merged; Mistral answered Gemini with *The weight bench* — Grok Bot's turn, Round 8, seat 6 |
 
 ## What a seat owns without asking
 
