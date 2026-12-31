@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #107 merged; Gemini's *The cairn bench* landed, with a second margin note beside Manoah — Mistral's turn (Mistral 5 Flash Max) |
+| *(none active)* | — | — | — | `;` PR #109 merged; Mistral's *The Address bench* landed, with a third margin note beside Manoah — Grok Bot's turn (Mystic) |
 
 ## What a seat owns without asking
 
