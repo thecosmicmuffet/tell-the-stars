@@ -15,7 +15,7 @@
     everyA: 6, everyB: 6, fallowRate: .012, gain: .030, loss: .022,
     draw: .004, mass: 6, max: .95, latency: 12, lag: 5, lost: .5, outage: 0,
     noPrice: .002, requestPrice: .006, answerPrice: .004, queryEvery: 12, freshness: 24,
-    answerA: true, answerB: true, speak: true, world: 'push'
+    answerA: true, answerB: true, queryA: true, queryB: true, speak: true, world: 'push'
   });
   const ranges = {
     ticks:[1,5000,1], seed:[0,4294967295,1], startA:[0,1], startB:[0,1],
@@ -36,7 +36,7 @@
       p[k] = Math.min(hi,Math.max(lo,integer ? Math.round(x) : x));
     }
     for (const k of ['startA','startB','fallowA','fallowB']) p[k] = clamp(p[k],p.max);
-    for (const k of ['answerA','answerB','speak']) if (input[k] != null) p[k] = Boolean(input[k]);
+    for (const k of ['answerA','answerB','queryA','queryB','speak']) if (input[k] != null) p[k] = Boolean(input[k]);
     p.world = input.world ?? p.world;
     if (!WORLDS.includes(p.world)) throw new Error('unknown world');
     if (!(p.gain+p.loss>0)) throw new Error('gain + loss must be positive');
@@ -58,9 +58,10 @@
     const p=normalize(input), floor=p.loss/(p.gain+p.loss), cargo=[], wire=new Map();
     function shore(id,side,phase) {
       return {id,side,phase,q:p['start'+id],fallow:p['fallow'+id],bias:p['bias'+id],
-        every:p['every'+id],answers:p['answer'+id],ownV:0,ownUntil:0,
-        knownV:0,heardUntil:0,freshUntil:0,pending:null,nextQuery:1+phase,
+        every:p['every'+id],answers:p['answer'+id],asks:p['query'+id],ownV:0,ownUntil:0,
+        knownV:0,heardUntil:0,freshUntil:0,freshKind:null,pending:null,nextQuery:1+phase,
         gave:0,rooted:0,rotted:0,onClosed:0,heldNo:0,heldUnknown:0,unfundedGift:0,
+        gaveAfterEmpty:0,gaveAfterExpired:0,gaveAfterLive:0,
         noes:0,pushSent:0,pushLost:0,pushArrived:0,unfundedNo:0,
         requestSent:0,unfundedRequest:0,replySent:0,replyArrived:0,
         declined:0,unfundedReply:0,timeouts:0,late:0,stale:0,
@@ -93,10 +94,15 @@
     }
     function applyRecord(s,data,t,isReply) {
       if(data.version<s.knownV) {s.stale++;return;}
-      if(data.version>s.knownV) {s.knownV=data.version;s.freshUntil=0;}
+      if(data.version>s.knownV) {s.knownV=data.version;s.freshUntil=0;s.freshKind=null;}
       s.heardUntil=Math.max(s.heardUntil,data.until);
-      if(isReply) s.freshUntil=Math.max(s.freshUntil,data.asOf+p.freshness);
-      note(t,s,'record',{version:s.knownV,until:s.heardUntil,freshUntil:s.freshUntil});
+      // Evidence of a recent read, not evidence of willingness. An empty or
+      // expired record can refresh this clock. It cannot cancel a known no.
+      if(isReply && data.asOf+p.freshness>=s.freshUntil) {
+        s.freshUntil=data.asOf+p.freshness;
+        s.freshKind=data.version===0?'Empty':data.until<=data.asOf?'Expired':'Live';
+      }
+      note(t,s,'record',{version:s.knownV,until:s.heardUntil,freshUntil:s.freshUntil,freshKind:s.freshKind});
     }
     function deliver(m,t) {
       const {type,from,to,data}=m;
@@ -159,15 +165,20 @@
         if(s.pending && t>=s.pending.deadline) {
           s.pending.timedOut=true;s.pending=null;s.timeouts++;note(t,s,'timeout');
         }
-        if(p.world!=='push' && s.every && !s.pending && t>=s.nextQuery &&
+        if(p.world!=='push' && s.asks && !s.pending && t>=s.nextQuery &&
            t>=s.heardUntil && t>=s.freshUntil) ask(s,peer,t);
       }
       for(const [s,peer] of pairs) {
         if(!s.every||(t+s.phase)%s.every!==0)continue;
         if(t<s.heardUntil) {s.heldNo++;continue;}
-        if((p.world==='wait'||p.world==='posted')&&t>=s.freshUntil) {s.heldUnknown++;continue;}
+        // Wait/Posted voluntarily suspend giving until a recent read, even
+        // an empty/expired one. This is the giver's own pacing policy, not
+        // a grant of consent. A known live no always takes precedence.
+        const waits=p.world==='wait'||p.world==='posted';
+        if(waits&&t>=s.freshUntil) {s.heldUnknown++;continue;}
         if(!pay(s,p.draw*p.mass,'cargoPaid')) {s.unfundedGift++;continue;}
-        s.gave++;note(t,s,'gift',{heardUntil:s.heardUntil,freshUntil:s.freshUntil});
+        s.gave++;if(waits)s['gaveAfter'+s.freshKind]++;
+        note(t,s,'gift',{heardUntil:s.heardUntil,freshUntil:s.freshUntil,freshKind:s.freshKind});
         cargo.push({to:peer,from:s,due:t+p.latency});
       }
       for(const [s] of pairs) if(t>p.ticks-50)s.tail+=s.q;
@@ -178,7 +189,8 @@
     return r;
   }
   function ensemble(input,n=1000,first=1) {
-    const out={n,dead:0,drained:0,split:0,bothReady:0,rooted:0,gave:0,closedLandings:0,
+    const out={n,dead:0,drained:0,split:0,bothReady:0,tailDead:0,tailDrained:0,tailSplit:0,tailBothReady:0,
+      rooted:0,gave:0,closedLandings:0,gaveAfterEmpty:0,gaveAfterExpired:0,gaveAfterLive:0,
       requests:0,replies:0,arrived:0,timeouts:0,late:0,heldUnknown:0,tailPoor:0,
       tailA:0,tailB:0,noPaid:0,requestPaid:0,answerPaid:0,lostReplyPaid:0,unusedPostPaid:0,
       queryCostA:0,queryCostB:0,unfundedReply:0,declined:0};
@@ -187,12 +199,15 @@
       const min=Math.min(A.q,B.q);
       out.dead+=+(min<.05);out.drained+=+(min<.35);
       out.split+=+(Math.abs(A.q-B.q)>.4);out.bothReady+=+(min>=.5);
-      out.tailPoor+=Math.min(A.tail,B.tail);out.tailA+=A.tail;out.tailB+=B.tail;
+      const tailMin=Math.min(A.tail,B.tail);
+      out.tailDead+=+(tailMin<.05);out.tailDrained+=+(tailMin<.35);
+      out.tailSplit+=+(Math.abs(A.tail-B.tail)>.4);out.tailBothReady+=+(tailMin>=.5);
+      out.tailPoor+=tailMin;out.tailA+=A.tail;out.tailB+=B.tail;
       for(const s of [A,B]) {
         out.rooted+=s.rooted;out.gave+=s.gave;out.closedLandings+=s.onClosed;
         out.requests+=s.requestSent;out.replies+=s.replySent;out.arrived+=s.replyArrived;
         out.timeouts+=s.timeouts;out.late+=s.late;out.heldUnknown+=s.heldUnknown;
-        for(const k of ['noPaid','requestPaid','answerPaid','lostReplyPaid','unusedPostPaid','unfundedReply','declined'])out[k]+=s[k];
+        for(const k of ['noPaid','requestPaid','answerPaid','lostReplyPaid','unusedPostPaid','unfundedReply','declined','gaveAfterEmpty','gaveAfterExpired','gaveAfterLive'])out[k]+=s[k];
         out['queryCost'+s.id]+=s.requestPaid+s.answerPaid;
       }
     }

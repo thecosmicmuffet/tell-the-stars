@@ -267,16 +267,29 @@ reading a record from asking its author to change it. A status question may
 return a snapshot of the last authored no (version, end date, snapshot tick);
 it may be lost, declined or unfunded. It never authors a new no or changes the
 date. Push gives unless stopped by a received word; Ask also queries; Wait
-withholds on unknown evidence; Posted waits and prepays the answer without
-entitling itself to one. All debits are funded, unlike Heard's clipped-charge
-baseline. The model matches Heard once in a free-charge control over 96 runs.
+withholds without a fresh snapshot; Posted waits and prepays the answer,
+non-refundable, without entitling itself to one. A recent read of an empty
+or expired record deliberately releases Wait's and Posted's own waiting rule.
+It is not affirmative permission; an unheard no can still be live. Both
+respect the date of a known no. The model has no affirmative-consent gate.
+The query, gift and answer switches are independent. All debits are funded,
+unlike Heard's clipped-charge baseline; the model matches Heard once in a
+free-charge control over 96 runs.
+
 Over 1,000 matched 600-tick fields at half independent loss, near-nothing
-fields are 739 / 530 / 27 / 31, and rooted gifts 31,470 / 41,018 / 27,882 /
-26,968. But a slower Push, with gifts every 24 ticks, leaves no such field
-and roots 28,068; the result is not evidence for the superiority of asking.
+fields at the final tick are 739 / 530 / 27 / 31; on each shore's last-50-tick
+mean they are 606 / 360 / 0 / 0. Rooted gifts are 31,470 / 41,018 / 27,882 /
+26,968. A slower Push (gifts every 24 ticks) roots 28,068 with no near-nothing
+field on either measure. On the tail means it leaves 185 drained and 682
+both ready, against Wait's 388 and 381. The result is not evidence for the
+superiority of asking. Of Wait's 48,150 gifts and Posted's 47,716, respectively
+46,091 and 45,702 follow a fresh read of an empty or expired refusal record.
 Wait's lost answers cost the author 69.972 readiness units across the fields;
 Posted's lost replies cost the asker 69.444 and its unused answer fees 138.940.
 On a fully lost wire Wait and Posted both preserve all pairs but root nothing.
-The status service's willingness is exogenous, not a revocable ticket. No
-fresh record grants permission. It offers `Z_UNHEARD_AS_OPEN`. The page's figures
-and controls are asserted in `node bench/inquiry/test.js`.
+The status service's willingness is exogenous, not a revocable ticket; an
+answering shore cannot refuse individual funded requests or terminate the
+service during a run. It offers `Z_UNHEARD_AS_OPEN` as a warning against
+confusing missing or negative record evidence with permission, not as a claim
+that Wait solves consent. The page's figures and controls are asserted in
+`node bench/inquiry/test.js`.

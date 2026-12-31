@@ -47,6 +47,10 @@ check('gifts, requests, replies and fees reconcile across varied fields',()=>{
       }
       for(const s of [A,B]) {
         assert.ok(s.q>=0&&s.q<=p.max);
+        assert.equal(s.gaveAfterEmpty+s.gaveAfterExpired+s.gaveAfterLive,
+          world==='wait'||world==='posted'?s.gave:0);
+        const tail=r['series'+s.id].slice(-50);
+        near(s.tail,tail.reduce((a,b)=>a+b,0)/tail.length);
         assert.equal(s.noes,s.pushSent+s.unfundedNo);
         assert.ok(s.lostReplyPaid+s.unusedPostPaid<=s.answerPaid+1e-8);
         const own=r.events.filter(e=>e.who===s.id&&e.kind==='authored');
@@ -60,15 +64,22 @@ check('gifts, requests, replies and fees reconcile across varied fields',()=>{
       }
       for(const e of r.events) if(e.kind==='gift') {
         assert.ok(e.tick>=e.heardUntil);
-        if(world==='wait'||world==='posted') assert.ok(e.tick<e.freshUntil);
+        if(world==='wait'||world==='posted') {
+          assert.ok(e.tick<e.freshUntil);
+          assert.ok(['Empty','Expired','Live'].includes(e.freshKind));
+          const records=r.events.filter(x=>x.who===e.who&&x.kind==='record'&&x.tick<=e.tick);
+          const last=records[records.length-1];
+          assert.equal(e.freshKind,last.freshKind);assert.equal(e.freshUntil,last.freshUntil);
+        }
       }
     }
 });
-const one={world:'wait',everyB:0,lost:0,startA:.7,startB:.7,ticks:12,lag:5,freshness:24};
+const one={world:'wait',everyB:0,queryB:false,lost:0,startA:.7,startB:.7,ticks:12,lag:5,freshness:24};
 check('request at 1, snapshot at 6, receipt at 11, deadline equality wins over timeout',()=>{
   const r=M.run({...one,timeout:10},true), q=r.queries[0];
   assert.equal(q.at,1);assert.equal(q.snapshot.asOf,6);assert.equal(q.arrived,11);
   assert.equal(q.timedOut,false);assert.equal(r.A.freshUntil,30);
+  assert.equal(q.snapshot.version,0);assert.equal(r.A.gaveAfterEmpty,1);assert.equal(r.A.heardUntil,0);
   assert.deepEqual(r.events.filter(e=>e.kind==='gift').map(e=>e.tick),[12]);
   near(r.A.requestPaid,.006);near(r.B.answerPaid,.004);near(r.A.answerPaid,0);
 });
@@ -108,6 +119,7 @@ check('a lost request incurs no answer at the recipient; no gift merely on timeo
 check('partial funding cannot send a prepaid request or a gift',()=>{
   const r=M.run({...one,startA:.008,fallowA:.008,world:'posted',ticks:60});
   assert.equal(r.A.requestSent,0);assert.equal(r.A.gave,0);assert.ok(r.A.unfundedRequest>0);
+  near(r.A.requestPaid,0);near(r.A.answerPaid,0);near(r.A.unusedPostPaid,0);
 });
 check('a status answer copies an existing dated no without amendment',()=>{
   let found=false;
@@ -121,6 +133,36 @@ check('a status answer copies an existing dated no without amendment',()=>{
     }
   }
   assert.ok(found);
+});
+check('query and gift clocks are independent; answering remains a separate switch',()=>{
+  const p={world:'wait',seed:41,lost:0,everyA:0};
+  const a=M.run(p),b=M.run({...p,queryA:false});
+  assert.deepEqual([a.A.gave,a.A.requestSent,a.B.gave,a.B.requestSent],[0,21,47,19]);
+  assert.deepEqual([b.A.gave,b.A.requestSent,b.B.gave,b.B.requestSent],[0,0,45,18]);
+  assert.ok(b.A.replySent>0);
+  const noQuery=M.run({...one,world:'ask',queryA:false});
+  assert.equal(noQuery.A.requestSent,0);assert.ok(noQuery.A.gave>0);
+});
+check('fresh reports do not amend a live no; after expiry they may release the giver’s pause',()=>{
+  let expired=0,live=0;
+  for(let seed=1;seed<=16;seed++) {
+    const r=M.run({world:'wait',seed,lost:0},true);
+    for(const e of r.events.filter(e=>e.kind==='gift')) {
+      assert.ok(e.tick>=e.heardUntil);assert.ok(e.tick<e.freshUntil);
+      const reads=r.queries.filter(q=>q.from===e.who&&q.reply==='arrived'&&q.arrived<=e.tick);
+      assert.ok(reads.length);
+      const q=reads[reads.length-1];
+      if(e.freshKind==='Expired') {
+        assert.ok(q.snapshot.version>0&&q.snapshot.until<=q.snapshot.asOf);
+        expired++;
+      }
+      if(e.freshKind==='Live') {
+        assert.ok(q.snapshot.until>q.snapshot.asOf&&e.tick>=q.snapshot.until);
+        live++;
+      }
+    }
+  }
+  assert.ok(expired>0&&live>0);
 });
 // Headline counts are exact for seeds 1..1000, 600 ticks, two-way defaults.
 const keys=['dead','rooted','requests','replies','arrived','timeouts'];
@@ -150,16 +192,43 @@ check('scattered-loss fees and total-loss isolation',()=>{
   near(p.unusedPostPaid,138.940);
   const a=results[1][2];
   near(a.lostReplyPaid,3.132);
-  for(const r of results[3].slice(2)) {assert.equal(r.bothReady,1000);assert.equal(r.rooted,0);}
+  for(const r of results[3].slice(2)) {assert.equal(r.bothReady,1000);assert.equal(r.tailBothReady,1000);assert.equal(r.rooted,0);}
   near(results[3][3].unusedPostPaid,400);
 });
 check('nobody talks and a slower gift clock are controls, not query policies',()=>{
   const mute=M.ensemble({world:'push',speak:false});
-  assert.equal(mute.dead,840);assert.equal(mute.requests,0);near(mute.noPaid,0);
+  assert.equal(mute.dead,840);assert.equal(mute.tailDead,717);assert.equal(mute.requests,0);near(mute.noPaid,0);
   const slow=M.ensemble({world:'push',everyA:24,everyB:24});
-  assert.deepEqual(picked(slow,['dead','gave','rooted']),[0,46268,28068]);
+  assert.deepEqual(picked(slow,['dead','tailDead','tailDrained','tailBothReady','gave','rooted']),[0,0,185,682,46268,28068]);
+  const faster=M.ensemble({world:'push',everyA:18,everyB:18});
+  assert.deepEqual(picked(faster,['dead','tailDead','tailDrained','tailBothReady','rooted']),[0,25,283,582,35555]);
+  assert.equal(M.ensemble({world:'wait',everyA:24,everyB:24}).rooted,7535);
   const block=M.ensemble({world:'push',everyA:24,everyB:24,outage:24});
-  assert.deepEqual(picked(block,['dead','rooted']),[0,27845]);
+  assert.deepEqual(picked(block,['dead','tailDead','rooted']),[0,0,27845]);
   assert.equal(results[0][2].gave,48150);
+});
+check('final tick and 50-tick means are different, like-for-like with Heard',()=>{
+  assert.deepEqual(results[0].map(r=>picked(r,['tailDead','tailDrained','tailBothReady','tailSplit'])),
+    [[606,905,79,207],[360,894,91,438],[0,388,381,351],[0,402,349,332]]);
+  assert.deepEqual(results[1].map(r=>r.tailDead),[624,330,3,2]);
+  let end=0,tail=0;
+  for(let seed=1;seed<=1000;seed++) {
+    const r=H.run({seed,say:'once',rest:'open',lost:.5});
+    end+=+(Math.min(r.A.q,r.B.q)<.05);tail+=+(Math.min(r.A.tail,r.B.tail)<.05);
+  }
+  assert.deepEqual([end,tail],[522,438]);
+});
+check('read-source counts expose empty and expired records, including no authorship',()=>{
+  const [,,w,p]=results[0];
+  assert.deepEqual(picked(w,['gave','gaveAfterEmpty','gaveAfterExpired','gaveAfterLive']),[48150,12707,33384,2059]);
+  assert.deepEqual(picked(p,['gave','gaveAfterEmpty','gaveAfterExpired','gaveAfterLive']),[47716,10974,34728,2014]);
+  const mute=M.ensemble({world:'wait',speak:false});
+  assert.deepEqual(picked(mute,['dead','tailDead','rooted','gave','gaveAfterEmpty','gaveAfterExpired','gaveAfterLive']),
+    [102,30,27305,54217,54217,0,0]);
+});
+check('silent-service preset changes only B answering, not either gift or query clock',()=>{
+  const w=M.ensemble({world:'wait',answerB:false}),p=M.ensemble({world:'posted',answerB:false});
+  assert.deepEqual(picked(w,['rooted','dead','tailDead']),[17177,4,0]);
+  assert.deepEqual(picked(p,['rooted','dead','tailDead']),[16750,3,0]);
 });
 console.log(checks+' named checks passed');
