@@ -55,7 +55,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--mute
 <label>Calculate<button type="submit">Run all policies</button></label>
 </div>
 </form>
-<div class="presets"><button type="button" data-preset="default">Default</button><button type="button" data-preset="late">Late answer · seed 42</button><button type="button" data-preset="lost">Both lost · seed 104</button></div>
+<div class="presets"><button type="button" data-preset="default">Default</button><button type="button" data-preset="late">Continued inquiry · seed 42</button><button type="button" data-preset="lost">Both lost · seed 104</button></div>
 <p id="composition" class="cap" aria-live="polite"></p>
 <div id="bars" class="bars" aria-label="Disposition, as a share of stories with a promise"></div>
 <div class="legend"><span><i style="background:var(--water)"></i>Signed answer read</span><span><i style="background:var(--gold)"></i>Unresolved</span><span><i style="background:var(--wine)"></i>Unsigned release</span></div>
@@ -72,18 +72,19 @@ th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--mute
 </section>
 <div class="read">
 <h2>What is kept</h2>
-<p>In the <a href="../missed/">missed bench</a>, someone who knows a letter was written can ask after it. Here the writer sends at tick 4 and departs at tick 12. The answer may have arrived or may have been lost; the writer cannot send again. Each letter takes one to seven ticks. A witness serves only the signed record actually deposited with it. An empty answer establishes no disposition.</p>
+<p>In the <a href="../missed/">missed bench</a>, someone who knows a letter was written can ask after it. Here the writer departs at tick 12. All six worlds send a direct letter at tick 4 for every real promise (none for idle stories). The answer may have arrived or may have been lost; the writer cannot send again. Each letter takes one to seven ticks. A witness serves only the signed record actually deposited with it. A lost reply gives the door no word; an arrived empty reply reports that the archive had no record when it received the inquiry, but establishes no disposition. A signed reply supplies the authored answer, subject to the door accepting it.</p>
 <ul>
 <li><b>Letter:</b> only the direct letter.</li>
 <li><b>Witness:</b> deposit a copy, but never query the archive.</li>
-<li><b>Docket:</b> remember the expectation and ask about it, but deposit no copy.</li>
+<li><b>Docket:</b> remember the expectation and ask an empty archive, to which no copy was ever deposited.</li>
 <li><b>Both:</b> remember the expectation and deposit a copy; ask until a signed answer arrives.</li>
 <li><b>Census:</b> keep the archive but no docket; ask it at set times even if there is nothing afoot.</li>
 <li><b>Shortcut:</b> as Both, but at the deadline take missing evidence as release and cease listening, even for late answers.</li>
 </ul>
 <h2>What the bench found</h2>
-<p>At the default (2,000 mixed fields, seeds 41–2040), 1,324 promises exist. The direct letter is lost in 214. Witness alone preserves 187 otherwise-lost answers but none is read; Docket alone sends 1,284 inquiries with no additional signed answer. Both reads all 187 preserved answers, leaving 27 unresolved. Census reaches the same answers but sends 4,056 additional inquiries, all in idle stories.</p>
-<p>Shortcut has no unresolved promises on its ledger. Yet it guesses a release 40 times: 17 are actually still owed and 23 happen to have been released. Thirteen of those 40 have a surviving archived answer. The blank ledger is not evidence of better settlement.</p>
+<p>At the default (2,000 mixed fields, seeds 41–2040), 1,324 promises exist. The direct letter is lost in 214. Witness alone preserves 187 otherwise-lost answers but none is read; Docket alone sends 1,284 inquiries with no additional signed answer. These two zeros are by design: Witness never asks, and Docket asks an archive that was never given anything. Both reads all 187 preserved answers, leaving 27 unresolved. Census reaches the same answers but sends 4,056 additional inquiries, all in idle stories.</p>
+<p>Unresolved is an evaluator count, not necessarily a count the door knows. Under Letter, Witness and Census an unresolved promise looks to the door like no promise at all: no retained docket and no signed answer. The door holds a docket for 0 of 214 unresolved promises under Letter, 0 of 214 under Witness, 214 of 214 under Docket, 27 of 27 under Both and 0 of 27 under Census.</p>
+<p>Shortcut has no unresolved promises on its ledger. Yet it guesses a release 40 times: 17 are actually still owed and 23 happen to have been released. Thirteen of those 40 have a surviving archived answer. The blank ledger is not evidence of better settlement; the docket itself is retained. On seed 42 (Still owed), Both reads the answer at tick 84 after continued inquiries. Shortcut stops asking at tick 42, and no late reply arrives. To see a reply actually ignored, set the first seed to 53, Stories to Still owed and the shortcut deadline to 5, run the policies and select Shortcut: it guesses at tick 17 and ignores an owed answer at tick 19.</p>
 <p>On 10,000 owed stories, one deposited copy leaves 233 unresolved: 230 with neither original route surviving, three with a surviving unread witness. Two copies leave 33; three leave 11; four leave four. The independent-loss floor for destruction of every authored carrier is p<sup>copies+1</sup> in archive worlds (2.25% with one copy at p = 0.15). This is a probability, not a guaranteed empirical count. Across eight 1,000-field blocks the one-copy Both policy leaves 18–38 unresolved.</p>
 <h2>Beside Jonathan</h2>
 <p>Jonathan promises David a word either way, and also asks that kindness not be cut off from his house (1 Samuel 20). The latter question has another keeper after Jonathan is gone: in 2 Samuel 9 David asks whether anyone remains of Saul's house. The fact that he asks precedes his knowing whom he will find. Remembering the question is different from keeping its answer.</p>

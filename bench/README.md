@@ -807,7 +807,7 @@ independent one-to-seven-tick roads at 15% loss. The prior docket, when
 kept, says which promise needs its disposition recovered, not what that
 disposition is. The other record is an archived copy of the signed
 answer, owed or released. The witness may relay it but cannot author
-another. Nothing written or stored is not evidence of release.
+another. The absence of a written or stored record is not evidence of release.
 
 Default 2,000 mixed fields (seeds 41–2040; 614 owed, 710 released, 676
 idle), 90 ticks, one deposit where enabled, inquiry every 15 ticks:
@@ -825,9 +825,21 @@ Disposition counts partition the 1,324 real promises (a lucky guess is
 still unsigned). Source lost means no directly sent or deposited copy
 arrives. Witness unread means an archived answer has not been accepted
 by the door. Letter counts are dispatched packets, including losses.
+Witness and Docket recover no additional answers by design: Witness
+never asks, and Docket asks an archive that was never given anything.
+
+Unresolved is an evaluator count. Under Letter, Witness and Census an
+unresolved promise looks to the door like no promise at all: neither
+a retained docket nor a signed answer. The door holds a docket for
+0 of 214 unresolved promises under Letter, 0 of 214 under Witness,
+214 of 214 under Docket, 27 of 27 under Both and 0 of 27 under Census.
+
 Shortcut assumes release at tick 42 and ignores late evidence; its
-empty docket is not proof of fulfillment. On seed 42, Both reads the
-owed answer at tick 84 while Shortcut has already assumed release.
+empty unresolved ledger is not proof of fulfillment. The docket is
+still retained. On seed 42 (owed), Both reads the answer at tick 84
+after continued inquiries; Shortcut stops asking at tick 42 and no
+late reply arrives. On seed 53 (owed, expiry 5), Shortcut guesses at
+tick 17 and actually rejects a signed answer at tick 19.
 
 On 10,000 owed fields (seeds 41–10040), Both with one, two, three or
 four deposited copies leaves 233, 33, 11, 4 unresolved; of these 230,
@@ -850,5 +862,5 @@ obligation for its discharge. Detect by asking whether release was
 authored or only its evidence is missing. Repair by retaining the
 expectation and the answer separately, and not treating a timeout as
 authorization. Reads Jonathan's enduring request beside David's later
-inquiry (1 Sam 20; 2 Sam 9). `node bench/remembrance/test.js` runs 22
+inquiry (1 Sam 20; 2 Sam 9). `node bench/remembrance/test.js` runs 24
 checks, including the 10,000-field and fresh-seed controls by default.

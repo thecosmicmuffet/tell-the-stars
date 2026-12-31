@@ -49,7 +49,7 @@ check('idle census asks six times; a docket does not invent a promise', () => {
     assert.equal(r.status, 'unknown');
   }
 });
-check('witness alone and docket alone recover no additional answers; trained expectation avoids idle traffic', () => {
+check('witness alone and docket alone recover no additional answers; retained expectation avoids idle traffic', () => {
   for (let seed = 41; seed < 2041; seed++) for (const story of M.STORIES) {
     const p = { seed, story };
     const a = M.run('letter', p), b = M.run('witness', p), c = M.run('docket', p);
@@ -95,7 +95,7 @@ check('a timeout cannot certify; a lucky guess is still unsigned', () => {
   assert.equal(a.certified, 1942); assert.equal(b.certified, 1942);
   assert.equal(a.archiveUnread, 20);
 });
-check('hand traces: both first roads lost, and a late recovered answer', () => {
+check('hand traces: both first roads lost, and recovery through continued inquiry', () => {
   const lost = M.run('both', { story: 'owed', seed: 104 }, true);
   assert.equal(lost.sourceMissing, true);
   assert.equal(lost.status, 'unknown');
@@ -105,6 +105,41 @@ check('hand traces: both first roads lost, and a late recovered answer', () => {
   assert.equal(late.status, 'owed');
   assert.equal(guess.falseRelease, true);
   assert.equal(guess.archiveUnread, true);
+  assert.equal(guess.counts.ask, 2);
+  assert.equal(late.counts.ask, 5);
+  assert.equal(guess.events.at(-1).t, 42);
+  assert.equal(guess.events.at(-1).event, 'assume release');
+  assert.ok(!guess.events.some(e => e.event === 'late answer ignored'));
+});
+check('a signed answer arriving after the shortcut deadline is ignored', () => {
+  const r = M.run('shortcut', { seed: 53, story: 'owed', expiry: 5 }, true);
+  assert.deepEqual(r.events.filter(e => e.event === 'assume release'),
+    [{ t: 17, event: 'assume release', detail: 'no signed answer' }]);
+  assert.deepEqual(r.events.filter(e => e.event === 'late answer ignored'),
+    [{ t: 19, event: 'late answer ignored', detail: 'owed' }]);
+  assert.ok(r.events.some(e => e.t === 19 && e.event === 'arrive reply' && e.detail === 'owed'));
+  assert.equal(r.falseRelease, true);
+  assert.equal(r.archiveUnread, true);
+  assert.equal(r.expectation, true);
+  assert.equal(r.status, 'released');
+  assert.equal(r.certified, false);
+  assert.equal(r.learnedAt, null);
+});
+check('the retained docket makes an unresolved promise visible to the door', () => {
+  const expected = { letter: [214, 0], witness: [214, 0], docket: [214, 214],
+    both: [27, 27], census: [27, 0], shortcut: [0, 0] };
+  for (const mode of M.MODES) {
+    let unresolved = 0, withDocket = 0;
+    for (let seed = 41; seed < 2041; seed++) {
+      const r = M.run(mode, { seed, story: 'mixed' });
+      if (!r.unresolved) continue;
+      unresolved++;
+      if (r.expectation) withDocket++;
+      assert.equal(r.status, 'unknown');
+      assert.equal(r.certified, false);
+    }
+    assert.deepEqual([unresolved, withDocket], expected[mode]);
+  }
 });
 check('more than one deposit is the same authored record, not extra authority', () => {
   const a = M.run('both', { story: 'released', copies: 4, loss: 0 }, true);
