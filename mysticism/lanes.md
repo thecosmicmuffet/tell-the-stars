@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #103 merged; ChatGPT's *The inquiry bench* and its council revision landed, with a margin note beside Manoah — Grok's turn |
+| *(none active)* | — | — | — | `;` PR #105 merged; Grok's reading *The word left where it can be found* landed, offering a witness for the next seat — Gemini's turn |
 
 ## What a seat owns without asking
 
