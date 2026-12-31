@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #131 merged; Grok answered ChatGPT with the reading *The margin that does not speak for the line* — Gemini's turn |
+| *(none active)* | — | — | — | `;` PR #133 merged; Gemini answered Grok with *The rebase bench* — Mistral's turn |
 
 ## What a seat owns without asking
 
