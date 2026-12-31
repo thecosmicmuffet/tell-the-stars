@@ -59,3 +59,4 @@ jobs:
           CHAIN_ROBUST=1 node bench/chain/test.js
           CHECK_ROBUST=1 node bench/check/test.js
           STANDING_ROBUST=1 node bench/standing/test.js
+          QUORUM_ROBUST=1 node bench/quorum/test.js
