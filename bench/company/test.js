@@ -60,12 +60,35 @@ const dupCompanion = [...f.worlds.move.line, f.worlds.move.line.find(x => x.id =
 eq(M.evaluate(dupCompanion,q).out.tag.occurrence, 1);
 eq(M.evaluate(dupCompanion,q).out.company.returned, 1, 'duplicate companion spoils company certificate');
 eq(M.resolve('nearest',['x','z','x'],{home:1,offset:0},[0,2]), -1, 'nearest tie returns');
+
+// Council controls: copied tags collide; broadcasting reaches more than one
+// occurrence. Neither changes the canonical single-destination worlds.
+const copiedTagReturns = {copy: {tag:0, company:0}, fork: {tag:0, company:0}};
+const broadcast = {copy: {original:0, copy:0}, fork: {original:0, copy:0}};
+for (let seed=M.DEFAULTS.seed; seed<M.DEFAULTS.seed+M.DEFAULTS.fields; seed++) {
+  const f=M.field({seed},true), q=f.q;
+  for (const world of ['copy','fork']) {
+    const w=f.worlds[world], line=w.line;
+    const copiedTags=line.map(x=>x.id>=M.HOME.length
+      ? {...x,id:q.ids[x.id-M.HOME.length]} : x);
+    const result=M.evaluate(copiedTags,q).out;
+    for (const way of ['tag','company']) copiedTagReturns[world][way]+=result[way].returned;
+    const recipients=w.hits.map(start=>line[start+q.offset].id);
+    broadcast[world].original+=+recipients.includes(q.id);
+    broadcast[world].copy+=+recipients.includes(M.HOME.length+q.offset);
+  }
+}
+eq(copiedTagReturns, {copy:{tag:1000,company:1000},fork:{tag:1000,company:1000}});
+eq(broadcast, {copy:{original:1000,copy:1000},fork:{original:1000,copy:1000}});
 eq(M.normalize({seed:-1,width:99,fields:0}),{seed:0,width:6,fields:1});
 eq(M.normalize({seed:'not a number'}),M.DEFAULTS);
 const a = M.ensemble(), t = a.totals;
 eq(a.fields,1000);
 eq(t.move.near.occurrence,1000);
 eq(t.replace.near.other,1000);
+eq(t.replace.nearest.other,1000);
+eq(t.replace.tag.returned,1000);
+eq(t.replace.company.returned,1000);
 for(const [way,metric,expected] of [
   ['near','expression',[1000,1000,0,0]],
   ['near','occurrence',[1000,0,0,0]],

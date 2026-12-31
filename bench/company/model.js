@@ -68,7 +68,9 @@
     return q.ids.every((id, j) => tags[at - q.offset + j] === id);
   }
   function resolve(way, words, q, hits, tags) {
-    // No hidden evaluator identity enters the four text-only policies.
+    // The four non-tag policies use received words and numbered positions,
+    // with the message's phrase/expected word and old seat as applicable.
+    // They never see the evaluator's occurrence tags.
     if (way === 'slot') return q.home < words.length ? q.home : -1;
     if (way === 'word') return words[q.home] === q.expected ? q.home : -1;
     if (way === 'near') return hits.length === 1 ? hits[0] + q.offset : -1;

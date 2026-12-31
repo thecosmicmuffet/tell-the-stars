@@ -671,7 +671,10 @@ nearest exact phrase, anchor tag or ordered company tags. The four measures
 are old numeric seat, original occurrence, original ordered adjacent
 company, and unchanged expression. They overlap and all use the same
 denominator of attempts, even if the target is gone. Return is a distinct
-outcome, not a wrong landing; text-only messages cannot see the tags.
+outcome, not a wrong landing. The four non-tag resolvers use received words
+and numbered positions, with the message's phrase, expected word and old seat
+as applicable. Unique phrase uses the phrase and received words; nearest
+phrase also uses the old seat. None of the four receives occurrence tags.
 
 Four words, 1,000 trials (seeds 41–1040):
 
@@ -685,13 +688,20 @@ Four words, 1,000 trials (seeds 41–1040):
 In 10,000 trials, nearest phrase reaches 9,882 originals in Copy and 85 in
 Fork, returning 33 in each. Eight disjoint 1,000-trial seed blocks give ranges of
 982–992 and 7–16. These figures depend on the corpus and edit distribution;
-the paired indistinguishability does not. For equal weighting of Copy and
-Fork, any resolver with only their identical visible evidence reaches the
-original in at most half the attempts. Two-word phrases already cause 261
+the paired indistinguishability does not. For equally weighted Copy/Fork
+pairs with identical non-tag inputs and no side information, a resolver
+choosing one place or returning the message reaches the original in at most
+half the attempts (in expectation for randomized choices). Sending to all
+matching places can reach the original in both worlds, but also the copy.
+In Replace no original remains: at the defaults both tag policies return
+all messages, while unique and nearest phrase reach replacements. Two-word
+phrases already cause 261
 returns in 10,000 Still trials due to repetition. Split keeps the anchor
 but not its company; Alter keeps the company but not the expression.
 
 Tags are free and trustworthy by assumption, not an authentication scheme.
+If copies retain the original tags, both tag policies return all 1,000
+default messages in each of Copy and Fork, rather than choosing a duplicate.
 A company is contiguous ordered membership, not semantic meaning.
 The model does not assign rights or obligations to an expression or its
 copies. The offering is `Z_LIKENESS_AS_IDENTITY`: a likeness counts as proof
