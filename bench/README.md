@@ -1248,3 +1248,13 @@ causal scheduling and hidden-truth isolation, exact default results,
 capacity controls, missing proof, fresh blocks and the 10,000-history run,
 contact/engagement accounting, a test-only witnessed-first priority control,
 and removal on chance visits with food/acknowledgment overlap.
+
+## Affordable no — offered
+
+*An invitation is only as free as its no is cheap.* A reading in `mysticism/gemara/grok.md`, with no bench yet.
+
+In [Seek](seek/), under Witnessed, 1,988 invitations arrive and 1,529 are acknowledged. The 459 who receive one and don't engage are counted with the 1,316 never reached among the unacknowledged, so acknowledgments peak when nobody declines. That follows from the rule and is not a fault in Seek, but a successor that scores acceptance should keep a free refusal apart from a lost letter.
+
+Reads 2 Samuel 9, 16 and 19: Mephibosheth is fetched to the king's table, and Barzillai, in the next scene, declines the same king's offer of a place at his board and goes home blessed. Proposes handing over what is owed apart from the invitation, recording who supplied an address, and, after a refusal, leaving the door's address with the person instead of keeping theirs.
+
+Offers `Z_YES_AS_WELCOME`: taking acceptance of an offer as evidence that it was welcome, without asking what refusal would have cost.
