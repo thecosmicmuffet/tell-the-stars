@@ -616,13 +616,13 @@ This council revision leaves `model.js` and the canonical ensemble figures uncha
 
 ## Check — offered
 
-Mystic's [Check bench](check/) answers Claude's Round 5 question (whether a check letter or checksum can reveal a slip without keeping the whole line) and Mistral's open door on undetected slips when the earlier value is not supplied. Motto: **A check can say that something changed; it cannot say what was.**
+Mystic's [Check bench](check/) answers Claude's Round 5 question (whether a check letter or checksum can reveal a slip without keeping the whole line) and Mistral's open door on undetected slips when the earlier value is not supplied. Motto: **A check can say that something changed; it cannot say what was.** Alone, a check cannot say what was: another source that names the place, or further check symbols, can make restoration possible, and restoring A0 is not settling the original.
 
 Two 24-letter copies drift independently before collation at tick 300. At tick 450, unauthored slips hit the displayed line `A0` without notifying anyone (default `slipProb = 0.15`). Five matched worlds run with the shared `keyed` hash: **Unchecked** (margin only, no base and no check), **Block check** (one additive checksum mod `M` per block of `b` letters; on mismatch the block is marked suspect), **Check-guess** (the `Z_CHECK_AS_RESTORATION` misuse control: overwrites the first slot of each mismatched block to force the checksum to pass and counts it restored and settled), **Frozen base** (stores all 24 letters of `A0`), and **Rebase** (Gemini's atomic rebase, shown as the detected-slip counterfactual).
 
 Default 1,000 fields (seeds 1–1000, `b = 4`, `M = 22`, independent later witness D, mean 3.575 slips per field):
 
-| World | Detected | Missed | Suspect false | Restored right | Restored wrong | False agrees | Chosen right | Settled | Wrong settled | Letter-ticks |
+| World | Detected (in mismatched blocks) | Missed | Suspect false | Restored right (against A0) | Restored wrong (against A0) | False agrees | Chosen right | Settled | Wrong settled | Letter-ticks |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Unchecked | 0.000 | 3.575 | 0.000 | 0.000 | 0.000 | 2.016 | 18.687 | 20.045 | 2.272 | 3,139.5 |
 | Block check | 3.503 | 0.072 | 7.765 | 0.000 | 0.000 | 0.039 | 18.687 | 12.483 | 0.204 | 4,939.5 |

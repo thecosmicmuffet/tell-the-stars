@@ -248,6 +248,27 @@ check('live page has required regions, scroll hints, offering, and valid inline 
   new vm.Script(scripts[0][1], { filename: 'check-inline.js' });
 });
 
+check('ensemble seeds wrap at 1,000,000 instead of repeating the clamped seed', () => {
+  const wrapped = M.runBatch({ seed: 999999 }, 24);
+  const repeated = M.runBatch({ seed: 999999 }, 1);
+  assert.notDeepStrictEqual(wrapped.modes.check, repeated.modes.check);
+  const manual = {};
+  M.MODES.forEach((m) => { manual[m] = {}; });
+  for (let i = 0; i < 24; i += 1) {
+    const all = M.runAll({ seed: (999999 + i) % 1000000 }, false, null);
+    M.MODES.forEach((m) => {
+      Object.keys(all[m]).forEach((k) => {
+        if (typeof all[m][k] === 'number' && k !== 'length') manual[m][k] = (manual[m][k] || 0) + all[m][k];
+      });
+    });
+  }
+  M.MODES.forEach((m) => {
+    Object.keys(manual[m]).forEach((k) => {
+      assert.ok(Math.abs(manual[m][k] / 24 - wrapped.modes[m][k]) < 1e-9, m + ' ' + k);
+    });
+  });
+});
+
 if (ROBUST) {
   check('robust 10,000-field independent ensemble matches published figures', () => {
     const out = M.runBatch({ seed: 100000 }, 10000);
