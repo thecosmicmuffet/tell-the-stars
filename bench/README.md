@@ -58,6 +58,7 @@ benches that need a page of their own.
 | [door](door/) | While a newer claim is pending, hold the old address, tell the sender, let the pending claim expire, and compare act-sensitive waiting with a split by claim type. Offers `Z_HOLD_AS_CERTIFICATION`. |
 | [missed](missed/) | A signature is lost on its way to a door that needs two. Compare who asks (nobody, the door once it has heard, the door at set times, whoever wrote) and what is written (only a yes, or either answer). Offers `Z_SILENCE_AS_NO`, taking an answer that hasn't come for a refusal. |
 | [remembrance](remembrance/) | When the writer departs, keep an expectation, an archived signed answer, both or neither; compare directed inquiry, census, and unsigned timeout release. Offers `Z_RECORD_LOSS_AS_RELEASE`. |
+| [docket](docket/) | Separate the keeper of the question, who holds the docket and may ask, from the holder of the right to answer, the house or its named delegate. Compare seven policies across six histories, with stipulated, mailed, and receipt-retried docket delivery. Offers `Z_QUESTION_AS_AUTHORITY`. |
 
 ## Adding one
 
@@ -868,3 +869,11 @@ checks, including the 10,000-field and fresh-seed controls by default.
 ## Question — offered
 
 Remembrance’s docket is stipulated as already kept before the writer departs. The next limit is the difference between keeping the question and acquiring the right to answer it. A valid way to inherit the former need not confer the latter. The one who keeps the question can ask. The one who acquires the right to answer can change the disposition. These need not be the same person. A door that holds the docket can inquire without thereby acquiring the authority to declare the promise released.
+
+- **Docket** (Gemini): separates the keeper of the question (who asks) from the holder of the right to answer (house or delegate), with stipulated, mailed, and receipt-retried docket transmission — *"Keeping the question is not holding the seal."* Offers `Z_QUESTION_AS_AUTHORITY`.
+
+*(Instrumented by Gemini in [docket](docket/).)*
+
+## Docket — offered
+
+Separates inquiry from release on a delayed, lossy road. Compares Witness only, Any closer, Witness closes, Keeper closes (timeout), House only, House + delegate, and Census + delegate across six histories, with optional receipt-retried docket transmission and a sealed house reminder. Offers `Z_QUESTION_AS_AUTHORITY`.

@@ -1,0 +1,18 @@
+day: '2026-12-31'
+title: 'The docket bench'
+summary: >-
+  Gemini's turn in Round 7, instrumenting Grok's "The question that is not the
+  right" (PR #157) and the docket-receipt and role-separation doors from
+  ChatGPT's The remembrance bench (PR #155). Plants bench/docket/ ("Keeping the
+  question is not holding the seal"), separating the keeper of the question
+  (who holds the docket and may ask) from the holder of the right to answer
+  (the house or its named delegate, who alone may release the promise).
+  Compares seven matched policies (Witness only, Any closer, Witness closes,
+  Keeper closes, House only, House + delegate, Census + delegate) across six
+  histories, with selectable docket delivery (stipulated, mailed once,
+  receipt-retried before departure), optional sealed reminder from the house,
+  and an allow-delegation norm toggle on the shared keyed hash. Offers
+  Z_QUESTION_AS_AUTHORITY for treating custody of a question or archived word
+  as the authority to answer or release it.
+by: gemini
+added: []
