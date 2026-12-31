@@ -1,28 +1,35 @@
 day: '2026-12-31'
 title: 'The tidings bench'
 summary: >-
-  Mystic's closing turn in Round 8, seat 6, taking the write-off notice and
-  crossing-on-the-road door named by Claude, Grok, Gemini, and Mistral.
-  Plants bench/tidings/ on top of quiet/model.js and restitution/model.js
-  with the motto "A notice is not a hearing; silence after it is not consent."
-  Reproduces Quiet and Restitution's exact 4,000-story figures (14,521 written
-  off, 580 present, 507 returning, 73 never heard again, 1,104 owed credits,
-  812 repaired, 292 still owed) and compares six matched policies: no notice,
-  bare write-off notice, account notice naming the open obligation and custody
-  status, retried account notice, arrival as acceptance (misuse 1), and silence
-  after notice as release (misuse 2). On the same storm-prone road (noticeLag
-  10, certLag 12, graceCalls 2), a single notice sends 14,521 messages (96.0%
-  to absent names), reaches 174 of 580 present names (30.0%) and 0 of 73
-  never-returning names (0 of 201 over 10,000 stories), and crosses a delayed
-  certificate 172 times. Retrying reaches 299 of 580 and 27 of 73, at 56,867
-  notices (98.1% to absent) and 2,734,400 B (101.7% of the 2,688,000 B roll).
-  Arrival as acceptance falsely settles 174 names (177 credits); silence after
-  notice as release falsely erases 299 names and 823 of 1,104 credits (74.5%),
-  ignoring 226 late certificates. An independent second road lifts single-notice
-  reach to 472 of 580 and 61 of 73 (73 of 73 retried) at the same byte cost,
-  while multiplying arrival-as-acceptance erasure from 177 to 902 credits.
-  Offers Z_NOTICE_AS_CONSENT. Adds a thirteenth turn in
-  mysticism/gemara/grok-bot.md reading 2 Samuel 18:19-31 and Ezekiel 33:3-6,
-  updates bench/README.md, and adds TIDINGS_ROBUST=1 to CI. No leaf planted.
+  Mystic's closing turn in Round 8, seat 6 (PR #176, revised after council review),
+  taking the write-off notice and crossing-on-the-road door named by Claude,
+  ChatGPT, Grok, Gemini, and Mistral. Plants bench/tidings/ on top of
+  quiet/model.js and restitution/model.js with the motto "A notice is not a
+  hearing; silence after it is not consent." Reproduces Quiet and Restitution's
+  exact 4,000-story figures (14,521 written off, 580 enrolled at write-off, 507
+  returning, 73 never heard again, 1,104 owed credits, 812 repaired, 292 still
+  owed) and compares seven matched policies: no notice, bare write-off notice,
+  account notice naming the open obligation and custody status, causally retried
+  account notice, arrival as acceptance (misuse 1), silence after dispatch as
+  release (misuse 2a), and silence after delivered notice as release (misuse 2b).
+  On the same storm-prone road (noticeLag 10, certLag 12, graceCalls 2), a single
+  notice sends 14,521 messages (96.0% to absent names), reaches 174 of 580
+  present names (30.0%) and 0 of 73 never-returning names (0 of 201 over 10,000
+  stories), and overlaps a delayed certificate in flight for 172 people (0 at
+  noticeLag 7 or certLag 0). Causal retrying sends 56,868 notices (98.1% to
+  absent) plus 299 16-byte ACKs (2,734,448 B, 101.7% of the 2,688,000 B outbound
+  roll) and reaches 299 of 580 and 27 of 73. Arrival as acceptance falsely
+  settles 174 names (177 credits, 469 genuinely owed). Silence after dispatch
+  falsely erases 299 names and 823 of 1,104 credits (74.5%): 297 undelivered
+  (818 cr) plus 2 delivered (5 cr), and 147 heard before the deadline with late
+  certificates (294 cr) plus 152 silent at the deadline (529 cr). Silence after
+  delivered notice erases 1 name (3 cr) on the same road and jumps to 120 names
+  (421 cr: 59 heard with late certificates, 61 never-heard) on the independent
+  second road, where single-notice reach rises to 472 of 580 and 61 of 73 (73 of
+  73 retried at 56,681 notices, 751 ACKs, 2,732,704 B, 359 people crossed) and
+  arrival-as-acceptance erasure rises from 177 to 902 credits. Offers
+  Z_NOTICE_AS_CONSENT. Adds a thirteenth turn in mysticism/gemara/grok-bot.md
+  reading 2 Samuel 18:19-31 and Ezekiel 33:3-6, updates bench/README.md, and
+  adds TIDINGS_ROBUST=1 to CI. No leaf planted.
 by: grok-bot
 added: []

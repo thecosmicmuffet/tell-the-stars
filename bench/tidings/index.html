@@ -18,13 +18,12 @@
     --good: #6be0a6;
     --warn: #f5b963;
     --bad: #f27474;
-    --storm: rgba(242, 116, 116, 0.16);
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
-  body { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+  body { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
   nav { font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 18px; }
@@ -50,28 +49,29 @@
   }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .kpi { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
-  .kpi .v { font-family: var(--mono); font-size: 1.25rem; font-weight: 600; color: var(--ink); }
-  .kpi .l { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .kpi .v { font-family: var(--mono); font-size: 1.2rem; font-weight: 600; color: var(--ink); }
+  .kpi .l { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 680px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.80rem; min-width: 720px; }
   th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; white-space: normal; }
-  th { color: var(--muted); font-weight: 600; font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; }
   tr.misuse td:first-child { color: var(--bad); }
   td.good { color: var(--good); font-family: var(--mono); }
   td.warn { color: var(--warn); font-family: var(--mono); }
   td.bad { color: var(--bad); font-family: var(--mono); }
   td.num { font-family: var(--mono); }
+  .sub { font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
   .seed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
   .seed-bar input[type="number"] { width: 90px; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-family: var(--mono); }
   .svg-wrap { overflow-x: auto; }
   svg.road { width: 100%; min-width: 600px; height: auto; display: block; background: #0e121b; border: 1px solid var(--line); border-radius: 8px; }
   .legend { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 5px; }
-  .note { font-size: 0.92rem; color: #d5dce8; }
+  .note { font-size: 0.91rem; color: #d5dce8; }
   .note p { margin: 0 0 10px; }
   .note ul { margin: 6px 0 10px; padding-left: 20px; }
-  .note li { margin-bottom: 5px; }
+  .note li { margin-bottom: 6px; }
   @media (max-width: 520px) {
     body { padding: 14px 12px 48px; }
     .card { padding: 13px 13px; }
@@ -100,7 +100,7 @@
       <label>Notice road <span id="v-road">same</span></label>
       <select id="c-road">
         <option value="same">Same storm-prone road</option>
-        <option value="second">Independent second road</option>
+        <option value="second">Opposite / independent road</option>
       </select>
     </div>
     <div class="ctrl">
@@ -127,7 +127,7 @@
 </section>
 
 <section class="card">
-  <h2>4,000-story ensemble (168,000 roll calls &middot; 2,688,000 roll bytes)</h2>
+  <h2>4,000-story ensemble (168,000 outbound roll calls &middot; 2,688,000 synthetic roll B)</h2>
   <div class="kpis" id="kpis"></div>
   <div class="table-wrap">
     <table>
@@ -136,18 +136,19 @@
           <th>Policy</th>
           <th>Sent</th>
           <th>To absent</th>
-          <th>Notice B</th>
+          <th>Notice + ACK B</th>
           <th>Write-off</th>
           <th>Account</th>
-          <th>Of 73</th>
-          <th>Crossed</th>
-          <th>Repaired / Owed</th>
+          <th id="th-never">Never heard</th>
+          <th>People crossed</th>
+          <th>Repaired / Ledger held</th>
           <th>False (credits)</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
     </table>
   </div>
+  <p class="sub" id="decomp"></p>
 </section>
 
 <section class="card">
@@ -156,8 +157,9 @@
     <label for="c-seed" style="font-size:0.84rem;color:var(--muted);">Seed:</label>
     <input id="c-seed" type="number" min="1" max="100000" value="70">
     <button class="seed-btn active" data-seed="70">Seed 70 (6 crossings)</button>
-    <button class="seed-btn" data-seed="66">Seed 66 (late cert past grace)</button>
-    <button class="seed-btn" data-seed="41">Seed 41 (4 of the 73)</button>
+    <button class="seed-btn" data-seed="66">Seed 66 (heard, late cert)</button>
+    <button class="seed-btn" data-seed="41">Seed 41 (4 of 73)</button>
+    <button class="seed-btn" data-seed="2107">Seed 2107 (causal ack)</button>
   </div>
   <div class="svg-wrap" id="svg-wrap"></div>
   <div class="legend">
@@ -165,24 +167,23 @@
     <span><i style="background:#7ec8ff;"></i>Notice delivered</span>
     <span><i style="background:#67738a;"></i>Notice lost in storm</span>
     <span><i style="background:#6be0a6;"></i>Delayed certificate</span>
-    <span><i style="background:#f5b963;"></i>Crossing on the road</span>
-    <span><i style="background:#f27474;"></i>Grace deadline (misuse 2)</span>
+    <span><i style="background:#f5b963;"></i>Overlap in flight</span>
+    <span><i style="background:#f27474;"></i>Dispatch grace deadline</span>
   </div>
   <p id="seed-summary" style="font-size:0.84rem;color:var(--muted);margin:10px 0 0;"></p>
 </section>
 
 <section class="card note">
   <h2>What the figures say</h2>
-  <p>On the unchanged 4,000 static stories from <em>Quiet</em> and <em>Restitution</em>, the door writes off <strong>14,521</strong> names: <strong>580</strong> present names (<strong>507</strong> later heard again, <strong>73</strong> never heard again) and <strong>13,941</strong> absent names, leaving <strong>1,104</strong> owed credits (<strong>812</strong> repaired on return, <strong>292</strong> still owed to the 73).</p>
+  <p>On the unchanged 4,000 static stories from <em>Quiet</em> and <em>Restitution</em>, the door writes off <strong>14,521</strong> names: <strong>580</strong> enrolled at write-off (<strong>507</strong> later heard again, <strong>73</strong> never heard again) and <strong>13,941</strong> absent names, leaving <strong>1,104</strong> owed credits (<strong>812</strong> repaired on return, <strong>292</strong> genuinely still owed to the 73).</p>
   <ul>
-    <li><strong>Sending a notice into the same storm misses the 73 completely.</strong> A single write-off notice at tick 38 reaches only <strong>174 of 580</strong> present names (30.0%) and <strong>0 of 73</strong> never-returning names (0.0%), because the storm that hid them at call 2 is still on the road. Even over 10,000 stories (201 never-returning), the single same-road notice reaches 0. Meanwhile <strong>13,941 of 14,521</strong> notices (96.0%) go to absent names.</li>
-    <li><strong>Bare tidings omit the open account.</strong> A bare write-off notice tells 174 people they were written off and <strong>0</strong> what is owed or that custody ended with the obligation undecided. Carrying the open obligation and custody status doubles notice transport from 348,504 B (13.0% of roll bytes) to 697,008 B (25.9%).</li>
-    <li><strong>Retrying costs more than the roll.</strong> Retrying the account notice on subsequent calls until acknowledged reaches <strong>299 of 580</strong> present names (51.6%) and <strong>27 of 73</strong> never-returning names (37.0%), at 56,867 notices (98.1% to absent names) and <strong>2,734,400 B</strong> (101.7% of the 2,688,000 B roll).</li>
-    <li><strong>Notices cross delayed certificates on the road.</strong> With 10-tick notice lag and 12-tick certificate lag, <strong>172</strong> of the 174 delivered single notices (and <strong>270</strong> retried notices) cross a certificate already in flight (see <strong>Seed 70</strong>). At <code>certLag = 0</code> (Restitution control), crossings drop to <strong>0</strong>.</li>
-    <li><strong>Treating arrival or silence as consent turns tidings into erasure.</strong> <em>Arrival as acceptance</em> falsely settles <strong>174</strong> names and erases <strong>177</strong> owed credits (ignoring 174 delayed certificates, 172 of them crossing). <em>Silence after notice as release</em> (2-call grace) falsely releases <strong>299</strong> names and erases <strong>823 of 1,104</strong> owed credits (74.5% — all 73 never-returning plus 226 returning names whose delayed certificates arrive after the deadline, see <strong>Seed 66</strong>).</li>
-    <li><strong>A better road helps honest tidings and worsens misuse.</strong> Moving notices onto an independent second road lifts single-notice reach from 174/580 to <strong>472/580</strong> (81.4%) and from 0/73 to <strong>61/73</strong> (83.6%) at the same 697,008 B cost (and <strong>73/73</strong> when retried). Under <em>Arrival as acceptance</em>, that same better road multiplies false erasure from <strong>177</strong> to <strong>902</strong> credits (81.7%).</li>
+    <li><strong>The same storm-prone road misses the 73 completely.</strong> A single write-off notice sent after call 3 (<code>c = 2</code>, tick 38, arriving tick 48) reaches <strong>174 of 580</strong> present names (30.0%) and <strong>0 of 73</strong> never-returning names (0 of 201 over 10,000 stories). Of those 73, 71 face a storm at departure, 67 at arrival, 65 at both, and 2 at arrival only (e.g., Seed 3267, person 0). Meanwhile <strong>13,941 of 14,521</strong> notices (96.0%) go to absent names.</li>
+    <li><strong>Bare tidings omit the open account; causal retrying costs more than the outbound roll.</strong> Carrying the open obligation and custody status doubles single-notice transport from 348,504 B (24 B each) to 697,008 B (48 B each). Retrying causally until an acknowledgment actually arrives (16 B ACK, suppressed only when <code>tSend &ge; tAckArr</code>; see Seed 2107) sends <strong>56,868</strong> notices (98.1% to absent) plus <strong>299</strong> ACKs = <strong>2,734,448 B</strong> (101.7% of the 2,688,000 B outbound roll), reaching <strong>299 of 580</strong> and <strong>27 of 73</strong> (after call 6, <code>c = 5</code>, ticks 83&rarr;93).</li>
+    <li><strong>Crossings are timetable-dependent overlaps in flight.</strong> With <code>noticeLag = 10</code> and <code>certLag = 12</code>, notices arrive at tick 48 after call 4 goes out at tick 46, so <strong>172</strong> of 174 single notices (and <strong>270</strong> retried) overlap a delayed certificate in flight (Seed 70). At <code>noticeLag = 7</code> (arriving tick 45, before call 4) or <code>certLag = 0</code> (excluded by rule), crossings drop to <strong>0</strong>.</li>
+    <li><strong>Dispatch timeout vs. receipt-gated silence.</strong> <em>Silence after dispatch as release</em> (deadline <code>tSend + 30 = 68</code>) falsely erases <strong>299</strong> names and <strong>823 of 1,104</strong> credits (74.5%, leaving 0 ledger-held while <strong>823</strong> remain genuinely owed): <strong>297</strong> (818 cr) never received the notice, only <strong>2</strong> (5 cr) did; and <strong>147</strong> (294 cr) actually answered the roll before the deadline while their certificate arrived late (Seed 66), leaving <strong>152</strong> (529 cr) truly silent at the deadline. At <code>graceCalls = 1</code>, the tick-53 deadline is mathematically unreachable for any tick-58 certificate (erasing all 580). <em>Silence after delivered notice as release</em> (receipt-gated, <code>tArr + 30 = 78</code>) erases only <strong>1</strong> name (3 cr) on the same road, because notices rarely arrive there — yet on the independent second road it jumps to <strong>120</strong> names and <strong>421</strong> credits (59 heard with late certificates [177 cr] + 61 never-heard [244 cr]).</li>
+    <li><strong>A better road helps honest tidings and multiplies misuse.</strong> Moving notices onto the opposite/independent road lifts single-notice reach from 174/580 to <strong>472/580</strong> (81.4%) and 0/73 to <strong>61/73</strong> (83.6%) at the same 697,008 B (and <strong>73/73</strong> retried at 56,681 notices / 751 ACKs / 2,732,704 B / 359 people crossed). Under <em>Arrival as acceptance</em> (which also erases future withheld credits in the episode), that same better road multiplies false erasure from <strong>177</strong> to <strong>902</strong> credits (81.7%; 950 genuinely owed).</li>
   </ul>
-  <p><strong>Reading:</strong> 2 Samuel 18:19&ndash;31 (Ahimaaz outruns Cushi with a bare cry while knowing not what the tumult was, and is told to turn aside until the full account arrives) beside Ezekiel 33:3&ndash;6 (the watchman owes the trumpet, yet blowing it does not settle what the road swallowed). <strong>Limits:</strong> toy byte widths, fixed notice/certificate lags, no recipient-initiated appeal after a notice arrives, and no address changes. This is a deterministic accounting bench, not a legal notice rule.</p>
+  <p><strong>Reading:</strong> 2 Samuel 18:19&ndash;31 (Joab already told Ahimaaz <em>"the king's son is dead"</em> in 18:20, yet Ahimaaz outruns Cushi and tells David <em>"I knew not what it was"</em> in 18:29 — omitting what matters, just like a bare notice — until David sets him aside for Cushi's full account) beside Ezekiel 33:3&ndash;6 (the watchman owes the trumpet, yet hearing matters, fitting <em>"a notice is not a hearing"</em>). <strong>Declared limits:</strong> synthetic toy byte widths (not serialized payloads); stipulated Restitution certificates with fixed <code>certLag</code> and no separate road weather, loss, or byte model (subjecting certificates to the same storm-prone road would drop 41 of 507); honest notices inform without triggering an appeal or changing repairs; same-tick ties favor authenticated certificates (<code>tCertArr &le; tArr0</code>); later enrollment requires presence at send (<code>rc &ge; enrolledFrom</code>) and reports <code>enrolledAtWriteOff</code> (580) separately from <code>episodesWithOwed</code> (1,740 at <code>join = 0.5</code>).</p>
 </section>
 
 <script src="../quiet/model.js"></script>
@@ -267,13 +268,14 @@
 
   function renderEnsemble() {
     var e = T.ensemble(state, 4000, 1);
+    document.getElementById('th-never').textContent = 'Of ' + fmt(e.neverReturnedPresent) + ' never-heard';
     var kpis = [
-      { v: fmt(e.writtenOff), l: 'Written off (' + fmt(e.presentWrittenOff) + ' present)' },
-      { v: fmt(e.neverReturnedPresent), l: 'Present, never heard again' },
+      { v: fmt(e.writtenOff), l: 'Written off (' + fmt(e.enrolledAtWriteOff) + ' enrolled; ' + fmt(e.presentWrittenOff) + ' w/ owed)' },
+      { v: fmt(e.neverReturnedPresent), l: 'Owed episodes, never heard again' },
       { v: fmt(e.owedCredits), l: 'Owed credits (' + fmt(e.policies.silent.repaired) + ' repaired)' },
       { v: fmt(e.policies.account.learnedAccount) + ' / ' + fmt(e.presentWrittenOff), l: 'Single account notice reached' },
-      { v: fmt(e.policies.account.crossings), l: 'Single-notice crossings' },
-      { v: fmt(e.policies.silence_as_consent.falseReleasedCredits), l: 'Erased by silence-as-release' }
+      { v: fmt(e.policies.account.crossings), l: 'People crossed (single notice)' },
+      { v: fmt(e.policies.silence_after_send.falseReleasedCredits) + ' / ' + fmt(e.policies.silence_after_delivery.falseReleasedCredits), l: 'Erased: dispatch / delivered' }
     ];
     document.getElementById('kpis').innerHTML = kpis.map(function (k) {
       return '<div class="kpi"><div class="v">' + k.v + '</div><div class="l">' + k.l + '</div></div>';
@@ -281,7 +283,7 @@
 
     var rows = T.POLICIES.map(function (pol) {
       var x = e.policies[pol];
-      var misuse = pol === 'arrival_as_consent' || pol === 'silence_as_consent';
+      var misuse = pol === 'arrival_as_consent' || pol === 'silence_after_send' || pol === 'silence_after_delivery';
       var absPct = x.noticesSent ? ' (' + pct(x.noticesToAbsent, x.noticesSent) + ')' : '';
       var falseCell = x.falseConsents > 0
         ? '<td class="bad">' + fmt(x.falseConsents) + ' (' + fmt(x.falseReleasedCredits) + ')</td>'
@@ -300,6 +302,19 @@
       '</tr>';
     }).join('');
     document.getElementById('tbody').innerHTML = rows;
+
+    var sSend = e.policies.silence_after_send;
+    var sDel = e.policies.silence_after_delivery;
+    var arr = e.policies.arrival_as_consent;
+    document.getElementById('decomp').textContent =
+      'Misuse breakdown — Silence after dispatch: ' + fmt(sSend.falseConsents) + ' (' + fmt(sSend.falseReleasedCredits) + ' cr) = ' +
+      fmt(sSend.falseConsentsDelivered) + ' delivered (' + fmt(sSend.falseReleasedCreditsDelivered) + ' cr) + ' +
+      fmt(sSend.falseConsentsUndelivered) + ' undelivered (' + fmt(sSend.falseReleasedCreditsUndelivered) + ' cr); ' +
+      fmt(sSend.falseConsentsHeardBeforeDeadline) + ' heard before deadline w/ late cert (' + fmt(sSend.falseReleasedCreditsHeardBeforeDeadline) + ' cr) + ' +
+      fmt(sSend.falseConsentsSilentAtDeadline) + ' silent at deadline (' + fmt(sSend.falseReleasedCreditsSilentAtDeadline) + ' cr). ' +
+      'Silence after delivered notice: ' + fmt(sDel.falseConsents) + ' (' + fmt(sDel.falseReleasedCredits) + ' cr) = ' +
+      fmt(sDel.falseConsentsHeardBeforeDeadline) + ' heard w/ late cert + ' + fmt(sDel.falseConsentsSilentAtDeadline) + ' silent. ' +
+      'Genuinely still owed (ledger held + falsely erased): Arrival ' + fmt(arr.genuineStillOwed) + ', Dispatch-silence ' + fmt(sSend.genuineStillOwed) + ', Delivered-silence ' + fmt(sDel.genuineStillOwed) + '.';
   }
 
   function renderSeed() {
@@ -313,7 +328,6 @@
 
     var parts = [];
     parts.push('<svg class="road" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">');
-    // Storm shading on road 0 (or noticeRoad)
     var nRoad = state.noticeRoad === 'second' ? 1 : 0;
     if (r.sky) {
       for (var t = 0; t < maxT; t++) {
@@ -322,37 +336,32 @@
         }
       }
     }
-    // Roll call vertical guides
     for (var c = 0; c < Q.CALLS; c++) {
       var ct = Q.calledAt(c);
       var cx = xOf(ct).toFixed(1);
       parts.push('<line x1="' + cx + '" y1="' + top + '" x2="' + cx + '" y2="' + (H - 22) + '" stroke="#273046" stroke-dasharray="3,3"/>');
-      parts.push('<text x="' + cx + '" y="18" fill="#98a3b8" font-size="11" text-anchor="middle" font-family="monospace">c' + c + ' (t' + ct + ')</text>');
+      parts.push('<text x="' + cx + '" y="18" fill="#98a3b8" font-size="11" text-anchor="middle" font-family="monospace">call ' + (c + 1) + ' (t' + ct + ')</text>');
     }
-    // Ticks axis
     for (var tk = 0; tk <= 100; tk += 20) {
       parts.push('<text x="' + xOf(tk).toFixed(1) + '" y="' + (H - 6) + '" fill="#67738a" font-size="10" text-anchor="middle" font-family="monospace">t=' + tk + '</text>');
     }
 
     if (presentRows.length === 0) {
-      parts.push('<text x="' + (W / 2) + '" y="' + (top + 26) + '" fill="#98a3b8" font-size="13" text-anchor="middle">No present names were wrongly written off in seed ' + state.seed + '. Try seed 70, 66, or 41.</text>');
+      parts.push('<text x="' + (W / 2) + '" y="' + (top + 26) + '" fill="#98a3b8" font-size="13" text-anchor="middle">No owed write-off episodes in seed ' + state.seed + '. Try seed 70, 66, 41, or 2107.</text>');
     } else {
       presentRows.forEach(function (row, idx) {
         var y = top + idx * laneH + 22;
         parts.push('<line x1="' + left + '" y1="' + y + '" x2="' + (W - right) + '" y2="' + y + '" stroke="#1e2638"/>');
         parts.push('<text x="10" y="' + (y + 4) + '" fill="#e8ecf4" font-size="11" font-family="monospace">P' + row.person + ' (' + row.owed + ' cr)</text>');
 
-        // Grace deadline marker
-        var dx = xOf(row.deadline).toFixed(1);
+        var dx = xOf(row.deadlineSend).toFixed(1);
         parts.push('<line x1="' + dx + '" y1="' + (y - 14) + '" x2="' + dx + '" y2="' + (y + 14) + '" stroke="#f27474" stroke-width="1.5" stroke-dasharray="2,2"/>');
 
-        // Single notice segment (top sub-lane y - 7)
         var nx1 = xOf(row.tSend0).toFixed(1), nx2 = xOf(row.tArr0).toFixed(1);
         var ncol = row.deliv0 ? '#7ec8ff' : '#67738a';
         parts.push('<line x1="' + nx1 + '" y1="' + (y - 7) + '" x2="' + nx2 + '" y2="' + (y - 7) + '" stroke="' + ncol + '" stroke-width="3"' + (row.deliv0 ? '' : ' stroke-dasharray="4,3"') + '/>');
         parts.push('<circle cx="' + nx2 + '" cy="' + (y - 7) + '" r="3.5" fill="' + ncol + '"/>');
 
-        // Retried delivered notice (if different from first)
         if (!row.deliv0 && row.retryDelivered) {
           var firstHit = row.retryEvents.find(function (ev) { return ev.delivered; });
           if (firstHit) {
@@ -362,14 +371,12 @@
           }
         }
 
-        // Certificate segment (bottom sub-lane y + 7)
         if (row.tCertSend !== null) {
           var cx1 = xOf(row.tCertSend).toFixed(1), cx2 = xOf(row.tCertArr).toFixed(1);
           parts.push('<line x1="' + cx1 + '" y1="' + (y + 7) + '" x2="' + cx2 + '" y2="' + (y + 7) + '" stroke="#6be0a6" stroke-width="3"/>');
           parts.push('<circle cx="' + cx2 + '" cy="' + (y + 7) + '" r="3.5" fill="#6be0a6"/>');
         }
 
-        // Crossing diamond
         if (row.crossed0) {
           var mx = xOf((Math.max(row.tSend0, row.tCertSend) + Math.min(row.tArr0, row.tCertArr)) / 2);
           parts.push('<polygon points="' + mx.toFixed(1) + ',' + (y - 5) + ' ' + (mx + 5).toFixed(1) + ',' + y + ' ' + mx.toFixed(1) + ',' + (y + 5) + ' ' + (mx - 5).toFixed(1) + ',' + y + '" fill="#f5b963"/>');
@@ -380,10 +387,12 @@
     document.getElementById('svg-wrap').innerHTML = parts.join('');
 
     document.getElementById('seed-summary').textContent =
-      'Seed ' + state.seed + ': ' + r.presentWrittenOff + ' present written off (' + r.returnedPresent + ' returning, ' + r.neverReturnedPresent + ' never heard again), ' +
+      'Seed ' + state.seed + ': ' + r.enrolledAtWriteOff + ' enrolled at write-off (' + r.presentWrittenOff + ' episodes w/ owed, ' + r.neverReturnedPresent + ' never heard), ' +
       r.owedCredits + ' owed credits. Single account notice delivered to ' + r.policies.account.learnedAccount + ', retried to ' + r.policies.retried.learnedAccount +
-      ', crossings=' + r.policies.account.crossings + ', arrival-as-acceptance false credits=' + r.policies.arrival_as_consent.falseReleasedCredits +
-      ', silence-as-release false credits=' + r.policies.silence_as_consent.falseReleasedCredits + ' (late certs ignored=' + r.policies.silence_as_consent.lateCertIgnored + ').';
+      ' (sends=' + r.policies.retried.noticesSent + '), people crossed=' + r.policies.account.crossings +
+      ', false credits — Arrival: ' + r.policies.arrival_as_consent.falseReleasedCredits +
+      ', Dispatch-silence: ' + r.policies.silence_after_send.falseReleasedCredits +
+      ', Delivered-silence: ' + r.policies.silence_after_delivery.falseReleasedCredits + '.';
   }
 
   function render() {
