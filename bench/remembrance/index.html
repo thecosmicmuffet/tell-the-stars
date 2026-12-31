@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The remembrance bench · Tell the Stars</title>
+<meta name="description" content="What does a door keep, when the one who wrote the promise is gone?">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Spectral:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--panel:#141834;--ink:#ece6d8;--muted:#a7aac0;--rule:#303657;--gold:#e8bd62;--water:#7fb3dc;--wine:#d98aa6;--serif:Spectral,Georgia,serif;--title:"Frank Ruhl Libre",Georgia,serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif)}
+main{max-width:1180px;margin:auto;padding:30px clamp(16px,4vw,48px) 72px}
+a{color:var(--water)}h1,h2,h3{font-family:var(--title);line-height:1.16;font-weight:500}
+h1{font-size:clamp(34px,5vw,52px);margin:12px 0 20px}h2{font-size:29px;margin:38px 0 14px}h3{font-size:22px;margin:0 0 12px}
+p{margin:0 0 16px}.read{max-width:710px}.cap{font-size:15px;color:var(--muted)}.up{font:13px var(--mono)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(12px,2.5vw,26px);margin:26px 0;overflow-wrap:anywhere}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:15px}
+input,select,button{font:15px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:9px;min-height:42px;width:100%}
+button{border-color:var(--gold);color:var(--gold);cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.presets button{width:auto}
+.scroll{overflow-x:auto;max-width:100%;border-bottom:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 12px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{color:var(--muted);font-weight:500;white-space:normal;line-height:1.3}
+.good{color:var(--water)}.bad{color:var(--wine)}.unknown{color:var(--gold)}
+.bars{display:grid;gap:10px;margin:20px 0}.barrow{display:grid;grid-template-columns:minmax(95px,1fr) 3fr;align-items:center;gap:12px;font-size:15px}
+.bar{display:flex;height:18px;background:var(--bg);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.bar span{display:block;height:100%}.legend{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.result{font:500 18px/1.45 var(--mono);color:var(--gold);margin:12px 0}
+.trace{max-height:380px;overflow:auto;border-top:1px solid var(--rule)}
+.trace td,.trace th{text-align:left;white-space:normal}.trace td:first-child{font-family:var(--mono);text-align:right}
+@media(max-width:500px){main{padding-top:20px}th,td{padding:8px 9px}.barrow{grid-template-columns:1fr 2fr}.panel{padding:14px}}
+</style>
+</head>
+<body><main>
+<p class="up"><a href="../">Benches</a> / Remembrance</p>
+<h1>A missing record is not a release.</h1>
+<div class="read">
+<p>The writer is gone. Before leaving, the one authorized to speak for a promise signs either that it remains owed or that it has been released. What must the door retain, so it knows to look for that word?</p>
+<p>One record says there is a promise whose disposition must be found: the docket. Another bears the writer's actual answer: the witness. Try keeping either, both, or neither.</p>
+</div>
+<section class="panel" aria-labelledby="experiment">
+<h3 id="experiment">The experiment</h3>
+<form id="controls">
+<div class="controls">
+<label>Stories<select id="story"><option value="mixed">Mixed</option><option value="owed">Still owed</option><option value="released">Released</option><option value="idle">Nothing afoot</option></select></label>
+<label>Loss probability (%)<input id="loss" type="number" min="0" max="100" step="1" value="15" required></label>
+<label>Deposited copies<input id="copies" type="number" min="1" max="4" value="1" required></label>
+<label>Ask every (ticks)<input id="wait" type="number" min="5" max="40" value="15" required></label>
+<label>Shortcut deadline after departure<input id="expiry" type="number" min="5" max="60" value="30" required></label>
+<label>First seed<input id="seed" type="number" min="0" max="2147483647" value="41" required></label>
+<label>Fields<select id="fields"><option>24</option><option>1000</option><option selected>2000</option><option>10000</option></select></label>
+<label>Calculate<button type="submit">Run all policies</button></label>
+</div>
+</form>
+<div class="presets"><button type="button" data-preset="default">Default</button><button type="button" data-preset="late">Continued inquiry · seed 42</button><button type="button" data-preset="lost">Both lost · seed 104</button></div>
+<p id="composition" class="cap" aria-live="polite"></p>
+<div id="bars" class="bars" aria-label="Disposition, as a share of stories with a promise"></div>
+<div class="legend"><span><i style="background:var(--water)"></i>Signed answer read</span><span><i style="background:var(--gold)"></i>Unresolved</span><span><i style="background:var(--wine)"></i>Unsigned release</span></div>
+<p class="cap">All counts below are sums over the displayed fields, not percentages. Only stories with a promise contribute to the disposition counts. A release guessed correctly is still unsigned. Scroll the table horizontally for all columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Ensemble results"><table>
+<thead><tr><th scope="col">Policy</th><th scope="col">Signed answer read</th><th scope="col">Unresolved</th><th scope="col">False release</th><th scope="col">Lucky guess</th><th scope="col">Source lost</th><th scope="col">Witness unread</th><th scope="col">Asks</th><th scope="col">Asks when idle</th><th scope="col">All letters</th></tr></thead><tbody id="summary"></tbody>
+</table></div>
+<p class="cap">Source lost: neither a direct letter nor any deposit survives. Witness unread: an answer at the archive but not accepted at the door. Letters count dispatches by tick 90 (including lost letters); late arrivals may still be in flight. The docket's creation and retention are not in this bill.</p>
+<h2>One history</h2>
+<label>Trace policy<select id="traceMode"></select></label>
+<p id="result" class="result" aria-live="polite"></p>
+<p class="cap">This is the evaluator's trace, including network events the door cannot see. The first seed is used.</p>
+<div class="trace" tabindex="0" role="region" aria-label="Events"><table><thead><tr><th>Tick</th><th>Event</th><th>Detail</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<div class="read">
+<h2>What is kept</h2>
+<p>In the <a href="../missed/">missed bench</a>, someone who knows a letter was written can ask after it. Here the writer departs at tick 12. All six worlds send a direct letter at tick 4 for every real promise (none for idle stories). The answer may have arrived or may have been lost; the writer cannot send again. Each letter takes one to seven ticks. A witness serves only the signed record actually deposited with it. A lost reply gives the door no word; an arrived empty reply reports that the archive had no record when it received the inquiry, but establishes no disposition. A signed reply supplies the authored answer, subject to the door accepting it.</p>
+<ul>
+<li><b>Letter:</b> only the direct letter.</li>
+<li><b>Witness:</b> deposit a copy, but never query the archive.</li>
+<li><b>Docket:</b> remember the expectation and ask an empty archive, to which no copy was ever deposited.</li>
+<li><b>Both:</b> remember the expectation and deposit a copy; ask until a signed answer arrives.</li>
+<li><b>Census:</b> keep the archive but no docket; ask it at set times even if there is nothing afoot.</li>
+<li><b>Shortcut:</b> as Both, but at the deadline take missing evidence as release and cease listening, even for late answers.</li>
+</ul>
+<h2>What the bench found</h2>
+<p>At the default (2,000 mixed fields, seeds 41–2040), 1,324 promises exist. The direct letter is lost in 214. Witness alone preserves 187 otherwise-lost answers but none is read; Docket alone sends 1,284 inquiries with no additional signed answer. These two zeros are by design: Witness never asks, and Docket asks an archive that was never given anything. Both reads all 187 preserved answers, leaving 27 unresolved. Census reaches the same answers but sends 4,056 additional inquiries, all in idle stories.</p>
+<p>Unresolved is an evaluator count, not necessarily a count the door knows. Under Letter, Witness and Census an unresolved promise looks to the door like no promise at all: no retained docket and no signed answer. The door holds a docket for 0 of 214 unresolved promises under Letter, 0 of 214 under Witness, 214 of 214 under Docket, 27 of 27 under Both and 0 of 27 under Census.</p>
+<p>Shortcut has no unresolved promises on its ledger. Yet it guesses a release 40 times: 17 are actually still owed and 23 happen to have been released. Thirteen of those 40 have a surviving archived answer. The blank ledger is not evidence of better settlement; the docket itself is retained. On seed 42 (Still owed), Both reads the answer at tick 84 after continued inquiries. Shortcut stops asking at tick 42, and no late reply arrives. To see a reply actually ignored, set the first seed to 53, Stories to Still owed and the shortcut deadline to 5, run the policies and select Shortcut: it guesses at tick 17 and ignores an owed answer at tick 19.</p>
+<p>On 10,000 owed stories, one deposited copy leaves 233 unresolved: 230 with neither original route surviving, three with a surviving unread witness. Two copies leave 33; three leave 11; four leave four. The independent-loss floor for destruction of every authored carrier is p<sup>copies+1</sup> in archive worlds (2.25% with one copy at p = 0.15). This is a probability, not a guaranteed empirical count. Across eight 1,000-field blocks the one-copy Both policy leaves 18–38 unresolved.</p>
+<h2>Beside Jonathan</h2>
+<p>Jonathan promises David a word either way, and also asks that kindness not be cut off from his house (1 Samuel 20). The latter question has another keeper after Jonathan is gone: in 2 Samuel 9 David asks whether anyone remains of Saul's house. The fact that he asks precedes his knowing whom he will find. Remembering the question is different from keeping its answer.</p>
+<p><b>Offering: <code>Z_RECORD_LOSS_AS_RELEASE</code>.</b> Taking the loss of evidence of an obligation for its discharge. <i>Detect:</i> ask whether a release was actually authorized, or whether only its record is missing. <i>Repair:</i> retain an expectation separately from the witness, and preserve the distinction between a missing record and a signed disposition. A record's keeper does not thereby acquire the authority to amend it.</p>
+<h2>Limits</h2>
+<p>One candidate promise and one archive, a single immutable final answer, stipulated authentication and authority to release, and a perfectly retained docket known before the writer leaves. Idle stories have no docket. Copies share one storage site that never fails; only the independent letter roads fail. The model excludes correlated outages, archive loss, storage cost, changes of mind, successor authority, forged records, and disappearance before writing or depositing. It counts letters, not labor, and observes a finite 90-tick window. It does not provide for the fulfillment of care or an adjudication of promises, and it is not a model of a person, a covenant or a legal obligation.</p>
+<p><a href="model.js">Engine</a> · <a href="test.js">Tests</a></p>
+</div>
+</main>
+<script src="../missed/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=RemembranceModel, $=id=>document.getElementById(id);
+const names={letter:'Letter',witness:'Witness',docket:'Docket',both:'Both',census:'Census',shortcut:'Shortcut'};
+for(const m of M.MODES){const o=document.createElement('option');o.value=m;o.textContent=names[m];$('traceMode').append(o)}
+$('traceMode').value='both';
+let config=M.DEFAULTS;
+function read(){return M.normalize({story:$('story').value,loss:+$('loss').value/100,copies:+$('copies').value,wait:+$('wait').value,expiry:+$('expiry').value,seed:+$('seed').value,fields:+$('fields').value})}
+function row(parent,values,classes){const tr=document.createElement('tr');values.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(classes&&classes[i])td.className=classes[i];tr.append(td)});parent.append(tr)}
+function showTrace(){const r=M.run($('traceMode').value,config,true);$('result').textContent='Evaluator: '+r.story+' · door: '+r.status+(r.certified?' (signed)':r.guessed?' (unsigned guess)':' (no answer)')+' · witness: '+(r.archived?'retained':'empty');$('events').replaceChildren();for(const e of r.events)row($('events'),[e.t,e.event,e.detail]);if(!r.events.length)row($('events'),['—','No events','Nothing was sent'])}
+function render(){config=read();const rows=M.MODES.map(m=>M.ensemble(m,config)),r=rows[0];$('composition').textContent=r.fields.toLocaleString()+' fields · '+r.owed+' owed · '+r.released+' released · '+r.idle+' idle · '+M.TICKS+' ticks';
+$('summary').replaceChildren();$('bars').replaceChildren();
+for(const x of rows){row($('summary'),[names[x.mode],x.certified,x.unresolved,x.falseRelease,x.luckyRelease,x.sourceMissing,x.archiveUnread,x.asks,x.idleAsks,x.letters],['','good','unknown','bad','bad']);
+ const br=document.createElement('div');br.className='barrow';const label=document.createElement('span');label.textContent=names[x.mode];br.append(label);
+ const bar=document.createElement('div');bar.className='bar';bar.setAttribute('role','img');bar.setAttribute('aria-label',x.certified+' signed, '+x.unresolved+' unresolved, '+(x.falseRelease+x.luckyRelease)+' unsigned releases');
+ for(const [n,color] of [[x.certified,'water'],[x.unresolved,'gold'],[x.falseRelease+x.luckyRelease,'wine']]){const s=document.createElement('span');s.style.width=(x.real?100*n/x.real:0)+'%';s.style.background='var(--'+color+')';bar.append(s)}
+ br.append(bar);$('bars').append(br)}
+ showTrace()}
+function preset(key){const p=Object.assign({},M.DEFAULTS,key==='late'?{seed:42,story:'owed',fields:24}:key==='lost'?{seed:104,story:'owed',fields:24}:{});for(const k of ['story','copies','wait','expiry','seed','fields'])$(k).value=p[k];$('loss').value=p.loss*100;$('traceMode').value='both';render()}
+$('controls').addEventListener('submit',e=>{e.preventDefault();render()});
+$('traceMode').addEventListener('change',showTrace);
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.preset)));
+render();
+}());
+</script>
+</body></html>

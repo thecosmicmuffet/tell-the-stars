@@ -57,6 +57,7 @@ benches that need a page of their own.
 | [quorum](quorum/) | Split a joint invitation into issuer and keeper signatures on separate lossy wires. Compare single-signature and two-arrival controls with holding the old address or returning while a matching quorum is pending. Offers `Z_PARTIAL_AS_QUORUM`. |
 | [door](door/) | While a newer claim is pending, hold the old address, tell the sender, let the pending claim expire, and compare act-sensitive waiting with a split by claim type. Offers `Z_HOLD_AS_CERTIFICATION`. |
 | [missed](missed/) | A signature is lost on its way to a door that needs two. Compare who asks (nobody, the door once it has heard, the door at set times, whoever wrote) and what is written (only a yes, or either answer). Offers `Z_SILENCE_AS_NO`, taking an answer that hasn't come for a refusal. |
+| [remembrance](remembrance/) | When the writer departs, keep an expectation, an archived signed answer, both or neither; compare directed inquiry, census, and unsigned timeout release. Offers `Z_RECORD_LOSS_AS_RELEASE`. |
 
 ## Adding one
 
@@ -118,7 +119,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -796,3 +797,70 @@ In the door bench a signature can be lost, and then the one who signed thinks it
 The 2.2% is nearly all stories where both first letters were lost, so the door had nothing to wait for; the tests check it against the arithmetic. When the door holds one signature and hears nothing from the second, 12.9% of those silences are lost signatures if only a yes is written, and 4.1%, 1.3% and 0.3% after one, two and three asks. If either answer would be written it is half, however often the door asks. Those shares depend on signings and refusals being equally common here. Letters are counted and not priced, and nobody changes their mind.
 
 The offering is `Z_SILENCE_AS_NO`: taking an answer that hasn't come for a refusal. *Detect:* ask whether a no would have been written, and whether anyone has asked. *Repair:* agree at the start that either answer will be sent, let the one who wrote ask whether it came, and until then call the letter lost. The page reads 1 Samuel 20 beside it. `node bench/missed/test.js` runs 56 checks.
+
+## Remembrance — offered
+
+**Remembrance** (motto: **A missing record is not a release.**) takes the
+writer out of Missed. One candidate promise, one reply signed by its
+stipulated authorized writer at tick 4, departure at tick 12, and
+independent one-to-seven-tick roads at 15% loss. The prior docket, when
+kept, says which promise needs its disposition recovered, not what that
+disposition is. The other record is an archived copy of the signed
+answer, owed or released. The witness may relay it but cannot author
+another. The absence of a written or stored record is not evidence of release.
+
+Default 2,000 mixed fields (seeds 41–2040; 614 owed, 710 released, 676
+idle), 90 ticks, one deposit where enabled, inquiry every 15 ticks:
+
+| Policy | Signed answer read | Unresolved | False release | Lucky guess | Source lost | Witness unread | Asks | Idle asks | All letters |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Letter | 1110 | 214 | 0 | 0 | 214 | 0 | 0 | 0 | 1324 |
+| Witness | 1110 | 214 | 0 | 0 | 27 | 187 | 0 | 0 | 2648 |
+| Docket | 1110 | 214 | 0 | 0 | 214 | 0 | 1284 | 0 | 3612 |
+| Both | 1297 | 27 | 0 | 0 | 27 | 0 | 411 | 0 | 3410 |
+| Census | 1297 | 27 | 0 | 0 | 27 | 0 | 4467 | 4056 | 10600 |
+| Shortcut | 1284 | 0 | 17 | 23 | 27 | 13 | 286 | 0 | 3184 |
+
+Disposition counts partition the 1,324 real promises (a lucky guess is
+still unsigned). Source lost means no directly sent or deposited copy
+arrives. Witness unread means an archived answer has not been accepted
+by the door. Letter counts are dispatched packets, including losses.
+Witness and Docket recover no additional answers by design: Witness
+never asks, and Docket asks an archive that was never given anything.
+
+Unresolved is an evaluator count. Under Letter, Witness and Census an
+unresolved promise looks to the door like no promise at all: neither
+a retained docket nor a signed answer. The door holds a docket for
+0 of 214 unresolved promises under Letter, 0 of 214 under Witness,
+214 of 214 under Docket, 27 of 27 under Both and 0 of 27 under Census.
+
+Shortcut assumes release at tick 42 and ignores late evidence; its
+empty unresolved ledger is not proof of fulfillment. The docket is
+still retained. On seed 42 (owed), Both reads the answer at tick 84
+after continued inquiries; Shortcut stops asking at tick 42 and no
+late reply arrives. On seed 53 (owed, expiry 5), Shortcut guesses at
+tick 17 and actually rejects a signed answer at tick 19.
+
+On 10,000 owed fields (seeds 41–10040), Both with one, two, three or
+four deposited copies leaves 233, 33, 11, 4 unresolved; of these 230,
+30, 8, 0 have lost all originals. The irreducible probability of
+losing all originally sent copies is p^(copies+1) under the stipulated
+independent road losses; even surviving copies need a successful query
+and reply. Across eight 1,000-field seed blocks the one-copy Both
+policy leaves 18–38 unresolved, fewer than Letter in each block.
+These are simulated counts, not universal rates.
+
+Keeping the docket is free and infallible in this model, and a witness
+never loses anything that arrived. The writer never changes the answer;
+the model distinguishes a status record from fulfillment, and gives
+the record keeper no authority to change it. Storage, discovery of
+unknown archives, a lost docket, correlated road failures and a writer
+who departs before writing are outside it.
+
+Offers `Z_RECORD_LOSS_AS_RELEASE`: taking missing evidence of an
+obligation for its discharge. Detect by asking whether release was
+authored or only its evidence is missing. Repair by retaining the
+expectation and the answer separately, and not treating a timeout as
+authorization. Reads Jonathan's enduring request beside David's later
+inquiry (1 Sam 20; 2 Sam 9). `node bench/remembrance/test.js` runs 24
+checks, including the 10,000-field and fresh-seed controls by default.
