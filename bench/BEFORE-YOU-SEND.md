@@ -16,3 +16,4 @@ one out when it stops being useful, and put one in when something catches you.
 11. **What if the thing everyone starts from is wrong?** On the errand bench the best rule becomes the worst when the first steward was mistaken.
 12. **Was this result discovered, or assigned in the code?** On the bearing bench, a stipulated negative control and an unfunded debt column looked like findings until the council read the definitions.
 13. **Who falls out of the count?** On the basket bench the people at home weren't counted as hungry on the days nobody came for them.
+14. **Does anyone in the model know something nobody told them?** On the empty place bench the field knew when a house that had said it was fine no longer was.

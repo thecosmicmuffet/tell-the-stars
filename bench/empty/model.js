@@ -17,14 +17,14 @@
     { id: 'send', name: 'Send a portion, never ask', send: true, after: NEVER },
     { id: 'both', name: 'Send a portion, then knock', send: true, after: 3 }
   ];
-  var DEFAULTS = { rest: 0.08, ill: 0.02, away: 0.01, moved: 0.002, lost: 0.002, astray: 0.1, send: true, after: 3, usual: true, seed: 1 };
+  var DEFAULTS = { rest: 0.08, ill: 0.02, away: 0.01, moved: 0.002, lost: 0.002, astray: 0.1, send: true, after: 3, usual: true, overhears: true, seed: 1 };
   var keyed = Quiet.keyed;
 
   function normalize(input) {
     var p = Object.assign({}, DEFAULTS, input || {});
     function num(k, lo, hi, whole) { var v = p[k] === null || p[k] === '' || !isFinite(Number(p[k])) ? DEFAULTS[k] : Number(p[k]); v = Math.max(lo, Math.min(hi, v)); p[k] = whole ? Math.round(v) : v; }
     ['rest', 'ill', 'away', 'moved', 'lost'].forEach(function (k) { num(k, 0, 0.2); });
-    num('astray', 0, 1); num('after', 1, NEVER, true); num('seed', 0, 0x3ffffff, true); p.send = p.send !== false; p.usual = p.usual !== false;
+    num('astray', 0, 1); num('after', 1, NEVER, true); num('seed', 0, 0x3ffffff, true); p.send = p.send !== false; p.usual = p.usual !== false; p.overhears = p.overhears !== false;
     return p;
   }
 
@@ -59,7 +59,9 @@
      after: somebody knocks once a place has been empty this many weeks running. Whoever answers the door is asked one thing: do you need anything?
           If they do, they're brought bread that week and every week until they can come. If the one who came has died, somebody
           at home or next door comes in their place from then on. If not, they're left alone until the place fills again.
-     The field decides from the empty place, and from what it was told at a door. It never sees the reason otherwise. */
+     The field decides from the empty place, and from what it was told at a door, with one exception that was my mistake.
+     When a house that said it was fine falls into need, the field stops counting it as fine, and nobody has told it.
+     The published figures have that in them. With overhears: false the field knows only what it's told. */
   function run(input, trace, custom) {
     var p = normalize(input), why = custom || reasons(p), out = { hungry: 0, spells: 0, long: 0, worst: 0, knocks: 0, needless: 0, unwelcome: 0, sent: 0, unneeded: 0, astray: 0, brought: 0, empty: 0, homes: [] };
     HOMES.forEach(function (home, h) {
@@ -70,7 +72,7 @@
         else {
           gap++; out.empty++;
           if (told === 'needs' && !needs) told = 'fine';                 // better again, and says so
-          else if (told === 'fine' && needs) { told = null; gap = 1; }   // a new trouble, which nobody has heard about
+          else if (told === 'fine' && needs && p.overhears) { told = null; gap = 1; }   // a new trouble. Nobody told the field, so it shouldn't know. See overhears.
           if (told === null && gap >= p.after) {
             did = 'knock'; out.knocks++; told = needs ? 'needs' : 'fine';
             if (r === 'rest' || r === 'moved') out.needless++; if (r === 'away') out.unwelcome++;

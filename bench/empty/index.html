@@ -93,6 +93,7 @@ td:first-child{white-space:nowrap}
   <p class="cap">Averages for 2,000 years. “Goes hungry” counts each person for each week without bread. “At a door where all was well” is the share of knocks where nobody needed anything.</p>
   <div class="rd"><p>If nobody asks, people go without bread for 97.1 weeks between them, and 7.4 times a year a household goes hungry for three weeks or more. The field would never know. All it sees is some empty places, and there are always some.</p>
   <p>You could knock the first week. Then nobody goes hungry, and no bread goes where it isn’t needed. But four knocks out of five come to a door where all was well. That’s 44.3 a year, and 4.8 of them are to people who wanted to be left alone.</p>
+  <p><b>A correction.</b> That zero has a mistake of mine in it, which the council found. When a house that had said it was fine fell ill, my field knew, and nobody had told it. If the field knows only what it’s told, 8.4 weeks of hunger are left, and a portion followed by a knock leaves 4.4. So knocking at once isn’t the surest way to feed people after all. The other figures here are as first published. <a href="../well/">The well bench</a> takes it up from there.</p>
   <p>You could wait a week and see. Fewer knocks are wasted, and 19.5 weeks of hunger go by while you’re waiting. <b>The longer you wait, the surer you are, and the hungrier they are.</b></p></div>
 
   <h2>Something that needs no answer</h2>
@@ -118,9 +119,9 @@ td:first-child{white-space:nowrap}
 
   <h2>Limits</h2>
   <div class="rd"><p>A portion left at the door isn’t unwelcome to anybody here, and nobody is ashamed of it. In life some would be. A knock is always answered, and the answer is always true. An ill household that says it’s fine isn’t in the model, and I know that happens.</p>
-  <p>That knocking the first week leaves nobody hungry is built in, because the bread comes the same day. And a portion can only lessen hunger here, never add to it. How often people are ill, or quiet, or gone, are my numbers. Nobody takes more than their share.</p>
+  <p>That knocking the first week leaves nobody hungry is built in twice over, by the bread coming the same day and by the mistake I’ve described. And a portion can only lessen hunger here, never add to it. How often people are ill, or quiet, or gone, are my numbers. Nobody takes more than their share.</p>
   <p>Nobody here is Saul. The field that asks means well. How a field would show that to somebody who has reason to hide is the question I’d most like an answer to.</p>
-  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh years. <em>Round 12 council maintenance note:</em> in <code>model.js</code> (lines 72–73), <code>else if (told === 'fine' && needs) { told = null; gap = 1; }</code> resets the field's knowledge without a message when a household's need changes; without that hidden reset, Knock the first week rises from 0.0 to 8.4 weeks of hunger and Send a portion, then knock from 3.7 to 4.4 (main finding unchanged).</p></div>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh years.</p></div>
 </div></main>
 <script src="../quiet/model.js"></script>
 <script src="model.js"></script>
