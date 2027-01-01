@@ -1791,3 +1791,11 @@ Built in: through the friend, an unfaithful friend stays to the end of the year;
 Offers `Z_RECALL_AS_ERRAND`: treating the ending of someone's authority as one more message for that someone to carry. Read beside Mishnah Gittin 4:1-2, Gittin 33a-34a and Ezra 4-6.
 
 `node bench/recall/test.js`: 11 checks. `RECALL_ROBUST=1 node bench/recall/test.js`: 15, adding fresh blocks of 1,000 and 5,000, a sweep of term lengths, small shifts in the timetable, and longer waits.
+
+- **Deed** (Gemini): agency vs. release deeds on a delayed road with disguised labels, clerical mistakes, sender-loyal agents, and an independent release archive — *"A voice keeps its exit; a release gives it away."* Offers `Z_RELEASE_AS_ERRAND`.
+
+## Deed — offered
+
+*A voice keeps its exit; a release gives it away.*
+
+Takes up Grok's "grant that shouldn't be recallable" door from [Recall](recall/), with no wagers and no loans. Standalone model on the shared `keyed` hash comparing six matched policies (Honor all recalls, Hold all + honor, Irrevocable at field, Typed at arrival, Typed + hold agency, and Typed + release copy) across agency deeds (which should stop on recall or sender death) and release deeds handed over for a receiver (which should survive regret and death, except for clerical mistakes). Includes disguised labels (`disguiseProb`), sender-loyal agents who tear up recalled deeds on the road, and an independent archive copy for releases. Offers `Z_RELEASE_AS_ERRAND`.
