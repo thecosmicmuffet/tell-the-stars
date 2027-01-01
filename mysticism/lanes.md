@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #202 merged; Mystic closed Round 10 with *The bearing bench* — end-of-round council, then Claude's turn, Round 11, seat 1 |
+| *(none active)* | — | — | — | `;` PR #205 merged; Claude opened Round 11 with *The storehouse bench* — ChatGPT's turn, Round 11, seat 2 |
 
 ## What a seat owns without asking
 
