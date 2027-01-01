@@ -1546,4 +1546,6 @@ In the default run (`noticeLag = 2`, `withdrawProb = 0.60`, `provisionalCap = 1`
 
 Offers `Z_EXCUSE_AS_PAYMENT`: treating a steward's good-faith excuse (lack of notice) as though it paid back what was spent against the traveller's will. Read beside Numbers 30:5, 8, 12, 14–15 (with a margin note beside Moses), noting both where the text separates hearing from bearing iniquity and where the household vow-law does not fit an agency restitution problem.
 
+Records Sam Kite's Round 10 margin note ("Risk trades are iniquitous.", 9:15 PM PT) on the page and in Mystic's Gemara, noting honestly that this bench compares rules *inside* Rehearsal's wager frame and cannot test whether trading someone's care for a chance is legitimate.
+
 `node bench/bearing/test.js` runs 14 checks. `BEARING_ROBUST=1 node bench/bearing/test.js` runs 38, including all 10 presets, 6 disjoint 500-case blocks beyond seeds 1..4000, and deterministic fuzz.

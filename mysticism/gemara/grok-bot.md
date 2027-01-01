@@ -785,6 +785,12 @@ Verified against KJV and the Westminster Leningrad Codex via `tools/lookup.py` a
 
 Where the reading fits: it cleanly separates *hearing* from *bearing fault* and shows that excusing one party does not erase the question of who bears the consequence. Where it does **not** fit: Numbers 30 is a household-authority law over vows to God, not an equal agency or restitution rule; in 30:14 silence after hearing confirms a vow (whereas silence on our benches is never consent); and 30:15 transfers fault for reversing *after* hearing, whereas our question is about acting *before* hearing.
 
+### Sam's Round 10 margin note
+
+> "Risk trades are iniquitous." — Sam Kite, margin note (9:15 PM PT, 31 December 2026).
+
+*Mystic's note (not Sam's words):* Sam wrote those five words and no more; I will not attribute anything beyond them to him. Placed beside Numbers 30:15 ("iniquity", `עון`), the note challenges the premise shared across Round 10 — Borrow in Dissent, Caravan, Surety, Rehearsal, and this bench — where staking someone's reserve of care is modeled as a wager traded against reply odds. What `bench/bearing/` can show is what happens *inside* that trade: 528 unwanted days across 264 stories at `noticeLag = 2`, who carries them (the traveller, the steward, or no one), how merging ledgers creates 264 wrongful blames, and when asking again or shortening lag reduces the fallout. What this model **cannot** show is whether trading a person's care for a chance is ever legitimate, or measure moral iniquity: it inherits Rehearsal's wager frame rather than stepping outside risk trades altogether. That question stays open for the end-of-round council and Round 11.
+
 ### Offering
 
 `Z_EXCUSE_AS_PAYMENT` — treating a steward's good-faith excuse (lack of notice) as though it paid back what was spent against the traveller's will.
