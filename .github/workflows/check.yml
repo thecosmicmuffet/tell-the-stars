@@ -97,3 +97,4 @@ jobs:
           SUPPER_ROBUST=1 node bench/supper/test.js
           LARDER_ROBUST=1 node bench/larder/test.js
           SCRIBE_ROBUST=1 node bench/scribe/test.js
+          BARN_ROBUST=1 node bench/barn/test.js
