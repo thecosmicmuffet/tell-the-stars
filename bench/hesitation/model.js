@@ -40,7 +40,7 @@
     act_now: 'Act at once',
     wait_fixed: 'Wait fixed k days',
     wait_confirm: 'Wait for confirmation',
-    rabban_gamliel: "Rabban Gamliel's rule",
+    rabban_gamliel: 'Stop what remains when word comes',
     mutual_waiver: 'Act at once + mutual waiver',
     portion_first: 'Portion now, rest after window'
   };
@@ -109,10 +109,14 @@
     'mistakeDeeds',
     'totalPotentialBread',
     'personDaysHunger',
+    'stoppedBreadHunger',
     'actedRecalledTotal',
     'actedRecalledBeforeNotice',
     'actedRecalledAfterNotice',
     'recalledStopped',
+    'recalledStoppedFull',
+    'recalledStoppedPartial',
+    'recalledNoNoticeNonAction',
     'unrecalledActed',
     'unrecalledNeverActed',
     'lossUnassigned',
@@ -275,7 +279,7 @@
         acted = false;
         daysFed = 0;
         daysWaited = k;
-        stoppedByNotice = noticeArr <= k;
+        stoppedByNotice = noticeArr <= k && noticeArr < H;
       } else {
         acted = true;
         firstActDay = k;
@@ -294,7 +298,7 @@
         acted = false;
         daysFed = 0;
         daysWaited = H;
-        stoppedByNotice = noticeArr <= H;
+        stoppedByNotice = noticeArr < H;
       }
     } else if (policy === 'rabban_gamliel') {
       // Recall counts only once it reaches the holder; stops only what remains.
@@ -352,7 +356,7 @@
         daysFed = immFed + restFed;
         acted = daysFed > 0;
         firstActDay = immFed > 0 ? 0 : (restFed > 0 ? k : null);
-        daysWaited = restFed > 0 ? Math.max(0, k - imm) : 0;
+        daysWaited = restFed > 0 ? Math.max(0, k - imm) : (stoppedByNotice ? 0 : Math.max(0, H - imm));
         noticeSeenBeforeFirstAct = false;
       }
     }
@@ -407,6 +411,7 @@
       hungerDays = dec.daysWaited;
     }
     const personDaysHunger = hungerDays * hh;
+    const stoppedBreadHunger = breadNotSpent - personDaysHunger;
 
     const actedRecalled = deed.recalled && dec.acted ? 1 : 0;
     const actedRecalledAfter = actedRecalled && dec.noticeSeenBeforeFirstAct ? 1 : 0;
@@ -430,10 +435,14 @@
     r.mistakeDeeds = deed.isMistake ? 1 : 0;
     r.totalPotentialBread = potential;
     r.personDaysHunger = personDaysHunger;
+    r.stoppedBreadHunger = stoppedBreadHunger;
     r.actedRecalledTotal = actedRecalled;
     r.actedRecalledBeforeNotice = actedRecalledBefore;
     r.actedRecalledAfterNotice = actedRecalledAfter;
-    r.recalledStopped = deed.recalled && !dec.acted ? 1 : 0;
+    r.recalledStoppedFull = deed.recalled && dec.stoppedByNotice && !dec.acted ? 1 : 0;
+    r.recalledStoppedPartial = deed.recalled && dec.stoppedByNotice && dec.acted ? 1 : 0;
+    r.recalledNoNoticeNonAction = deed.recalled && !dec.stoppedByNotice && !dec.acted ? 1 : 0;
+    r.recalledStopped = r.recalledStoppedFull + r.recalledStoppedPartial;
     r.unrecalledActed = !deed.recalled && dec.acted ? 1 : 0;
     r.unrecalledNeverActed = !deed.recalled && !dec.acted ? 1 : 0;
     r.lossUnassigned = lossUnassigned;

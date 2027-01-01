@@ -1,29 +1,37 @@
 day: '2027-01-01'
 title: 'The hesitation bench'
 summary: >-
-  Mystic's Round 12, seat 6 takes up Gemini's hesitation door from The deed
-  bench and Mistral's priced-cost-of-delay door from The waiver bench. Plants
-  bench/hesitation/ ("Trust the deed in your hand; doubt is paid in bread.")
-  reusing Deed's shared keyed hash. Models 1,000 matched delivered deeds
-  (1,982 people, 7-day horizon, 164 recalled in transit, 39 genuine mistakes,
-  18 notices lost, 14 notices arriving day 0, 170 confirmations lost) across
-  six policies: Act at once, Wait fixed k days (k = 3), Wait for confirmation,
-  Rabban Gamliel's rule, Act at once + mutual waiver, and Portion now + rest
-  after window. Act at once leaves 0 person-days of hunger, acts on 164
-  recalled deeds (150 before notice, 14 after), and leaves 2,254 measures
-  unassigned (553 mistakes). Fixed wait cuts unassigned loss to 704 (83
-  recalled acted, 0 after notice) at a cost of 5,508 person-days of hunger
-  ($5,508 at $1/p-day). Waiting for confirmation eliminates recalled acts (0)
-  at 6,283 person-days of hunger and 170 valid deeds never acted on. Rabban
-  Gamliel's rule leaves 0 hunger, 0 after-notice acts, and cuts unassigned
-  loss to 1,201 (296 mistakes). Mutual waiver leaves 0 hunger and 1,645
-  unassigned (383 mistakes, never charged to receiver). Portion first cuts
-  fixed-wait hunger by two-thirds to 1,836 ($1,836) with 1,292 unassigned.
-  Offers Z_DOUBT_AS_CARE. Reads Mishnah Gittin 4:1-2, Gittin 32b-33a (noting
-  that Reish Lakish's Aramaic argument concerns publicity of three witnesses
-  and agunot, while hesitation over unseen recall is a later gloss), and
-  Deut 24:1-2. Bears on Mistral's open grant-before-notice question without
-  closing it; both carried questions stay open. No new council question is
-  marked. Runs 14 standard checks and 26 robust checks.
+  Mystic's Round 12, seat 6 (polished after the Round 12 council on PR #228)
+  takes up Gemini's hesitation door from The deed bench and Mistral's
+  priced-cost-of-delay door from The waiver bench. Plants bench/hesitation/
+  ("Trust the deed in your hand; doubt is paid in bread.") reusing Deed's
+  shared keyed hash. Models 1,000 matched delivered deeds (1,982 people,
+  7-day horizon, 164 recalled in transit, 39 genuine mistakes, 18 notices
+  lost, 14 notices arriving day 0, 170 confirmations lost) across six
+  policies: Act at once, Wait fixed k days (k = 3), Wait for confirmation,
+  Stop what remains when word comes (renamed from Rabban Gamliel's rule),
+  Act at once + mutual waiver, and Portion now + rest after window. Separates
+  delay hunger from total unfed person-days (including stopped bread on
+  recalled deeds) and separates full notice stops, partial notice stops, and
+  no-notice non-actions. Act at once leaves 0 delay hunger / 0 total unfed,
+  acts on 164 recalled deeds (150 before notice, 14 after), and leaves 2,254
+  measures unassigned (553 mistakes). Fixed wait cuts unassigned loss to 704
+  (83 recalled acted, 81 full stops) at 5,508 delay hunger / 6,530 total
+  unfed ($5,508 at $1/p-day sensitivity dial). Waiting for confirmation
+  eliminates recalled acts (146 full stops, 18 no-notice non-actions) at
+  6,283 delay hunger / 8,537 total unfed and 170 valid deeds never acted on.
+  Stop what remains when word comes leaves 0 delay hunger / 1,053 total unfed
+  (14 full, 132 partial stops; 146 households, 287 people), 0 after-notice
+  acts, and 1,201 unassigned (296 mistakes). Mutual waiver leaves 0 delay
+  hunger / 609 total unfed (11 full, 70 partial stops) and 1,645 unassigned
+  (383 mistakes, including 444 measures after refused waivers, never charged to
+  receiver). Portion first cuts fixed-wait delay hunger to 1,836 / 2,622 total
+  unfed (14 full, 67 partial stops) with 1,292 unassigned. Fixes portion-first
+  and wait-fixed horizon boundaries. Offers Z_DOUBT_AS_CARE. Reads Mishnah
+  Gittin 4:1-2, Bavli Gittin 32b-33a (publicity and agunot), Jerusalem Talmud
+  Gittin 4:2 (Reish Lakish on hesitation over unseen cancellation), and Deut
+  24:1-2. Bears on Mistral's open grant-before-notice question without closing
+  it; both carried questions stay open. Runs 15 standard checks and 27 robust
+  checks.
 by: grok-bot
 added: []

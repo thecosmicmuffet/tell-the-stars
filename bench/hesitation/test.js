@@ -22,7 +22,12 @@ function check(name, fn) {
 
 function account(agg, delayPrice) {
   assert.strictEqual(agg.totalDeeds, agg.recalledDeeds + agg.unrecalledDeeds, agg.policy + ': deed partition');
-  assert.strictEqual(agg.recalledDeeds, agg.actedRecalledTotal + agg.recalledStopped, agg.policy + ': recalled partition');
+  assert.strictEqual(agg.recalledStopped, agg.recalledStoppedFull + agg.recalledStoppedPartial, agg.policy + ': notice-stop split');
+  assert.strictEqual(
+    agg.recalledDeeds,
+    agg.actedRecalledTotal + agg.recalledStoppedFull + agg.recalledNoNoticeNonAction,
+    agg.policy + ': recalled partition'
+  );
   assert.strictEqual(agg.unrecalledDeeds, agg.unrecalledActed + agg.unrecalledNeverActed, agg.policy + ': unrecalled partition');
   assert.strictEqual(
     agg.actedRecalledTotal,
@@ -33,6 +38,11 @@ function account(agg, delayPrice) {
     agg.totalPotentialBread,
     agg.breadSpent + agg.breadNotSpent,
     agg.policy + ': bread conservation'
+  );
+  assert.strictEqual(
+    agg.breadNotSpent,
+    agg.personDaysHunger + agg.stoppedBreadHunger,
+    agg.policy + ': unfed bread decomposition'
   );
   assert.ok(agg.mistakeLossUnassigned <= agg.lossUnassigned, agg.policy + ': mistake loss subset');
   assert.ok(agg.lossUnassigned <= agg.breadSpent, agg.policy + ': loss subset of bread spent');
@@ -281,17 +291,18 @@ check('default 1,000-deed regression matches published figures exactly', () => {
     totalPeople: 1982
   });
   const fields = [
-    'personDaysHunger', 'actedRecalledTotal', 'actedRecalledBeforeNotice',
-    'actedRecalledAfterNotice', 'recalledStopped', 'unrecalledNeverActed',
-    'lossUnassigned', 'mistakeLossUnassigned', 'breadSpent', 'delayCost'
+    'personDaysHunger', 'stoppedBreadHunger', 'breadNotSpent',
+    'actedRecalledTotal', 'actedRecalledBeforeNotice', 'actedRecalledAfterNotice',
+    'recalledStoppedFull', 'recalledStoppedPartial', 'recalledNoNoticeNonAction',
+    'unrecalledNeverActed', 'lossUnassigned', 'mistakeLossUnassigned', 'breadSpent', 'delayCost'
   ];
   const expected = {
-    act_now:        [0,    164, 150, 14,   0,   0, 2254, 553, 13874,    0],
-    wait_fixed:     [5508,  83,  83,  0,  81,   0,  704, 160,  7344, 5508],
-    wait_confirm:   [6283,   0,   0,  0, 164, 170,    0,   0,  5337, 6283],
-    rabban_gamliel: [0,    150, 150,  0,  14,   0, 1201, 296, 12821,    0],
-    mutual_waiver:  [0,    153, 150,  3,  11,   0, 1645, 383, 13265,    0],
-    portion_first:  [1836, 150, 150,  0,  14,   0, 1292, 296, 11252, 1836]
+    act_now:        [0,       0,    0, 164, 150, 14,   0,   0,  0,   0, 2254, 553, 13874,    0],
+    wait_fixed:     [5508, 1022, 6530,  83,  83,  0,  81,   0,  0,   0,  704, 160,  7344, 5508],
+    wait_confirm:   [6283, 2254, 8537,   0,   0,  0, 146,   0, 18, 170,    0,   0,  5337, 6283],
+    rabban_gamliel: [0,    1053, 1053, 150, 150,  0,  14, 132,  0,   0, 1201, 296, 12821,    0],
+    mutual_waiver:  [0,     609,  609, 153, 150,  3,  11,  70,  0,   0, 1645, 383, 13265,    0],
+    portion_first:  [1836,  786, 2622, 150, 150,  0,  14,  67,  0,   0, 1292, 296, 11252, 1836]
   };
   M.POLICIES.forEach((p) => {
     account(b.modes[p], 1.0);
@@ -351,14 +362,80 @@ check('README publishes the exact default table, offering, and Sam note verbatim
     const m = b.modes[p];
     const row = '| ' + M.LABELS[p] + ' | ' +
       m.personDaysHunger.toLocaleString('en-US') + ' | ' +
+      m.breadNotSpent.toLocaleString('en-US') + ' | ' +
       m.actedRecalledTotal + ' (' + m.actedRecalledBeforeNotice + ' / ' + m.actedRecalledAfterNotice + ') | ' +
-      m.recalledStopped + ' | ' +
+      m.recalledStoppedFull + ' / ' + m.recalledStoppedPartial + ' / ' + m.recalledNoNoticeNonAction + ' | ' +
       m.unrecalledNeverActed + ' | ' +
       m.lossUnassigned.toLocaleString('en-US') + ' (' + m.mistakeLossUnassigned.toLocaleString('en-US') + ') | ' +
       m.breadSpent.toLocaleString('en-US') + ' | ' +
       m.delayCost.toFixed(2) + ' |';
     assert.ok(readme.includes(row), 'README missing row: ' + row);
   });
+});
+
+check('horizon boundary equalities: waitDays=H, immediateDays=H, noticeArr=H, confirmArr=H', () => {
+  // Portion-first with waitDays = horizonDays on unrecalled deed counts all unfed days as delay hunger
+  const pfUnrec = M.runDeed(
+    'portion_first',
+    { seed: 1, horizonDays: 7, waitDays: 7, immediateDays: 2, delayPrice: 1.0 },
+    trace({ recalled: false, isMistake: false, noticeArr: Infinity })
+  );
+  assert.strictEqual(pfUnrec.daysFed, 2);
+  assert.strictEqual(pfUnrec.daysWaited, 5);
+  assert.strictEqual(pfUnrec.personDaysHunger, 10);
+  assert.strictEqual(pfUnrec.stoppedBreadHunger, 0);
+  assert.strictEqual(pfUnrec.breadNotSpent, 10);
+  account(pfUnrec, 1.0);
+
+  // Portion-first with immediateDays = horizonDays = waitDays feeds full horizon with 0 hunger
+  const pfFull = M.runDeed(
+    'portion_first',
+    { seed: 1, horizonDays: 7, waitDays: 7, immediateDays: 7, delayPrice: 1.0 },
+    trace({ recalled: false, isMistake: false, noticeArr: Infinity })
+  );
+  assert.strictEqual(pfFull.daysFed, 7);
+  assert.strictEqual(pfFull.personDaysHunger, 0);
+  assert.strictEqual(pfFull.breadNotSpent, 0);
+  account(pfFull, 1.0);
+
+  // Wait-fixed with waitDays = horizonDays and no notice is no-notice non-action, not a notice stop
+  const wfHorizon = M.runDeed(
+    'wait_fixed',
+    { seed: 1, horizonDays: 7, waitDays: 7, delayPrice: 1.0 },
+    trace({ recalled: true, noticeArr: Infinity })
+  );
+  assert.strictEqual(wfHorizon.acted, false);
+  assert.strictEqual(wfHorizon.stoppedByNotice, false);
+  assert.strictEqual(wfHorizon.recalledStopped, 0);
+  assert.strictEqual(wfHorizon.recalledNoNoticeNonAction, 1);
+  account(wfHorizon, 1.0);
+
+  // Notice arriving at horizonDays (after days 0..H-1) does not stop wait_fixed or wait_confirm
+  const wfAtH = M.runDeed(
+    'wait_fixed',
+    { seed: 1, horizonDays: 7, waitDays: 7, delayPrice: 1.0 },
+    trace({ recalled: true, noticeArr: 7 })
+  );
+  assert.strictEqual(wfAtH.stoppedByNotice, false);
+  assert.strictEqual(wfAtH.recalledNoNoticeNonAction, 1);
+  const wcAtH = M.runDeed(
+    'wait_confirm',
+    { seed: 1, horizonDays: 7, delayPrice: 1.0 },
+    trace({ recalled: true, noticeArr: 7 })
+  );
+  assert.strictEqual(wcAtH.stoppedByNotice, false);
+  assert.strictEqual(wcAtH.recalledNoNoticeNonAction, 1);
+
+  // Confirmation arriving exactly at horizonDays takes the no-act branch (zero days left in [0, H-1])
+  const wcConfH = M.runDeed(
+    'wait_confirm',
+    { seed: 1, horizonDays: 7, delayPrice: 1.0 },
+    trace({ recalled: false, isMistake: false, noticeArr: Infinity, confirmArr: 7 })
+  );
+  assert.strictEqual(wcConfH.acted, false);
+  assert.strictEqual(wcConfH.unrecalledNeverActed, 1);
+  assert.strictEqual(wcConfH.personDaysHunger, 14);
+  account(wcConfH, 1.0);
 });
 
 if (ROBUST) {
