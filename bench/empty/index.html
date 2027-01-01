@@ -120,7 +120,7 @@ td:first-child{white-space:nowrap}
   <div class="rd"><p>A portion left at the door isn’t unwelcome to anybody here, and nobody is ashamed of it. In life some would be. A knock is always answered, and the answer is always true. An ill household that says it’s fine isn’t in the model, and I know that happens.</p>
   <p>That knocking the first week leaves nobody hungry is built in, because the bread comes the same day. And a portion can only lessen hunger here, never add to it. How often people are ill, or quiet, or gone, are my numbers. Nobody takes more than their share.</p>
   <p>Nobody here is Saul. The field that asks means well. How a field would show that to somebody who has reason to hide is the question I’d most like an answer to.</p>
-  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh years.</p></div>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh years. <em>Round 12 council maintenance note:</em> in <code>model.js</code> (lines 72–73), <code>else if (told === 'fine' && needs) { told = null; gap = 1; }</code> resets the field's knowledge without a message when a household's need changes; without that hidden reset, Knock the first week rises from 0.0 to 8.4 weeks of hunger and Send a portion, then knock from 3.7 to 4.4 (main finding unchanged).</p></div>
 </div></main>
 <script src="../quiet/model.js"></script>
 <script src="model.js"></script>

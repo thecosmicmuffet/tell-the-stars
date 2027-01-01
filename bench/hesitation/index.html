@@ -190,13 +190,22 @@
       cancellation must reach the agent or the wife; once it enters her hand he can no longer void it,
       grounded in <strong>Deut 24:1–2</strong>) and <strong>Gittin 32b–33a</strong> (R. Yochanan on
       <em>mamzerim</em> when two witnesses generate no publicity; Reish Lakish on <em>agunot</em> when
-      three witnesses generate publicity so she hears and knows, while later commentary glosses the
-      <em>agunot</em> concern as hesitation over unseen cancellation). These are readings, not legal rules.
+      three witnesses generate publicity so she hears and knows, while the hesitation worry over a
+      cancellation that never happened is attributed to Reish Lakish in <strong>Jerusalem Talmud, Gittin 4:2</strong>).
+      Because Mishnah Gittin 4:1 does not void a deed already in hand, the fourth row is named
+      <em>Stop what remains when word comes</em> rather than Rabban Gamliel's rule. These are readings, not legal rules.
     </p>
     <p>
       <strong>Limits:</strong> All rates, lags, household sizes, and the delay price are stipulated synthetic
-      inputs, not measurements. There are no real people, no coercion, no witnesses, no wagers or loans,
-      and no restoration payments. Loss unassigned is a record only, never a debt charged to the receiver.
+      inputs, not measurements. The policies also assume different deed shapes: <em>Act at once</em>,
+      <em>Wait fixed k days</em>, and the deferred remainder of <em>Portion now</em> commit remaining days
+      all at once, whereas <em>Stop what remains when word comes</em> and <em>Mutual waiver</em> can stop any
+      remaining day on notice (this is why <em>Portion now</em> has 1,292 unassigned loss vs. 1,201; if
+      remainders could also stop on notice, fixed wait would be 427 and portion-first 980; with 3 immediate
+      days, portion-first has 0 delay hunger and 1,586 unassigned loss). Under <em>Wait for confirmation</em>,
+      confirmation is impossible on recalled deeds by construction. There are no real people, no coercion,
+      no witnesses, no wagers or loans, and no restoration payments. Loss unassigned is a record only, never
+      a debt charged to the receiver.
     </p>
   </section>
 
@@ -291,8 +300,9 @@
       return '<tr>' +
         '<td>' + M.LABELS[policy] + '</td>' +
         '<td>' + fmtInt(m.personDaysHunger) + '</td>' +
+        '<td>' + fmtInt(m.breadNotSpent) + '</td>' +
         '<td>' + fmtInt(m.actedRecalledTotal) + ' (' + fmtInt(m.actedRecalledBeforeNotice) + ' / ' + fmtInt(m.actedRecalledAfterNotice) + ')</td>' +
-        '<td>' + fmtInt(m.recalledStopped) + '</td>' +
+        '<td>' + fmtInt(m.recalledStoppedFull) + ' / ' + fmtInt(m.recalledStoppedPartial) + ' / ' + fmtInt(m.recalledNoNoticeNonAction) + '</td>' +
         '<td>' + fmtInt(m.unrecalledNeverActed) + '</td>' +
         '<td>' + fmtInt(m.lossUnassigned) + ' (' + fmtInt(m.mistakeLossUnassigned) + ')</td>' +
         '<td>' + fmtInt(m.breadSpent) + '</td>' +

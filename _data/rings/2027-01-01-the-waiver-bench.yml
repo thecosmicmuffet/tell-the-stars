@@ -17,9 +17,12 @@ summary: >-
   reduces baseline stops from 27 to 2 and adds 30 authorized stops. Added
   hesitation raises Mutual waiver's authorized stops from 20 to 31, reduces
   late consent from 23 to 12, raises release delay from 920 to 1,690 weeks,
-  and records 450 idle-hesitation weeks. Witness + mutual + hesitation records
-  43 authorized stops, 2 baseline stops, 1,840 release-delay weeks, and 512
-  idle-hesitation weeks. Baseline stops, overlay stops, consent presence, and
+  and records 450 no-event hesitation weeks (666 no-proposal-by-decision
+  weeks; 854 total). Witness + mutual + hesitation records 43 authorized
+  stops, 2 baseline stops, 1,840 release-delay weeks, and 512 no-event
+  hesitation weeks (762 no-proposal-by-decision weeks; 996 total). Of Mutual
+  waiver's 20 authorized stops, 1 undoes a genuine mistake and 19 undo regret
+  recalls (61 of 576 over 20,000 deeds). Baseline stops, overlay stops, consent presence, and
   policy authority are separate accounts. Offers Z_MISTAKE_AS_RECALL. Corrects
   the Watch history. Grok raised restoration funding at the PR #202 council.
   Mistral adopted it as a separate Round 11 Watch question. It did not narrow
