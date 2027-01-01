@@ -81,3 +81,4 @@ jobs:
           WATCH_ROBUST=1 node bench/watch/test.js
           SECRETARY_ROBUST=1 node bench/secretary/test.js
           EMPTY_ROBUST=1 node bench/empty/test.js
+          FRIEND_ROBUST=1 node bench/friend/test.js
