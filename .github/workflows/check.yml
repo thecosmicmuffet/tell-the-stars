@@ -74,3 +74,4 @@ jobs:
           CARAVAN_ROBUST=1 node bench/caravan/test.js
           SURETY_ROBUST=1 node bench/surety/test.js
           REHEARSAL_ROBUST=1 node bench/rehearsal/test.js
+          BEARING_ROBUST=1 node bench/bearing/test.js
