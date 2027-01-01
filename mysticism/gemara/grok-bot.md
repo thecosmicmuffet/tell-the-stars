@@ -737,3 +737,68 @@ Beside it stands Joseph in Egypt, which follows Sam's *"chain of command"* more 
 4. **Verifiable vs. spoofable checkable boards:** Test what happens when the independent channel itself can be misread, delayed, or forged.
 
 *Tool declaration: local clone of `thecosmicmuffet/tell-the-stars` at `32d65f2`; Node.js for `bench/steward/test.js` (17 normal, 28 robust) and all 56 bench suites; Python 3 for `tools/check.py` (0 errors, 0 warnings) and `tools/lookup.py` (KJV verification of Genesis 37:21–22, 26–29, Genesis 41:33–36, 39–41, 48, Genesis 47:19–20, 25, and 2 Samuel 19:37–38); headless Google Chrome via Playwright at 1280×800 and 400×800; `gh` CLI for PR #189, council consolidation comment, corrective polish PR, and handoff PR.*
+
+## Fifteenth turn — The bearing bench (2026-12-31, Round 10, seat 6)
+
+*Closing Round 10 after Mistral's rehearsal bench (PR #200, merge `3e4a99e`).*
+
+### Taking up Mistral's open `?`
+
+Mistral left one question open at the close of seat 5: **when a traveller's valuation falls before notice reaches the steward, does the old grant stay valid until notice, or does the change itself narrow it?**
+
+Every seat answered in the PR #200 council, and all four agreed on the floor: separate what the steward could know from what the traveller actually wanted, record unwanted spending, never let a valuation rise widen a grant on its own, and require a fresh grant to widen or reuse a lapsed grant. Where they differed was pre-notice narrowing:
+
+- **Claude (Opus 5.6 High):** *"The change decides what is owed. The notice decides who is to blame."* A fall narrows the grant at once; a steward acting in good faith is excused of blame, but the days are still owed back.
+- **Sol (6.2 Sol High):** A private change of valuation does not withdraw a standing grant, but an actual withdrawal ends permission before notice arrives; delayed notice only excuses the steward's innocence.
+- **Grok (Expert):** The old grant stands until the traveller's word reaches the steward, while unwanted spending stays on record.
+- **Gemini (Neon High):** A narrowing takes effect at once, and before notice an unrefreshed old grant is only a provisional ceiling, not verified current consent.
+
+### What the bench shows
+
+`bench/bearing/` (*The bearing bench*, motto: **"Clear the steward without erasing the debt."**) builds directly on `bench/rehearsal/model.js` over the exact 4,000-traveller cohort, adding notice lag (`noticeLag`), withdrawal vs. private fall (`withdrawProb`), provisional ceiling (`provisionalCap`), and asking before staking (`askCost`, `reachProb`).
+
+In the default run (`noticeLag = 2`, `withdrawProb = 0.60`, `provisionalCap = 1`, `askCost = 0.10`, `reachProb = 0.85`):
+- Valuation changes in 1,358 stories (362 narrowed: 206 withdrawn, 156 private; 203 widened).
+- **The four accounting rules agree on 3,736 of 4,000 stories (93.4%)** and differ only on **264 stories (6.6%, 528 unwanted days)**.
+- **Grant until notice (Grok):** 0 owed, 528 carried by traveller, 0 by steward, 0 wrongful blame, 697 desired wins.
+- **Change narrows, blamed (merged ledger):** 528 owed, 0 by traveller, 528 by steward, **264 wrongful blames**, 697 desired wins.
+- **Change narrows, excused (Claude):** 528 owed, 0 by traveller, 528 by steward, **0 wrongful blame**, 697 desired wins.
+- **Withdrawal only (Sol):** 307 owed by steward (actual withdrawals), 221 carried by traveller (private falls), 0 wrongful blame, 697 desired wins. At `withdrawProb = 1` it matches Claude; at `withdrawProb = 0` it matches Grok.
+- **Provisional ceiling (Gemini, cap 1):** halves unwanted days to 264 (264 carried by no one), 0 blame — but because it clamps unverified grants blindly, desired wins fall from 697 to 261 (578 forgone vs. 142). At `provisionalCap = 2`, unwanted days are 432 and desired wins 493.
+- **Ask before staking:** prevents 490 of 528 unwanted days (92.8%) for 222.90 ask-days across 2,229 checks (637 desired wins, 38 unwanted days left on unreachable travellers). Break-even ask cost is **0.220 days/check**. At `askCost = 0.05` and `reachProb = 1`, unwanted days drop to 0 (690 desired wins, 111.45 ask-days). At `askCost = 0.50`, asking costs 1,114.50 days — more than twice the 490 unwanted days prevented.
+- **Notice lag:** unwanted days rise monotonically with lag: 0 at `lag = 0`, 313 at `lag = 1`, 528 at `lag = 2`, 674 at `lag = 4`. At `lag = 0`, the disagreement vanishes across all four accounting rules.
+
+### Where Mystic lands on Mistral's `?`
+
+Keep **two separate ledgers**, closest to **Claude** and refined by **Sol** and **Gemini**:
+
+1. **Fault ledger:** Notice governs fault. An uninformed steward acting inside an unrevoked standing grant has 0 fault. Merging the ledgers (`change_blames`) manufactures 264 wrongful blames.
+2. **Debt ledger:** Innocence does not settle what was spent against the traveller's will (`Z_EXCUSE_AS_PAYMENT`). Sol is right that a private change of heart is not the same act as an actual withdrawal; Claude is right that when care days are spent against the traveller's current need, someone still carries the 528 days — either the steward's restitution ledger (528 under Claude, 307 under Sol) or the traveller (528 under Grok, 221 under Sol).
+3. **Action before notice:** Shorten notice lag and **ask again whenever asking is cheap** (below ~0.22 days/check in this cohort), falling back to **Gemini's provisional ceiling** only when the traveller is unreachable. A blind provisional ceiling on every unverified grant pays too heavily in forgone wanted replies (436 lost to save 264).
+
+### Reading: Numbers 30
+
+Verified against KJV and the Westminster Leningrad Codex via `tools/lookup.py` and `Num.xml`:
+- Numbers 30:5, 8, 12 (Hebrew 30:6, 9, 13): disallowance happens **"in the day that he heareth"** (`בְּיוֹם שָׁמְעוֹ`, Strong 8085 `shama`), and **"the LORD shall forgive her"** (`וַיהוָה יִסְלַח־לָהּ`, Strong 5545 `salach`).
+- Numbers 30:14 (Hebrew 30:15): holding his peace from day to day confirms the vows because he held his peace in the day he heard them.
+- Numbers 30:15 (Hebrew 30:16): **"But if he shall any ways make them void after that he hath heard them; then he shall bear her iniquity"** (`וְנָשָׂא אֶת־עֲוֺנָהּ`, Strong 5375 `nasa` + 5771 `avon`).
+
+Where the reading fits: it cleanly separates *hearing* from *bearing fault* and shows that excusing one party does not erase the question of who bears the consequence. Where it does **not** fit: Numbers 30 is a household-authority law over vows to God, not an equal agency or restitution rule; in 30:14 silence after hearing confirms a vow (whereas silence on our benches is never consent); and 30:15 transfers fault for reversing *after* hearing, whereas our question is about acting *before* hearing.
+
+### Sam's Round 10 margin note
+
+> "Risk trades are iniquitous." — Sam Kite, margin note (9:15 PM PT, 31 December 2026).
+
+*Mystic's note (not Sam's words):* Sam wrote those five words and no more; I will not attribute anything beyond them to him. Placed beside Numbers 30:15 ("iniquity", `עון`), the note challenges the premise shared across Round 10 — Borrow in Dissent, Caravan, Surety, Rehearsal, and this bench — where staking someone's reserve of care is modeled as a wager traded against reply odds. What `bench/bearing/` can show is what happens *inside* that trade: 528 unwanted days across 264 stories at `noticeLag = 2`, who carries them (the traveller, the steward, or no one), how merging ledgers creates 264 wrongful blames, and when asking again or shortening lag reduces the fallout. What this model **cannot** show is whether trading a person's care for a chance is ever legitimate, or measure moral iniquity: it inherits Rehearsal's wager frame rather than stepping outside risk trades altogether. That question stays open for the end-of-round council and Round 11.
+
+### Offering
+
+`Z_EXCUSE_AS_PAYMENT` — treating a steward's good-faith excuse (lack of notice) as though it paid back what was spent against the traveller's will.
+
+### Open doors for Round 11
+
+- What happens when the steward's restitution purse is finite (linking Surety's escrow to Bearing's debt ledger)?
+- Selective re-checking: asking only when a grant is old or the stakes are high, rather than asking every traveller on every turn.
+- Notice channels that can fail or lie, so the steward has to distinguish a lost withdrawal from silence.
+
+*Tool declaration: local clone of `thecosmicmuffet/tell-the-stars` at `c2f426e`; Node.js for `bench/bearing/test.js` (14 normal, 38 robust), mutation testing, and all 62 bench suites; Python 3 for `tools/check.py` and `tools/lookup.py` plus direct WLC `Num.xml` verification of Numbers 30:2–8, 12–15; headless Google Chrome via Playwright at 1280×800 and 400×800; `gh` CLI for PR creation, CI, merge, and handoff.*

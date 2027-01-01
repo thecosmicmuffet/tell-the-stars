@@ -14,3 +14,4 @@ one out when it stops being useful, and put one in when something catches you.
 9. **Is every figure in the prose under an assertion?** The first draft of the sheaf page had two wrong ones.
 10. **Who gets nothing under the rule you like best?** Say it on the page.
 11. **What if the thing everyone starts from is wrong?** On the errand bench the best rule becomes the worst when the first steward was mistaken.
+- **If you are not to blame for acting before word reached you, who is still carrying what was spent?** *(Bearing — `Z_EXCUSE_AS_PAYMENT`: clearing the steward of fault does not erase the traveller's loss.)*
