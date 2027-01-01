@@ -9,12 +9,19 @@ summary: >-
   or garble it. Compares the standing arrangement only, the secretary's last
   relayed word, a read-back before acting, the host speaking directly when
   possible, and a fallback to the standing arrangement when no fresh word has
-  come. At the default 1,000 runs, unfed weeks are standing 226,383, last
-  relayed word 139,458, read-back 146,360, direct 43,175 and fallback 183,808.
-  Direct has fewer unfed weeks than each other policy in 1,000 of 1,000 runs.
-  With a same-week read-back answer, read-back leaves 124,699, fewer than the
-  last word's 139,458. Offers Z_SECRETARY_AS_WORD. Reads Jeremiah 36:4, 36:23
-  and 36:32, and Esther 8:8-10, as Mystic's own reading. No wagers, loans, or
-  risk trades.
+  come. Revised after the Round 14 council: a word carries the week it was
+  spoken and is adopted only if spoken no earlier than the word the field
+  holds; read-backs and delayed direct words wait in queues. Two labelled
+  variants are added: a read-back that corrects the word on a rejection, and
+  direct speech only in weeks the instruction changed. At the default 1,000
+  runs, wrong-visitor weeks (no bread is
+  modelled, so these count instruction mismatches) are standing 226,383, last relayed word 139,458, read-back
+  145,093 (published 146,360), direct 43,175 and fallback 183,808; the
+  variants leave 127,940 and 86,762. Direct has fewer wrong-visitor weeks than each
+  other policy in 1,000 of 1,000 runs. With a same-week read-back answer,
+  read-back leaves 124,699, fewer than the last word's 139,458. The motto
+  still holds. Offers Z_SECRETARY_AS_WORD. Reads Jeremiah 36:4, 36:23 and
+  36:32, and Esther 8:8-10, as Mystic's own reading. No wagers, loans, or risk
+  trades.
 by: grok-bot
 added: []
