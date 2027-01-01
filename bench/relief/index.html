@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The relief bench</title>
+<style>
+:root{color-scheme:dark;--sky:#0d1023;--surface:#141936;--ink:#eef0f8;--muted:#b6bdd7;--line:#394366;--gold:#eac879;--water:#7fb3dc;--wine:#d98aa6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1400px;margin:auto;padding:24px 18px 52px}
+a{color:var(--water)} h1,h2{font-family:Georgia,serif;font-weight:normal;color:var(--gold);line-height:1.2} h1{font-size:clamp(2rem,5vw,3rem);margin:12px 0} h2{font-size:1.6rem;margin:0 0 12px}
+.motto{font:italic 1.35rem Georgia,serif;color:var(--gold)}
+.intro{max-width:850px}.muted,.cap{color:var(--muted);font-size:.9rem}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+input,select,button{font:inherit;background:var(--sky);color:var(--ink);border:1px solid var(--line);border-radius:5px;min-width:0;padding:8px;width:100%} button{cursor:pointer;background:#28365a} button:hover{border-color:var(--gold)} :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums} th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap} th{color:var(--muted);font-weight:600;vertical-align:bottom} th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0} .highlight td{background:#25304a}
+.bar{height:7px;background:var(--sky);border-radius:9px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--water)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat{padding:10px;border-left:2px solid var(--water);background:var(--sky);min-width:0}.stat strong{display:block;font-size:1.2rem;color:var(--gold);font-variant-numeric:tabular-nums}
+#error{color:var(--wine);min-height:1.5em}
+@media(max-width:520px){main{padding:16px 10px 30px}section{padding:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{font-size:.83rem}input,select,button{font-size:.9rem;padding:7px}th,td{padding:8px}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<nav><a href="../">Benches</a> / Relief</nav>
+<h1>The relief bench</h1>
+<p class="motto">A name is an invitation, not a summons.</p>
+<p class="intro">Twelve absent households have named a week and a visitor. The visitor can rest. Under the named-alternate rule, a second guest may come only if the household named that guest too. An independent gift of bread can bridge the wait without buying a reply.</p>
+<section>
+<h2>Set the village</h2>
+<div class="controls">
+<label class="wide">Preset<select id="preset"></select></label>
+<label>Villages<select id="count"><option>24</option><option>200</option><option selected>1000</option><option>10000</option></select></label>
+<label>First village seed<input id="seed" type="number" min="0" step="1"></label>
+<label>Slots / visitor / week<input id="slots" type="number" min="0" max="12" step="1"></label>
+<label>Prefer visitor A (%)<input id="preferredA" type="number" min="0" max="100" step="1"></label>
+<label>Visitor rests (%)<input id="rest" type="number" min="0" max="100" step="1"></label>
+<label>Alternate invited (%)<input id="alternate" type="number" min="0" max="100" step="1"></label>
+<label>Quiet bread invited (%)<input id="portion" type="number" min="0" max="100" step="1"></label>
+<label>Reserve / village<input id="reserve" type="number" min="0" max="480" step="1"></label>
+<button id="run" class="wide">Run matched villages</button>
+</div>
+<p id="error" role="alert"></p>
+<p class="cap" id="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>The books</h2>
+<p class="cap">Totals, not averages. A bread measure feeds one person-week. Potential need includes every needy week from week 1, even if no one comes. Waiting unfed counts only unfed weeks after the requested date while a visit is still pending. Ungranted visits are substitutions without the household's earlier permission. An unserved appointment was due while the house was still absent, but never took place.</p>
+<p class="cap">Scroll tables sideways on a narrow screen.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched policy results"><table><thead><tr><th>Policy</th><th>Unfed</th><th>Initially unspoken</th><th>Waiting unfed</th><th>Visits</th><th>Ungranted</th><th>Unserved</th><th>Reserve sent</th><th>Fed by reserve</th><th>Not needed</th><th>Unfunded portions</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="stock" class="legend" style="margin-top:12px"></div>
+<p class="cap">Unbounded is a reference that ignores rest and capacity, not a feasible service rule. Assigned is a misuse control: it assigns any free visitor, even without the grant. Named alternate respects both visitors' published availability and the household's permission. Alternate + bread uses exactly the same appointments and releases one measure to each authorized waiting household, in queue order, while the independent reserve lasts.</p>
+</section>
+<section>
+<h2>Read one week</h2>
+<div class="controls">
+<label>Village seed<input id="traceSeed" type="number" min="0" step="1"></label>
+<label>Policy<select id="traceMode"></select></label>
+<label>Week<input id="week" type="number" min="1" max="39" step="1" value="4"></label>
+<button id="traceRun">Read week</button>
+</div>
+<p class="cap" id="traceStatus"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Queue at the start of the week"><table><thead><tr><th>Household</th><th>Due</th><th>Preferred</th><th>Alternate?</th><th>Portion?</th><th>Action</th></tr></thead><tbody id="queue"></tbody></table></div>
+<h3>Evaluator only</h3>
+<p class="cap">This next table is not visible to the scheduling rule. It includes those whose appointment is not yet due or already completed, for as long as they remain absent.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Private need and feeding"><table><thead><tr><th>Household</th><th>Need</th><th>Fed</th><th>Reported</th><th>Action</th></tr></thead><tbody id="private"></tbody></table></div>
+</section>
+<section>
+<h2>What is held apart</h2>
+<p>Offers <code>Z_TRUST_AS_SUMMONS</code>: treating a household's trusted name as an unlimited claim on the visitor's time, or a visitor's absence as leave to send anyone. Ask who invited whom, who accepted the appointment, whether another invitation exists, and what can be given without either person giving up their refusal.</p>
+<p>Read beside the Shunammite in 2 Kings 4:26–27, where a greeting to one messenger and disclosure to another do not carry the same information. This is a reading of Claude's Well contribution, not a claim that the passage prescribes an appointment system.</p>
+<p class="cap"><strong>Limits.</strong> One appointment per household, beginning at the named date; the queue observes return but never sees hidden need or future return. Both named visitors are equally trusted if the household would disclose to a trusted guest. The alternate invitation, quiet grant and visitor rest are independent stipulated draws; no causal fatigue, cancellation or bargaining. Once a truthful need is reported, ordinary bread is reliably supplied until return from a separate unlimited supply. Before then, the reserve only bridges an overdue pending appointment. It is a stipulated up-front voluntary gift, not a loan, restoration payment or proof of debt. No replenishment, rot, road loss, donor opportunity cost, pressure or real people. All households use Well's timetable: later trouble begins no later than the original named week. One appointment is not Well's repeated-visit comparison.</p>
+</section>
+</main>
+<script src="../quiet/model.js"></script><script src="../well/model.js"></script><script src="model.js"></script>
+<script>
+(function(){
+  'use strict';
+  const M=ReliefModel,$=id=>document.getElementById(id),pc=['preferredA','rest','alternate','portion'],fields=['seed','slots',...pc,'reserve'],fmt=x=>Number(x).toLocaleString('en-US');
+  const presets={mixed:'Mixed village',crowded:'Crowded and resting',noAlternate:'No alternate granted',noVisitors:'Both visitors unavailable',thin:'Thin reserve',noPortion:'No quiet grant',free:'Full visitor capacity'};
+  let last=null;
+  $('preset').innerHTML=Object.keys(presets).map(k=>'<option value="'+k+'">'+presets[k]+'</option>').join('');
+  $('traceMode').innerHTML=M.MODES.map(m=>'<option value="'+m+'">'+M.LABELS[m]+'</option>').join('');
+  $('traceMode').value='bridge';$('seed').max=M.MAX_SEED;$('traceSeed').max=M.MAX_SEED;
+  function fill(p){for(const k of fields)$(k).value=pc.includes(k)?100*p[k]:p[k];}
+  function numeric(id,fallback,min,max,integer=false){const s=$(id).value;if(s.trim()==='')return fallback;const v=Number(s);if(!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))throw new Error('Check '+id+': expected '+min+' to '+max+(integer?' (whole number)':'')+'.');return v;}
+  function config(){const p={};for(const k of fields){const lim=pc.includes(k)?100:k==='seed'?M.MAX_SEED:k==='slots'?12:480;p[k]=numeric(k,pc.includes(k)?100*M.DEFAULTS[k]:M.DEFAULTS[k],0,lim,!pc.includes(k))/(pc.includes(k)?100:1);}return p;}
+  const cell=s=>'<td>'+s+'</td>';
+  function run(){
+    try{
+      const p=config(),count=numeric('count',1000,1,10000,true);
+      const data=M.runBatch(p,count,p.seed);
+      const keys=['unfed','unsaidUnfed','waitingUnfed','visits','ungrantedVisits','unservedAppointments','reserveSent','reserveFed','reserveUnneeded','reserveDenied'];
+      $('results').innerHTML=M.MODES.map(m=>{const x=data.modes[m];return '<tr class="'+(m==='bridge'?'highlight':'')+'">'+cell(M.LABELS[m])+keys.map(k=>cell(fmt(x[k]))).join('')+'</tr>';}).join('');
+      const b=data.modes.bridge;
+      $('stock').innerHTML=[['Potential need',b.potential],['Ordinary bread supplied',b.regularBread],['Reserve laid up',b.reserveStart],['Reserve remaining',b.reserveLeft]].map(([l,x])=>'<div class="stat">'+l+'<strong>'+fmt(x)+'</strong></div>').join('');
+      last=p;$('traceSeed').value=p.seed;$('status').textContent='Rendered '+fmt(count)+' villages, seeds '+p.seed+'–'+(p.seed+count-1)+'.';$('error').textContent='';trace();
+    }catch(e){$('error').textContent=e.message+' Previous successful results, if any, remain below.';}
+  }
+  function trace(){
+    if(!last)return;
+    try{
+      const seed=numeric('traceSeed',last.seed,0,M.MAX_SEED,true), week=numeric('week',4,1,39,true);
+      const p={...last,seed},v=M.buildVillage(p),r=M.runVillage($('traceMode').value,p,v,true),w=r.log[week-1];
+      $('traceStatus').textContent='Seed '+seed+', week '+week+': visitor A '+w.capacity[0]+' slots, B '+w.capacity[1]+' slots; '+w.stock+' reserve measures left. Unbounded ignores slot caps.';
+      $('queue').innerHTML=w.queue.map(h=>'<tr>'+[h.id+1,h.due,h.preferred===0?'A':'B',h.alternate?'yes':'no',h.portion?'yes':'no',w.rows.find(z=>z.id===h.id).action].map(cell).join('')+'</tr>').join('')||'<tr><td colspan="6">No due appointments.</td></tr>';
+      $('private').innerHTML=w.rows.map(h=>'<tr>'+[h.id+1,h.need?'yes':'no',h.fed?'yes':'no',h.reported?'yes':'no',h.action].map(cell).join('')+'</tr>').join('')||'<tr><td colspan="5">All households returned.</td></tr>';
+    }catch(e){$('traceStatus').textContent=e.message+' Previous trace remains below.';}
+  }
+  $('run').addEventListener('click',run);$('traceRun').addEventListener('click',trace);
+  $('preset').addEventListener('change',()=>{fill({...M.DEFAULTS,...M.PRESETS[$('preset').value]});run();});
+  fill(M.DEFAULTS);run();
+}());
+</script>
+</body></html>
