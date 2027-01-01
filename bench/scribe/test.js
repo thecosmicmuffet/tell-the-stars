@@ -149,6 +149,55 @@ check('page, README, ring and Gemara quote the revised default figures', () => {
   assert.ok(html.includes('Variant: direct speech only in weeks the instruction changed'));
 });
 
+check('quoted sensitivity figures are pinned exactly', () => {
+  const eq = (cfg, q, n) => assert.equal(M.compare(cfg).totals[q].unfed, n, JSON.stringify(cfg) + ' ' + q);
+  eq({ delay: 2 }, 'readback', 159083);
+  eq({ delay: 2 }, 'last', 166793);
+  eq({ delay: 3 }, 'readback', 169790);
+  eq({ delay: 3 }, 'last', 185522);
+  eq({ fresh: 0 }, 'fallback', 209040);
+  eq({ fresh: 5 }, 'fallback', 161418);
+  eq({ drop: 0, garble: 0, delay: 0 }, 'readback', 62607);
+  eq({ directDelay: 2 }, 'direct', 94531);
+  eq({ direct: 1, directDelay: 2, drop: 1 }, 'direct', 120723);
+  eq({ readbackDelay: 0 }, 'readbackCorrect', 106360);
+  const d = M.compare({}).totals;
+  assert.equal(d.direct.staleRight, 1003);
+  assert.equal(d.fallback.staleRight, 3085);
+  assert.equal(d.readback.staleRight, 46123);
+  assert.equal(d.last.staleRight, 22417);
+  const corr = M.paired(M.compare({}), 'readbackCorrect', 'last');
+  assert.equal(corr.less, 708);
+});
+
+check('queues keep every word: answered or still waiting, and delayed direct words arrive or are still on the way', () => {
+  const rb = M.compare({}).totals.readback;
+  assert.equal(rb.readbacks, 55964);
+  assert.equal(rb.readbacksAnswered, 54488);
+  assert.equal(rb.readbacks - rb.readbacksAnswered, 1476);
+  assert.equal(rb.rejected, 16451);
+  const want = { 1: [233605, 6078], 2: [227604, 12079], 6: [203779, 35904] };
+  Object.keys(want).forEach((dd) => {
+    const t = M.compare({ directDelay: Number(dd) }).totals.direct;
+    assert.equal(t.directWords, 239683);
+    assert.equal(t.directArrived, want[dd][0], 'arrived, direct delay ' + dd);
+    assert.equal(t.directWords - t.directArrived, want[dd][1], 'still on the way, direct delay ' + dd);
+  });
+  // Published-engine reconciliations quoted in the Gemara, as arithmetic identities of the figures reproduced there.
+  assert.equal(47917 + 6571 + 1476, 55964);
+  assert.equal(113890 + 116727 + 9066, 239683);
+  assert.equal(6338 + 221528 + 11817, 239683);
+});
+
+check('page states the wrong-visitor label and the direct-speech boundary', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  assert.ok(html.includes('Wrong-visitor weeks'));
+  assert.ok(html.includes('No bread is modelled'));
+  assert.ok(html.includes('Who hears the direct word'));
+  assert.ok(html.includes('Direct speech has no'));
+  assert.ok(!html.includes('<th>Unfed weeks</th>'));
+});
+
 if (ROBUST) {
   check('robust: direct has fewer unfed weeks than every other policy in each of 6 blocks', () => {
     [1, 5001, 9001, 13001, 20001, 50001].forEach((seed) => {

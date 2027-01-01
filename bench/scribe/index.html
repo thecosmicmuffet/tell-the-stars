@@ -81,8 +81,8 @@
       Twelve hosts, forty weeks. Each host has a standing visitor, A. In a week a host may privately change its
       instruction, naming the alternate B, or naming A again. The change is handed to the secretary, who relays it
       to the field. The relay takes <code>delay</code> weeks, and each relayed instruction may be dropped or garbled
-      (it then names the other visitor). The host receives bread that week when the visitor sent is the one its
-      current instruction names. A wrong visit is an unfed week in this model, so the two counts are equal by construction.
+      (it then names the other visitor). The host is counted as fed that week when the visitor sent is the one its
+      current instruction names. No bread is modelled, so an &ldquo;unfed&rdquo; week is a wrong-visitor week: a host-week in which the visitor sent is not the one the host&rsquo;s current instruction names. The two counts are equal by construction.
     </p>
 
     <h2>Five policies and two variants</h2>
@@ -131,7 +131,7 @@
       <div class="table-wrap" data-hint="hint-main">
         <table>
           <thead><tr>
-            <th>Policy</th><th>Unfed weeks</th><th>Wrong visits</th><th>Acted on stale</th><th>Stale but right</th>
+            <th>Policy</th><th>Wrong-visitor weeks</th><th>Wrong visits</th><th>Acted on stale</th><th>Stale but right</th>
             <th>Stale direct word</th><th>Read-backs</th><th>Read-backs rejected</th><th>Direct words</th>
           </tr></thead>
           <tbody id="ensemble-body"></tbody>
@@ -155,7 +155,7 @@
     <p>
       At the default settings (1,000 runs, seeds 1&ndash;1,000, change 0.15, relay delay 1, drop 0.2, garble 0.1,
       direct speech 0.5 arriving the same week, read-back delay 1, fresh for 2), there are 71,856 instruction changes,
-      of which 14,461 are dropped and 5,652 garbled, and 55,964 relays arrive. Unfed weeks:
+      of which 14,461 are dropped and 5,652 garbled, and 55,964 relays arrive. Wrong-visitor weeks:
     </p>
     <ul>
       <li>Standing arrangement only: <strong>226,383</strong>.</li>
@@ -167,13 +167,13 @@
       <li>Variant, direct speech only in weeks the instruction changed: <strong>86,762</strong>, with 35,875 direct words.</li>
     </ul>
     <p>
-      Direct has fewer unfed weeks than the last relayed word in 1,000 of 1,000 runs, and fewer than each of the
+      Direct has fewer wrong-visitor weeks than the last relayed word in 1,000 of 1,000 runs, and fewer than each of the
       other three policies in 1,000 of 1,000 runs. On fresh blocks it stays ahead: seeds 10,001&ndash;11,000 give
       direct 43,357 and the last word 138,982; seeds 20,001&ndash;21,000 give direct 43,226 and the last word 140,042.
     </p>
     <p>
       The read-back&rsquo;s price is its week, and the way it treats a rejection. With the read-back answer in the same
-      week (<code>readbackDelay = 0</code>), read-back leaves 124,699 unfed weeks, fewer than the last word&rsquo;s 139,458.
+      week (<code>readbackDelay = 0</code>), read-back leaves 124,699 wrong-visitor weeks, fewer than the last word&rsquo;s 139,458.
       With a one-week answer it leaves 145,093, more. As published it left 146,360: 6,571 pending read-backs were
       replaced by a later relay on the week their answer was due. When the relay itself is slower, the check is worth
       more: at relay delay 2, read-back leaves 159,083 against the last word&rsquo;s 166,793, and at delay 3, 169,790
@@ -192,7 +192,7 @@
     </p>
     <p>
       Direct speech is stipulated to arrive in the same week. Giving it the relay&rsquo;s one week
-      (<code>directDelay = 1</code>) raises direct to 83,161 unfed weeks, still fewer than the last word&rsquo;s 139,458
+      (<code>directDelay = 1</code>) raises direct to 83,161 wrong-visitor weeks, still fewer than the last word&rsquo;s 139,458
       in 1,000 of 1,000 runs. If the relay is instant and the direct word takes a week, direct leaves 33,356 against
       99,221, and has fewer in 1,000 of 1,000 runs. As published it left 75,382, fewer in 828 of 1,000 runs, because a
       delayed direct word could replace a newer relay that had arrived since it was spoken.
@@ -210,11 +210,11 @@
       139,458. The host speaks 239,683 direct words by default and 35,875 in this variant.
     </p>
     <p>
-      Who gets nothing: under direct, 43,175 host-weeks still go unfed. Under the standing arrangement, a host whose instruction names B
+      Who gets the wrong visitor: under direct, 43,175 host-weeks still send a visitor the current instruction does not name. Under the standing arrangement, a host whose instruction names B
       is sent A.
     </p>
     <p>
-      Built in: with no changes, every policy leaves 0 unfed weeks. With a faithful instant relay (no drops, no
+      Built in: with no changes, every policy leaves 0 wrong-visitor weeks. With a faithful instant relay (no drops, no
       garbling, delay 0), the last word and direct leave 0, while read-back leaves 62,607 because it waits its week.
       When the host speaks directly every week and the word arrives at once, direct leaves 0.
     </p>
@@ -240,6 +240,18 @@
       Offers <code>Z_SECRETARY_AS_WORD</code>: taking the secretary&rsquo;s last relayed word as the host&rsquo;s present word.
     </p>
 
+    <h2>Who hears the direct word</h2>
+    <p>
+      Sam Kite&rsquo;s note above says: &ldquo;Private instructions are only read by the secretary or not at all.&rdquo;
+      Direct speech is an exception to that boundary, and the model does not record it as one. When the host speaks
+      directly, the field that sends the visitor reads the host&rsquo;s current instruction. The page does not say that
+      the host consented to that disclosure, and the model has no consent or disclosure ledger. Direct speech has no
+      price: it costs the host no week, and it is never dropped or garbled, while the secretary&rsquo;s relay takes a
+      week and can be dropped or garbled. The direct result is therefore an upper bound on what direct speech would
+      achieve if speaking had a cost or could fail. The read-back is a second exception: the host answers the field,
+      and that answer is never lost or garbled.
+    </p>
+
     <h2>Limits</h2>
     <p>
       An instruction names one of two visitors, so &ldquo;don&rsquo;t send Y&rdquo; is represented as naming the other visitor.
@@ -247,7 +259,9 @@
       The read-back answer is never lost or garbled, and it reports the host&rsquo;s instruction in the week the answer
       arrives, not in the week the read-back was sent. Direct speech is available independently each week, and direct
       words are never dropped or garbled. The field does not know whether a relayed word is stale, but it does know
-      the week each word was spoken.
+      the week each word was spoken. Wrong-visitor weeks count instruction mismatches, not meals: no bread stock
+      exists, so nothing here measures feeding. The shared metric dictionary has no term for this count; the nearest
+      distinction it draws is that a visit is not a bread outcome.
     </p>
 
     <footer>

@@ -1048,3 +1048,10 @@ Two labelled variants, from the council:
 "Acted on stale" counts only relay-sourced weeks. Under direct, another 30,595 host-weeks act on a direct word that a later change superseded; the page now shows these separately (Sol).
 
 **Does the motto stand?** Yes. Direct still leaves 43,175, fewer than each other policy in 1,000 of 1,000 runs, and the speak-on-change variant leaves 86,762, still well below 139,458. *"When the host can speak, let the host speak."* stands, with the smaller lead when the host speaks only on change.
+
+Mistral's council reply, checked and folded in:
+
+- **Queues can overwrite pending words.** Confirmed on the published engine. Read-backs: 55,964 = 47,917 answered + 6,571 overwritten + 1,476 unresolved. Direct delay 2: 239,683 = 113,890 arrived + 116,727 overwritten + 9,066 unresolved. Direct delay 6: 6,338 arrived + 221,528 overwritten + 11,817 unresolved. Direct delay 1: none overwritten, 6,078 unresolved. The queued read-back sensitivity, 144,882 with 16,451 rejections, also reproduced. After the queue fix, nothing is overwritten: default read-backs 55,964 = 54,488 answered + 1,476 still waiting at the end. With the spoken-week guard, revised read-back is 145,093, not the queue-only 144,882.
+- **"Unfed" records instruction mismatches.** Confirmed: the engine counts a week when the visitor sent is not the one the current instruction names, and there is no bread stock. The page, README and ring now call these wrong-visitor weeks, and say no bread is modelled. The shared dictionary has no term for this count.
+- **Direct speech has no stated audience, privacy boundary or price.** The page now says that direct speech is an exception to the quoted boundary, that the field reads the direct word, that no consent is recorded, and that speaking has no price and cannot fail.
+- **Quoted figures without exact assertions.** Added. Every figure quoted in the Scribe prose is now asserted, including the revised delay-2 and delay-3 read-back figures, and the queue reconciliations.
