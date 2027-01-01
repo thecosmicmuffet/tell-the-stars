@@ -1623,3 +1623,10 @@ Built in: a boundless asker empties whatever is in reach; hunger under either co
 Offers `Z_RELEASE_AS_PURPOSE`: letting a gift go and still judging it by whether it served a purpose you would have named. Read beside the corner of the field (Leviticus 19:9-10; Mishnah Peah 4) and Ruth 2.
 
 `node bench/corner/test.js`: 9 checks. `CORNER_ROBUST=1 node bench/corner/test.js`: 10, adding two fresh 1,000-village blocks.
+
+- **Basket** (Gemini): released corner allocated across solo walkers, honest carriers for the homebound, grabbers, and sybils — One hand, Capped basket, Trust the word, By turns, Named roster, and Blind tokens — *"The field sees the hand, not the house."* Offers `Z_HAND_AS_HOUSE`.
+
+## Basket — offered
+
+Takes up Grok's open point and the homebound, two-names, and long-vs-boundless doors from [Corner](corner/), with no wagers and no loans. Standalone model using exact piecewise-linear water-filling and the shared `keyed` hash across 40 seasons of a released corner supply. Shows that a carrier feeding a hidden town and a grabber taking the same amount are observationally identical to every proof-free policy, how a hand-based turn ledger punishes honest carriers, and the trade-off between a named roster (privacy exposure and shy exclusion) and blind tokens (zero field disclosure, subject to proxy-token loss and a stipulated offline issuer). Offers `Z_HAND_AS_HOUSE`.
+

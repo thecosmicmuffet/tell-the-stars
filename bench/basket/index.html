@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The basket bench — Tell the Stars</title>
+  <style>
+    :root {
+      /* Canonical membrane palette tokens */
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+
+      /* Surfaces and legible stroke variants on #0d1023 */
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+      --teal-stroke: #469b90;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 500;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .motto {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active {
+      background: rgba(232, 189, 98, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+
+    th, td {
+      text-align: right;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 1;
+    }
+
+    th { color: var(--muted); font-weight: 500; }
+
+    .swatch {
+      display: inline-block;
+      width: 18px;
+      height: 0;
+      border-top-width: 2.5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    svg.chart {
+      width: 100%;
+      display: block;
+      background: rgba(13, 16, 35, 0.55);
+      border-radius: 4px;
+    }
+
+    .season-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .season-bar input[type="range"] {
+      width: 180px;
+      max-width: 100%;
+      accent-color: var(--gold);
+    }
+
+    .cap {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+      max-width: none;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / basket</div>
+    <h1>The basket bench</h1>
+    <p class="motto">The field sees the hand, not the house.</p>
+    <p>
+      In <a href="../corner/">the corner bench</a>, grain is left standing at the edge of the field
+      for whoever comes, without asking what it is for. Yet a walker who comes asking for four
+      measures may be carrying for three people who cannot walk &mdash; like Ruth carrying barley
+      home to Naomi &mdash; or taking extra for themselves. Six matched policies allocate the exact
+      same released corner supply across 40 seasons, with <b>no wagers and no loans</b>, comparing
+      hand caps, trust, turn-taking, a named roster, and unlinked blind tokens.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="baseSupply">Normal supply <span class="val" id="v-baseSupply"></span></label>
+          <input id="baseSupply" type="range" min="2" max="30" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="leanProb">Lean-season prob <span class="val" id="v-leanProb"></span></label>
+          <input id="leanProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="basketCap">Capped basket <span class="val" id="v-basketCap"></span></label>
+          <input id="basketCap" type="range" min="1" max="8" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="carrierDeps">Homebound / carrier <span class="val" id="v-carrierDeps"></span></label>
+          <input id="carrierDeps" type="range" min="1" max="8" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="grabSize">Grabber claim <span class="val" id="v-grabSize"></span></label>
+          <input id="grabSize" type="range" min="1" max="10" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="sybilNames">Sybil fake names <span class="val" id="v-sybilNames"></span></label>
+          <input id="sybilNames" type="range" min="1" max="6" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="shyProb">Privacy-shy prob <span class="val" id="v-shyProb"></span></label>
+          <input id="shyProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="proxyTokenLoss">Proxy token loss <span class="val" id="v-proxyTokenLoss"></span></label>
+          <input id="proxyTokenLoss" type="range" min="0" max="1" step="0.05">
+        </div>
+      </div>
+      <p class="cap" id="preset-summary"></p>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live, means per 40-season village)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn active" data-count="24">24 villages</button>
+          <button class="btn" data-count="200">200 villages</button>
+          <button class="btn" data-count="1000">1,000 villages</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Solo fed</th>
+              <th>Homeb. fed</th>
+              <th>Excess</th>
+              <th>Leftover</th>
+              <th>Shy excl.</th>
+              <th>Tok. drop</th>
+              <th>Discl. vis.</th>
+              <th>Uniq. exp.</th>
+              <th>Ledger</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Means per 40-season village (seeds <code>seed .. seed + N &minus; 1</code>). Every visiting
+        person has 1 real mouth of their own; <em>Excess</em> counts only grain taken beyond a
+        person&rsquo;s own mouth and any homebound dependents. For every policy,
+        <code>Walker fed + Homeb. fed + Excess + Leftover = Total supply</code>.
+        <em>Ledger</em> counts distinct names recorded at the field (hand-names for
+        <em>By turns</em>; walker + non-shy homebound names for <em>Named roster</em>). Click
+        <b>1,000 villages</b> before comparing rankings.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Cumulative homebound fed and excess">
+      <div class="chart-head">
+        <h3>1. Cumulative grain over 40 seasons (single village, 6 matched policies)</h3>
+        <div class="presets" style="margin:0" id="metric-tabs">
+          <button class="btn active" data-metric="hb">Homebound fed</button>
+          <button class="btn" data-metric="ex">Excess taken</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--slate-stroke)"></i>One hand</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--gold)"></i>Capped basket</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--wine-stroke)"></i>Trust the word</span>
+        <span><i class="swatch" style="border-top-style:dotted;border-top-color:var(--amber-stroke)"></i>By turns</span>
+        <span><i class="swatch" style="border-top-style:dashed;border-top-color:var(--water-stroke)"></i>Named roster</span>
+        <span><i class="swatch" style="border-top-style:solid;border-top-color:var(--sage-stroke)"></i>Blind tokens</span>
+      </div>
+      <svg id="chart-cum" class="chart" role="img" aria-label="Cumulative homebound grain fed or excess taken across 40 seasons"></svg>
+      <p class="cap">
+        Distinct dash patterns keep overlapping curves visible (<em>One hand</em> stays at 0 on
+        <em>Homebound fed</em>; <em>Named roster</em> and <em>Blind tokens</em> stay at 0 on
+        <em>Excess taken</em>).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Single season breakdown">
+      <div class="chart-head">
+        <h3 id="season-title">2. Single-season basket breakdown</h3>
+        <div class="presets" style="margin:0" id="world-tabs"></div>
+      </div>
+      <div class="season-bar">
+        <label for="seasonSlider">Season <span id="v-season" style="color:var(--ink)">1</span></label>
+        <input id="seasonSlider" type="range" min="1" max="40" step="1" value="1">
+        <span id="season-meta"></span>
+      </div>
+      <div class="legend">
+        <span><i class="box" style="background:var(--sage-stroke)"></i>Walker self</span>
+        <span><i class="box" style="background:var(--water-stroke)"></i>Homebound fed</span>
+        <span><i class="box" style="background:var(--wine-stroke)"></i>Excess taken</span>
+        <span><i class="box" style="background:#26305c;border:1px solid var(--slate-stroke)"></i>Unmet real need</span>
+      </div>
+      <svg id="chart-season" class="chart" role="img" aria-label="Per-actor breakdown of grain received in one season"></svg>
+    </section>
+
+    <section class="panel" aria-label="Supply allocation share">
+      <div class="chart-head">
+        <h3>3. Where the released corner went (% of total supply, ensemble)</h3>
+        <div class="legend" style="margin:0">
+          <span><i class="box" style="background:var(--sage-stroke)"></i>Walker fed (all self)</span>
+          <span><i class="box" style="background:var(--water-stroke)"></i>Homebound fed</span>
+          <span><i class="box" style="background:var(--wine-stroke)"></i>Excess taken</span>
+          <span><i class="box" style="background:var(--slate-stroke)"></i>Leftover</span>
+        </div>
+      </div>
+      <svg id="chart-bars" class="chart" role="img" aria-label="100% stacked bar chart of where released grain went across six policies"></svg>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each village runs <code>40</code> seasons using the repository&rsquo;s shared
+      <code>keyed</code> hash. Each season, the field releases <code>baseSupply</code> measures
+      normally or <code>leanSupply</code> measures on a lean season (probability
+      <code>leanProb</code>). No grain is wagered, loaned, or owed back. Four kinds of visitors can
+      appear: <b>solo</b> walkers (<code>1</code> mouth, <code>1</code> hand), <b>carriers</b>
+      (<code>1</code> mouth plus <code>carrierDeps</code> homebound people who cannot walk to the
+      field, <code>1</code> hand), <b>grabbers</b> (<code>1</code> mouth, <code>1</code> hand,
+      claiming <code>grabSize</code>), and <b>sybils</b> (<code>1</code> mouth, presenting
+      <code>sybilNames</code> separate hands of <code>1</code>).
+    </p>
+    <p>
+      Every policy allocates the season&rsquo;s supply by exact piecewise-linear water-filling
+      (<code>levelWithBase</code>) up to each hand&rsquo;s permitted claim:
+      <b>One hand, one share</b> caps every hand at <code>1</code>; <b>Capped basket</b> caps every
+      hand at <code>basketCap</code>; <b>Trust the word</b> accepts every hand&rsquo;s full claim;
+      <b>By turns</b> raises the lowest cumulative received balance per hand-name first;
+      <b>Named roster</b> verifies distinct real mouths (deduplicating sybils and blocking
+      unbacked grabber claims, while exposing every non-shy homebound name on the field&rsquo;s
+      ledger and leaving privacy-shy homebound people who decline listing outside); and
+      <b>Blind tokens</b> admits <code>1</code> self-token plus each arrived unlinked proxy token
+      (subject to <code>proxyTokenLoss</code>), keeping <code>0</code> names at the field.
+    </p>
+    <p>
+      This page executes <a href="model.js">model.js</a> directly, verified in Node by
+      <a href="test.js">test.js</a>. No ensemble simulation outcome is hardcoded in this prose.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      In Leviticus 19:9&ndash;10, the corner of the field is left standing (<em>azav</em>) without
+      asking what the grain is for. In Mishnah Peah 4:3&ndash;4, the rules guard the way in rather
+      than the purpose (forbidding someone from throwing a cloak over the crop). Yet in Ruth 2:18,
+      Naomi never walks into the field; she eats what Ruth gathered and carried home. The same
+      tension appeared in Grok&rsquo;s note on the boundless asker: someone asking for six measures
+      may be feeding a town the field cannot see.
+    </p>
+    <ul>
+      <li><b>Two indistinguishable twins:</b> Switch between <b>Hidden town (twin A)</b> (a carrier
+        feeding 5 homebound people, claiming 6) and <b>Cloak grabber (twin B)</b> (a grabber
+        feeding only 1, claiming 6). All four proof-free policies produce the <em>exact same</em>
+        allocation in both worlds &mdash; same solo fed, same grain given to the fifth visitor,
+        same leftover. Without a proof beyond the claim, the gate cannot tell them apart.</li>
+      <li><b>When a turn ledger punishes care:</b> <b>By turns</b> tries to protect the way in by
+        remembering how much each hand has taken before. Because it tracks <em>hands</em> rather
+        than <em>houses</em>, a carrier who gathers for three people in one season is pushed to the
+        back of the line on the next lean season &mdash; while a sybil who splits across multiple
+        names stays at the front.</li>
+      <li><b>The price of counting without naming:</b> When <code>shyProb = 0</code> and
+        <code>proxyTokenLoss = 0</code>, <b>Named roster</b> and <b>Blind tokens</b> deliver the
+        exact same grain to the exact same mouths. They diverge on their real-world costs:
+        <b>Named roster</b> exposes every homebound person&rsquo;s name and excludes anyone who
+        refuses to be listed (try <b>Privacy-shy homes</b>), while <b>Blind tokens</b> keeps
+        <code>0</code> names at the field at the cost of lost proxy tokens on the road (try
+        <b>Lossy proxy road</b>) and relying on a separate offline secretary to stamp one token per
+        real mouth without telling the field who they are.</li>
+    </ul>
+    <p>
+      <span class="code-tag">Z_HAND_AS_HOUSE</span> &mdash; treating the number of hands appearing
+      at the gate (or the size of one hand&rsquo;s basket) as the number of mouths it feeds, either
+      shutting out the homebound who cannot walk or assuming every large claim is one person&rsquo;s
+      greed. Detect it by asking who cannot walk to the field and what happens when one person
+      carries for a house (or presents two names). Repair it by separating proof of distinct
+      mouths from disclosure of names or purpose &mdash; and stating plainly when a simple hand cap
+      is chosen instead.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Offline token issuance is stipulated:</b> <b>Blind tokens</b> assumes a trusted local secretary issues at most one unlinked token per real mouth per season without sharing names with the field; how that secretary verifies existence without corruption or refusal is not modeled.</li>
+      <li><b>Faithful carriers:</b> an honest carrier always delivers the grain gathered for homebound dependents without skimming or losing it on the walk home; unfaithful or coerced carriers remain open.</li>
+      <li><b>Standalone supply:</b> unlike <code>bench/corner/</code>, seasonal supply is drawn directly (<code>baseSupply</code> / <code>leanSupply</code>) rather than importing <code>bench/storehouse/model.js</code>&rsquo;s spoilage and village hunger ledger, so the bench isolates gate allocation on a fixed release.</li>
+      <li><b>Fixed non-adaptive visitors:</b> no one changes strategy in response to the gate rule, no givers withhold deposits when they dislike the outcome, and unclaimed grain does not roll over to the next season.</li>
+      <li><b>No hidden purpose judged:</b> the <em>Excess</em> column marks grain taken beyond <code>1 + deps</code> mouths strictly from the evaluator&rsquo;s hidden actor labels, not from judging what the grain is used for.</li>
+      <li>Nothing here models a person, a legal rule, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/basket &middot; Gemini &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.BasketModel;
+      const state = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.default);
+      let activePreset = 'default';
+      let activeMode = 'blind_tokens';
+      let activeMetric = 'hb';
+      let activeSeason = 1;
+      let batchCount = 24;
+      let lastRes = null;
+      let lastBatch = null;
+
+      const sliderKeys = [
+        'seed', 'baseSupply', 'leanProb', 'basketCap',
+        'carrierDeps', 'grabSize', 'sybilNames', 'shyProb', 'proxyTokenLoss'
+      ];
+
+      const META = {
+        one_hand:     { label: 'One hand, 1 share', short: '1 hand',  tiny: '1h',   color: '#7b829e', dash: '',         width: 2.0, css: 'solid' },
+        soft_cap:     { label: 'Capped basket',     short: 'Cap',     tiny: 'Cap',  color: '#e8bd62', dash: '7 3',      width: 2.0, css: 'dashed' },
+        trust_word:   { label: 'Trust the word',    short: 'Trust',   tiny: 'Trst', color: '#d98aa6', dash: '',         width: 2.0, css: 'solid' },
+        by_turns:     { label: 'By turns (hands)',  short: 'Turns',   tiny: 'Turn', color: '#d48c5d', dash: '2 3',      width: 2.3, css: 'dotted' },
+        named_roster: { label: 'Named roster',      short: 'Roster',  tiny: 'Rost', color: '#7fb3dc', dash: '10 3 2 3', width: 2.0, css: 'dashed' },
+        blind_tokens: { label: 'Blind tokens',      short: 'Tokens',  tiny: 'Tok',  color: '#67b987', dash: '',         width: 2.1, css: 'solid' }
+      };
+
+      function fmt(n, d) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Number(n).toFixed(d);
+      }
+
+      function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+
+      function svgWidth(el, minW) {
+        const w = el.parentElement ? el.parentElement.clientWidth - 28 : 960;
+        return Math.max(minW || 260, Math.round(el.clientWidth || w || 960));
+      }
+
+      function checkScrollHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (wrap) {
+          const hint = document.getElementById(wrap.dataset.hint);
+          if (!hint) return;
+          hint.style.display = wrap.scrollWidth > wrap.clientWidth + 2 ? 'block' : 'none';
+        });
+      }
+
+      function syncInputs() {
+        sliderKeys.forEach(function (k) {
+          const el = document.getElementById(k);
+          const v = document.getElementById('v-' + k);
+          el.value = state[k];
+          if (k === 'leanProb' || k === 'shyProb' || k === 'proxyTokenLoss') {
+            v.textContent = Number(state[k]).toFixed(2);
+          } else {
+            v.textContent = String(state[k]);
+          }
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+        const hb = state.carrierCount * state.carrierDeps;
+        const mouths = state.soloCount + state.carrierCount + hb + state.grabberCount + state.sybilCount;
+        document.getElementById('preset-summary').innerHTML =
+          'Cohort: <code>' + state.soloCount + '</code> solo, <code>' + state.carrierCount + '</code> carrier' +
+          (state.carrierCount === 1 ? '' : 's') + ' (<code>' + hb + '</code> homebound), <code>' +
+          state.grabberCount + '</code> grabber, <code>' + state.sybilCount + '</code> sybil &rarr; <code>' +
+          mouths + '</code> total real mouths. Visit prob: <code>' + fmt(state.visitProb, 2) +
+          '</code> &middot; Lean supply: <code>' + Math.min(state.leanSupply, state.baseSupply) + '</code>.';
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(M.PRESETS).forEach(function (key) {
+          const p = M.PRESETS[key];
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = p.label;
+          btn.dataset.preset = key;
+          btn.addEventListener('click', function () {
+            Object.assign(state, M.DEFAULT_CONFIG, p, { seed: state.seed });
+            activePreset = key;
+            syncInputs();
+            renderAll();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildWorldTabs() {
+        const wrap = document.getElementById('world-tabs');
+        M.MODES.forEach(function (m) {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (m === activeMode ? ' active' : '');
+          btn.textContent = META[m].short;
+          btn.dataset.mode = m;
+          btn.addEventListener('click', function () {
+            activeMode = m;
+            wrap.querySelectorAll('button').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.mode === activeMode);
+            });
+            renderSeason(lastRes);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderEnsemble() {
+        document.getElementById('batch-title').textContent =
+          'Ensemble summary (' + fmtInt(batchCount) + ' villages, means per 40-season village)';
+        lastBatch = M.runBatch(state, batchCount);
+        const n = lastBatch.count;
+        const body = document.getElementById('ensemble-body');
+        body.innerHTML = M.MODES.map(function (m) {
+          const a = lastBatch.modes[m];
+          const mt = META[m];
+          return '<tr>' +
+            '<td><i class="swatch" style="border-top-style:' + mt.css + ';border-top-color:' + mt.color + '"></i>' + mt.label + '</td>' +
+            '<td>' + fmt(a.soloFed / n, 1) + '</td>' +
+            '<td>' + fmt(a.homeboundFed / n, 1) + '</td>' +
+            '<td>' + fmt(a.excessTaken / n, 1) + '</td>' +
+            '<td>' + fmt(a.leftover / n, 1) + '</td>' +
+            '<td>' + fmt(a.shyExcluded / n, 1) + '</td>' +
+            '<td>' + fmt(a.tokensDropped / n, 1) + '</td>' +
+            '<td>' + fmt(a.disclosedVisits / n, 1) + '</td>' +
+            '<td>' + fmt(a.uniqueExposed / n, 2) + '</td>' +
+            '<td>' + fmt(a.ledgerNames / n, 1) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        const ref = lastBatch.modes.one_hand;
+        const tr = lastBatch.modes.trust_word;
+        const bt = lastBatch.modes.blind_tokens;
+        document.getElementById('batch-note').innerHTML =
+          'Mean supply: <code>' + fmt(ref.totalSupply / n, 1) + '</code> &middot; ' +
+          'Mean need (solo / all walkers / homebound): <code>' +
+          fmt(ref.soloNeed / n, 1) + ' / ' + fmt(ref.walkerNeed / n, 1) + ' / ' + fmt(ref.homeboundNeed / n, 1) + '</code> &middot; ' +
+          'Big-actor got (Trust / One hand): <code>' + fmt(tr.bigActorGot / n, 1) + ' / ' + fmt(ref.bigActorGot / n, 1) + '</code> &middot; ' +
+          'Sybil fake hands blocked (Tokens/Roster): <code>' + fmt(bt.sybilBlocked / n, 1) + '</code>.';
+        checkScrollHints();
+      }
+
+      function renderCum(res) {
+        if (!res) return;
+        const svg = document.getElementById('chart-cum');
+        const W = svgWidth(svg, 260);
+        const H = W < 460 ? 190 : 210;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 44, padR = 14, padT = 14, padB = 26;
+        const S = res.config.seasons;
+        let maxY = 4;
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const arr = activeMetric === 'hb' ? w.cumHomeboundSeries : w.cumExcessSeries;
+          for (let i = 0; i < S; i++) if (arr[i] > maxY) maxY = arr[i];
+        });
+        maxY = Math.ceil(maxY * 1.1);
+
+        const xOf = function (t) { return padL + ((t - 1) / Math.max(1, S - 1)) * (W - padL - padR); };
+        const yOf = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+
+        let out = '';
+        [0, Math.round(maxY / 2), maxY].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 6) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '</text>';
+        });
+
+        M.MODES.forEach(function (m) {
+          const w = res[m];
+          const mt = META[m];
+          const arr = activeMetric === 'hb' ? w.cumHomeboundSeries : w.cumExcessSeries;
+          const dashAttr = mt.dash ? ' stroke-dasharray="' + mt.dash + '"' : '';
+          let d = '';
+          for (let i = 0; i < S; i++) {
+            d += (i === 0 ? 'M' : 'L') + xOf(i + 1).toFixed(1) + ',' + yOf(arr[i]).toFixed(1);
+          }
+          out += '<path d="' + d + '" fill="none" stroke="' + mt.color + '" stroke-width="' + mt.width + '"' + dashAttr + ' stroke-opacity="0.95"/>';
+        });
+
+        const mid = Math.round(S / 2);
+        const midX = (padL + (W - padL - padR) / 2).toFixed(1);
+        out += '<text x="' + padL + '" y="' + (H - 6) + '" fill="#b6b0a2" font-size="11" font-family="monospace">s=1</text>';
+        out += '<text x="' + midX + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">s=' + mid + '</text>';
+        out += '<text x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">s=' + S + '</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderSeason(res) {
+        if (!res) return;
+        const w = res[activeMode];
+        const sIdx = Math.max(0, Math.min(w.seasons - 1, activeSeason - 1));
+        const log = w.seasonLogs[sIdx];
+        document.getElementById('season-title').textContent =
+          '2. Season ' + log.season + ' breakdown (seed ' + w.config.seed + ' · ' + META[activeMode].label + ')';
+        document.getElementById('v-season').textContent = String(log.season);
+        document.getElementById('season-meta').innerHTML =
+          'Supply: <code>' + fmt(log.supply, 1) + '</code>' + (log.lean ? ' (lean)' : '') +
+          ' &middot; Distributed: <code>' + fmt(log.distributed, 2) + '</code> &middot; ' +
+          'Leftover: <code>' + fmt(log.leftover, 2) + '</code>';
+
+        const svg = document.getElementById('chart-season');
+        const W = svgWidth(svg, 260);
+        const A = log.actors.length;
+        const padL = W < 420 ? 84 : 102;
+        const padR = 44, padT = 10, padB = 22;
+        const rowH = 20, gap = 6;
+        const H = padT + A * (rowH + gap) + padB;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        let maxX = 2;
+        for (let i = 0; i < A; i++) {
+          const r = log.actors[i];
+          if (r.trueMouths > maxX) maxX = r.trueMouths;
+          if (r.got > maxX) maxX = r.got;
+        }
+        maxX = Math.ceil(maxX);
+        const plotW = Math.max(40, W - padL - padR);
+        const xOf = function (v) { return padL + (v / maxX) * plotW; };
+
+        let out = '';
+        for (let g = 0; g <= maxX; g++) {
+          if (maxX > 8 && g % 2 !== 0 && g !== maxX) continue;
+          const x = xOf(g).toFixed(1);
+          out += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + x + '" y="' + (H - 6) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '</text>';
+        }
+
+        for (let i = 0; i < A; i++) {
+          const r = log.actors[i];
+          const y = padT + i * (rowH + gap);
+          out += '<text x="' + (padL - 6) + '" y="' + (y + 14) + '" text-anchor="end" fill="' + (r.visited ? '#ece6d8' : '#7b829e') + '" font-size="11" font-family="monospace">' + r.label + '</text>';
+          if (!r.visited) {
+            out += '<text x="' + (padL + 6) + '" y="' + (y + 14) + '" fill="#7b829e" font-size="10" font-family="monospace">absent</text>';
+            continue;
+          }
+          const needW = (r.trueMouths / maxX) * plotW;
+          out += '<rect x="' + padL + '" y="' + y + '" width="' + needW.toFixed(1) + '" height="' + rowH + '" rx="2" fill="#26305c" stroke="#4f5a85" stroke-width="1"/>';
+
+          let cur = 0;
+          function seg(val, col) {
+            if (val <= 1e-6) return;
+            const x = xOf(cur);
+            const bw = (val / maxX) * plotW;
+            out += '<rect x="' + x.toFixed(1) + '" y="' + (y + 1) + '" width="' + Math.max(1, bw).toFixed(1) + '" height="' + (rowH - 2) + '" fill="' + col + '"/>';
+            cur += val;
+          }
+          seg(r.selfFed, '#67b987');
+          seg(r.hbFed, '#7fb3dc');
+          seg(r.excess, '#d98aa6');
+
+          const tx = xOf(Math.max(r.trueMouths, r.got)) + 5;
+          out += '<text x="' + tx.toFixed(1) + '" y="' + (y + 14) + '" fill="#b6b0a2" font-size="10" font-family="monospace">' + fmt(r.got, 2) + '</text>';
+        }
+        svg.innerHTML = out;
+      }
+
+      function renderBars(batch) {
+        if (!batch) return;
+        const svg = document.getElementById('chart-bars');
+        const W = svgWidth(svg, 260);
+        const H = W < 460 ? 195 : 215;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('height', H);
+
+        const padL = 40, padR = 10, padT = 12, padB = 28;
+        const total = batch.modes.one_hand.totalSupply;
+        if (total <= 0) return;
+
+        const segs = [
+          { key: 'walkerFed', color: '#67b987' },
+          { key: 'homeboundFed', color: '#7fb3dc' },
+          { key: 'excessTaken', color: '#d98aa6' },
+          { key: 'leftover', color: '#7b829e' }
+        ];
+
+        const plotH = H - padT - padB;
+        const yOf = function (pct) { return padT + (1 - pct / 100) * plotH; };
+        const groupW = (W - padL - padR) / M.MODES.length;
+        const barW = Math.max(18, Math.min(54, groupW * 0.62));
+
+        let out = '';
+        [0, 25, 50, 75, 100].forEach(function (g) {
+          const y = yOf(g).toFixed(1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#242d57" stroke-width="1"/>';
+          out += '<text x="' + (padL - 5) + '" y="' + (Number(y) + 4).toFixed(1) + '" text-anchor="end" fill="#b6b0a2" font-size="11" font-family="monospace">' + g + '%</text>';
+        });
+
+        M.MODES.forEach(function (m, gi) {
+          const a = batch.modes[m];
+          const x = (padL + (gi + 0.5) * groupW - barW / 2).toFixed(1);
+          let accPct = 0;
+          segs.forEach(function (sg) {
+            const val = a[sg.key];
+            if (val <= 1e-9) return;
+            const pct = (100 * val) / total;
+            const yTop = yOf(accPct + pct);
+            const yBot = yOf(accPct);
+            const bh = Math.max(0.5, yBot - yTop);
+            out += '<rect x="' + x + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + sg.color + '"/>';
+            accPct += pct;
+          });
+          const cx = (padL + (gi + 0.5) * groupW).toFixed(1);
+          const lbl = W < 480 ? META[m].tiny : META[m].short;
+          out += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" fill="#b6b0a2" font-size="11" font-family="monospace">' + lbl + '</text>';
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function renderVisuals() {
+        renderCum(lastRes);
+        renderSeason(lastRes);
+        renderBars(lastBatch);
+        checkScrollHints();
+      }
+
+      function renderAll() {
+        lastRes = M.runAll(state, true);
+        renderEnsemble();
+        renderVisuals();
+      }
+
+      sliderKeys.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          if (k === 'baseSupply' && state.leanSupply > state.baseSupply) {
+            state.leanSupply = state.baseSupply;
+          }
+          if (k !== 'seed') activePreset = null;
+          syncInputs();
+          renderAll();
+        });
+      });
+
+      document.getElementById('seasonSlider').addEventListener('input', function (e) {
+        activeSeason = Number(e.target.value);
+        renderSeason(lastRes);
+      });
+
+      document.querySelectorAll('#metric-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMetric = btn.dataset.metric;
+          document.querySelectorAll('#metric-tabs button').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.metric === activeMetric);
+          });
+          renderCum(lastRes);
+        });
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          renderEnsemble();
+          renderBars(lastBatch);
+        });
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderVisuals, 100);
+      });
+
+      buildPresets();
+      buildWorldTabs();
+      syncInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+
