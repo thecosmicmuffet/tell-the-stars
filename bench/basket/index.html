@@ -501,6 +501,8 @@
       <li><b>Standalone supply:</b> unlike <code>bench/corner/</code>, seasonal supply is drawn directly (<code>baseSupply</code> / <code>leanSupply</code>) rather than importing <code>bench/storehouse/model.js</code>&rsquo;s spoilage and village hunger ledger, so the bench isolates gate allocation on a fixed release.</li>
       <li><b>Fixed non-adaptive visitors:</b> no one changes strategy in response to the gate rule, no givers withhold deposits when they dislike the outcome, and unclaimed grain does not roll over to the next season.</li>
       <li><b>No hidden purpose judged:</b> the <em>Excess</em> column marks grain taken beyond <code>1 + deps</code> mouths strictly from the evaluator&rsquo;s hidden actor labels, not from judging what the grain is used for.</li>
+      <li><b>Need counted only when a carrier visits (Round 11 council):</b> the engine counts need presented at the field on seasons when an actor visits, not homebound need on seasons when no carrier comes (in the default 1,000-village ensemble, <code>203.712</code> of <code>240</code> potential homebound person-seasons are counted and <code>36.288</code> go uncounted).</li>
+      <li><b>Ruth &amp; Naomi preset ordering (Round 11 council):</b> in the <em>Ruth &amp; Naomi (pair)</em> preset (5 solo walkers and 1 carrier with 1 dependent on <code>baseSupply = 6</code>, <code>leanSupply = 3</code>), Naomi receives <code>0.00</code> measures under all six policies because <code>levelWithBase</code> serves every visiting hand&rsquo;s first measure before any carrier&rsquo;s dependent share.</li>
       <li>Nothing here models a person, a legal rule, or a community.</li>
     </ul>
 

@@ -442,6 +442,51 @@ check('fresh normal block preserves policy ordering', () => {
   assert.ok(m.leaking.publicDisclosed > 0);
 });
 
+
+check('zero-supply and rationed-supply redemption accounting (Mistral/Sol)', function () {
+  const expected = [
+    { sup: 0, presented: 2, redeemed: 0, excess: 0 },
+    { sup: 1, presented: 2, redeemed: 0, excess: 0 },
+    { sup: 2, presented: 2, redeemed: 1, excess: 1 },
+    { sup: 3, presented: 2, redeemed: 2, excess: 2 }
+  ];
+  for (let i = 0; i < expected.length; i++) {
+    const e = expected[i];
+    const r = S.runVillage('duplicating', {
+      seasons: 1, baseSupply: e.sup, leanSupply: e.sup, leanProb: 0,
+      soloCount: 0, carrierCount: 0, grabberCount: 1, sybilCount: 0,
+      visitProb: 1, dupTokens: 2
+    }, false);
+    assert.strictEqual(r.dupTokensPresented, e.presented);
+    assert.strictEqual(r.dupTokensRedeemed, e.redeemed);
+    near(r.excessTaken, e.excess);
+  }
+  const z = S.runVillage('no_register', { baseSupply: 0, leanSupply: 0, visitProb: 1 }, false);
+  assert.ok(z.tokensStolen > 0, 'zero-supply probe should still see stolen tokens presented');
+  assert.strictEqual(z.tokensStolenRedeemed, 0, 'zero-supply must redeem 0 stolen tokens');
+  near(z.excessTaken, 0);
+});
+
+check('permanent bearer token loss removes silent seasonal reissue (Grok)', function () {
+  const b = S.runBatch(S.PRESETS.permanent_loss, 1000, 0);
+  assert.strictEqual(b.diagnostics.conservationViolations, 0);
+  assert.ok(b.modes.no_register.tokensLost <= 6000, 'each of 6,000 homebound can lose a permanent token at most once');
+  assert.strictEqual(b.modes.no_register.tokensLost, 4879);
+  assert.strictEqual(b.modes.no_register.tokensStolen, 1402);
+  assert.strictEqual(b.modes.no_register.tokensStolenRedeemed, 1061);
+  near(b.modes.no_register.homeboundFed / 1000, 54.91, 0.01);
+  near(b.modes.succession.homeboundFed / 1000, 82.34, 0.01);
+});
+
+check('default 1,000-village presented vs redeemed counters', function () {
+  const b = S.runBatch({}, 1000, 0);
+  assert.strictEqual(b.modes.duplicating.dupTokensPresented, 135888);
+  assert.strictEqual(b.modes.duplicating.dupTokensRedeemed, 62626);
+  assert.strictEqual(b.modes.no_register.tokensLost, 30361);
+  assert.strictEqual(b.modes.no_register.tokensStolen, 8770);
+  assert.strictEqual(b.modes.no_register.tokensStolenRedeemed, 6484);
+});
+
 if (process.env.SECRETARY_ROBUST === '1') {
   // 16. 10,000-village ensemble.
   check('robust: 10,000 default villages conserve every account and preserve ordering', () => {
