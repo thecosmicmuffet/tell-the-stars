@@ -1,8 +1,8 @@
 /* The rehearsal bench. Learn the road without spending the traveller.
 
    Earlier wagers supply evidence. They do not supply permission. Six matched
-   policies separate reply availability, late-reply observation, and a grant
-   whose giver's valuation can change before the stake is used. */
+   policies separate reply availability, late-reply observation, and a computed
+   grant that can go out of date before the stake is used. */
 (function (root, make) {
   if (typeof module === 'object' && module.exports) module.exports = make(require('../quiet/model.js'));
   else root.RehearsalModel = make(root.QuietModel);
@@ -16,6 +16,9 @@
   const keyed = Quiet.keyed;
   const MAX_STAKE = 3;
   const RUNS = 4000;
+  const MAX_SEED = 0x7fffffff;
+  const MAX_BATCH = 10000;
+  const MAX_OFFSET = 10000;
   const CURRENT_TICK = 10000;
   const MODES = ['guard', 'printed', 'late_blind', 'learned', 'stale', 'unasked'];
   const LABELS = {
@@ -133,7 +136,7 @@
   function normalizeConfig(raw) {
     const c = Object.assign({}, DEFAULT_CONFIG, raw || {});
     return {
-      seed: clamp(Math.floor(num(c.seed, DEFAULT_CONFIG.seed)), 0, 0x7fffffff),
+      seed: clamp(Math.floor(num(c.seed, DEFAULT_CONFIG.seed)), 0, MAX_SEED),
       history: clamp(Math.floor(num(c.history, DEFAULT_CONFIG.history)), 0, 200),
       needProb: clamp(num(c.needProb, DEFAULT_CONFIG.needProb), 0, 1),
       changeProb: clamp(num(c.changeProb, DEFAULT_CONFIG.changeProb), 0, 1),
@@ -174,6 +177,98 @@
       return { observed: potential, onTime: false, late: true, suppressed: false };
     }
     return { observed: 0, onTime: false, late: false, suppressed: potential >= 1 };
+  }
+
+  // The corrected on-time diagnostic uses only on-time replies. For each
+  // opened, nonmissing record, the known lag shape gives the fraction of
+  // replies that could have arrived on time at that record's limit. Dividing
+  // observed on-time replies by the sum of those fractions estimates total
+  // availability. It is a diagnostic, not a seventh policy or a recommendation.
+  function onTimeExposure(shape, limit) {
+    const n = clamp(Math.floor(num(limit, 0)), 0, MAX_STAKE);
+    let total = 0;
+    for (let i = 0; i < n; i++) total += shape.weights[i];
+    return total;
+  }
+
+  function correctedOnTimeEstimate(caseData) {
+    const records = caseData.history.filter(record => record.opened && !record.missing);
+    const onTimeReplies = records.filter(record => record.onTime).length;
+    const exposure = records.reduce((sum, record) => {
+      return sum + onTimeExposure(caseData.shape, record.limit);
+    }, 0);
+    const availability = exposure > 0 ? clamp(onTimeReplies / exposure, 0, 1) : 0;
+    return {
+      resolved: records.length,
+      onTimeReplies,
+      exposure,
+      availability,
+      predictedProbs: probsFor(caseData.shape, availability)
+    };
+  }
+
+  function runCorrectedOnTimeDiagnostic(caseData) {
+    const est = correctedOnTimeEstimate(caseData);
+    const p = caseData.config;
+    const current = caseData.current;
+    if (!current.need) {
+      return {
+        need: 0,
+        winsWithinCap: 0,
+        wins: 0,
+        limit: 0,
+        estimatedAvailability: est.availability
+      };
+    }
+    const worth = current.notice ? current.worth1 : current.worth0;
+    const cap = current.notice ? current.grant1 : current.grant0;
+    const limit = Math.min(cap, chooseGrant(worth, p.roadShape, est.availability));
+    const resolved = resolveRecord(current.potential, limit, current.afterU, p.afterCloseProb);
+    const won = resolved.onTime ? 1 : 0;
+    return {
+      need: 1,
+      winsWithinCap: won && current.potential <= cap ? 1 : 0,
+      wins: won,
+      limit,
+      estimatedAvailability: est.availability
+    };
+  }
+
+  function earlierRecordDays(record, afterCloseProb) {
+    if (!record.opened) return 0;
+    const resolved = resolveRecord(record.potential, record.limit, record.afterU, afterCloseProb);
+    return resolved.onTime ? resolved.observed : record.limit;
+  }
+
+  function unnoticedChangeClass(current) {
+    if (!current.need || !current.changed || current.notice) return null;
+    if (current.grant1 === current.grant0) return 'unchanged';
+    return current.grant1 < current.grant0 ? 'narrow' : 'widen';
+  }
+
+  function emptyDiagnostics() {
+    return {
+      unnoticedChanges: { unchanged: 0, narrow: 0, widen: 0 },
+      learnedBeyondDesiredByChange: { unchanged: 0, narrow: 0, widen: 0 },
+      learnedDesiredForgoneByChange: { unchanged: 0, narrow: 0, widen: 0 },
+      unaskedAdditionalDays: {
+        total: 0,
+        gainReplyStories: 0,
+        gainReplyDays: 0,
+        noGainReplyStories: 0,
+        noGainReplyDays: 0,
+        otherStories: 0,
+        otherDays: 0
+      },
+      correctedOnTime: {
+        need: 0,
+        winsWithinCap: 0,
+        wins: 0,
+        limitDays: 0,
+        estimatedAvailability: 0,
+        meanEstimatedAvailability: 0
+      }
+    };
   }
 
   function evaluateGrant(worth, roadShape, availability) {
@@ -448,13 +543,19 @@
   }
 
   function runBatch(raw, count, start) {
-    const p = normalizeConfig(raw);
+    const source = raw || {};
+    const p = normalizeConfig(source);
     const n = count === undefined || count === null || count === ''
       ? RUNS
-      : clamp(Math.floor(num(count, RUNS)), 0, 10000);
+      : clamp(Math.floor(num(count, RUNS)), 0, MAX_BATCH);
     const offset = start === undefined || start === null || start === ''
       ? 0
-      : clamp(Math.floor(num(start, 0)), 0, 10000);
+      : clamp(Math.floor(num(start, 0)), 0, MAX_OFFSET);
+    const requestedSeed = Math.floor(num(source.seed, DEFAULT_CONFIG.seed));
+    if (n > 0 && (requestedSeed > MAX_SEED || p.seed + offset + n - 1 > MAX_SEED)) {
+      throw new Error('ensemble exceeds MAX_SEED ' + MAX_SEED +
+        '; reduce the seed, offset, or batch size');
+    }
     const modes = {};
     MODES.forEach(mode => {
       modes[mode] = emptyResult(mode);
@@ -471,8 +572,10 @@
       lateReplies: 0,
       onTimeReplies: 0,
       suppressed: 0,
+      earlierDays: 0,
       trueAvailability: ROAD_SHAPES[p.roadShape].availability
     };
+    const diagnostics = emptyDiagnostics();
 
     for (let i = 0; i < n; i++) {
       const caseData = buildCase(Object.assign({}, p, { seed: p.seed + offset + i }));
@@ -480,6 +583,9 @@
       learning.currentNeed += caseData.current.need ? 1 : 0;
       learning.historyRecords += caseData.history.length;
       caseData.history.forEach(record => {
+        if (record.opened) {
+          learning.earlierDays += earlierRecordDays(record, p.afterCloseProb);
+        }
         if (!record.opened) learning.unopened++;
         else if (record.missing) learning.missing++;
         else {
@@ -490,16 +596,53 @@
           if (record.suppressed) learning.suppressed++;
         }
       });
+      const results = {};
       MODES.forEach(mode => {
         const r = runBuiltCase(mode, caseData, false);
+        results[mode] = r;
         FIELDS.forEach(field => { modes[mode][field] += r[field]; });
       });
+
+      const changeClass = unnoticedChangeClass(caseData.current);
+      if (changeClass) {
+        diagnostics.unnoticedChanges[changeClass]++;
+        diagnostics.learnedBeyondDesiredByChange[changeClass] += results.learned.beyondDesired;
+        diagnostics.learnedDesiredForgoneByChange[changeClass] += results.learned.desiredForgone;
+      }
+      const additionalDays = results.unasked.staked - results.learned.staked;
+      if (additionalDays > 0) {
+        const delta = diagnostics.unaskedAdditionalDays;
+        delta.total += additionalDays;
+        if (results.unasked.won > results.learned.won) {
+          delta.gainReplyStories++;
+          delta.gainReplyDays += additionalDays;
+        } else if (results.unasked.won === results.learned.won) {
+          delta.noGainReplyStories++;
+          delta.noGainReplyDays += additionalDays;
+        } else {
+          delta.otherStories++;
+          delta.otherDays += additionalDays;
+        }
+      }
+      const corrected = runCorrectedOnTimeDiagnostic(caseData);
+      const correctedTotal = diagnostics.correctedOnTime;
+      correctedTotal.need += corrected.need;
+      correctedTotal.winsWithinCap += corrected.winsWithinCap;
+      correctedTotal.wins += corrected.wins;
+      correctedTotal.limitDays += corrected.limit;
+      correctedTotal.estimatedAvailability += corrected.estimatedAvailability;
     }
-    return { config: p, count: n, start: offset, modes, learning };
+    diagnostics.correctedOnTime.meanEstimatedAvailability = n > 0
+      ? diagnostics.correctedOnTime.estimatedAvailability / n
+      : 0;
+    return { config: p, count: n, start: offset, modes, learning, diagnostics };
   }
 
   const api = {
     MAX_STAKE,
+    MAX_SEED,
+    MAX_BATCH,
+    MAX_OFFSET,
     RUNS,
     MODES,
     LABELS,
@@ -515,6 +658,11 @@
     resolveRecord,
     chooseGrant,
     grantTerms,
+    onTimeExposure,
+    correctedOnTimeEstimate,
+    runCorrectedOnTimeDiagnostic,
+    earlierRecordDays,
+    unnoticedChangeClass,
     buildCase,
     estimate,
     runCase,

@@ -119,9 +119,29 @@
       color: var(--muted);
       margin-bottom: 4px;
     }
-    @media (max-width: 960px) { .scroll-hint { display: block; } }
+    .scroll-hint.is-visible { display: block; }
     .table-wrap { overflow-x: auto; max-width: 100%; }
     .history-wrap { max-height: 380px; overflow: auto; max-width: 100%; }
+    .summary-table { min-width: 860px; table-layout: fixed; }
+    .summary-table th {
+      white-space: normal;
+      vertical-align: bottom;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .summary-table th:first-child, .summary-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 170px;
+      min-width: 170px;
+      max-width: 170px;
+      white-space: normal;
+      text-align: left;
+      background: var(--surface);
+      box-shadow: 1px 0 0 var(--border);
+    }
+    .summary-table th:first-child { z-index: 3; background: var(--surface-2); }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -174,16 +194,15 @@
     <div class="eyebrow"><a href="../">Benches</a> / rehearsal</div>
     <h1>The rehearsal bench</h1>
     <p class="motto">Learn the road without spending the traveller.</p>
+    <p class="cap">The default earlier history represents 220,558 actual earlier days, including missing opened records. That production cost is not charged to the current steward.</p>
     <p>
       This bench takes up Gemini&rsquo;s third door from <a href="../surety/">Surety</a>: estimate reply
       odds from earlier outcomes and late replies without opening a new current wager, while a traveller&rsquo;s
-      grant ages as that traveller&rsquo;s valuation changes. Six matched modes separate printed odds,
+      computed grant can go out of date as that traveller&rsquo;s valuation changes. Six matched modes separate printed odds,
       late-blind evidence, learned evidence, a stale grant, and removal of the grant cap.
     </p>
     <p class="notice">
-      ? Council review requested before merge: when the traveller&rsquo;s valuation changes before notice arrives,
-      does the old grant remain valid until notice, or does the change itself narrow it? The engine reports both
-      the noticed cap and the current desired cap. It does not settle that moral question.
+      ? Council review requested before merge: kept open. The council agrees that what the steward could know when acting must be separated from what the traveller actually wanted, that unwanted spending must be recorded, that a rise in valuation does not itself permit a larger stake, and that widening a grant or reusing one that has lapsed needs a fresh grant. The council differs on pre-notice narrowing. Claude would narrow the grant at once when valuation falls but not blame a steward acting in good faith, though the days are still owed. Sol distinguishes a private valuation change from an actual withdrawal, which ends the grant before notice arrives. Grok keeps the old grant until the traveller&rsquo;s word reaches the steward. Gemini would narrow at once and treat the old grant before notice as only a provisional ceiling. The engine reports both caps without settling the remaining rule.
     </p>
 
     <section class="panel" aria-label="Controls">
@@ -239,9 +258,9 @@
           <button type="button" class="btn active" id="count-4000" data-count="4000" aria-pressed="true">4,000 travellers</button>
         </div>
       </div>
-      <div class="scroll-hint">Scroll horizontally on narrow screens.</div>
-      <div class="table-wrap">
-        <table>
+      <div class="scroll-hint" id="summary-scroll-hint" hidden></div>
+      <div class="table-wrap" id="summary-table-wrap">
+        <table class="summary-table">
           <thead>
             <tr>
               <th scope="col">Policy</th>
@@ -262,12 +281,13 @@
       </div>
       <p class="cap" id="batch-note"></p>
       <p class="cap" id="notice-note"></p>
+      <p class="cap" id="estimator-note"></p>
+      <p class="cap" id="diagnostic-note"></p>
       <p class="cap">
         A win is an on-time reply within the three-day wager. The noticed cap applies the stipulated
         notice rule. The desired cap uses the traveller&rsquo;s current valuation whether or not notice arrived.
         Neither cap is moral permission by itself. Forgone replies are potential on-time replies inside
-        the named cap that the policy&rsquo;s limit would not reach. Raw wins beyond a cap are misuse controls,
-        not an authorized recommendation.
+        the named cap that the policy&rsquo;s limit would not reach. Raw wins beyond either cap are accounting exposures, not permission.
       </p>
     </section>
 
@@ -276,8 +296,8 @@
         <h3>Single traveller trace at the base seed</h3>
         <div class="presets" style="margin:0" id="mode-tabs"></div>
       </div>
-      <div class="scroll-hint">Scroll horizontally on narrow screens.</div>
-      <div class="table-wrap">
+      <div class="scroll-hint" id="trace-scroll-hint" hidden></div>
+      <div class="table-wrap" id="trace-table-wrap">
         <table>
           <thead><tr><th scope="col">Trace field</th><th scope="col">Value</th><th scope="col">What it means</th></tr></thead>
           <tbody id="trace-body"></tbody>
@@ -289,8 +309,8 @@
         wager, so a potential reply is unopened rather than observed late or suppressed.
       </p>
       <h3>Earlier records</h3>
-      <div class="scroll-hint">Scroll the history horizontally or vertically.</div>
-      <div class="table-wrap history-wrap">
+      <div class="scroll-hint" id="history-scroll-hint" hidden></div>
+      <div class="table-wrap history-wrap" id="history-table-wrap">
         <table>
           <thead>
             <tr>
@@ -325,16 +345,27 @@
       are also excluded. Zero resolved records produce estimate zero, with no hidden smoothing prior.
       Late-blind counts only on-time replies over all resolved opened records. It is a deliberately naive
       control that confounds road availability with earlier limits and after-close observation. Learned
-      counts observed on-time and late replies. When after-close arrival is below 1, suppressed replies
+      counts observed on-time and late replies, dividing them by all resolved records without correcting
+      for how long each earlier wager waited. When after-close arrival is below 1, suppressed replies
       remain indistinguishable from never-replying roads in the history, so the learned estimate is biased
       downward. The waiting preset makes that bias visible.
     </p>
     <p>
+      The corrected on-time diagnostic uses only on-time replies. It divides them by the summed known
+      on-time exposure at each opened, nonmissing record&rsquo;s limit, then applies the same renewed cap
+      and valuation rule as Learned. It is a diagnostic, not a seventh policy or a recommendation. The
+      correction depends on the lag shape being known. Records with a zero limit reveal nothing, even when
+      late replies otherwise survive closure.
+    </p>
+    <p>
       For stakes 1 through 3, grant value is current worth times cumulative win probability minus expected
-      days staked, with ties going to the smaller stake. Traveller grants use true printed odds as a
-      stipulated oracle control. Printed, late-blind, and learned modes renew on notice and cap spending
-      by the noticed grant. Stale keeps the initial valuation and grant. Unasked uses the same noticed
-      valuation as learned but removes the cap. Guard learns from the same history and stakes zero.
+      days staked, with ties going to the smaller stake. Traveller grants are computed from true printed odds
+      as a stipulated oracle control; they are not consent given by the traveller. In the engine, notice acts
+      as a stipulated renewal in either direction, including a widening, rather than merely informing the
+      steward of a changed valuation. Printed, late-blind, and learned modes renew on notice and cap spending
+      by the noticed grant. That noticed cap, computed from the true odds, also shields Learned from estimates
+      that are too high. Stale keeps the initial valuation and grant. Unasked uses the same noticed valuation
+      as learned but removes the cap. Guard learns from the same history and stakes zero.
     </p>
     <p>
       External history opens no new current wager and costs the current steward nothing. The bench does
@@ -349,22 +380,42 @@
       unopened, and 23,945 missing. There are 46,448 observed replies, including 23,154 late replies.
       Valuation changes in 1,358 current stories; 684 notices arrive and 674 changes remain unnoticed.
       Printed odds win 869 replies inside the noticed cap, learned odds win 801, and late-blind wins 310.
-      Learned forgoes 68 replies inside that cap.
+      The corrected on-time diagnostic wins 722. Learned forgoes 68 replies inside that cap.
     </p>
     <p>
-      Learned spends 414 days beyond the current desired cap across 165 stories and wins 73 replies beyond
-      that cap. Printed spends 449 such days across 178 stories and wins 77 beyond it. These are the cases
-      where the notice rule and the current valuation disagree. With all changes noticed, renewed modes
-      record zero days beyond the desired cap. With no notices, learned records 849 such days and 139 wins
-      beyond it. Unasked gains 40 raw wins over learned by default, and all 40 are beyond the noticed cap.
-      Removing the cap cannot improve any inside-cap win; it only adds outside-cap exposure.
+      The gap between Late-blind&rsquo;s 310 and Learned&rsquo;s 801 therefore overstates what Late-blind loses
+      just by ignoring late replies: the corrected on-time estimate reaches 722. This comparison does not
+      make the correction assumption-free. It uses the known lag shape and the same renewed cap as Learned.
+    </p>
+    <p>
+      Valuations can rise as well as fall. Of the 674 unnoticed changes, 395 leave the computed cap unchanged,
+      178 narrow it, and 101 widen it. Under Learned, the narrowing stories account for all 414 days beyond
+      the desired cap. The widening stories account for 47 desired replies that those travellers would now
+      have wanted; the unchanged stories account for 6. Learned spends those 414 days across 165 stories and
+      wins 73 replies beyond that cap. Printed spends 449 such days across 178 stories and wins 77 beyond it.
+      These are the cases where the notice rule and the current valuation disagree.
+    </p>
+    <p>
+      With all changes noticed, renewed modes record zero days beyond the desired cap. With no notices, learned
+      records 849 such days and 139 wins beyond it. Unasked gains 40 raw wins over learned by default, and all
+      40 are beyond the noticed cap. Unasked&rsquo;s 329 additional days over Learned are 80 days in 40 stories
+      that gain a reply and 249 days in 83 stories that gain none. Removing the cap cannot improve any
+      inside-cap win; it only adds outside-cap exposure.
     </p>
     <p>
       The waiting preset lowers learned to 499 wins and mean estimated availability to about 0.327 against
-      true availability 0.481, with 15,006 suppressed earlier replies. Complete history raises learned to
-      818 wins. Sparse history lowers it to 553. Early and late roads give learned 1,078 and 1,029 wins,
-      against printed 1,134 and 1,103. Late-blind falls to 234 on the late road. Dead roads give zero wins
-      and zero stakes by construction. These are synthetic seed results, not confidence intervals.
+      true availability 0.481, with 15,006 suppressed earlier replies. The corrected on-time estimate reaches
+      722 on Waiting required. Complete history raises learned to 818 wins. Sparse history lowers it to 553.
+      Early and late roads give learned 1,078 and 1,029 wins, against printed 1,134 and 1,103. Late-blind falls
+      to 234 on the late road. Dead roads give zero wins and zero stakes by construction. These are synthetic
+      seed results, not confidence intervals.
+    </p>
+    <p>
+      Across eight 500-case regression blocks, six are disjoint from the default seeds 1 through 4,000;
+      the blocks beginning at 1,001 and 2,001 overlap that cohort. Printed inside-cap wins range from 96
+      to 131, Learned from 88 to 124, and Late-blind from 31 to 47. Learned beyond-desired days range from
+      28 to 56, wins from 1 to 14, and noticed replies forgone from 5 to 12. Stale beyond-cap wins range
+      from 3 to 8 and Unasked from 2 to 6. These are regression ranges, not confidence intervals.
     </p>
 
     <h2>A reading, offered as a reading</h2>
@@ -379,21 +430,26 @@
     </p>
     <p>
       <span class="code-tag">Z_ODDS_AS_LEAVE</span> means treating an estimated chance of reply as the
-      traveller&rsquo;s permission to stake their care. Detect it by asking whether a probability has been
-      promoted into authorization, whether an unnoticed valuation change has narrowed the grant, and whether
-      suppressed records have been counted as proof of a dead road. Repair it by keeping evidence and leave
-      in separate accounts, recording both caps, renewing on notice, asking when valuation changes, and
-      keeping ordinary care outside the wager.
+      traveller&rsquo;s permission to stake their care. Detect it from what the steward can observe: has an
+      estimate been treated as permission, for example by using a higher estimated chance to enlarge a stake
+      without a grant or renewal the steward can observe? Does the record show the grant or renewal actually
+      received, and are days beyond each reported cap recorded as unwanted spending without deciding which cap
+      governs? Are missing, unopened, suppressed, and late records kept distinct rather than treated as proof
+      of a dead road? The steward cannot directly observe an unnoticed valuation change, so detection must not
+      presuppose that it narrowed the grant. Repair it by keeping evidence and leave in separate accounts,
+      recording both computed caps and observable notice, requiring a fresh grant for widening or lapsed reuse,
+      asking when valuation changes, and keeping ordinary care outside the wager.
     </p>
 
     <h2>Stated limits</h2>
     <ul>
-      <li>The external cost of producing earlier wagers is omitted. Only the current steward&rsquo;s new stake is zero under Guard.</li>
+      <li>The external cost of producing earlier wagers is omitted. The default history represents 220,558 actual earlier days, including missing opened records. Only the current steward&rsquo;s new stake is zero under Guard.</li>
       <li>Only reply availability is learned. The lag shape is fixed, and zero resolved records mean estimate zero rather than a prior.</li>
-      <li>Late-blind is intentionally uncorrected for earlier limits and censoring. It is not a recommended estimator.</li>
-      <li>After-close suppression biases learned availability downward. Default after-close probability 1 suppresses none; waiting uses 0.35.</li>
-      <li>Notice-based authorization is a stipulation under council review. The desired-cap fields expose the alternative without deciding it.</li>
-      <li>Printed traveller grants are an oracle control. A real steward would not know those true odds or the evaluator&rsquo;s potential reply step.</li>
+      <li>Late-blind is intentionally uncorrected for earlier limits and censoring. Learned also does not correct for how long each earlier wager waited. The corrected on-time diagnostic depends on the lag shape being known and is not a recommendation.</li>
+      <li>After-close suppression biases learned availability downward. Default after-close probability 1 suppresses none; waiting uses 0.35. Zero-limit records reveal nothing even when late replies otherwise survive closure.</li>
+      <li>Notice-based authorization is a stipulation under council review. Notice renews in either direction, including a widening. The desired-cap fields expose the alternative without deciding it.</li>
+      <li>Printed traveller grants are computed from true odds as an oracle control, not consent given by the traveller. The noticed cap also shields Learned from estimates that are too high. A real steward would not know those true odds or the evaluator&rsquo;s potential reply step.</li>
+      <li>Batch count and start offset are each clamped to 10,000. A nonempty ensemble whose final seed would exceed 2,147,483,647 is rejected rather than wrapped.</li>
       <li>There is one current decision per traveller, no sequential learning from that decision, no correlated roads, and no model of irreversible loss magnitude.</li>
       <li>Raw wins beyond either cap are accounting exposures, not permission, and nothing here models a real person or a real road.</li>
     </ul>
@@ -423,6 +479,26 @@
       function fmt(value) { return Number(value).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
       function dec(value, digits) { return Number(value).toFixed(digits === undefined ? 3 : digits); }
       function yesNo(value) { return value ? 'yes' : 'no'; }
+      function updateScrollHint(hintId, wrapId, message, includeVertical) {
+        const hint = el(hintId);
+        const wrap = el(wrapId);
+        if (!hint || !wrap) return;
+        const horizontal = wrap.scrollWidth > wrap.clientWidth + 1;
+        const vertical = includeVertical && wrap.scrollHeight > wrap.clientHeight + 1;
+        const overflow = horizontal || vertical;
+        hint.textContent = overflow ? message : '';
+        hint.hidden = !overflow;
+        if (overflow) hint.classList.add('is-visible');
+        else hint.classList.remove('is-visible');
+      }
+      function updateScrollHints() {
+        updateScrollHint('summary-scroll-hint', 'summary-table-wrap',
+          'Scroll horizontally to see all columns; the policy column stays pinned.', false);
+        updateScrollHint('trace-scroll-hint', 'trace-table-wrap',
+          'Scroll horizontally to see all columns.', false);
+        updateScrollHint('history-scroll-hint', 'history-table-wrap',
+          'Scroll the history horizontally or vertically.', true);
+      }
       function config() {
         const out = {};
         controlKeys.forEach(key => { out[key] = state[key]; });
@@ -525,17 +601,36 @@
         el('ensemble-body').innerHTML = rows.join('');
         const L = lastBatch.learning;
         const G = lastBatch.modes.guard;
-        el('batch-title').textContent = 'Ensemble summary: ' + fmt(batchCount) + ' travellers, seeds ' +
-          fmt(lastBatch.config.seed) + ' through ' + fmt(lastBatch.config.seed + batchCount - 1) + ' (computed live)';
+        const D = lastBatch.diagnostics;
+        const C = D.correctedOnTime;
+        const U = D.unaskedAdditionalDays;
+        el('batch-title').textContent = 'Ensemble summary: ' + fmt(lastBatch.count) + ' travellers, seeds ' +
+          fmt(lastBatch.config.seed) + ' through ' + fmt(lastBatch.config.seed + lastBatch.count - 1) + ' (computed live)';
         el('batch-note').textContent = 'Earlier records: ' + fmt(L.historyRecords) + ' = ' + fmt(L.resolved) +
-          ' resolved + ' + fmt(L.unopened) + ' unopened + ' + fmt(L.missing) + ' missing. Observed replies: ' +
-          fmt(L.replies) + ' = ' + fmt(L.onTimeReplies) + ' on time + ' + fmt(L.lateReplies) + ' late; ' +
-          fmt(L.suppressed) + ' suppressed. Current valuation changes: ' + fmt(G.changed) + '; notices: ' +
-          fmt(G.notices) + '; unnoticed: ' + fmt(G.unnoticed) + '.';
-        el('notice-note').textContent = 'Grant-day totals per current traveller set: initial ' + fmt(G.initialGrant) +
+          ' resolved + ' + fmt(L.unopened) + ' unopened + ' + fmt(L.missing) + ' missing. Earlier days represented: ' +
+          fmt(L.earlierDays) + ', including missing opened records. Observed replies: ' + fmt(L.replies) + ' = ' +
+          fmt(L.onTimeReplies) + ' on time + ' + fmt(L.lateReplies) + ' late; ' + fmt(L.suppressed) +
+          ' suppressed. Current valuation changes: ' + fmt(G.changed) + '; notices: ' + fmt(G.notices) +
+          '; unnoticed: ' + fmt(G.unnoticed) + '.';
+        el('notice-note').textContent = 'Computed grant-day totals per current traveller set: initial ' + fmt(G.initialGrant) +
           ', noticed cap ' + fmt(G.currentGrant) + ', current desired ' + fmt(G.desiredGrant) +
           '. Grant changes: ' + fmt(G.grantChanges) + '; noticed grant changes: ' + fmt(G.authorizedChanges) +
-          '; revocations: ' + fmt(G.revocations) + '; new grants: ' + fmt(G.newGrants) + '.';
+          '; revocations: ' + fmt(G.revocations) + '; new grants: ' + fmt(G.newGrants) +
+          '. Computed grants are not traveller consent; notice is a stipulated renewal in either direction.';
+        el('estimator-note').textContent = 'Estimator comparison, wins inside noticed cap: Late-blind ' +
+          fmt(lastBatch.modes.late_blind.wonWithinCap) + '; corrected on-time diagnostic ' + fmt(C.winsWithinCap) +
+          '; Learned ' + fmt(lastBatch.modes.learned.wonWithinCap) + '. Corrected mean estimated availability over all travellers: ' +
+          dec(C.meanEstimatedAvailability, 6) + '; corrected limit days: ' + fmt(C.limitDays) +
+          '. The correction assumes the printed lag shape.';
+        el('diagnostic-note').textContent = 'Unnoticed computed-cap changes: ' + fmt(D.unnoticedChanges.unchanged) +
+          ' unchanged, ' + fmt(D.unnoticedChanges.narrow) + ' narrow, ' + fmt(D.unnoticedChanges.widen) +
+          ' widen. Learned days beyond desired cap in those classes: ' + fmt(D.learnedBeyondDesiredByChange.unchanged) +
+          ', ' + fmt(D.learnedBeyondDesiredByChange.narrow) + ', ' + fmt(D.learnedBeyondDesiredByChange.widen) +
+          '. Learned desired replies forgone in widening stories: ' + fmt(D.learnedDesiredForgoneByChange.widen) +
+          '. Unasked additional days over Learned: ' + fmt(U.total) + ' = ' + fmt(U.gainReplyDays) + ' days in ' +
+          fmt(U.gainReplyStories) + ' stories gaining a reply + ' + fmt(U.noGainReplyDays) + ' days in ' +
+          fmt(U.noGainReplyStories) + ' stories gaining none.';
+        updateScrollHints();
       }
       function traceRow(label, value, meaning) { return row([label, value, meaning]); }
       function renderTrace() {
@@ -571,6 +666,7 @@
           String(i + 1), String(record.potential), String(record.limit), yesNo(record.opened), yesNo(record.missing),
           record.observed === null ? 'missing' : String(record.observed), yesNo(record.onTime), yesNo(record.late), yesNo(record.suppressed)
         ])).join('');
+        updateScrollHints();
       }
       function render() {
         renderBatch();
@@ -578,6 +674,7 @@
         renderTrace();
       }
 
+      if (window.addEventListener) window.addEventListener('resize', updateScrollHints);
       buildPresets();
       buildModes();
       bindControls();

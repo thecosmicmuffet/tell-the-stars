@@ -90,6 +90,17 @@ function assertBatchConservation(b) {
   assert.strictEqual(b.learning.historyRecords, b.learning.resolved + b.learning.unopened + b.learning.missing);
   assert.strictEqual(b.learning.replies, b.learning.onTimeReplies + b.learning.lateReplies);
   assert.strictEqual(b.learning.currentNeed, b.modes.guard.need);
+  const d = b.diagnostics;
+  const changeClasses = ['unchanged', 'narrow', 'widen'];
+  assert.strictEqual(changeClasses.reduce((sum, key) => sum + d.unnoticedChanges[key], 0), b.modes.guard.unnoticed);
+  assert.strictEqual(changeClasses.reduce((sum, key) => sum + d.learnedBeyondDesiredByChange[key], 0), b.modes.learned.beyondDesired);
+  assert.strictEqual(d.unaskedAdditionalDays.total, b.modes.unasked.staked - b.modes.learned.staked);
+  assert.strictEqual(d.unaskedAdditionalDays.gainReplyDays + d.unaskedAdditionalDays.noGainReplyDays + d.unaskedAdditionalDays.otherDays, d.unaskedAdditionalDays.total);
+  assert.strictEqual(d.correctedOnTime.need, b.learning.currentNeed);
+  assert.ok(d.correctedOnTime.winsWithinCap <= d.correctedOnTime.need);
+  assert.ok(d.correctedOnTime.winsWithinCap <= b.modes.printed.wonWithinCap);
+  assert.ok(d.correctedOnTime.limitDays >= 0);
+  assert.ok(Number.isFinite(d.correctedOnTime.meanEstimatedAvailability));
   M.MODES.forEach(mode => {
     const r = b.modes[mode];
     M.FIELDS.forEach(field => assert.ok(Number.isFinite(r[field]), mode + ': finite batch ' + field));
@@ -220,6 +231,11 @@ check('estimator hand trace separates resolved, missing, on-time, and late recor
   assert.strictEqual(learned.onTimeReplies, 1);
   near(learned.availability, 3 / 4, 1e-12);
   near(blind.availability, 1 / 4, 1e-12);
+  const corrected = M.correctedOnTimeEstimate(c);
+  assert.strictEqual(corrected.resolved, 4);
+  assert.strictEqual(corrected.onTimeReplies, 1);
+  near(corrected.exposure, 2, 1e-12);
+  near(corrected.availability, 1 / 2, 1e-12);
   near(M.estimate(c, 'guard').availability, 3 / 4, 1e-12);
   near(M.estimate(c, 'printed').availability, 52 / 108, 1e-12);
   learned.predictedProbs.forEach((p, i) => near(p, (3 / 4) * c.shape.weights[i], 1e-12));
@@ -237,6 +253,7 @@ check('zero, unopened, and fully missing histories produce zero estimates withou
       assert.strictEqual(M.estimate(c, mode).availability, 0, mode);
     });
     near(M.estimate(c, 'printed').availability, 52 / 108, 1e-12);
+    assert.strictEqual(M.correctedOnTimeEstimate(c).availability, 0, 'no exposure means no corrected estimate');
     const res = M.runAll({ afterCloseProb: 1 }, false, { history, current: { need: true, potential: 1, worth0: 18, worth1: 18 } });
     assertMatched(res);
     ['late_blind', 'learned', 'stale', 'unasked'].forEach(mode => assert.strictEqual(res[mode].limit, 0, mode));
@@ -397,6 +414,24 @@ check('batch matches summed cases, supports zero count, and honors start offset'
   assert.strictEqual(offset.start, 100);
   M.MODES.forEach(mode => assert.deepStrictEqual(offset.modes[mode], direct.modes[mode], mode + ': offset'));
   assert.deepStrictEqual(offset.learning, direct.learning);
+  assert.deepStrictEqual(offset.diagnostics, direct.diagnostics);
+  const clampedOffset = M.runBatch({ seed: 1 }, 0, M.MAX_OFFSET + 1);
+  assert.strictEqual(clampedOffset.start, M.MAX_OFFSET);
+  assert.strictEqual(clampedOffset.diagnostics.correctedOnTime.meanEstimatedAvailability, 0);
+});
+
+// 13b. A nonempty ensemble may not cross the seed boundary.
+check('batch rejects seed overflow at the ensemble boundary', () => {
+  assert.strictEqual(M.MAX_SEED, 0x7fffffff);
+  assert.strictEqual(M.MAX_BATCH, 10000);
+  assert.strictEqual(M.MAX_OFFSET, 10000);
+  const edge = M.runBatch({ seed: M.MAX_SEED - 1 }, 2);
+  assert.strictEqual(edge.count, 2);
+  assert.strictEqual(edge.config.seed, M.MAX_SEED - 1);
+  assert.throws(() => M.runBatch({ seed: M.MAX_SEED }, 2), /MAX_SEED/);
+  assert.throws(() => M.runBatch({ seed: M.MAX_SEED }, 1, 1), /MAX_SEED/);
+  assert.throws(() => M.runBatch({ seed: M.MAX_SEED + 1 }, 1), /MAX_SEED/);
+  assert.strictEqual(M.runBatch({ seed: M.MAX_SEED + 1 }, 0).count, 0);
 });
 
 // 14. No current need means no stake, while external history still exists.
@@ -519,8 +554,18 @@ check('published default and preset figures reproduce exactly', () => {
   expect(d.learning, {
     cases: 4000, currentNeed: 4000, historyRecords: 160000, resolved: 96150,
     unopened: 39905, missing: 23945, replies: 46448, lateReplies: 23154,
-    onTimeReplies: 23294, suppressed: 0
+    onTimeReplies: 23294, suppressed: 0, earlierDays: 220558
   }, 'default learning');
+  expect(d.diagnostics.unnoticedChanges, { unchanged: 395, narrow: 178, widen: 101 }, 'unnoticed classes');
+  expect(d.diagnostics.learnedBeyondDesiredByChange, { unchanged: 0, narrow: 414, widen: 0 }, 'learned exposure classes');
+  expect(d.diagnostics.learnedDesiredForgoneByChange, { unchanged: 6, narrow: 0, widen: 47 }, 'learned forgone classes');
+  expect(d.diagnostics.unaskedAdditionalDays, {
+    total: 329, gainReplyStories: 40, gainReplyDays: 80,
+    noGainReplyStories: 83, noGainReplyDays: 249, otherStories: 0, otherDays: 0
+  }, 'unasked additional days');
+  assert.strictEqual(d.diagnostics.correctedOnTime.winsWithinCap, 722);
+  assert.strictEqual(d.diagnostics.correctedOnTime.limitDays, 5805);
+  near(d.diagnostics.correctedOnTime.meanEstimatedAvailability, 0.4841801891849845, 1e-12);
   expect(d.modes.guard, {
     changed: 1358, notices: 684, unnoticed: 674, grantChanges: 565,
     authorizedChanges: 286, revocations: 184, newGrants: 102,
@@ -552,6 +597,9 @@ check('published default and preset figures reproduce exactly', () => {
   assert.strictEqual(waiting.modes.printed.wonWithinCap, 869);
   assert.strictEqual(waiting.modes.learned.wonWithinCap, 499);
   near(waiting.modes.learned.estimatedAvailability / waiting.modes.learned.need, 0.32660563239213036, 1e-12);
+  assert.strictEqual(waiting.diagnostics.correctedOnTime.winsWithinCap, 722);
+  assert.strictEqual(waiting.diagnostics.correctedOnTime.limitDays, 5805);
+  near(waiting.diagnostics.correctedOnTime.meanEstimatedAvailability, 0.4841801891849845, 1e-12);
   near(waiting.learning.trueAvailability, 52 / 108, 1e-12);
   assert.strictEqual(batch('complete').modes.learned.wonWithinCap, 818);
   assert.strictEqual(batch('sparse').modes.learned.wonWithinCap, 553);
@@ -644,21 +692,30 @@ if (ROBUST) {
   });
 
   const blocks = [1001, 2001, 7001, 13001, 23001, 37001, 51001, 91001];
-  const freshResults = [];
+  const regressionResults = [];
   blocks.forEach(startSeed => {
-    check('robust: fresh 500-case block ' + startSeed + ' preserves separation and misuse controls', () => {
+    check('robust: regression 500-case block ' + startSeed + ' preserves separation and misuse controls', () => {
       const b = M.runBatch({ seed: startSeed }, 500);
       assertBatchConservation(b);
       assert.ok(b.modes.printed.wonWithinCap > b.modes.learned.wonWithinCap);
       assert.ok(b.modes.learned.wonWithinCap > b.modes.late_blind.wonWithinCap);
       assert.ok(b.modes.stale.unwanted > 0);
       assert.ok(b.modes.unasked.wonBeyondCap > 0);
-      freshResults.push(b);
-      console.log('fresh ' + startSeed + ' ' + JSON.stringify({ modes: b.modes }));
+      regressionResults.push(b);
+      console.log('regression ' + startSeed + ' ' + JSON.stringify({ modes: b.modes }));
     });
   });
 
-  check('robust: published fresh-seed ranges reproduce exactly', () => {
+  check('robust: published regression-block ranges reproduce exactly', () => {
+    const defaultSeeds = new Set(Array.from({ length: 4000 }, (_, i) => i + 1));
+    const disjointBlocks = blocks.filter(start => {
+      for (let seed = start; seed < start + 500; seed++) {
+        if (defaultSeeds.has(seed)) return false;
+      }
+      return true;
+    });
+    assert.strictEqual(disjointBlocks.length, 6);
+    assert.deepStrictEqual(blocks.filter(start => disjointBlocks.indexOf(start) < 0), [1001, 2001]);
     const expected = {
       'printed.wonWithinCap': [96, 131],
       'late_blind.wonWithinCap': [31, 47],
@@ -671,7 +728,7 @@ if (ROBUST) {
     };
     Object.keys(expected).forEach(key => {
       const parts = key.split('.');
-      const values = freshResults.map(b => b.modes[parts[0]][parts[1]]);
+      const values = regressionResults.map(b => b.modes[parts[0]][parts[1]]);
       assert.deepStrictEqual([Math.min(...values), Math.max(...values)], expected[key], key);
     });
   });
