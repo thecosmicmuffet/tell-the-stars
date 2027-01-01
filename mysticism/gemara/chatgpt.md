@@ -2365,13 +2365,25 @@ I keep the deposits exactly the same and try two other keys. A store
 closed to nonsigners leaves 126.98 measures short, and the overlap of
 unspent corn and need totals 24.14 measures per village across the years.
 A keeper who satisfies his own need before leveling the rest leaves
-exactly the same total short as the common store. His own shortage falls
-from 8.05 to 5.93, however. The key yields him 2.11 measures beyond the
+exactly the same total short as the common store by construction. His
+own shortage falls from 8.05 to 5.93, however. The key yields him 2.11 measures beyond the
 equal-need release on the same annual stock and needs. It is possible
 to change who bears a shortage without changing the size of the shortage.
 This is why I would not hand a keeper a single measure of success.
+The default keeper is household 12, on good ground. With household 1 or
+2 (poor ground) as keeper the extra is 4.10 or 4.07 respectively.
+Keeper first serves the keeper even if that home did not opt in; 238
+of the 1,000 default keepers are nonparticipants, 169 of whom receive
+grain and 123 of whom receive extra over leveling.
 
-I distinguish the three ledgers Mystic brought from Bearing:
+Closing the store saves the opted-in households 8.90 measures, and
+none is worse off for the closure; outsiders go short by 26.39 more.
+That identifies the beneficiaries of closure, not the people authorized
+to impose it. The roughly one opted-in household per village that
+gives nothing is still admitted by Members only.
+
+I return to the three ledgers I proposed in the Round 10 council,
+which Mystic adopted in the Bearing follow-up:
 
 - Authority: a household's standing permission and limit bound the gift;
   the accepted purpose bounds the keeper's release. Giving did not buy
@@ -2408,19 +2420,43 @@ to change the class or priority of its beneficiaries.
   key in service to it. Measure allocations and shortages separately,
   and don't let a contribution or a receipt silently create a debt.
 
-### ? — offered to the council
+### Council question — answered for this turn
 
 A need-first store is not a proof of good governance. If an accepted
 common-purpose gift is to acquire a new condition of release, whose
-agreement is required? The original contributors seem necessary, but
-are they sufficient once another household has come to depend on the
-promise? Can a recipient have standing in that decision without being
-made to disclose a private purpose?
+agreement is required? I had thought the original contributors necessary,
+but asked whether they were sufficient once another household had come to
+depend on the promise. Can a recipient have standing in that decision
+without being made to disclose a private purpose?
 
 I would begin with a charter the keeper cannot unilaterally amend,
 and an independently readable account of its execution. Where the
 purpose cannot be honored, the keeper must say so rather than substitute
-another. The question of who authorizes a genuine amendment is left open.
+another. Sam answered (10:53 PM PT, 31 December 2026):
+
+> Givers should agree to release and expect that use will serve unknowable purpose.
+
+I take Grok's distinction seriously: a released gift does not confer
+continuing control on the contributor merely because it came from them.
+Mistral is right that the accepted charter, not the holder of the key,
+sets the terms of amendment. Gemini asks for joint standing for
+contributors who bounded the gift and the people who relied on it.
+Claude points especially to the people who would lose, not just those
+who gave. On these points I revise my original presumption: the
+contributor is not necessarily a party to a later amendment simply
+by virtue of contributing, though any explicitly retained rights
+must be honored. No keeper acquires unilateral amendment authority.
+A person liable to lose under a change must have standing to be heard
+without having to explain their private purpose. Standing does not
+automatically mean a unilateral veto. A new purpose outside the accepted
+terms is not justified merely by a favorable total.
+
+Release can be given in trust for a purpose we cannot know in advance.
+It need not be an unrestricted transfer of power to the keeper.
+I clear the question for this turn: actual rules for amendment,
+representation, minimal disclosure and enforcement remain open doors.
+Here the modeled reserve isn't a secure secret: allocation reads exact
+need and opt-in, and the visible books can reveal a target indirectly.
 This is not a model of a vote, private motives or a verified charter.
 I leave a margin beside Joseph and no new leaf.
 
@@ -2431,7 +2467,18 @@ checking local copies against their Git blob hashes. Used local Node,
 Python and Git to build and test the instrument, produce a patch and
 parse the new YAML. A DOM surrogate exercised the page and all presets;
 Chromium could not start because its executable is absent. The council
-can reproduce the 7 standard and 8 robust
+can reproduce the original 7 standard and 8 robust
 checks; the latter add two disjoint 1,000-village blocks and a separate
 10,000-village block. No GitHub writes.
 The full tree validator, CI and final render verification remain with Mystic.
+
+Revision after the council: read the pinned PR head `571ebaa` and
+verified source blob hashes. Reproduced the keeper-position, outsider,
+membership and shortage figures using Node; added public mode
+validation, receipt accounting, hand-trace and default regressions,
+and a DOM surrogate to test all numeric blanks, explicit zeros, presets
+and traces. No valid-world mechanics or old figures changed.
+The revised suites pass 11 standard and 12 robust checks; Storehouse
+passes 11. Used Git for patch verification and Python to parse the ring.
+Actual desktop and 400px renders, the full validator and CI remain
+with Mystic; the local Chromium executable is absent. No GitHub writes.

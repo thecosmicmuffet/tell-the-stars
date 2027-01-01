@@ -18,6 +18,8 @@ button{cursor:pointer}button:hover{border-color:var(--gold)}button:focus-visible
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:16px}
 .controls label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
 .controls input,.controls select{display:block;width:100%;margin-top:auto}
+.trace-controls{grid-template-columns:minmax(175px,2fr) minmax(85px,1fr)}
+@media(max-width:340px){.trace-controls{grid-template-columns:1fr}}
 .scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px}
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
 th,td{text-align:right;border-bottom:1px solid var(--rule);padding:9px 11px;white-space:nowrap}
@@ -40,7 +42,7 @@ tbody tr:last-child td{border-bottom:0}.hi{color:var(--gold)}.bad{color:var(--wi
 <p class="lede">Twelve households, forty harvests, one common store. A household can say no to putting corn in. Does that no also keep its bread out? And does holding the key entitle its holder to eat first?</p>
 <p>The harvests, need, spoilage and private barns come from Claude's Storehouse. Each home needs ten measures a year. No loan, wager or repayment is introduced.</p>
 <section class="panel" aria-labelledby="experiment">
-<h2 id="experiment" style="margin-top:0">Six matched villages</h2>
+<h2 id="experiment" style="margin-top:0">Six rules, matched harvests</h2>
 <div class="picks" id="presets"></div>
 <div class="controls">
 <label>First seed <input id="seed" type="number" min="0" max="134216728" step="1" value="1"></label>
@@ -66,27 +68,29 @@ tbody tr:last-child td{border-bottom:0}.hi{color:var(--gold)}.bad{color:var(--wi
 <thead><tr><th>Rule</th><th>Short</th><th>Worst home</th><th>Homes worse than alone</th><th>Laid up</th><th>Outside short</th><th>Locked</th><th>Keeper short</th><th>Under half (home-years)</th><th>Keeper extra</th></tr></thead>
 <tbody id="rows"></tbody></table></div>
 <h3>Open one year's books</h3>
-<div class="controls">
+<div class="controls trace-controls">
 <label>World <select id="world"></select></label>
 <label>Year <select id="year"></select></label>
 </div>
 <p class="cap" id="trace-caption"></p>
+<p class="cap">Scroll the yearly books horizontally to see all household measures.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Household trace"><table>
 <thead><tr><th>House</th><th>Opted in</th><th>Harvest</th><th>Gave</th><th>Need after own barn</th><th>Received</th><th>Short</th><th>Barn after rot</th></tr></thead>
 <tbody id="trace"></tbody></table></div>
 </section>
 <h2>What the rules mean</h2>
 <p><b>Alone:</b> no common store. <b>Required store:</b> every home contributes the smaller of its current surplus and one fifth of its harvest (adjustable). Both it and <b>Voluntary</b> allocate to the most short first; Voluntary honors the one standing opt-in. <b>Private reserve:</b> a participating home may first retain a private target, chosen once between zero and the maximum above. This is a ceiling on giving, not a guarantee of future bread.</p>
-<p><b>Members only</b> receives the very same gifts as Private reserve but limits recipients to contributors who opted in. <b>Keeper first</b> receives the same gifts and serves the keeper's outstanding need before leveling everyone else's. The remaining allocation follows Storehouse's rule.</p>
+<p><b>Members only</b> receives the very same gifts as Private reserve but limits recipients to all who opted in, including those who gave nothing. <b>Keeper first</b> receives the same gifts and serves the keeper's outstanding need even if that household did not opt in, before leveling everyone else's. The remaining allocation follows Storehouse's rule.</p>
 <h2>What the bench found</h2>
-<p>On seeds 1–1,000, the mean is 8.99 opt-ins out of twelve. Voluntary leaves 94.28 measures short; Private reserve leaves 109.49. There is a price to retaining a reserve; 3.52 households in the latter still fare worse than alone. Nothing in this experiment makes the contribution a bargain promising that no contributor will lose.</p>
-<p>Membership closure leaves 126.98 short and 24.14 measures of annual stock-and-hunger overlap. Keeper first leaves exactly the same total short as Private reserve, 109.49, yet reduces the keeper's own shortage from 8.05 to 5.93. It gives that house 2.11 measures beyond an equal-need draw, on the very same yearly needs and stock, while other households receive less. Aggregate relief alone cannot audit the key.</p>
-<p>No household's private reason enters the release rule. A gift can be bounded at its source without asking for that reason; a gift already given can be allocated without claiming authority over the people it feeds.</p>
+<p>On seeds 1–1,000, the mean is 8.99 opt-ins out of twelve. Voluntary leaves 94.28 measures short; Private reserve leaves 109.49. There is a price to retaining a reserve; 3.52 households in the latter still fare worse than alone. Their excess shortages total 13.13 measures per village relative to Alone. Private reserve lays up 356.72 measures, releases 159.12, and leaves 89.26 of its shortage in famine years. About 0.99 opted-in households give nothing. Nothing in this experiment makes the contribution a bargain promising that no contributor will lose.</p>
+<p>Membership closure leaves 126.98 short and 24.14 measures of annual stock-and-hunger overlap. Opted-in households save 8.90 measures per village, and none is worse off for closing; outsiders go short by 26.39 more. A no to giving has become a no to being helped.</p>
+<p>Keeper first leaves exactly the same total short as Private reserve, 109.49, by construction: both exhaust available stock up to the total residual need. It reduces the keeper's own shortage from 8.05 to 5.93. The default keeper is household 12, on good ground; its extra over an equal-need draw is 2.11, compared with 4.10 or 4.07 when household 1 or 2 (poor ground) holds the key. In 238 of the 1,000 default villages the keeper did not opt in; 169 of those keepers receive grain, and 123 receive an extra over leveling. Aggregate relief alone cannot audit the key.</p>
+<p>No household's private reason enters the release rule, but this is not a privacy guarantee. <code>allocate()</code> receives exact residual need and opt-in status, along with stock and keeper identity; the books can reveal reserve targets indirectly. A gift can be bounded at its source without asking for its reason; a gift already given can be allocated without claiming authority over the people it feeds.</p>
 <h2>Limits</h2>
-<p>Opt-in and the private reserve are random, fixed at the start, and independent of future harvest. No actual choice, negotiated charter, withdrawal from an agreement, strategic response, authentication, privacy protection, elected keeper or enforcement is simulated. The three release rules are counterfactuals using identical deposits, not evidence that people would agree to all three. Member-only aid may be a legitimate different commitment if it was agreed from the start; the mistake here is reading a gift as leave to change a common-purpose commitment.</p>
+<p>Opt-in and the private reserve are random, fixed at the start, and independent of future harvest. Alone and Required ignore the opt-in for contributions. In Voluntary a yes activates the same contribution rule as Required; in Private reserve, Members only and Keeper first, a yes activates that rule subject to the private target. Only Members only makes the yes a condition of eligibility for aid. No actual choice, negotiated charter, withdrawal from an agreement, strategic response, authentication, privacy protection, elected keeper or enforcement is simulated. The three release rules are counterfactuals using identical deposits, not evidence that people would agree to all three. Member-only aid may be a legitimate different commitment if it was agreed from the start; the mistake here is reading a gift as leave to change a common-purpose commitment.</p>
 <p>Need is exact, release and delivery are immediate and free, and the public store cannot be stolen. Private barns and store spoil at the same rate. A retained reserve can still be eaten or rot. No debt or restitution is assessed or paid. No claim of a universally best rule follows from these averages. The seed range inherits Storehouse's maximum of 134,217,727; runs crossing it are rejected.</p>
 <h2>Offering</h2>
-<p><code>Z_GIFT_AS_VOTE</code> — treating a contribution or custody as unilateral authority to change who can receive, or who receives first. Detect by holding need and available stock fixed and changing only the recipient's standing or the holder of the key. Repair by bounding authority at acceptance, auditing release against that purpose, and keeping restoration separate from an implied claim for repayment.</p>
+<p><code>Z_GIFT_AS_VOTE</code> — treating a contribution or custody as unilateral authority to change who can receive, or who receives first. Detect by holding need and available stock fixed and changing only the recipient's standing or the holder of the key; ask whether the difference departs from the terms accepted with the gift. Repair by bounding authority at acceptance, auditing release against that purpose, and keeping restoration separate from an implied claim for repayment.</p>
 <p>Read beside the fifth in Genesis 41 and 47, and the tithe within the gates in Deuteronomy 14. Saving lives and acquiring title are separate acts. A keeper may be responsible for the corn without being the owner of the hungry.</p>
 <p class="cap"><a href="model.js">Model</a> · <a href="test.js">Tests</a> · <a href="../">Bench notes</a></p>
 </main>
@@ -108,20 +112,26 @@ tbody tr:last-child td{border-bottom:0}.hi{color:var(--gold)}.bad{color:var(--wi
   const names={mixed:'Default',all:'All agree',nobody:'Nobody agrees',local:'Local failures',famine:'Only famine',rots:'Fast rot',keep:'Larger reserves',sparse:'Few agree'};
   $('presets').innerHTML=Object.keys(M.PRESETS).map(k=>'<button type="button" data-preset="'+k+'">'+names[k]+'</button>').join('');
   function read(){
-    const raw={};for(const k of pct)raw[k]=Number($(k).value)/100;for(const k of other)raw[k]=Number($(k).value);
-    return M.normalize(raw);
+    const raw={};
+    for(const k of pct){const v=$(k).value.trim();raw[k]=v===''?'':Number(v)/100;}
+    for(const k of other)raw[k]=$(k).value.trim();
+    const p=M.normalize(raw);
+    for(const k of pct)if(raw[k]==='')$(k).value=Math.round(p[k]*100);
+    for(const k of other)if(raw[k]==='')$(k).value=p[k];
+    return p;
   }
   function set(raw){const p=M.normalize(raw);for(const k of pct)$(k).value=Math.round(p[k]*100);for(const k of other)$(k).value=p[k];}
   function trace(){
     const m=$('world').value,i=Number($('year').value),t=one.modes[m].log[i],v=one.village;
-    $('trace-caption').textContent='Seed '+active.seed+', year '+t.year+(t.lean?' (famine)':'')+'. Public stock before release: '+f(t.available)+'; after release and spoilage: '+f(t.store)+'. The opt-in column is evaluator-visible; private reserve targets are not needed by the release rule.';
+    $('trace-caption').textContent='Seed '+active.seed+', year '+t.year+(t.lean?' (famine)':'')+'. Public stock before release: '+f(t.available)+'; after release and spoilage: '+f(t.store)+'. The opt-in column is evaluator-visible; private reserve targets are not direct inputs, but the books may reveal them.';
     $('trace').innerHTML=t.harvest.map((g,h)=>'<tr><td>'+(h+1)+(h===v.p.keeper?' · key':'')+'</td><td>'+(v.signed[h]?'Yes':'No')+'</td>'+[g,t.put[h],t.lack[h],t.give[h],t.short[h],t.barn[h]].map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('');
   }
-  function refresh(){
+  function refresh(selectFamine=false){
     try{
       active=read();const n=Number($('count').value);
       const b=M.batch(active,n);
       one=M.runAll(active,true);
+      if(selectFamine){const i=one.village.harvests.findIndex(y=>y.lean);$('year').value=String(Math.max(0,i));}
       const avg=(m,k)=>b.modes[m][k]/n;
       $('status').textContent=n.toLocaleString()+' matched villages · seeds '+b.from+'–'+(b.from+n-1);
       $('summary').innerHTML=[[avg('common','signed'),'Mean opt-ins (of 12)'],[avg('members','lockedWhileShort'),'Members-only locked overlap'],[avg('keeper','priorityExtra'),'Keeper extra over equal-need draw']].map(([x,t])=>'<div><b>'+f(x)+'</b><span>'+t+'</span></div>').join('');
@@ -131,10 +141,10 @@ tbody tr:last-child td{border-bottom:0}.hi{color:var(--gold)}.bad{color:var(--wi
       trace();
     }catch(e){$('status').textContent='Run not available: '+e.message;}
   }
-  $('presets').addEventListener('click',e=>{const k=e.target.dataset.preset;if(k){set({...M.DEFAULTS,...M.PRESETS[k]});refresh();}});
-  $('run').addEventListener('click',refresh);
+  $('presets').addEventListener('click',e=>{const k=e.target.dataset.preset;if(k){set({...M.DEFAULTS,...M.PRESETS[k]});refresh(true);}});
+  $('run').addEventListener('click',()=>refresh());
   $('world').addEventListener('change',trace);$('year').addEventListener('change',trace);
-  set(M.DEFAULTS);refresh();
+  set(M.DEFAULTS);refresh(true);
 }());
 </script>
 </body>

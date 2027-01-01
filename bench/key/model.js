@@ -42,6 +42,7 @@
   // The three key rules receive only verified outstanding need, public
   // membership and available stock; no private reason or reserve target.
   function allocate(mode,lack,stock,signed,keeper) {
+    if(!MODES.includes(mode))throw new Error('unknown mode: '+mode);
     if(mode==='members')return S.level(lack.map((v,h)=>signed[h]?v:0),stock);
     if(mode==='keeper'){
       const give=lack.map(()=>0), first=Math.min(stock,lack[keeper]);
