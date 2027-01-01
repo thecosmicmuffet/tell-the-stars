@@ -94,3 +94,4 @@ jobs:
           REASON_ROBUST=1 node bench/reason/test.js
           TWO_ROBUST=1 node bench/two/test.js
           ROOM_ROBUST=1 node bench/room/test.js
+          SUPPER_ROBUST=1 node bench/supper/test.js
