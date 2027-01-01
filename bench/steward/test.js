@@ -17,6 +17,11 @@ function assertPartition(r, expectedPeople) {
   assert.ok(r.decidedByPerson <= r.decidedRightly + r.wrongfulClosure);
   assert.ok(r.harmUnprotectable + r.harmHoldExpired <= r.irreversibleHarm);
   assert.ok(r.savedByHold <= r.decidedByPerson);
+  assert.strictEqual(r.savedRight + r.savedMisread, r.savedByHold);
+  assert.ok(r.timeBoughtUsed <= r.timeBoughtSeasons);
+  assert.ok(r.boardOnlyTimely <= r.reachedViaBoardOnly);
+  assert.ok(r.boardOnlyDecided <= r.reachedViaBoardOnly);
+  assert.ok(r.stewardDurableSeasons <= r.stewardHoldSeasons);
   assert.ok(r.stewardHoldSeasons >= 0 && r.subjectDelaySeasons >= 0 && r.timeBoughtSeasons >= 0);
 }
 
@@ -26,9 +31,14 @@ check('Source parity: roster and SourceModel default 1,000-story counts reproduc
   assert.strictEqual(sb.modes.source.falseAwardsStanding, 4451);
   assert.strictEqual(sb.modes.subject.awardsMade, 2418);
   assert.strictEqual(sb.modes.subject.pending, 5637);
-  const b = M.runBatch(M.DEFAULT_CONFIG, 1000);
-  assert.strictEqual(b.modes.source.wrongfulClosure, 4451);
-  assert.strictEqual(b.modes.source.decidedRightly, 5549);
+  const dur = M.runBatch(Object.assign({}, M.DEFAULT_CONFIG, { perishProb: 0 }), 1000);
+  assert.strictEqual(dur.modes.source.irreversibleHarm, 0);
+  assert.strictEqual(dur.modes.source.wrongfulClosure, 4451);
+  assert.strictEqual(dur.modes.source.decidedRightly, 5549);
+  const prot = M.runBatch(Object.assign({}, M.DEFAULT_CONFIG, { protectableProb: 1 }), 1000);
+  assert.strictEqual(prot.modes.source.irreversibleHarm, 0);
+  assert.strictEqual(prot.modes.source.wrongfulClosure, 4451);
+  assert.strictEqual(prot.modes.source.decidedRightly, 5549);
 });
 
 // 2. Hand trace A: perishable, protectable item saved by Hold and tell
@@ -92,6 +102,9 @@ check('Hand trace B: unprotectable perishable item fails even under Hold and tel
   assert.strictEqual(r.hold.understandingDelivered, 0);
   assert.strictEqual(r.hold.stewardHoldSeasons, 0);
   assert.strictEqual(r.hold.subjectDelaySeasons, 1);
+  assert.strictEqual(r.bystander.irreversibleHarm, 1);
+  assert.strictEqual(r.source.irreversibleHarm, 1);
+  assert.strictEqual(r.source.harmUnprotectable, 1);
   assert.strictEqual(r.decide.irreversibleHarm, 1);
   assert.strictEqual(r.decide.harmUnprotectable, 1);
   assert.strictEqual(r.pass.irreversibleHarm, 1);
@@ -187,7 +200,14 @@ check('Durable + clear account + no board: Wait and Hold match on decidedByPerso
 check('Published default 1,000-story figures match model.js exactly', () => {
   const b = M.runBatch(M.DEFAULT_CONFIG, 1000);
   M.MODES.forEach(m => assertPartition(b.modes[m], 10000));
-  const w = b.modes.wait, s = b.modes.source, h = b.modes.hold, d = b.modes.decide, p = b.modes.pass;
+  const by = b.modes.bystander, w = b.modes.wait, s = b.modes.source, h = b.modes.hold, d = b.modes.decide, p = b.modes.pass;
+
+  assert.strictEqual(by.irreversibleHarm, 6030);
+  assert.strictEqual(by.wrongfulClosure, 0);
+  assert.strictEqual(by.decidedByPerson, 0);
+  assert.strictEqual(by.stillOpen, 3970);
+  assert.strictEqual(by.understandingDelivered, 0);
+  assert.strictEqual(by.subjectDelaySeasons, 55700);
 
   assert.strictEqual(w.irreversibleHarm, 4808);
   assert.strictEqual(w.wrongfulClosure, 0);
@@ -196,10 +216,12 @@ check('Published default 1,000-story figures match model.js exactly', () => {
   assert.strictEqual(w.understandingDelivered, 5458);
   assert.strictEqual(w.subjectDelaySeasons, 40781);
 
-  assert.strictEqual(s.irreversibleHarm, 0);
-  assert.strictEqual(s.wrongfulClosure, 4451);
-  assert.strictEqual(s.decidedRightly, 5549);
+  assert.strictEqual(s.irreversibleHarm, 876);
+  assert.strictEqual(s.harmUnprotectable, 876);
+  assert.strictEqual(s.wrongfulClosure, 4070);
+  assert.strictEqual(s.decidedRightly, 5054);
   assert.strictEqual(s.decidedByPerson, 0);
+  assert.strictEqual(s.subjectDelaySeasons, 1748);
 
   assert.strictEqual(h.irreversibleHarm, 3268);
   assert.strictEqual(h.harmUnprotectable, 682);
@@ -210,10 +232,16 @@ check('Published default 1,000-story figures match model.js exactly', () => {
   assert.strictEqual(h.stillOpen, 1928);
   assert.strictEqual(h.understandingDelivered, 6916);
   assert.strictEqual(h.timeBoughtSeasons, 25770);
+  assert.strictEqual(h.timeBoughtUsed, 15968);
   assert.strictEqual(h.savedByHold, 1461);
+  assert.strictEqual(h.savedRight, 1335);
+  assert.strictEqual(h.savedMisread, 126);
   assert.strictEqual(h.stewardHoldSeasons, 53004);
+  assert.strictEqual(h.stewardDurableSeasons, 27237);
   assert.strictEqual(h.subjectDelaySeasons, 1651);
   assert.strictEqual(h.reachedViaBoardOnly, 1114);
+  assert.strictEqual(h.boardOnlyTimely, 945);
+  assert.strictEqual(h.boardOnlyDecided, 632);
 
   assert.strictEqual(d.irreversibleHarm, 876);
   assert.strictEqual(d.wrongfulClosure, 2790);
@@ -266,6 +294,7 @@ check('Published durable and slow_road preset figures match exactly', () => {
   assert.strictEqual(dur.modes.wait.irreversibleHarm, 0);
   assert.strictEqual(dur.modes.wait.decidedByPerson, 4363);
   assert.strictEqual(dur.modes.hold.decidedByPerson, 5075);
+  assert.strictEqual(dur.modes.hold.boardOnlyDecided, 712);
   assert.strictEqual(dur.modes.hold.wrongfulClosure, 482);
   const sl = M.runBatch(Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS.slow_road), 1000);
   assert.strictEqual(sl.modes.wait.irreversibleHarm, 6030);
@@ -292,6 +321,59 @@ check('Timetable sensitivity: longer holdExtension never increases Hold irrevers
   assert.ok(b0.modes.hold.irreversibleHarm >= b3.modes.hold.irreversibleHarm);
   assert.ok(b3.modes.hold.irreversibleHarm >= b8.modes.hold.irreversibleHarm);
   assert.ok(b8.modes.hold.decidedByPerson >= b0.modes.hold.decidedByPerson);
+});
+
+// 12. Horizon boundary: understanding is not counted when no reply can arrive inside the run
+check('Horizon boundary: seasons=3 and replyLag=3 yields 0 understandingDelivered', () => {
+  const b = M.runBatch(Object.assign({}, M.DEFAULT_CONFIG, { seasons: 3, replyLag: 3 }), 100);
+  assert.strictEqual(b.modes.wait.understandingDelivered, 0);
+  assert.strictEqual(b.modes.wait.decidedByPerson, 0);
+  assert.strictEqual(b.modes.hold.understandingDelivered, 0);
+  assert.strictEqual(b.modes.hold.decidedByPerson, 0);
+});
+
+// 13. Exact deadline tie: replyArrival === effectiveDecay counts as decided, not harmed
+check('Exact deadline tie: reply arriving on effectiveDecay succeeds', () => {
+  const cfg = Object.assign({}, M.DEFAULT_CONFIG, {
+    people: 1, seasons: 12, outLag: 1, replyLag: 1, holdExtension: 2
+  });
+  const custom = {
+    people: [{
+      position: 'contest', replyMode: 'delayed', replyDelay: 2,
+      addressValid: true, outLost: false, replyLost: false,
+      decaySeason: 3, protectable: true, checksBoard: false,
+      accountMisread: false, discovererGuessRight: false, unpreparedGuessRight: false
+    }]
+  };
+  // directArrival=2, replySend=4, replyArrival=5; effectiveDecay = 3 + 2 = 5 (exact tie).
+  const r = M.runAll(cfg, true, custom);
+  assert.strictEqual(r.hold.irreversibleHarm, 0);
+  assert.strictEqual(r.hold.decidedByPerson, 1);
+  assert.strictEqual(r.hold.decidedRightly, 1);
+  assert.strictEqual(r.hold.savedRight, 1);
+  assert.strictEqual(r.hold.timeBoughtUsed, 2);
+});
+
+// 14. Causality across non-default presets (fast_decay, slow_road, durable)
+check('Causality holds across fast_decay, slow_road, and durable presets', () => {
+  ['fast_decay', 'slow_road', 'durable'].forEach(pk => {
+    const base = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[pk]);
+    for (let seed = 1; seed <= 10; seed++) {
+      const r = M.runAll(Object.assign({}, base, { seed }), true);
+      M.MODES.forEach(m => {
+        assertPartition(r[m], base.people);
+        for (const st of r[m].states) {
+          if (st.accountArrival !== null) assert.ok(st.accountArrival >= 1 && st.accountArrival <= base.seasons);
+          if (st.replySend !== null) assert.ok(st.accountArrival !== null && st.replySend >= st.accountArrival);
+          if (st.replyReceived) assert.ok(st.replyArrival >= st.replySend && st.replyArrival <= base.seasons);
+          if (st.understandingDelivered) {
+            assert.ok(st.accountArrival !== null && st.accountArrival + base.replyLag <= base.seasons);
+            if (st.effectiveDecay !== null) assert.ok(st.accountArrival + base.replyLag <= st.effectiveDecay);
+          }
+        }
+      });
+    }
+  });
 });
 
 if (process.env.STEWARD_ROBUST === '1') {
@@ -329,7 +411,7 @@ if (process.env.STEWARD_ROBUST === '1') {
     assert.deepStrictEqual(range('hold', 'wrongfulClosure'), [464, 517]);
     assert.deepStrictEqual(range('hold', 'decidedByPerson'), [4770, 4866]);
     assert.deepStrictEqual(range('hold', 'savedByHold'), [1421, 1514]);
-    assert.deepStrictEqual(range('source', 'wrongfulClosure'), [4412, 4554]);
+    assert.deepStrictEqual(range('source', 'wrongfulClosure'), [3996, 4151]);
     assert.deepStrictEqual(range('decide', 'wrongfulClosure'), [2655, 2786]);
     assert.deepStrictEqual(range('pass', 'wrongfulClosure'), [4511, 4664]);
   });

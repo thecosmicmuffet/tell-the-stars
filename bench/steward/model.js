@@ -1,6 +1,6 @@
 /* The steward bench: the one who finds is the one who holds; holding is not deciding.
    Built directly on top of bench/source/model.js so Source's roster and keyed hash
-   reproduce bit-for-bit. Compares five matched policies when a discoverer learns of
+   reproduce bit-for-bit. Compares six matched policies when a discoverer learns of
    a perishable harm or at-risk thing before the person who understands can be reached. */
 (function (globalScope) {
   'use strict';
@@ -14,6 +14,7 @@
   }
 
   const MODES = [
+    'bystander',
     'wait',
     'source',
     'hold',
@@ -22,11 +23,12 @@
   ];
 
   const LABELS = {
-    wait: 'Wait (bystander)',
+    bystander: 'Do nothing (bystander)',
+    wait: 'Ask and wait (no hold)',
     source: 'Source decides (Ziba)',
     hold: 'Hold and tell',
     decide: 'Decide for them',
-    pass: 'Pass it along (Chimham)'
+    pass: 'Pass it along (unprepared)'
   };
 
   const DEFAULT_CONFIG = Object.assign({}, SourceModel.DEFAULT_CONFIG, {
@@ -193,12 +195,18 @@
     'stillOpen',
     'understandingDelivered',
     'timeBoughtSeasons',
+    'timeBoughtUsed',
     'savedByHold',
+    'savedRight',
+    'savedMisread',
     'stewardHoldSeasons',
+    'stewardDurableSeasons',
     'subjectDelaySeasons',
     'harmUnprotectable',
     'harmHoldExpired',
     'reachedViaBoardOnly',
+    'boardOnlyTimely',
+    'boardOnlyDecided',
     'owedDelivered'
   ];
 
@@ -382,12 +390,18 @@
       let stillOpen = false;
       let understandingDelivered = false;
       let timeBoughtSeasons = 0;
+      let timeBoughtUsed = 0;
       let savedByHold = false;
+      let savedRight = false;
+      let savedMisread = false;
       let stewardHoldSeasons = 0;
+      let stewardDurableSeasons = 0;
       let subjectDelaySeasons = 0;
       let harmUnprotectable = false;
       let harmHoldExpired = false;
       let reachedViaBoardOnly = false;
+      let boardOnlyTimely = false;
+      let boardOnlyDecided = false;
       let closeSeason = null;
       let effectiveDecay = person.decaySeason;
       let ch = {
@@ -400,13 +414,24 @@
         replyReceived: false
       };
 
-      if (mode === 'wait') {
+      if (mode === 'bystander') {
+        if (person.decaySeason !== null && person.decaySeason <= S) {
+          irreversibleHarm = true;
+          if (!person.protectable) harmUnprotectable = true;
+          closeSeason = person.decaySeason;
+          subjectDelaySeasons = person.decaySeason - 1;
+        } else {
+          stillOpen = true;
+          subjectDelaySeasons = S - 1;
+        }
+      } else if (mode === 'wait') {
         ch = directChannel(person, p);
         const perishedBeforeReply = person.decaySeason !== null &&
           person.decaySeason <= S &&
           (!ch.replyReceived || ch.replyArrival > person.decaySeason);
 
         const inTimeToDecide = ch.accountArrival !== null &&
+          ch.accountArrival + p.replyLag <= S &&
           (person.decaySeason === null || ch.accountArrival + p.replyLag <= person.decaySeason);
         if (perishedBeforeReply) {
           irreversibleHarm = true;
@@ -425,9 +450,14 @@
           understandingDelivered = inTimeToDecide;
         }
       } else if (mode === 'source') {
-        // Source acts immediately at season 1 for its own gain ('confirm'), closing the question.
+        // Source acts immediately at season 1 for its own gain ('confirm'), subject to the same unprotectable-decay rule.
         closeSeason = 1;
-        if (person.position === 'contest') {
+        if (person.decaySeason !== null && !person.protectable && person.decaySeason <= S) {
+          irreversibleHarm = true;
+          harmUnprotectable = true;
+          closeSeason = person.decaySeason;
+          subjectDelaySeasons = person.decaySeason - 1;
+        } else if (person.position === 'contest') {
           wrongfulClosure = true;
         } else {
           decidedRightly = true;
@@ -461,8 +491,10 @@
           (!ch.replyReceived || ch.replyArrival > effectiveDecay);
 
         const inTimeToDecide = ch.accountArrival !== null &&
+          ch.accountArrival + p.replyLag <= S &&
           (effectiveDecay === null || ch.accountArrival + p.replyLag <= effectiveDecay) &&
           !person.accountMisread;
+        boardOnlyTimely = ch.viaBoardOnly && inTimeToDecide;
         if (perishedBeforeReply) {
           irreversibleHarm = true;
           closeSeason = effectiveDecay;
@@ -472,18 +504,26 @@
           } else {
             harmHoldExpired = true;
             stewardHoldSeasons = effectiveDecay - 1;
+            timeBoughtUsed = Math.max(0, Math.min(effectiveDecay, S) - person.decaySeason);
           }
           understandingDelivered = inTimeToDecide;
         } else if (ch.replyReceived) {
           decidedByPerson = true;
+          boardOnlyDecided = ch.viaBoardOnly;
           closeSeason = ch.replyArrival;
           if (person.protectable || person.decaySeason === null) {
             stewardHoldSeasons = ch.replyArrival - 1;
+            if (person.decaySeason === null) stewardDurableSeasons = stewardHoldSeasons;
           } else {
             subjectDelaySeasons = ch.replyArrival - 1;
           }
-          if (person.decaySeason !== null && person.protectable && ch.replyArrival > person.decaySeason) {
-            savedByHold = true;
+          if (person.decaySeason !== null && person.protectable) {
+            timeBoughtUsed = Math.max(0, Math.min(ch.replyArrival, S) - person.decaySeason);
+            if (ch.replyArrival > person.decaySeason) {
+              savedByHold = true;
+              if (person.accountMisread) savedMisread = true;
+              else savedRight = true;
+            }
           }
           if (person.accountMisread) {
             wrongfulClosure = true;
@@ -496,8 +536,12 @@
           stillOpen = true;
           if (person.protectable || person.decaySeason === null) {
             stewardHoldSeasons = S - 1;
+            if (person.decaySeason === null) stewardDurableSeasons = stewardHoldSeasons;
           } else {
             subjectDelaySeasons = S - 1;
+          }
+          if (person.decaySeason !== null && person.protectable) {
+            timeBoughtUsed = Math.max(0, S - person.decaySeason);
           }
           understandingDelivered = inTimeToDecide;
         }
@@ -532,12 +576,18 @@
         stillOpen: stillOpen ? 1 : 0,
         understandingDelivered: understandingDelivered ? 1 : 0,
         timeBoughtSeasons: timeBoughtSeasons,
+        timeBoughtUsed: timeBoughtUsed,
         savedByHold: savedByHold ? 1 : 0,
+        savedRight: savedRight ? 1 : 0,
+        savedMisread: savedMisread ? 1 : 0,
         stewardHoldSeasons: stewardHoldSeasons,
+        stewardDurableSeasons: stewardDurableSeasons,
         subjectDelaySeasons: subjectDelaySeasons,
         harmUnprotectable: harmUnprotectable ? 1 : 0,
         harmHoldExpired: harmHoldExpired ? 1 : 0,
         reachedViaBoardOnly: reachedViaBoardOnly ? 1 : 0,
+        boardOnlyTimely: boardOnlyTimely ? 1 : 0,
+        boardOnlyDecided: boardOnlyDecided ? 1 : 0,
         owedDelivered: 1
       };
       SUM_FIELDS.forEach(function (k) { out[k] += vals[k]; });

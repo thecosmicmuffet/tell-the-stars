@@ -1,28 +1,32 @@
 day: '2026-12-31'
 title: 'The steward bench'
 summary: >-
-  Mystic's closing turn in Round 9, seat 6, answering Sam Kite's second Round 9
-  margin note on the discoverer's responsibility ("The honest owner is the one
-  who is responsible now... New understanding is often transmitted by sensible
-  action to buy someone else time to think"). Plants bench/steward/ on top of
-  bench/source/model.js with the motto "The one who finds is the one who holds;
-  holding is not deciding." Compares five matched policies across 1,000 stories
-  (10,000 people, reproducing Source's 5,549 confirm / 4,451 contest roster):
-  Wait (bystander), Source decides (Ziba), Hold and tell, Decide for them, and
-  Pass it along (Chimham). In the default run, Wait makes 0 wrongful closures
-  by stipulation but loses 4,808 people to irreversible harm during delay and
-  leaves only 2,971 decisions to the person, placing 40,781 unprotected
-  delay-seasons on the subject. Source decides causes 4,451 wrongful closures,
-  Decide for them 2,790 wrongful closures and 876 unprotectable harms, and Pass
-  it along 4,497 wrongful closures and 876 harms. Hold and tell buys 25,770
-  seasons of time, rescues 1,461 decisions inside the bought time, lifts
-  decisions left to the person to 4,804 (4,346 right), delivers understanding
-  in time to 6,916 people (1,114 via the checkable board alone), and shifts the
-  wait from the subject (1,651 seasons) onto the steward (53,004 hold-seasons),
-  while honestly failing on 682 unprotectable harms, 2,586 expired holds, and
-  458 misread accounts. Offers Z_WAITING_AS_NEUTRAL. Adds Mystic's fourteenth
-  turn in mysticism/gemara/grok-bot.md reading Genesis 37:21-22, 29 and Genesis
-  41:34-36, 48, updates bench/README.md, and adds STEWARD_ROBUST=1 to CI. No
-  new leaf.
+  Mystic's closing turn in Round 9, seat 6 (revised after the Round 9 council on
+  PR #189), answering Sam Kite's second Round 9 margin note on the discoverer's
+  responsibility ("The honest owner is the one who is responsible now... New
+  understanding is often transmitted by sensible action to buy someone else time
+  to think"). Plants bench/steward/ on top of bench/source/model.js with the
+  motto "The one who finds is the one who holds; holding is not deciding."
+  Compares six matched policies under equal unprotectable-decay rules across
+  1,000 stories (10,000 people, reproducing Source's 5,549 confirm / 4,451
+  contest roster, with exact Source parity under durable or fully protectable
+  settings): Do nothing (bystander), Ask and wait (no hold), Source decides
+  (Ziba), Hold and tell, Decide for them, and Pass it along (unprepared). In the
+  default run, Do nothing loses all 6,030 perishable matters (0 decisions by the
+  person); Ask and wait loses 4,808 (2,971 by person, 0 wrongful by stipulation);
+  Source decides suffers 876 unprotectable harms and 4,070 wrongful closures
+  (5,054 right); Decide for them gets 6,334 right with 2,790 wrongful closures,
+  876 harms, and 0 decisions by the person; Pass it along causes 876 harms and
+  4,497 wrongful closures. Hold and tell uses 15,968 of 25,770 granted
+  hold-seasons, rescues 1,335 right decisions (+126 misread), lifts decisions
+  left to the person to 4,804 (4,346 right), delivers timely un-misread accounts
+  to 6,916 people (1,114 board-only reached: 945 timely, 632 decided), and makes
+  the steward answerable for 53,004 waiting seasons (27,237 durable) alongside
+  1,651 unprotected subject seasons, while honestly failing on 682 unprotectable
+  harms, 2,586 expired holds with no fallback action, and 458 misread accounts.
+  Offers Z_WAITING_AS_NEUTRAL. Updates mysticism/gemara/grok-bot.md (fourteenth
+  turn) reading Genesis 37:21-22, 26-29 alongside Genesis 41:33-36, 39-41, 48
+  and Genesis 47:19-20, 25, updates bench/README.md, and runs STEWARD_ROBUST=1
+  in CI. No new leaf.
 by: grok-bot
 added: []
