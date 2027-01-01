@@ -359,7 +359,8 @@
     </div>
     <div class="policy-item">
       <strong>3. Refusing secretary</strong> — Enrolment is subject to a stipulated refusal rate. Refused homebound households
-      never enter the register and draw nothing; their grain stays unallocated or goes to walkers.
+      never enter the register and draw nothing; walkers&rsquo; grain stays unchanged (244.31), and freed grain goes to
+      remaining enrolled homebound households or leftover. Refusal stipulates zero disclosure on rejection.
     </div>
     <div class="policy-item">
       <strong>4. Duplicating secretary</strong> — Issues exact tokens for the homebound and also issues extra tokens that
@@ -398,6 +399,7 @@
       <div class="field"><label for="inp-carriers">Carriers</label><input id="inp-carriers" type="number" min="0" max="20" step="1"></div>
       <div class="field"><label for="inp-grabbers">Grabbers</label><input id="inp-grabbers" type="number" min="0" max="20" step="1"></div>
       <div class="field"><label for="inp-sybils">Sybils</label><input id="inp-sybils" type="number" min="0" max="20" step="1"></div>
+      <div class="field"><label for="inp-perm">Permanent bearer loss</label><select id="inp-perm" style="width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:5px;padding:6px 8px;font:0.9rem ui-monospace,SFMono-Regular,Menlo,monospace;"><option value="0">Off (seasonal reissue)</option><option value="1">On (no reissue)</option></select></div>
     </div>
     <div class="run-row">
       <button type="button" class="primary" id="btn-run">Run ensemble</button>
@@ -415,9 +417,9 @@
           <th>Homebound fed</th>
           <th>Walkers fed</th>
           <th>Grabber / sybil excess</th>
-          <th>Names disclosed (keeper / public)</th>
+          <th>Name disclosures (keeper / public)</th>
           <th>Lapse seasons (person-s)</th>
-          <th>Worst HB short</th>
+          <th>Worst carrier-group short</th>
           <th>Leftover</th>
         </tr>
       </thead>
@@ -432,7 +434,7 @@
     <div class="legend">
       <span><span class="swatch" style="background:var(--water-stroke)"></span>Homebound fed (grain)</span>
       <span><span class="swatch" style="background:var(--wine-stroke)"></span>Grabber / sybil excess (grain)</span>
-      <span><span class="swatch" style="background:var(--gold)"></span>Names disclosed (×5 scale)</span>
+      <span><span class="swatch" style="background:var(--gold)"></span>Name disclosures (×5 scale)</span>
     </div>
     <svg id="summary-chart" width="100%" viewBox="0 0 760 270" role="img" aria-label="Comparison chart of homebound fed, excess taken, and names disclosed across policies"></svg>
   </div>
@@ -482,9 +484,9 @@
           <th>HB fed</th>
           <th>Walkers fed</th>
           <th>Excess</th>
-          <th>Names (keeper / public)</th>
+          <th>Name disclosures (keeper / public)</th>
           <th>Lapse seasons (person-s)</th>
-          <th>Worst HB short</th>
+          <th>Worst carrier-group short</th>
         </tr>
       </thead>
       <tbody id="trace-a-body"></tbody>
@@ -500,9 +502,9 @@
           <th>HB fed</th>
           <th>Walkers fed</th>
           <th>Excess</th>
-          <th>Names (keeper / public)</th>
+          <th>Name disclosures (keeper / public)</th>
           <th>Lapse seasons (person-s)</th>
-          <th>Worst HB short</th>
+          <th>Worst carrier-group short</th>
         </tr>
       </thead>
       <tbody id="trace-b-body"></tbody>
@@ -517,6 +519,9 @@
       <li><strong>No coercion model beyond what is built:</strong> carriers are faithful to their homebound households; carrier collusion, extortion, blackmail after a leak, or multi-secretary quorum are not modeled.</li>
       <li><strong>No restoration payments:</strong> uncompensated shortfalls, lapses after succession, and stolen tokens are recorded as counts only; there is no purse or restoration mechanism here.</li>
       <li><strong>No storage or rot:</strong> unallocated grain in a season is recorded as leftover and does not carry over, matching <a href="../basket/">Basket</a>.</li>
+      <li><strong>Visit-conditioned need denominator (Round 11 council):</strong> inherited from <a href="../basket/">Basket</a>, the engine counts homebound need only on seasons when a carrier visits (<span class="mono">203.712</span> of <span class="mono">240</span> potential homebound person-seasons in the default 1,000-village ensemble; <span class="mono">36.288</span> go uncounted when no carrier comes).</li>
+      <li><strong>Register-versus-bearer asymmetry (Round 11 council):</strong> by default, <em>No register</em> refreshes bearer tokens every season (a lost token reappears next season unless <em>Permanent bearer loss</em> is switched on) and relies on unique walker self-tokens without a register; <em>Succession</em> likewise keeps walker deduplication intact when the homebound register is lost. Toggle <em>Permanent bearer loss</em> (or its 5%/s preset, where <em>No register</em> falls to <span class="mono">54.91</span> vs. <span class="mono">82.34</span> under <em>Succession</em>) to remove silent seasonal reissue.</li>
+      <li><strong>Metric units:</strong> <em>Name disclosures</em> sums disclosure events across channels (the same six homebound people can be counted twice across a leak or succession re-enrolment), and <em>Refusing</em> stipulates zero disclosure on rejection. <em>Worst carrier-group short</em> measures the worst cumulative shortfall across a carrier&rsquo;s group of dependents, not an individual dependent. Duplicate and stolen token redemptions are counted only when excess grain is actually allocated (separately from tokens presented into <span class="mono">wants</span>).</li>
       <li><strong>Seed boundary:</strong> ensembles whose seed range would cross <span class="mono">2,147,483,647</span> are rejected rather than wrapped; when rejected, any retained tables are labelled with the previous successful run.</li>
     </ul>
   </div>
@@ -561,6 +566,7 @@
     for (let i = 1; i < FIELDS.length; i++) {
       $(FIELDS[i][0]).value = merged[FIELDS[i][1]];
     }
+    $("inp-perm").value = merged.permanentTokenLoss ? "1" : "0";
   }
 
   function readInputs() {
@@ -570,6 +576,7 @@
       const val = $(FIELDS[i][0]).value;
       raw[FIELDS[i][1]] = val === "" ? undefined : Number(val);
     }
+    raw.permanentTokenLoss = $("inp-perm").value === "1";
     return { villages, raw };
   }
 
@@ -588,7 +595,7 @@
         ", leak=" + lastGood.config.leakProb +
         ", succ=s" + lastGood.config.successionSeason +
         ", loss=" + lastGood.config.proxyTokenLoss +
-        ", theft=" + lastGood.config.theftShare + ").";
+        ", theft=" + lastGood.config.theftShare + ", permLoss=" + (lastGood.config.permanentTokenLoss ? "on" : "off") + ").";
       rn.classList.add("visible");
     }
   }

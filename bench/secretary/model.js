@@ -80,7 +80,8 @@
     leakProb: 0.05,
     successionSeason: 21,
     reenrolProb: 0.25,
-    theftShare: 0.30
+    theftShare: 0.30,
+    permanentTokenLoss: false
   };
 
   const PRESETS = {
@@ -110,6 +111,11 @@
       proxyTokenLoss: 0.35,
       theftShare: 0.50
     },
+    permanent_loss: {
+      label: 'Permanent bearer loss (5%/s)',
+      proxyTokenLoss: 0.05,
+      permanentTokenLoss: true
+    },
     plenty: {
       label: 'Ample field (control)',
       baseSupply: 24,
@@ -138,10 +144,12 @@
     'lapsePersonSeasons',
     'worstHomeboundShort',
     'refusedCount',
+    'dupTokensPresented',
     'dupTokensRedeemed',
     'leakedVillages',
     'tokensLost',
-    'tokensStolen'
+    'tokensStolen',
+    'tokensStolenRedeemed'
   ];
 
   function clamp(x, lo, hi) {
@@ -172,7 +180,8 @@
       leakProb: clamp(num(c.leakProb, DEFAULT_CONFIG.leakProb), 0, 1),
       successionSeason: clamp(Math.floor(num(c.successionSeason, DEFAULT_CONFIG.successionSeason)), 1, seasons + 1),
       reenrolProb: clamp(num(c.reenrolProb, DEFAULT_CONFIG.reenrolProb), 0, 1),
-      theftShare: clamp(num(c.theftShare, DEFAULT_CONFIG.theftShare), 0, 1)
+      theftShare: clamp(num(c.theftShare, DEFAULT_CONFIG.theftShare), 0, 1),
+      permanentTokenLoss: Boolean(c.permanentTokenLoss)
     });
   }
 
@@ -308,6 +317,14 @@
     // Per-carrier homebound accounting for worst-off homebound household
     const carrierHbNeed = new Array(A).fill(0);
     const carrierHbFed = new Array(A).fill(0);
+    const bearerAlive = new Array(A);
+    for (let a = 0; a < A; a++) {
+      if (v.actors[a].deps > 0) {
+        bearerAlive[a] = new Array(v.actors[a].deps).fill(true);
+      } else {
+        bearerAlive[a] = null;
+      }
+    }
 
     // Enrolment state per homebound dependent (for register policies)
     const enrolled = new Array(A);
@@ -403,6 +420,8 @@
       const wants = new Array(H).fill(0);
       let stolenThisSeason = 0;
       let dupThisSeason = 0;
+      const dupByActor = new Array(A).fill(0);
+      const stolenByActor = new Array(A).fill(0);
 
       // Identify visiting grabbers/sybils for stolen bearer token redemption
       const badVisitors = [];
@@ -434,8 +453,12 @@
           // Bearer tokens held by people, no list; road loss and theft
           let arrived = 0;
           for (let d = 0; d < actor.deps; d++) {
+            if (p.permanentTokenLoss && !bearerAlive[a][d]) {
+              continue;
+            }
             if (actor.tokenLost[s][d]) {
               r.tokensLost += 1;
+              if (p.permanentTokenLoss) bearerAlive[a][d] = false;
               if (badVisitors.length > 0 && v.stolenRoll[a][s][d]) {
                 stolenThisSeason += 1;
                 r.tokensStolen += 1;
@@ -457,7 +480,8 @@
           if (policy === 'duplicating' && (actor.kind === 'grabber' || actor.kind === 'sybil')) {
             extra = p.dupTokens;
             dupThisSeason += extra;
-            r.dupTokensRedeemed += extra;
+            dupByActor[a] = extra;
+            r.dupTokensPresented += extra;
           }
           wants[actor.handIds[0]] = 1 + activeDeps + extra;
         }
@@ -469,6 +493,7 @@
           const thiefIdx = badVisitors[t % badVisitors.length];
           const thief = v.actors[thiefIdx];
           wants[thief.handIds[0]] += 1;
+          stolenByActor[thiefIdx] += 1;
         }
       }
 
@@ -502,6 +527,12 @@
         r.excessTaken += ex;
         if (actor.kind === 'grabber') r.grabberExcess += ex;
         else if (actor.kind === 'sybil') r.sybilExcess += ex;
+        if (policy === 'duplicating' && dupByActor[a] > 0 && ex > EPS) {
+          r.dupTokensRedeemed += Math.min(dupByActor[a], Math.ceil(ex - EPS));
+        }
+        if (policy === 'no_register' && stolenByActor[a] > 0 && ex > EPS) {
+          r.tokensStolenRedeemed += Math.min(stolenByActor[a], Math.ceil(ex - EPS));
+        }
 
         sWalkerFed += selfFed;
         sHomeboundFed += hbFed;
