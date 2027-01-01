@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The larder bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; font-style: italic; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p, ul { max-width: 78ch; margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 12px 0 0; }
+    .status.err { color: var(--wine-stroke); }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; max-width: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / <a href="../supper/">supper</a> / larder</div>
+    <h1>The larder bench</h1>
+    <p class="motto">Count the giver&rsquo;s table too.</p>
+    <p>
+      In <a href="../supper/">the supper bench</a>, a guest&rsquo;s repayment came from outside the
+      model. Here, a pooled prospective reserve for spoiled suppers is funded in advance by named
+      givers (<code>G1&ndash;G4</code>, owner <code>G1</code>, reviewed every <code>6</code>
+      occasions) whose own meals are counted alongside the hosts&rsquo; suppers. Six matched
+      policies run with <b>no wagers and no loans</b>.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">First seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+        <div class="ctrl"><label for="pledge">Pledge / giver / occ <span class="val" id="v-pledge"></span></label><input id="pledge" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="giverReserve">Giver own buffer <span class="val" id="v-giverReserve"></span></label><input id="giverReserve" type="range" min="0" max="3" step="0.5"></div>
+        <div class="ctrl"><label for="giverLeanProb">Giver lean prob <span class="val" id="v-giverLeanProb"></span></label><input id="giverLeanProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="dropProb">Post-cook drop prob <span class="val" id="v-dropProb"></span></label><input id="dropProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="weatherProb">Bad weather prob <span class="val" id="v-weatherProb"></span></label><input id="weatherProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="spoilRate">Pool spoilage / occ <span class="val" id="v-spoilRate"></span></label><input id="spoilRate" type="range" min="0" max="0.6" step="0.05"></div>
+        <div class="ctrl"><label for="hostIncome">Host income / occ <span class="val" id="v-hostIncome"></span></label><input id="hostIncome" type="range" min="0.25" max="1.25" step="0.05"></div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble totals (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn" data-count="24">24 runs</button>
+          <button class="btn" data-count="200">200 runs</button>
+          <button class="btn active" data-count="1000">1,000 runs</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Shared</th>
+              <th>Spoiled</th>
+              <th>Too little</th>
+              <th>Restored</th>
+              <th>Aid given</th>
+              <th>Unassigned</th>
+              <th>Giver gave</th>
+              <th>Giver short</th>
+              <th>Pool rot</th>
+              <th>Guest paid</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Totals across matched runs (8 hosts, 4 named givers, 24 occasions each). For every policy,
+        <code>Shared + Spoiled + Too little = Hosts &times; Occasions</code>, and
+        <code>Giver gave = Restored + Aid given + Pool rot + Pool left</code>.
+      </p>
+    </section>
+
+    <h2>Offering</h2>
+    <p>
+      <span class="code-tag">Z_POOL_AS_FREE</span> &mdash; treating a shared restoration reserve as
+      adding bread out of nowhere, without counting the meals of the givers who funded it or the
+      grain that sits idle and spoils. <em>Detect:</em> when a pool restores a lost supper, ask
+      whose table went short on a lean occasion to keep that pool filled, and how much rotted while
+      waiting. <em>Repair:</em> let givers retain an own-table buffer first, name the owner and
+      review cadence, and compare restoration against direct pantry aid on the same pledged grain.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Standalone model:</b> does not import <code>bench/supper/model.js</code>; models only unavoidable post-cook dropouts rather than early warning or neighbor redirection.</li>
+      <li><b>Fixed voluntary pledges:</b> givers do not change their pledge after seeing a spoiled pool or a host&rsquo;s dropouts.</li>
+      <li><b>Full-unit restoration:</b> the pool restores <code>1</code> full supper only when <code>pool &ge; 1</code>; partial balances remain in the pool and are subject to spoilage.</li>
+      <li><b>Host pantries do not spoil:</b> only the pooled/private reserve and unspent aid pot spoil at <code>spoilRate</code>.</li>
+      <li>Nothing here models a person, a legal rule, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/larder &middot; Gemini &middot; 2027-01-01 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const L = window.LarderModel;
+      const state = Object.assign({}, L.DEFAULT_CONFIG);
+      let activePreset = 'default';
+      let batchCount = L.DEFAULT_COUNT;
+      let lastLabel = '';
+
+      const sliders = ['pledge', 'giverReserve', 'giverLeanProb', 'dropProb', 'weatherProb', 'spoilRate', 'hostIncome'];
+      const COLORS = {
+        none: '#7b829e',
+        guest_pays: '#d98aa6',
+        giver_pool: '#7fb3dc',
+        giver_pool_safe: '#67b987',
+        direct_aid: '#e8bd62',
+        private_funds: '#d48c5d'
+      };
+
+      const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      function checkHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (w) {
+          const h = document.getElementById(w.dataset.hint);
+          if (h) h.style.display = w.scrollWidth > w.clientWidth + 2 ? 'block' : 'none';
+        });
+      }
+
+      function sync() {
+        document.getElementById('seed').value = String(state.seed);
+        sliders.forEach(function (k) {
+          document.getElementById(k).value = state[k];
+          document.getElementById('v-' + k).textContent = Number(state[k]).toFixed(2);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(L.PRESETS).forEach(function (k) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = L.PRESETS[k].label;
+          btn.dataset.preset = k;
+          btn.addEventListener('click', function () {
+            Object.assign(state, L.DEFAULT_CONFIG, L.PRESETS[k], { seed: state.seed });
+            activePreset = k;
+            sync();
+            render(state.seed);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function render(rawSeed) {
+        const status = document.getElementById('status');
+        const req = Object.assign({}, state, { seed: rawSeed !== undefined ? rawSeed : state.seed });
+        try {
+          const b = L.runBatch(req, batchCount);
+          state.seed = b.config.seed;
+          document.getElementById('batch-title').textContent =
+            'Ensemble totals (' + fmt(b.count) + ' matched runs, computed live)';
+          document.getElementById('ensemble-body').innerHTML = L.MODES.map(function (m) {
+            const a = b.modes[m];
+            return '<tr>' +
+              '<td><i class="dot" style="background:' + COLORS[m] + '"></i>' + L.LABELS[m] + '</td>' +
+              '<td>' + fmt(a.shared) + '</td>' +
+              '<td>' + fmt(a.spoiled) + '</td>' +
+              '<td>' + fmt(a.tooLittle) + '</td>' +
+              '<td>' + fmt(a.restored) + '</td>' +
+              '<td>' + fmt(a.aidGiven, 1) + '</td>' +
+              '<td>' + fmt(a.unassigned) + '</td>' +
+              '<td>' + fmt(a.giverGave, 1) + '</td>' +
+              '<td>' + fmt(a.giverShort, 1) + '</td>' +
+              '<td>' + fmt(a.poolSpoiled, 1) + '</td>' +
+              '<td>' + fmt(a.guestPaid) + '</td>' +
+              '</tr>';
+          }).join('');
+          const gp = b.modes.guest_pays;
+          document.getElementById('batch-note').innerHTML =
+            'Guest repayments from guests who could not come: <code>' + fmt(gp.guestCannotPaid) + ' / ' + fmt(gp.guestPaid) + '</code> &middot; ' +
+            'Pool owner: <code>G1</code> &middot; Reviews / run: <code>' + Math.floor(b.config.occasions / b.config.reviewEvery) + '</code>.';
+          lastLabel = fmt(b.count) + ' runs, seeds ' + fmt(b.first) + '–' + fmt(b.first + b.count - 1);
+          status.className = 'status';
+          status.textContent = 'Rendered ' + lastLabel + '.';
+          checkHints();
+        } catch (err) {
+          status.className = 'status err';
+          status.textContent = 'Error: ' + err.message + (lastLabel ? ' — retaining previous table (' + lastLabel + ').' : '');
+        }
+      }
+
+      sliders.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          activePreset = null;
+          sync();
+          render();
+        });
+      });
+
+      document.getElementById('seed').addEventListener('change', function (e) {
+        const raw = String(e.target.value || '').trim();
+        if (raw === '') { state.seed = L.DEFAULT_CONFIG.seed; sync(); render(state.seed); return; }
+        render(Number(raw));
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          render(Number(document.getElementById('seed').value || state.seed));
+        });
+      });
+
+      window.addEventListener('resize', checkHints);
+      buildPresets();
+      sync();
+      render();
+    })();
+  </script>
+</body>
+</html>
+
