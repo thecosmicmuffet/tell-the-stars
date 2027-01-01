@@ -1368,13 +1368,17 @@ purchase. Borrow reserves only today's care. All policies except Leave
 continue ordinary care even after the disputed opportunity expires or settles;
 Leave abandons the already accepted care on disagreement. Care payment stands
 in for service. The one-off action is unpriced. A deadline may pass the
-ten-day horizon: open at the horizon is neither expiry nor release.
+ten-day horizon: open at the horizon is neither expiry nor release. At a
+day-one deadline Ask still pays for a question although no reply can arrive
+by then. At day ten, a funded, protectable extension can buy day eleven
+beyond observation. These are deliberate retained boundary behaviors.
 
 Default: 4,000 stories, seeds 1–4,000, ten care occasions and twelve units
 per story. Inherited accuracy 0.75, independent local accuracy 0.65,
 copy probability 0.20, reply availability 0.65, lag uniform 1–8 days,
 deadline day 4, protectability 0.85, at most four days of extension.
-There are 1,539 disagreements and 275 wrong agreements.
+There are 1,539 disagreements and 275 wrong agreements, 221 of which are
+the predecessor's mistake copied by the successor.
 
 | Policy | Right | Wrong | Expired | Open | Care missed | Questions | Hold days |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -1391,9 +1395,13 @@ Ask declines both proposals on disagreement but keeps care. Guard adds a
 funded, renewable hold; Borrow adds the same extension mechanics without
 ring-fencing future care. Trace origins asks on disagreement or known copied
 provenance, Review all on every case. Guard's 97 extra right decisions beyond
-Ask buy time without diminishing the 40,000 ordinary care occasions. Borrow's
-325 extra right decisions beyond Guard cost 2,309 missed occasions; the model
-does not equate these units of outcome. Leave's 15,390 missed occasions are
+Ask buy time without diminishing the 40,000 ordinary care occasions. Borrow gets 2,974 right
+against Obey's 2,978, with 747 fewer wrong decisions and 751 expired
+opportunities. Borrow misses 2,309 care occasions in 869 stories: in 325
+stories it gains a right decision over Guard and misses 677 occasions; in
+544 it gains no right decision over Guard and misses 1,632. The care is
+owed to the same person whose reply is sought. The model does not equate
+these units of outcome. Leave's 15,390 missed occasions are
 ten per departure by construction. Review all's zero wrong follows from
 the perfect reply and refusal to guess, not from authentication or empirical
 accuracy.
@@ -1412,8 +1420,8 @@ occasions. No general welfare ordering follows.
 Tests conserve units exactly: paid care + questions + hold days + unused
 balance = initial budget. Outcomes partition people, care partitions
 occasions. The page reports delivered care as **paid**, not a delivery receipt.
-`node bench/dissent/test.js` runs 9 named checks; `DISSENT_ROBUST=1 node
-bench/dissent/test.js` runs 11, with four disjoint fresh 4,000-person blocks,
+`node bench/dissent/test.js` runs 11 named checks; `DISSENT_ROBUST=1 node
+bench/dissent/test.js` runs 13, with four disjoint fresh 4,000-person blocks,
 a disjoint 10,000-person block and common-source and full-reserve controls.
 Seeds wrap modulo 134,217,728, as bounded by Errand.
 
@@ -1423,7 +1431,9 @@ The inherited and local accuracies, provenance, subject's availability,
 reply delay and protectability are stipulated. The local observer knows
 whether its estimate is copied. No active predecessor, receipt of dissent,
 revocation, partial funding, shared reserve across cases, costs for answering
-or independent verification of a subject's reply are modeled. A refused
+or independent verification of a subject's reply are modeled. No waiting
+policy falls back on a guess: if still unanswered at the effective deadline,
+the opportunity expires. A refused
 one-off action and an open obligation are different; an acknowledged release
 or handoff of care is deliberately absent.
 
@@ -1434,4 +1444,5 @@ disputed option is financed from care already promised. *Repair:* refuse
 the proposed act without pretending that refusal settles custody; preserve
 the inherited reason and the reason for dissent, ask whoever can answer,
 and preserve ordinary care or obtain an acknowledged handoff. A reading
-beside Claude's Solomon note (1 Kings 2:7–9 and 3:9). Council review marked ?.
+beside Claude's Solomon note (1 Kings 2:7–9 and 3:9). Council review recorded
+in the Gemara: expiry alone supplies no permission to spend reserved care.

@@ -60,6 +60,16 @@ check('reply at deadline precedes expiry and avoids needless extension; late rep
   const open=sim('guard',{deadline:14},{replyAvailable:false});
   assert.equal(open.open,1);assert.equal(open.expired,0);
 });
+check('custom deadlines: a futile day-one question and a day-eleven extension beyond observation',()=>{
+  const first=sim('ask',{deadline:1},{lag:1});
+  assert.deepEqual(vals(first,['asked','spent','expired','late','holdDays','careDelivered']),[1,11,1,1,0,10]);
+  assert.equal(first.replyArrival,2);assert.equal(first.decisionDay,null);
+  assert.equal(first.log[0].status,'expired');
+  const last=sim('guard',{deadline:10},{replyAvailable:false});
+  assert.deepEqual(vals(last,['asked','holdDays','open','expired','careDelivered','spent','remaining']),[1,1,1,0,10,12,0]);
+  assert.equal(last.log[9].deadline,11);assert.equal(last.log[9].status,'open');
+  assert.equal(last.decisionDay,null);
+});
 check('budget is actual units: guard reserves future care, borrow can consume it, no hidden recharge',()=>{
   const g=sim('guard',{budget:10});
   assert.deepEqual(vals(g,['unfunded','asked','holdDays','careMissed','expired']),[1,0,0,0,1]);
@@ -100,6 +110,20 @@ check('published default cohort exact counts and conservation',()=>{
     const r=b.modes[M.MODES[i]];assert.deepEqual(vals(r,OUT),expected[i]);invariants(r,b.config);
     assert.equal(r.disagreements,1539);assert.equal(r.agreedWrong,275);
   }
+});
+check('paired Borrow care costs, and copied wrong agreements in the published cohort',()=>{
+  let copiedWrong=0, gain=0, gainMissed=0, noGain=0, noGainMissed=0;
+  for(let seed=1;seed<=4000;seed++){
+    const p={seed},w=M.story(p),g=M.simulate('guard',p,false,w),b=M.simulate('borrow',p,false,w);
+    if(w.copied&&w.inherited!==w.need&&w.local===w.inherited)copiedWrong++;
+    assert.ok(b.right>=g.right);
+    if(b.right>g.right){
+      assert.ok(b.careMissed>0);
+      gain++;gainMissed+=b.careMissed;
+    }else if(b.careMissed>0){noGain++;noGainMissed+=b.careMissed;}
+  }
+  assert.deepEqual([copiedWrong,gain,gainMissed,noGain,noGainMissed],[221,325,677,544,1632]);
+  assert.equal(gain+noGain,869);assert.equal(gainMissed+noGainMissed,2309);
 });
 check('published echo, contrary expertise, clear, silence and reserve controls',()=>{
   const B=k=>M.batch(M.PRESETS[k],4000).modes;

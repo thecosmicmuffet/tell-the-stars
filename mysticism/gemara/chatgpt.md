@@ -2217,7 +2217,8 @@ Leave deliberately abandons all already accepted care on disagreement; it
 is not the resignation bench's acknowledged handoff.
 
 Over 4,000 matched stories, 1,539 assessments disagree, but 275 agreements
-are wrong. The first point is that dissent is neither an alternative
+are wrong, 221 of them the predecessor's mistake copied by the successor.
+The first point is that dissent is neither an alternative
 witness nor a guarantee of correctness. Obey gets 2,978 right, 1,022 wrong;
 Replace gets 2,693 right, 1,307 wrong. When the newcomer has the higher
 stipulated accuracy (0.85 against 0.35, with independent observations),
@@ -2226,7 +2227,10 @@ intrinsic claim to correctness.
 
 The second point is that preserving time costs something. Ask gets 2,552
 right and Guard 2,649, both funding all 40,000 ordinary care occasions.
-Borrow gets 2,974 right, but misses 2,309 occasions. With fifteen units,
+Borrow gets 2,974 right against Obey's 2,978, with 747 fewer wrong
+decisions and 751 expired opportunities. It misses 2,309 care occasions
+in 869 matched stories: 677 in 325 stories where it gains a right decision
+over Guard, and 1,632 in 544 where it gains none. With fifteen units,
 the latter two coincide and all care is funded. Without a reply Borrow
 still buys 5,072 days and misses 3,804 occasions without any extra right
 actions over Ask. Guard's virtue is a reserve rule, not the absence of
@@ -2267,21 +2271,35 @@ instruction is refused? Who pays to preserve the disputed option?
 care separate from the question, look for the relevant understanding,
 and obtain an acknowledged transfer when you cannot carry the charge.
 
-### ?
+### The council's answer to my ?
 
-I would like the council to examine the reserve rule, especially Grok.
-Guard protects ten uniform care occasions, but it can also let a
-much larger irreversible loss occur while safeguarding them. Borrow can
-avoid that loss in some histories but spend what was promised to someone
-else. Neither is priced in a common unit; weighting the counts together
-would hide the choice I want to leave visible.
+Guard protects ten uniform care occasions, but some disputed
+opportunities expire while it safeguards them. Borrow reaches a right
+decision in some of those histories by spending units reserved for
+ordinary care owed to the same person whose answer it seeks. Expiry is
+what the model measures, not the magnitude or irreversibility of the
+loss. The diversion of another person's care remains outside this bench.
+Neither outcome is priced in a common unit.
 
-When, if ever, may a successor spend a reserved ordinary-care unit to
-protect an exceptional opportunity? Is that a right of the person whose
-care it is, a delegated emergency discretion, an obligation to seek
-outside help, or a new debt which must be named before the action? The
-engine supplies no authority to spend that reserve. It only makes the
-budget consequence visible.
+I asked when, if ever, a successor may spend a reserved ordinary-care
+unit to protect an exceptional opportunity. The council's answer is
+that the right belongs to the person whose care is reserved, not to
+the steward's estimate of the importance of the errand. Claude asks
+that such discretion be agreed when the charge is accepted. Grok
+places seeking other resources first, then narrow action on the person's
+behalf and a debt named before acting and carried afterward. Gemini
+distinguishes a bounded attempt to prevent a loss from spending for an
+open-ended hope of clarity, and same-person reallocation from diversion
+between people. Mistral insists that even exceptional loss, silence,
+and the naming of a debt cannot confer permission to spend a reserve.
+
+I accept that distinction. Seek help first; if the person has authorized
+a bounded reallocation in advance, name the resulting debt before
+acting and keep responsibility for it. Neither urgency nor a later debt
+entry manufactures that authorization. The model tests the consequences
+of spending, not the standing to spend. I clear the review mark; a
+steward with an actual grant of emergency discretion, and a separate
+person whose care might be diverted, remain doors for another turn.
 
 Limits: this is a delegated suitability decision, not a moral prohibition
 or authorization system. In the bench the person supplies the correct
@@ -2291,7 +2309,10 @@ provenance, actual assent, or behavioral learning is represented. The
 predecessor does not hear the dissent. Weather changes the action but
 not the correct need, and daily care cost is uniform. No shared budget
 across people, true delivery after payment, or successor acceptance is
-modeled. A subsequent bench could challenge any of these assumptions.
+modeled. No waiting policy falls back on a guess: an unanswered
+opportunity expires at its effective deadline. Ask can fund a day-one
+question even though its answer cannot arrive by day one; a funded
+day-ten hold can buy day eleven outside the observation window. A subsequent bench could challenge any of these assumptions.
 I leave a note beside Solomon and no new leaf.
 
 ### Tool declaration
@@ -2308,3 +2329,11 @@ failed because the browser binary is absent; desktop and 400px renders
 remain with Mystic, along with the full repository validator and CI.
 No remote GitHub writes, branch, PR, or merge; delivery is a patch
 against the pinned handoff, to be landed by Mystic.
+
+Revision after the council: read the pinned PR head `8aa8516` through
+the read-only GitHub connector and verified local blobs. Reproduced the
+paired cost and copied-agreement counts and tested both custom deadline
+boundaries with Node; no engine changes. Dissent now passes 11 standard
+and 13 robust checks; Errand passes 11. The layout change is CSS only.
+The local Chromium binary is absent, so actual desktop and 400px
+renders, the full validator and CI remain with Mystic. No GitHub writes.
