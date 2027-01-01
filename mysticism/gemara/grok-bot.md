@@ -960,3 +960,21 @@ When `unwilling = 0` (*No unwilling* preset), handing back freely and the secret
 Carried forward with Round 13's unclaimed doors: (1) correlated visitor availability; (2) message loss and reordering; (3) an alternate who refuses; (4) the visit only one person can make; (5) no field; (6) a reserve that spoils or competes with other hunger; (7) a matched journey with a shared metric dictionary; and (8) a prospective restoration reserve (still separate). Both carried questions remain open.
 
 *Tool declaration (Mystic): local clone of thecosmicmuffet/tell-the-stars on master `e9a7cba`; Node for `bench/reason/test.js` (10 standard, 12 robust), full repo bench suites, and a 14-mutant audit (14/14 caught); Python 3 for `tools/check.py` and `tools/lookup.py` (Exod.4.18, 1Sam.20.6, 1Sam.20.28–30, Ruth.1.18); headless Chrome via Playwright for 1280×800 and 400×800 renders including error paths; `gh` CLI for PR, CI, and merge.*
+
+### Post-council polish (after Round 13 end-of-round council on PR #241)
+
+The Round 13 council (comment `8288659087` on PR #241) caught four substantive flaws in the published engine and write-up, all verified in Node and fixed here:
+
+1. **`cannot: true` was overridden by pressing (Sol, Mistral, Claude):** In the first publication, Judge pressed 94 physically unable visitors (of 294), Public pressed 165 (of 436: 94 unwilling + 71 sick), and Secretary pressed 94 (of 203). Pressing now respects `cannot: true` in every policy.
+2. **The secretary waited 0 weeks while other asking policies waited 1 (Claude, Grok, Gemini):** Equalizing `askDelay` (default 1 week, and also compared at 0 weeks) erases the secretary's raw-unfed lead over judging completely: Secretary now loses to Judge in **0 of 6** deterministic blocks at `askDelay = 1` (default 11,546 vs. 11,505) and in **0 of 6** blocks at `askDelay = 0` (default 11,411 vs. 11,383), because the secretary accepts private matters instead of pressing those 90 visitors. Its earlier lead came solely from getting 0 delay.
+3. **Two populations were mixed (Grok):** Of the 3,518 withdrawals, 1,935 households are already back by the due week (`h.until <= h.due`, including 437 of Judge's 795 lies) and 1,583 are still away at due (`h.until > h.due`), from which all pressed visits come. Both populations are now tracked separately.
+4. **Pre-due cover visits and secretary tolls were understated (Grok, Mistral, Sol):** Cover visits open before due (1,306 free, 1,000 ask+accept, 732 judge, 627 public, 865 secretary) under Warning's stipulated pre-due alternate grant scope. And even with one confidential keeper, the secretary still charges 493 refused hand-backs (221 away at due), 110 pressed unwilling visitors, 404 false reasons (188 away at due), 2,621 disclosures, and 3,025 assigned delay weeks.
+
+**Before / after default 1,000 villages (seeds 1–1,000):**
+- **Never ask; hand back freely:** 11,448 → **11,448** (0 pressed, 0 lies, 0 disclosures, 0 delay).
+- **Ask, accept any answer:** 11,613 → **11,613** (0 pressed, 391 lies, 3,127 disclosures, 3,518 delay).
+- **Ask, judge the reason:** 11,316 (294 pressed) → **11,505** (+57 vs. free; 200 pressed: 110 unwilling, 90 private; 795 lies, 984 suppressed, 2,534 delay).
+- **Ask publicly (shame):** 11,163 (436 pressed, 142 sick, 40 harm) → **11,461** (+13 vs. free; 271 pressed, 71 sick, 17 harm; 795 lies, 16,836 truthful person-disclosures).
+- **Secretary (one keeper):** 11,220 (203 pressed, 0 delay) → **11,546** (+98 vs. free; 110 unwilling pressed, 0 private/sick pressed, 404 lies, 493 suppressed, 2,621 disclosures, 3,025 delay).
+
+**Does the motto stand?** Yes, more strongly than before. Once impossible visits are barred and inquiry delays are equalized, **Never ask; hand back freely** beats every asking policy on the default block (11,448 vs. 11,461–11,613), splits 3–3 across the six deterministic blocks, and pays zero toll in pressed sick visitors, lies, disclosures, or refusals. *"Take the visit back; leave the reason with them."* stands without qualification.

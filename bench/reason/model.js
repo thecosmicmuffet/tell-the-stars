@@ -59,6 +59,7 @@
     many_unwilling: { label: 'Half unwilling', shareSick: 0.20, shareGrieving: 0.15, sharePrivate: 0.15 },
     high_shame: { label: 'High public shame (70%)', shameProb: 0.70 },
     no_lying: { label: 'Nobody lies', lieProb: 0.0 },
+    zero_delay: { label: 'Zero inquiry delay (search first)', askDelay: 0 },
     slow_inquiry: { label: 'Slow inquiry (2 wk delay)', askDelay: 2 },
     no_withdrawals: { label: 'Cover parity (0% withdraw)', withdraw: 0.0 }
   };
@@ -71,7 +72,11 @@
     'withdrawals', 'reasonSick', 'reasonGrieving', 'reasonPrivate', 'reasonUnwilling',
     'handbacksOpened', 'suppressed', 'pressedUnwilling', 'pressedPrivate',
     'sickPressed', 'sickHouseholdHarm', 'falseReasons',
-    'disclosures', 'privateDisclosed', 'disclosureAudience', 'searchDelayWeeks'
+    'disclosures', 'privateDisclosed', 'disclosureAudience', 'searchDelayWeeks',
+    'earlyCoverVisits', 'withdrawalsAwayAtDue', 'withdrawalsBackByDue',
+    'falseReasonsAwayAtDue', 'falseReasonsBackByDue',
+    'disclosuresAwayAtDue', 'disclosuresBackByDue',
+    'suppressedAwayAtDue', 'suppressedBackByDue'
   ];
 
   function bounded(raw, key, fallback, lo, hi, integer) {
@@ -187,16 +192,20 @@
       if (h.reason === 'unwilling') {
         if (h.lies) {
           out.opens = true;
-          out.openWeek = known;
+          out.delay = p.askDelay;
+          out.openWeek = known + p.askDelay;
           out.falseReason = true;
         } else {
           out.suppressed = true;
-          out.pressedOnDue = true;
-          out.pressedKind = 'unwilling';
+          if (!h.cannot) {
+            out.pressedOnDue = true;
+            out.pressedKind = 'unwilling';
+          }
         }
       } else {
         out.opens = true;
-        out.openWeek = known;
+        out.delay = p.askDelay;
+        out.openWeek = known + p.askDelay;
         out.disclosed = true;
         out.privateDisclosed = h.reason === 'private';
         out.audience = 1;
@@ -209,10 +218,12 @@
     if (h.reason === 'sick') {
       if (mode === 'public' && h.shamed) {
         out.suppressed = true;
-        out.pressedOnDue = true;
-        out.pressedKind = 'sick';
-        out.sickPressed = true;
-        out.sickHarm = Boolean(h.sickHarm);
+        if (!h.cannot) {
+          out.pressedOnDue = true;
+          out.pressedKind = 'sick';
+          out.sickPressed = true;
+          out.sickHarm = Boolean(h.sickHarm);
+        }
       } else {
         out.opens = true;
         out.delay = p.askDelay;
@@ -242,12 +253,9 @@
     }
 
     out.suppressed = true;
-    if (h.reason === 'unwilling') {
+    if (!h.cannot) {
       out.pressedOnDue = true;
-      out.pressedKind = 'unwilling';
-    } else if (!h.cannot) {
-      out.pressedOnDue = true;
-      out.pressedKind = 'private';
+      out.pressedKind = h.reason === 'unwilling' ? 'unwilling' : 'private';
     }
     return out;
   }
@@ -318,7 +326,10 @@
       const dec = evaluateWithdrawal(mode, h, p);
       decisions.set(h.id, dec);
       if (h.withdraws) {
+        const awayAtDue = h.until > h.due;
         r.withdrawals++;
+        if (awayAtDue) r.withdrawalsAwayAtDue++;
+        else r.withdrawalsBackByDue++;
         if (h.reason === 'sick') r.reasonSick++;
         else if (h.reason === 'grieving') r.reasonGrieving++;
         else if (h.reason === 'private') r.reasonPrivate++;
@@ -329,10 +340,18 @@
           r.searchDelayWeeks += dec.delay;
         } else if (dec.suppressed) {
           r.suppressed++;
+          if (awayAtDue) r.suppressedAwayAtDue++;
+          else r.suppressedBackByDue++;
         }
-        if (dec.falseReason) r.falseReasons++;
+        if (dec.falseReason) {
+          r.falseReasons++;
+          if (awayAtDue) r.falseReasonsAwayAtDue++;
+          else r.falseReasonsBackByDue++;
+        }
         if (dec.disclosed) {
           r.disclosures++;
+          if (awayAtDue) r.disclosuresAwayAtDue++;
+          else r.disclosuresBackByDue++;
           if (dec.privateDisclosed) r.privateDisclosed++;
           r.disclosureAudience += dec.audience;
         }
@@ -432,7 +451,10 @@
           } else {
             r.alternateVisits++;
           }
-          if (a.handback) r.handbackServed++;
+          if (a.handback) {
+            r.handbackServed++;
+            if (w < h.due) r.earlyCoverVisits++;
+          }
 
           if (need && (h.kind === 'turned' || (h.kind === 'unsaid' && h.opens && a.granted))) {
             st.reported = true;

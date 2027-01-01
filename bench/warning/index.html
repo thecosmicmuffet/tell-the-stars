@@ -147,7 +147,7 @@
     <ul>
       <li><code>known</code> is when the visitor learns of withdrawal. <code>arrival = known + lag</code> is when the field can act. <code>due</code> is the agreed week. None is a visit.</li>
       <li><code>potential</code> counts evaluator need-weeks while the household is away. The scheduler does not see this field. <code>presentedNeed</code> counts need-weeks after a visit disclosed need. It equals regular bread here because ordinary supply is unlimited. That equality is built in.</li>
-      <li><code>waitingUnfed</code> is only the pending-appointment subset of <code>unfed</code>. <code>otherUnfed</code> includes need before due, need after a silent visit, and need after return is no longer observable. Waiting is not total delay hunger.</li>
+      <li><code>waitingUnfed</code> is only the pending-appointment subset of <code>unfed</code>. <code>otherUnfed</code> includes need before due, need after a silent visit, and need after an idle early visit (420 weeks on default; need after return is not counted by the model). Waiting is not total delay hunger. <em>(Maintenance clarification, Round 13 council.)</em></li>
       <li><code>alternate</code> records a grant present at booking. Warning creates no new grant and no authority to substitute. Ungranted substitutions and Pass 1 displacement are zero by construction.</li>
       <li><code>earlyVisits</code> counts actual visits before due under that existing grant. <code>earlyWeeks</code> sums due minus visit week. <code>visitWait</code> sums only nonnegative late weeks.</li>
       <li><code>plannedVisits = visits + failedVisits</code>. A failed preferred visit consumes a planned slot but does not set visited, disclose need, or feed anyone.</li>
@@ -171,7 +171,7 @@
       is a misuse control, not a recommendation.
     </p>
     <p>
-      Fresh seed blocks can rank early cover above or below due-week cover. More early visits
+      Six deterministic blocks (default seed 1 plus five fresh blocks) can rank early cover above or below due-week cover. <em>(Maintenance note, Round 13 council: all 352 lost weeks across 62 households on default come from early visits that arrive before trouble starts and consume the household&rsquo;s single appointment; of 801 idle early visits, 739 went to households never in need, 502 of which returned before due.)</em> More early visits
       do not imply less unfed time. Read the early reported, idle, and silent columns together.
     </p>
 

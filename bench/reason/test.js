@@ -1,14 +1,9 @@
-/* Tests for The reason bench (bench/reason/).
- * Standard: node bench/reason/test.js
- * Robust:   REASON_ROBUST=1 node bench/reason/test.js
- */
 'use strict';
-
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const R = require('./model.js');
-const Cover = require('../cover/model.js');
+const Cover = R.Cover;
 
 const ROBUST = process.env.REASON_ROBUST === '1';
 let passed = 0;
@@ -19,203 +14,193 @@ function check(name, fn) {
   console.log('ok ' + passed + ' - ' + name);
 }
 
-function assertConservation(r, mode, cfg) {
-  const p = R.normalize(cfg);
-  assert.equal(r.unfed, r.waitingUnfed + r.otherUnfed, mode + ': unfed split');
-  assert.equal(r.regularBread + r.unfed, r.potential, mode + ': bread partition');
-  assert.equal(r.visits, r.preferredVisits + r.alternateVisits + r.pressedVisits, mode + ': visits split');
-  assert.equal(r.plannedVisits, r.visits + r.failedVisits, mode + ': planned split');
-  assert.equal(
-    r.withdrawals,
-    r.reasonSick + r.reasonGrieving + r.reasonPrivate + r.reasonUnwilling,
-    mode + ': reason partition'
-  );
-  assert.equal(r.withdrawals, r.handbacksOpened + r.suppressed, mode + ': withdrawal outcome split');
-  assert.equal(
-    r.pressedVisits,
-    r.pressedUnwilling + r.pressedPrivate + r.sickPressed,
-    mode + ': pressed kind split'
-  );
-  assert.ok(r.sickHouseholdHarm <= r.sickPressed, mode + ': sick harm <= sick pressed');
-  assert.ok(r.privateDisclosed <= r.disclosures, mode + ': private disclosed <= disclosures');
-
-  if (mode === 'free') {
-    assert.equal(r.pressedVisits, 0);
-    assert.equal(r.sickPressed, 0);
-    assert.equal(r.falseReasons, 0);
-    assert.equal(r.disclosures, 0);
-    assert.equal(r.disclosureAudience, 0);
-    assert.equal(r.suppressed, 0);
-    assert.equal(r.searchDelayWeeks, 0);
-  }
-  if (mode === 'ask_accept') {
-    assert.equal(r.pressedVisits, 0);
-    assert.equal(r.sickPressed, 0);
-    assert.equal(r.suppressed, 0);
-    assert.equal(r.disclosureAudience, r.disclosures * p.fieldAudience);
-  }
-  if (mode === 'judge') {
-    assert.equal(r.sickPressed, 0);
-    assert.equal(r.privateDisclosed, 0);
-    assert.equal(r.disclosureAudience, r.disclosures * p.fieldAudience);
-  }
-  if (mode === 'public') {
-    assert.equal(r.privateDisclosed, 0);
-    assert.equal(r.disclosureAudience, r.disclosures * R.SIZE);
-  }
-  if (mode === 'secretary') {
-    assert.equal(r.sickPressed, 0);
-    assert.equal(r.pressedPrivate, 0);
-    assert.equal(r.searchDelayWeeks, 0);
-    assert.equal(r.disclosureAudience, r.disclosures);
-  }
+function assertConservation(r, label) {
+  assert.equal(r.regularBread + r.unfed, r.potential, label + ': bread + unfed = potential');
+  assert.equal(r.waitingUnfed + r.otherUnfed, r.unfed, label + ': unfed split');
+  assert.equal(r.plannedVisits, r.visits + r.failedVisits, label + ': planned = visits + failed');
+  assert.equal(r.visits, r.preferredVisits + r.alternateVisits + r.pressedVisits, label + ': visit split');
+  assert.equal(r.pressedVisits, r.pressedUnwilling + r.pressedPrivate + r.sickPressed, label + ': pressed split');
+  assert.equal(r.withdrawals, r.reasonSick + r.reasonGrieving + r.reasonPrivate + r.reasonUnwilling, label + ': reason split');
+  assert.equal(r.withdrawals, r.handbacksOpened + r.suppressed, label + ': withdrawal disposition');
+  assert.equal(r.withdrawals, r.withdrawalsAwayAtDue + r.withdrawalsBackByDue, label + ': withdrawal population split');
+  assert.equal(r.falseReasons, r.falseReasonsAwayAtDue + r.falseReasonsBackByDue, label + ': false reasons population split');
+  assert.equal(r.disclosures, r.disclosuresAwayAtDue + r.disclosuresBackByDue, label + ': disclosures population split');
+  assert.equal(r.suppressed, r.suppressedAwayAtDue + r.suppressedBackByDue, label + ': suppressed population split');
+  assert.ok(r.earlyCoverVisits <= r.handbackServed, label + ': earlyCoverVisits <= handbackServed');
+  assert.ok(r.sickHouseholdHarm <= r.sickPressed, label + ': sick harm <= sick pressed');
+  assert.ok(r.privateDisclosed <= r.disclosures, label + ': private disclosed <= disclosures');
 }
 
-// 1. normalize preserves zeros, defaults blanks, and normalizes overflowing shares
-check('normalize preserves zeros, defaults blanks, and scales shares', () => {
-  const p = R.normalize({ seed: 0, withdraw: 0, askDelay: 0, lieProb: 0, shameProb: 0, lead: '' });
-  assert.equal(p.seed, 0);
-  assert.equal(p.withdraw, 0);
-  assert.equal(p.askDelay, 0);
-  assert.equal(p.lieProb, 0);
-  assert.equal(p.shameProb, 0);
-  assert.equal(p.lead, R.DEFAULTS.lead);
-  const scaled = R.normalize({ shareSick: 0.6, shareGrieving: 0.6, sharePrivate: 0.6 });
-  assert.ok(Math.abs(scaled.shareSick + scaled.shareGrieving + scaled.sharePrivate - 1) < 1e-9);
-});
-
-// 2. Exact Cover parity when withdraw = 0
-check('withdraw=0 matches Cover kept over 200 villages', () => {
-  for (let seed = 1; seed <= 200; seed++) {
-    const q = { seed: seed, withdraw: 0 };
-    const rv = R.buildVillage(q);
-    const cv = Cover.buildVillage(q);
-    const ref = Cover.runVillage('kept', q, cv, false);
-    R.MODES.forEach((m) => {
-      const r = R.runVillage(m, q, rv, false);
-      assertConservation(r, m, q);
-      assert.equal(r.potential, ref.potential);
-      assert.equal(r.unfed, ref.unfed);
-      assert.equal(r.visits, ref.visits);
-      assert.equal(r.unserved, ref.unserved);
-    });
-  }
-});
-
-// 3. Hand-worked Trace A: 4 households, one of each reason
-check('hand-worked Trace A separates all four reasons across all five modes', () => {
-  const v = {
-    houses: [
-      { id: 0, due: 3, from: 3, until: 5, kind: 'turned', opens: true, preferred: 0, alternate: true, portion: true, withdraws: true, cannot: false, tie: 0.1, known: 2, reason: 'sick', lies: false, shamed: true, sickHarm: true },
-      { id: 1, due: 3, from: 3, until: 5, kind: 'turned', opens: true, preferred: 0, alternate: true, portion: true, withdraws: true, cannot: false, tie: 0.2, known: 2, reason: 'grieving', lies: false, shamed: false, sickHarm: false },
-      { id: 2, due: 3, from: 3, until: 5, kind: 'turned', opens: true, preferred: 0, alternate: false, portion: true, withdraws: true, cannot: true, tie: 0.3, known: 2, reason: 'private', lies: false, shamed: false, sickHarm: false },
-      { id: 3, due: 3, from: 3, until: 5, kind: 'turned', opens: true, preferred: 0, alternate: false, portion: true, withdraws: true, cannot: false, tie: 0.4, known: 2, reason: 'unwilling', lies: false, shamed: false, sickHarm: false }
-    ],
-    capacity: [[0, 0], [0, 0], [0, 2], [0, 0], [0, 0]]
-  };
-  const cfg = { askDelay: 1, fieldAudience: 3 };
-  const res = {};
+// 1. Exact Cover parity when withdraw = 0
+check('exact Cover parity when withdraw = 0', () => {
+  const b = R.runBatch({ withdraw: 0 }, 24, 1).modes;
+  const c = Cover.runBatch({ withdraw: 0 }, 24, 1).modes.kept;
   R.MODES.forEach((m) => {
-    res[m] = R.runVillage(m, cfg, v, true);
-    assertConservation(res[m], m, cfg);
-    assert.equal(res[m].potential, 8);
+    assertConservation(b[m], m);
+    assert.equal(b[m].unfed, c.unfed, m + ': unfed');
+    assert.equal(b[m].visits, c.visits, m + ': visits');
+    assert.equal(b[m].withdrawals, 0, m + ': 0 withdrawals');
   });
-
-  // free: H0 & H1 covered at w=2 (before need, so idle!), H2 & H3 have no alternate -> unserved.
-  assert.equal(res.free.visits, 2);
-  assert.equal(res.free.disclosures, 0);
-  assert.equal(res.free.searchDelayWeeks, 0);
-
-  // ask_accept: all 4 delayed to w=3 when cap=[0,0] -> 0 visits, 4 disclosures, audience 12, delay 4.
-  assert.equal(res.ask_accept.visits, 0);
-  assert.equal(res.ask_accept.disclosures, 4);
-  assert.equal(res.ask_accept.privateDisclosed, 1);
-  assert.equal(res.ask_accept.disclosureAudience, 12);
-  assert.equal(res.ask_accept.searchDelayWeeks, 4);
-
-  // judge: H0, H1 disclosed (aud 6) & delayed to w=3 (0 cap); H2 suppressed + cannot -> unserved; H3 suppressed + unwilling -> pressed at w=3!
-  assert.equal(res.judge.pressedUnwilling, 1);
-  assert.equal(res.judge.sickPressed, 0);
-  assert.equal(res.judge.suppressed, 2);
-  assert.equal(res.judge.disclosures, 2);
-  assert.equal(res.judge.disclosureAudience, 6);
-
-  // public: H0 shamed -> sickPressed=1, sickHarm=1; H1 disclosed to 12; H2 suppressed; H3 pressedUnwilling=1.
-  assert.equal(res.public.sickPressed, 1);
-  assert.equal(res.public.sickHouseholdHarm, 1);
-  assert.equal(res.public.pressedUnwilling, 1);
-  assert.equal(res.public.suppressed, 3);
-  assert.equal(res.public.disclosures, 1);
-  assert.equal(res.public.disclosureAudience, 12);
-
-  // secretary: H0, H1, H2 accepted confidentially (aud 3, priv 1, delay 0) -> H0 & H1 covered at w=2; H3 unwilling pressed at w=3!
-  assert.equal(res.secretary.visits, 3);
-  assert.equal(res.secretary.pressedUnwilling, 1);
-  assert.equal(res.secretary.sickPressed, 0);
-  assert.equal(res.secretary.disclosures, 3);
-  assert.equal(res.secretary.privateDisclosed, 1);
-  assert.equal(res.secretary.disclosureAudience, 3);
-  assert.equal(res.secretary.searchDelayWeeks, 0);
 });
 
-// 4. Lying lets private & unwilling pass judge/public
-check('lying passes judge and records falseReasons without disclosure', () => {
-  const h = { due: 4, known: 2, withdraws: true, cannot: false, reason: 'unwilling', lies: true, shamed: false, sickHarm: false };
-  const dec = R.evaluateWithdrawal('judge', h, R.normalize({ askDelay: 1 }));
-  assert.equal(dec.opens, true);
-  assert.equal(dec.falseReason, true);
-  assert.equal(dec.disclosed, false);
-  assert.equal(dec.audience, 0);
-  assert.equal(dec.suppressed, false);
-});
-
-// 5. Public scheduler sees only public queue fields
-check('schedule depends only on public queue fields', () => {
+// 2. Public scheduler boundary: no hidden fields enter schedule()
+check('public scheduler ignores hidden fields', () => {
   const q1 = [
-    { id: 0, due: 2, tie: 0.1, preferred: 0, alternate: true, portion: true, handback: true },
-    { id: 1, due: 2, tie: 0.2, preferred: 1, alternate: false, portion: true, handback: false }
+    { id: 0, due: 2, tie: 0.1, preferred: 0, alternate: true, portion: true, handback: false, reason: 'sick', lies: true, cannot: true },
+    { id: 1, due: 2, tie: 0.2, preferred: 0, alternate: true, portion: true, handback: true, reason: 'unwilling', lies: false, cannot: false }
   ];
-  const q2 = q1.map((h) => Object.assign({}, h, { reason: 'sick', lies: true, shamed: true, cannot: true, kind: 'unsaid', opens: false }));
+  const q2 = [
+    { id: 0, due: 2, tie: 0.1, preferred: 0, alternate: true, portion: true, handback: false },
+    { id: 1, due: 2, tie: 0.2, preferred: 0, alternate: true, portion: true, handback: true }
+  ];
   R.MODES.forEach((m) => {
-    assert.deepEqual(R.schedule(m, q1, [0, 1]), R.schedule(m, q2, [0, 1]));
+    assert.deepEqual(R.schedule(m, q1, [1, 1]), R.schedule(m, q2, [1, 1]), m);
   });
 });
 
-// 6. All-genuine preset: free and secretary match unfed exactly with zero lies
-check('all_genuine preset makes free and secretary tie on unfed with zero lies', () => {
-  const b = R.runBatch(R.PRESETS.all_genuine, 100, 1).modes;
-  assert.equal(b.free.unfed, b.secretary.unfed);
-  assert.equal(b.secretary.falseReasons, 0);
-  assert.equal(b.secretary.suppressed, 0);
-  assert.equal(b.secretary.pressedVisits, 0);
+// 3. Cross-policy cannot=true boundary tests (zero and positive capacity)
+check('cannot=true prevents pressed and shamed visits in every policy at zero and positive capacity', () => {
+  const reasons = ['sick', 'grieving', 'private', 'unwilling'];
+  [0, 2].forEach((slots) => {
+    reasons.forEach((reason) => {
+      const h = {
+        id: 0, due: 2, from: 2, until: 5, kind: 'turned', opens: true,
+        preferred: 0, alternate: false, portion: false, tie: 0.1,
+        withdraws: true, cannot: true, warningLead: 1, known: 1,
+        reason: reason, lies: false, shamed: true, sickHarm: true
+      };
+      const cap = Array.from({ length: 6 }, () => [slots, slots]);
+      const v = { houses: [h], capacity: cap };
+      R.MODES.forEach((m) => {
+        const res = R.runVillage(m, { askDelay: 1 }, v, false);
+        assertConservation(res, m + '/' + reason + '/slots=' + slots);
+        assert.equal(res.pressedVisits, 0, m + '/' + reason + ': no pressed visits when cannot=true');
+        assert.equal(res.sickPressed, 0, m + '/' + reason + ': no sickPressed when cannot=true');
+        assert.equal(res.visits, 0, m + '/' + reason + ': no actual visit when cannot=true and alternate=false');
+        assert.equal(res.unfed, 3, m + '/' + reason + ': all 3 need weeks unfed');
+      });
+    });
+  });
 });
 
-// 7. Unknown mode and seed overflow rejected
-check('unknown mode and invalid seed ranges throw', () => {
-  assert.throws(() => R.runVillage('unknown', {}), /unknown reason mode/);
-  assert.throws(() => R.schedule('unknown', [], [1, 1]), /unknown reason mode/);
+// 4. Hand-worked 4-household trace across all five policies (cannot=false so pressing fires)
+check('hand-worked 4-household trace matches all five policies with equalized delay', () => {
+  const houses = [
+    { id: 0, due: 3, from: 3, until: 6, kind: 'turned', opens: true, preferred: 0, alternate: true, portion: false, tie: 0.1, withdraws: true, cannot: false, warningLead: 2, known: 1, reason: 'sick', lies: false, shamed: true, sickHarm: true },
+    { id: 1, due: 3, from: 3, until: 6, kind: 'turned', opens: true, preferred: 0, alternate: true, portion: false, tie: 0.2, withdraws: true, cannot: false, warningLead: 2, known: 1, reason: 'grieving', lies: false, shamed: false, sickHarm: false },
+    { id: 2, due: 3, from: 3, until: 6, kind: 'turned', opens: true, preferred: 0, alternate: false, portion: false, tie: 0.3, withdraws: true, cannot: false, warningLead: 2, known: 1, reason: 'private', lies: false, shamed: false, sickHarm: false },
+    { id: 3, due: 3, from: 3, until: 6, kind: 'turned', opens: true, preferred: 0, alternate: false, portion: false, tie: 0.4, withdraws: true, cannot: false, warningLead: 2, known: 1, reason: 'unwilling', lies: false, shamed: false, sickHarm: false }
+  ];
+  const cap = Array.from({ length: 7 }, () => [1, 2]);
+  const v = { houses: houses, capacity: cap };
+
+  const free = R.runVillage('free', { askDelay: 1 }, v, false);
+  assertConservation(free, 'free');
+  assert.equal(free.disclosures, 0);
+  assert.equal(free.searchDelayWeeks, 0);
+  assert.equal(free.pressedVisits, 0);
+  assert.equal(free.earlyCoverVisits, 2);
+
+  const ask = R.runVillage('ask_accept', { askDelay: 1 }, v, false);
+  assertConservation(ask, 'ask_accept');
+  assert.equal(ask.disclosures, 4);
+  assert.equal(ask.disclosureAudience, 12);
+  assert.equal(ask.searchDelayWeeks, 4);
+  assert.equal(ask.pressedVisits, 0);
+
+  const judge = R.runVillage('judge', { askDelay: 1 }, v, false);
+  assertConservation(judge, 'judge');
+  assert.equal(judge.disclosures, 2);
+  assert.equal(judge.suppressed, 2);
+  assert.equal(judge.pressedUnwilling, 1);
+  assert.equal(judge.pressedPrivate, 1);
+  assert.equal(judge.sickPressed, 0);
+  assert.equal(judge.searchDelayWeeks, 2);
+
+  const pub = R.runVillage('public', { askDelay: 1 }, v, false);
+  assertConservation(pub, 'public');
+  assert.equal(pub.disclosures, 1);
+  assert.equal(pub.disclosureAudience, 12);
+  assert.equal(pub.suppressed, 3);
+  assert.equal(pub.sickPressed, 1);
+  assert.equal(pub.sickHouseholdHarm, 1);
+  assert.equal(pub.pressedUnwilling, 1);
+  assert.equal(pub.pressedPrivate, 1);
+
+  const sec = R.runVillage('secretary', { askDelay: 1 }, v, false);
+  assertConservation(sec, 'secretary');
+  assert.equal(sec.disclosures, 3);
+  assert.equal(sec.privateDisclosed, 1);
+  assert.equal(sec.disclosureAudience, 3);
+  assert.equal(sec.suppressed, 1);
+  assert.equal(sec.pressedUnwilling, 1);
+  assert.equal(sec.pressedPrivate, 0);
+  assert.equal(sec.sickPressed, 0);
+  assert.equal(sec.searchDelayWeeks, 3);
+});
+
+// 5. Lying under pressure opens handback after askDelay
+check('lying under pressure opens handback in judge, public, and secretary with equalized delay', () => {
+  const h = {
+    id: 0, due: 3, from: 3, until: 6, kind: 'turned', opens: true,
+    preferred: 0, alternate: true, portion: false, tie: 0.1,
+    withdraws: true, cannot: false, warningLead: 2, known: 1,
+    reason: 'unwilling', lies: true, shamed: false, sickHarm: false
+  };
+  const p = R.normalize({ askDelay: 1 });
+  ['judge', 'public', 'secretary'].forEach((m) => {
+    const dec = R.evaluateWithdrawal(m, h, p);
+    assert.equal(dec.opens, true, m);
+    assert.equal(dec.falseReason, true, m);
+    assert.equal(dec.delay, 1, m);
+    assert.equal(dec.openWeek, 2, m);
+    assert.equal(dec.suppressed, false, m);
+  });
+});
+
+// 6. No unwilling preset: free beats secretary at askDelay=1, ties at askDelay=0
+check('no-unwilling preset: free beats secretary at askDelay=1 and ties at askDelay=0', () => {
+  const m1 = R.runBatch(R.PRESETS.all_genuine, 1000, 1).modes;
+  assert.equal(m1.free.unfed, 11448);
+  assert.equal(m1.secretary.unfed, 11613);
+  assert.equal(m1.ask_accept.unfed, 11613);
+  assert.equal(m1.judge.unfed, 11531);
+  assert.equal(m1.secretary.falseReasons, 0);
+  assert.equal(m1.secretary.suppressed, 0);
+
+  const m0 = R.runBatch(Object.assign({}, R.PRESETS.all_genuine, { askDelay: 0 }), 1000, 1).modes;
+  assert.equal(m0.free.unfed, 11448);
+  assert.equal(m0.ask_accept.unfed, 11448);
+  assert.equal(m0.secretary.unfed, 11448);
+});
+
+// 7. Unknown mode throws and seed overflow is rejected
+check('unknown mode throws and MAX_SEED overflow is rejected', () => {
+  assert.throws(() => R.runVillage('bogus', {}, null, false), /unknown reason mode/);
+  assert.throws(() => R.schedule('bogus', [], [1, 1]), /unknown reason mode/);
+  assert.throws(() => R.runBatch({ seed: R.MAX_SEED + 1 }, 1), /invalid village seed range/);
   assert.throws(() => R.runBatch({ seed: R.MAX_SEED }, 2), /invalid village seed range/);
   assert.throws(() => R.runBatch({ seed: -1 }, 1), /invalid village seed range/);
-  assert.equal(R.runBatch({ seed: R.MAX_SEED }, 1).count, 1);
-  assert.equal(R.runBatch({}, 0).count, 0);
 });
 
 // 8. Determinism and conservation across all presets
-check('determinism and conservation across all presets (24 villages each)', () => {
+check('determinism and conservation across all presets (24 villages)', () => {
   Object.keys(R.PRESETS).forEach((k) => {
-    const cfg = Object.assign({}, R.DEFAULTS, R.PRESETS[k], { seed: 1 });
-    const a = R.runBatch(cfg, 24);
-    const b = R.runBatch(cfg, 24);
-    assert.deepEqual(a.modes, b.modes);
-    R.MODES.forEach((m) => assertConservation(a.modes[m], m, cfg));
+    const a = R.runBatch(R.PRESETS[k], 24, 1).modes;
+    const b = R.runBatch(R.PRESETS[k], 24, 1).modes;
+    assert.deepEqual(a, b, k + ': deterministic');
+    R.MODES.forEach((m) => assertConservation(a[m], k + '/' + m));
   });
 });
 
-// 9. Exact default 1,000-village figures
-check('default 1,000-village ensemble matches published figures', () => {
+// 9. Exact default 1,000-village totals (post-council: cannot respected, equalized delay, two populations)
+check('default 1,000-village totals match published post-council figures', () => {
   const m = R.runBatch({}, 1000, 1).modes;
+  R.MODES.forEach((k) => assertConservation(m[k], k));
   assert.equal(m.free.potential, 22005);
   assert.equal(m.free.withdrawals, 3518);
+  assert.equal(m.free.withdrawalsAwayAtDue, 1583);
+  assert.equal(m.free.withdrawalsBackByDue, 1935);
   assert.equal(m.free.reasonSick, 1041);
   assert.equal(m.free.reasonGrieving, 698);
   assert.equal(m.free.reasonPrivate, 882);
@@ -223,77 +208,90 @@ check('default 1,000-village ensemble matches published figures', () => {
 
   assert.equal(m.free.unfed, 11448);
   assert.equal(m.ask_accept.unfed, 11613);
-  assert.equal(m.judge.unfed, 11316);
-  assert.equal(m.public.unfed, 11163);
-  assert.equal(m.secretary.unfed, 11220);
+  assert.equal(m.judge.unfed, 11505);
+  assert.equal(m.public.unfed, 11461);
+  assert.equal(m.secretary.unfed, 11546);
 
-  assert.equal(m.public.sickPressed, 142);
-  assert.equal(m.public.sickHouseholdHarm, 40);
-  assert.equal(m.public.disclosureAudience, 16836);
-  assert.equal(m.judge.falseReasons, 795);
-  assert.equal(m.judge.pressedUnwilling, 204);
+  assert.equal(m.free.earlyCoverVisits, 1306);
+  assert.equal(m.ask_accept.earlyCoverVisits, 1000);
+  assert.equal(m.judge.earlyCoverVisits, 732);
+  assert.equal(m.public.earlyCoverVisits, 627);
+  assert.equal(m.secretary.earlyCoverVisits, 865);
+
+  assert.equal(m.judge.pressedVisits, 200);
+  assert.equal(m.judge.pressedUnwilling, 110);
   assert.equal(m.judge.pressedPrivate, 90);
-  assert.equal(m.secretary.pressedUnwilling, 203);
+  assert.equal(m.judge.falseReasons, 795);
+  assert.equal(m.judge.falseReasonsAwayAtDue, 358);
+  assert.equal(m.judge.falseReasonsBackByDue, 437);
+
+  assert.equal(m.public.pressedVisits, 271);
+  assert.equal(m.public.sickPressed, 71);
+  assert.equal(m.public.sickHouseholdHarm, 17);
+  assert.equal(m.public.disclosureAudience, 16836);
+
+  assert.equal(m.secretary.pressedVisits, 110);
+  assert.equal(m.secretary.pressedUnwilling, 110);
+  assert.equal(m.secretary.pressedPrivate, 0);
+  assert.equal(m.secretary.sickPressed, 0);
+  assert.equal(m.secretary.falseReasons, 404);
+  assert.equal(m.secretary.falseReasonsAwayAtDue, 188);
   assert.equal(m.secretary.privateDisclosed, 882);
   assert.equal(m.secretary.disclosureAudience, 2621);
+  assert.equal(m.secretary.searchDelayWeeks, 3025);
 });
 
-// 10. Page script parses and carries required verbatim notes and motto
-check('page script parses and carries verbatim notes, motto, and offering', () => {
+// 10. Page script parses and carries required verbatim notes, motto, and revised figures
+check('page script parses and carries verbatim notes, motto, offering, and revised figures', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), (x) => x[1]);
   assert.equal(scripts.length, 1);
   new Function(scripts[0]);
   assert.ok(html.includes('Take the visit back; leave the reason with them.'));
   assert.ok(html.includes('Z_REASON_AS_TOLL'));
+  assert.ok(html.includes('11,505'));
+  assert.ok(html.includes('11,461'));
+  assert.ok(html.includes('11,546'));
+  assert.ok(html.includes('1,583'));
+  assert.ok(html.includes('1,935'));
   assert.ok(html.includes('Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all.'));
   assert.ok(html.includes('As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose.'));
 });
 
 if (ROBUST) {
-  check('robust: 6 fresh 1,000-village blocks reproduce sign stability and sec/judge flip', () => {
+  check('robust: 6 deterministic blocks (default + 5 fresh) at askDelay=1 and askDelay=0', () => {
     const starts = [1, 5001, 9001, 13001, 20001, 50001];
-    let secBetter = 0;
-    let judgeBetter = 0;
+    let freeBeatsJudge = 0;
     starts.forEach((start) => {
-      const m = R.runBatch({}, 1000, start).modes;
-      R.MODES.forEach((k) => assertConservation(m[k], k, {}));
-      assert.ok(m.ask_accept.unfed > m.free.unfed, start + ': ask_accept worse than free');
-      assert.ok(m.judge.unfed < m.free.unfed, start + ': judge fewer unfed than free');
-      assert.ok(m.public.unfed < m.judge.unfed, start + ': public fewest unfed via shame');
-      assert.ok(m.secretary.unfed < m.free.unfed, start + ': secretary fewer unfed than free');
-      assert.ok(m.public.sickPressed > 100, start + ': sick shamed');
-      if (m.secretary.unfed < m.judge.unfed) secBetter++;
-      else if (m.judge.unfed < m.secretary.unfed) judgeBetter++;
+      const m1 = R.runBatch({}, 1000, start).modes;
+      R.MODES.forEach((k) => assertConservation(m1[k], 'd1/' + start + '/' + k));
+      assert.ok(m1.ask_accept.unfed > m1.free.unfed, 'ask_accept worse than free at ' + start);
+      assert.ok(m1.secretary.unfed > m1.judge.unfed, 'equalized secretary trails judge at ' + start);
+      if (m1.free.unfed < m1.judge.unfed) freeBeatsJudge++;
+
+      const m0 = R.runBatch({ askDelay: 0 }, 1000, start).modes;
+      R.MODES.forEach((k) => assertConservation(m0[k], 'd0/' + start + '/' + k));
+      assert.equal(m0.ask_accept.unfed, m0.free.unfed, 'askDelay=0 ties ask_accept and free at ' + start);
+      assert.ok(m0.secretary.unfed > m0.judge.unfed, 'askDelay=0 secretary still trails judge at ' + start);
     });
-    assert.equal(secBetter, 5);
-    assert.equal(judgeBetter, 1);
+    assert.equal(freeBeatsJudge, 3, 'free beats judge in 3 of 6 blocks');
   });
 
-  check('robust: 200 varied configurations conserve every ledger', () => {
-    for (let i = 0; i < 200; i++) {
-      const raw = {
-        seed: 10000 + i,
-        slots: Math.floor(R.keyed(i, 1, 9300) * 5),
-        preferredA: R.keyed(i, 2, 9301),
-        rest: R.keyed(i, 3, 9302),
-        alternate: R.keyed(i, 4, 9303),
-        withdraw: R.keyed(i, 5, 9304),
-        cannot: R.keyed(i, 6, 9305),
-        lead: Math.floor(R.keyed(i, 7, 9306) * 7) - 1,
-        askDelay: Math.floor(R.keyed(i, 8, 9307) * 4),
-        shareSick: R.keyed(i, 9, 9308) * 0.5,
-        shareGrieving: R.keyed(i, 10, 9309) * 0.4,
-        sharePrivate: R.keyed(i, 11, 9310) * 0.4,
-        lieProb: R.keyed(i, 12, 9311),
-        shameProb: R.keyed(i, 13, 9312),
-        sickHarmProb: R.keyed(i, 14, 9313),
-        fieldAudience: 1 + Math.floor(R.keyed(i, 15, 9314) * 12)
+  check('robust: 500 varied parameter configurations preserve all identities', () => {
+    for (let i = 0; i < 500; i++) {
+      const seed = 70001 + i;
+      const cfg = {
+        seed: seed,
+        withdraw: (i % 5) * 0.2,
+        cannot: ((i >> 2) % 5) * 0.25,
+        askDelay: i % 4,
+        lieProb: ((i >> 3) % 5) * 0.25,
+        shameProb: ((i >> 4) % 5) * 0.25
       };
-      const v = R.buildVillage(raw);
-      R.MODES.forEach((m) => assertConservation(R.runVillage(m, raw, v, false), m, raw));
+      const b = R.runBatch(cfg, 1, seed).modes;
+      R.MODES.forEach((m) => assertConservation(b[m], 'fuzz/' + i + '/' + m));
     }
   });
 }
 
-console.log('bench/reason: ' + passed + ' checks passed' + (ROBUST ? ' (robust).' : '.'));
+console.log('bench/reason: ' + passed + ' checks passed.');

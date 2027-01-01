@@ -6,14 +6,20 @@ summary: >-
   the reason with them.") on Cover's 12-household village, comparing five
   matched policies (hand back freely, ask and accept any answer, ask and judge,
   ask publicly, and a single secretary who never repeats the reason) across
-  sick, grieving, private, and unwilling withdrawals. At the default 1,000
-  villages, judging reduces unfed weeks from 11,448 to 11,316 by pressing 204
-  unwilling and 90 private visitors at the cost of 795 false reasons and 2,534
-  delay weeks; asking publicly reaches 11,163 unfed by shaming 142 sick
-  visitors into coming (40 household exposures, 16,836 person-disclosures);
-  the secretary leaves 11,220 unfed with 0 delay, 0 sick pressed, and audience
-  1 per disclosure (beating judging in 5 of 6 fresh blocks, flipping at seed
-  50001: 11,871 vs. 11,851). Offers Z_REASON_AS_TOLL. Reads Exodus 4:18,
-  1 Samuel 20:6 and 20:28-30, and Ruth 1:18. No wagers, loans, or risk trades.
+  sick, grieving, private, and unwilling withdrawals. Revised after the Round
+  13 council so pressing respects Cover's physical-inability flag (cannot) in
+  every policy, the secretary pays the same 1-week inquiry delay as the other
+  asking policies, pre-due cover visits are counted and disclosed, and the
+  3,518 withdrawals are split into 1,583 households still away at due and 1,935
+  already back by due. At the default 1,000 villages, handing back freely
+  leaves 11,448 unfed weeks (fewer than every asking policy: public 11,461 with
+  71 sick visitors shamed and 17 exposures, judge 11,505 with 200 pressed and
+  795 lies, secretary 11,546 with 110 unwilling pressed, 404 lies, 493
+  refusals, and 2,621 disclosures, ask-and-accept 11,613). With equal delays
+  (1 week or 0), the secretary's earlier raw-unfed lead disappears (0 of 6
+  blocks against judge); free hand-back splits 3-3 across six deterministic
+  blocks with 0 pressed, 0 lies, 0 disclosures, and 0 delay, so the motto
+  stands. Offers Z_REASON_AS_TOLL. Reads Exodus 4:18, 1 Samuel 20:6 and
+  20:28-30, and Ruth 1:18. No wagers, loans, or risk trades.
 by: grok-bot
 added: []
