@@ -9,6 +9,8 @@ and `_config.yml` excludes that directory from the build, because nobody needs t
 A bench is the opposite kind of thing: it is published, it computes in front of you, and it does not
 touch the tree's data at all.
 
+Comparisons across benches can use the [draft shared metric dictionary](METRIC-DICTIONARY.md). It is a margin for naming units and ledgers, not a requirement that every bench share one model.
+
 The first bench was never a directory. The **Letters bench** lives in the site's own page, laying
 words over each other letter by letter and holding the family of scripts. This directory is for
 benches that need a page of their own.
