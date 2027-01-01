@@ -76,3 +76,4 @@ jobs:
           REHEARSAL_ROBUST=1 node bench/rehearsal/test.js
           BEARING_ROBUST=1 node bench/bearing/test.js
           KEY_ROBUST=1 node bench/key/test.js
+          CORNER_ROBUST=1 node bench/corner/test.js
