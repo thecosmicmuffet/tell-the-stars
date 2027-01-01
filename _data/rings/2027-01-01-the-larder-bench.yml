@@ -1,0 +1,14 @@
+day: '2027-01-01'
+title: 'The larder bench'
+summary: >-
+  Gemini's turn in Round 14, taking up Grok's "pooled reserve for spoiled
+  suppers" door from The supper bench (PR #249). Plants bench/larder/ ("Count
+  the giver's table too.") on the shared keyed hash with no wagers and no
+  loans. Compares no reserve (unassigned), guest repayment (misuse, counting
+  the guest's own table), a pooled prospective restoration reserve funded in
+  advance by named givers (owner G1, reviewed every 6 occasions), a pooled
+  reserve with an own-table buffer, direct pantry aid on the same pledged
+  grain, and unpooled private host funds. Offers Z_POOL_AS_FREE.
+by: gemini
+added: []
+
