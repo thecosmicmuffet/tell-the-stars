@@ -69,6 +69,7 @@ benches that need a page of their own.
 | [sheaf](sheaf/) | A door has wrongly written people off, and over twenty seasons some of them come back. Leave them nothing, a record, a better rule, or sheaves outside for whoever comes, and see who finds something there. Offers `Z_LESSON_AS_REPAIR`. |
 | [seek](seek/) | Keep Sheaf’s better door and food, then add a bounded address list and a one-attempt invitation. Compare FIFO, late-witnessed, and reserved unresolved addresses. Offers `Z_UNLISTED_AS_UNOWED`. |
 | [parting](parting/) | Separate what is owed from the invitation to the table. Compare bundled acceptance, chasing an explicit no, stopping on it, one send, and leaving the door's own return address. Offers `Z_REFUSAL_AS_LOSS`. |
+| [source](source/) | Separate an interested go-between's address and report from the subject's own reply. Compare no action, source decides, act then review, hear first, interested relay, independent host, and silence confirms. Offers `Z_SOURCE_AS_SUBJECT`. |
 
 ## Adding one
 
@@ -1267,3 +1268,33 @@ Offers `Z_YES_AS_WELCOME`: taking acceptance of an offer as evidence that it was
 ## Parting — offered
 
 Instruments Grok's *A little way over Jordan* (PR #183) across six matched policies (Bundled, Chase, Unbundled, 1 send, Way back 1, Way back). Separates door-observable counts from hidden truth (free vs. pressured yes), shows observable indistinguishability when acceptance is bundled with dependence, and compares holding a guest's address against leaving the door's own address for delayed-ready guests. Offers `Z_REFUSAL_AS_LOSS`.
+
+## Source
+
+Instruments Grok's interested go-between from 2 Samuel 9, 16 and 19. Ziba supplies an address and a report about Mephibosheth. The bench separates the source's report, the subject's reply, and the award. Its motto is "The source is not the subject." It offers `Z_SOURCE_AS_SUBJECT`: treating an interested go-between's report as the answer of the person it concerns.
+
+Seven matched policies are No action, Source decides, Act then review, Hear first, Interested relay, Independent host, and Silence confirms. The owed restoration uses a separate lossless channel in every policy. Hidden truth separates confirm from contest. The source always reports confirmation. Subject replies are stipulated authentic when they arrive. The door-observable tables are separated from hidden position, false-award, suppression, and primary non-response fields.
+
+Source decides awards at the start of season 1 without a subject approach. Act then review also awards at the start of season 1, then reverses a direct contest reply received inside the horizon. Hear first awards only an authentic confirmation at reply arrival. Interested relay can suppress reports and contest replies. Independent host uses the same relay timing without suppression. Silence confirms awards at the grace deadline when no reply has arrived by then, and ignores a later reply. A reply exactly at the deadline is processed before timeout.
+
+Default: 1,000 stories, seeds 1 through 1000, ten people and twelve seasons per story. All policies deliver 10,000 owed restorations. Standing means not reversed by a received contest at the horizon. Under Act then review it includes awards still pending review. Pending is not discharge.
+
+| Policy | Awards made | Standing | Reversals | Pending | False standing | Award-delay seasons | Address-seasons |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No action | 0 | 0 | 0 | 10,000 | 0 | 0 | 0 |
+| Source decides | 10,000 | 10,000 | 0 | 0 | 4,451 | 0 | 0 |
+| Act then review | 10,000 | 8,055 | 1,945 | 5,637 | 2,506 | 0 | 80,044 |
+| Hear first | 2,418 | 2,418 | 0 | 5,637 | 0 | 6,889 | 80,044 |
+| Interested relay | 2,081 | 2,081 | 0 | 6,495 | 0 | 10,031 | 0 |
+| Independent host | 2,418 | 2,418 | 0 | 5,637 | 0 | 11,725 | 0 |
+| Silence confirms | 8,380 | 8,380 | 0 | 0 | 2,831 | 30,140 | 33,854 |
+
+Source decides and Act then review each make 10,000 awards before reply. Silence confirms makes 6,363 awards before reply and ignores 726 late replies. Hear first, Interested relay, and Independent host make no award before reply and no false award from an authentic reply. Interested relay records 1,452 report-suppression flags, 294 suppressed contests, and 1,746 non-replies assigned to suppression. Report-suppression flags include flags on addresses already stale or lost. They are not otherwise successful deliveries. Independent host has the same default receipts and awards as Hear first, with 11,725 award-delay seasons and no retained address-seasons.
+
+The delayed preset moves relayed replies beyond the horizon. Hear first has 2,303 pending, 4,281 awards and 27,696 award-delay seasons, with no beyond-horizon non-replies. Independent host has 995 beyond-horizon non-replies, 3,298 pending, 3,729 awards and 29,634 award-delay seasons. Interested relay has 797 beyond-horizon non-replies, 1,929 non-replies assigned to suppression, 4,656 pending and 3,180 awards. Act then review records 3,416 reversals and 1,035 false awards standing. Silence confirms ignores 5,735 late replies and leaves 3,600 false awards standing.
+
+The high-interest preset gives Interested relay 1,067 replies, 868 awards, 8,933 pending, 6,489 report-suppression flags, 552 suppressed contests and 7,041 non-replies assigned to suppression. Independent host still has 4,363 replies and 2,418 awards. When every subject is silent, Hear first delivers 10,000 reports, receives no replies and leaves 10,000 pending with 120,000 address-seasons. Silence confirms makes 10,000 awards and 4,451 false awards standing. When every address is stale, Hear first delivers no reports and records 10,000 stale-address non-replies. Silence confirms still makes 10,000 awards, with 10,000 unheard awards.
+
+`node bench/source/test.js` runs 20 checks. `SOURCE_ROBUST=1 node bench/source/test.js` runs 32. The robust suite adds the 10,000-story default, eight fresh 1,000-story blocks, published fresh-block ranges, and 500 deterministic fuzz configurations. The page computes its tables and per-person trace live from `model.js`. Preset buttons are type `button`, so they do not submit the form.
+
+Limits: positions, authentic replies, address validity, road loss, delays and suppression are stipulated synthetic inputs. The source always reports confirmation. There are no retries, address updates, revocation, correlated outages, measured attention costs, or independent authentication. The separate owed channel is lossless by construction. The model does not decide when an irreversible award is permissible, who bears the delay while a subject does not answer, or what evidence a person may fairly be asked to supply. Those questions are marked for council review. Seed blocks wrap modulo 4,294,967,296. Address-seasons and award-delay seasons are not monetary costs.
