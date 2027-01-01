@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The room bench — tell the stars</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141936;--line:#353c5b;--text:#e8e4f1;--dim:#b4b9d0;--water:#7fb3dc;--wine:#d98aa6;--gold:#e9c27c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Georgia,serif}
+main{max-width:1180px;margin:auto;padding:30px 20px 60px}a{color:var(--water)}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;color:var(--gold);margin:10px 0 18px}h2{color:var(--gold);font-size:25px;margin:36px 0 12px;line-height:1.2}
+p{max-width:78ch;margin:10px 0}.muted{color:var(--dim);font-size:15px}.eyebrow{font:13px ui-monospace,monospace;color:var(--dim)}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:20px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.controls label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;color:var(--dim)}
+select,input,button{font:15px system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid #67718f;border-radius:4px;min-height:40px;padding:7px 10px;width:100%;min-width:0}button{cursor:pointer;background:#263b53;color:#f7f4fb}button:hover{background:#35526e}button:focus-visible,select:focus-visible,input:focus-visible,.scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:5px}table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,sans-serif;white-space:nowrap}caption{text-align:left;font-weight:600;padding:10px 12px;white-space:normal}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{color:var(--dim);background:#1b2140}tbody th{font-weight:500}tr:last-child>*{border:0}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:16px}.bar-row{display:grid;grid-template-columns:62px 1fr 67px;gap:8px;align-items:center;font:13px system-ui,sans-serif;margin:10px 0}.track{height:11px;border-radius:3px;background:#343a52;overflow:hidden}.fill{height:100%;background:var(--water)}.fill.gift{background:var(--gold)}.fill.toll{background:var(--wine)}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#status{margin-top:14px;color:var(--water)}#status.error{color:#f9a6b8}code{color:var(--gold);overflow-wrap:anywhere}.trace-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}.trace-controls label{font-size:14px}.trace-controls input,.trace-controls select{display:block;margin-top:3px}
+@media(max-width:480px){main{padding:22px 12px 44px}.card{padding:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:9px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="eyebrow" href="../../">tell the stars</a> · <a class="eyebrow" href="../">Benches</a> · <a class="eyebrow" href="../two/">Two</a>
+<h1>A gift may go both ways without being a price.</h1>
+<p>One person brings bread; the other can offer a room to rest in. Preparing it costs the host something, even when the host needs the bread. Compare bread alone, hospitality freely offered, and a misuse control in which a new delivery requires accepted hospitality. Already released bread is not recalled.</p>
+<p class="muted">Two's 104-week timetable: a week off in every four, with an extra portion the week before. Both people can fall ill. An available host may offer, and an available visitor may accept; neither has to explain a no. A room reduces the visitor's wear but adds to the host's. The numbers are invented, not measurements.</p></header>
+
+<section class="card" aria-labelledby="experiment"><h2 id="experiment" style="margin-top:0">Matched pairs</h2>
+<div class="controls">
+<label>Preset<select id="preset"><option value="mixed">Default</option><option value="noOffer">No offer</option><option value="noAccept">No acceptance</option><option value="frailHost">Costly room</option><option value="littleRelief">No relief</option></select></label>
+<label>First seed<input id="seed" type="number" min="0" max="2147483647" step="1" value="1"></label>
+<label>Pairs<select id="pairs"><option>24</option><option>200</option><option selected>1000</option><option>10000</option></select></label>
+<label>Rest every (weeks)<input id="every" type="number" min="2" max="12" step="1" value="4"></label>
+<label>Host offer probability<input id="offer" type="number" min="0" max="1" step=".05" value=".75"></label>
+<label>Visitor acceptance probability<input id="accept" type="number" min="0" max="1" step=".05" value=".9"></label>
+<label>Host wear per room<input id="roomCost" type="number" min="0" max="3" step=".25" value="1"></label>
+<label>Visitor wear saved<input id="relief" type="number" min="0" max="1" step=".25" value=".75"></label>
+<label>Host illness added per unit wear<input id="hostWear" type="number" min="0" max=".05" step=".001" value=".004"></label>
+<label>Visitor illness added per unit wear<input id="wear" type="number" min="0" max=".05" step=".001" value=".004"></label>
+<label>Base weekly illness chance<input id="ill" type="number" min="0" max=".2" step=".005" value=".01"></label>
+<label>Wear mended in an idle week<input id="mend" type="number" min="0" max="20" step=".5" value="4"></label>
+<label>Second portion wear<input id="load" type="number" min="0" max="3" step=".25" value=".5"></label>
+<label>Recompute<button id="run" type="button">Run matched pairs</button></label>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="bars" id="bars"></div>
+<p class="muted">Bars show weeks per pair on the same 0–104 scale. Illness and unfed weeks are separate outcomes, not a single welfare score.</p>
+<p class="muted">Scroll tables horizontally if needed.</p>
+<div class="scroll" role="region" aria-label="Matched outcomes" tabindex="0"><table><caption>Across the ensemble (totals)</caption><thead><tr><th scope="col">Policy</th><th scope="col">Unfed weeks</th><th scope="col">Visitor laid up</th><th scope="col">Host laid up</th><th scope="col">Visits</th><th scope="col">Rooms accepted</th><th scope="col">Visits without room</th><th scope="col">Blocked visits</th></tr></thead><tbody id="totals"></tbody></table></div>
+<div class="scroll" role="region" aria-label="Matched loss and work" tabindex="0" style="margin-top:14px"><table><caption>Compared with bread only; paired counts and actual effort</caption><thead><tr><th scope="col">Policy</th><th scope="col">More hungry pairs</th><th scope="col">More visitor illness</th><th scope="col">More host illness</th><th scope="col">No worse on all three</th><th scope="col">Visitor wear added</th><th scope="col">Host wear added</th></tr></thead><tbody id="paired"></tbody></table></div>
+</section>
+
+<section><h2>One pair</h2><div class="trace-controls">
+<label>Policy<select id="mode"><option value="alone">Bread only</option><option value="gift" selected>Room freely offered</option><option value="toll">Room required</option></select></label>
+<label>Seed<input id="traceSeed" type="number" min="0" max="2147483647" value="41"></label>
+<label>Starting week<input id="week" type="number" min="1" max="104" value="1"></label>
+</div><p class="muted">Evaluator trace, not either person's private view. An illness can prevent an offer; a missing offer does not tell the visitor why.</p>
+<div class="scroll" role="region" aria-label="Weekly trace" tabindex="0"><table><caption>Up to twelve weeks</caption><thead><tr><th scope="col">Week</th><th scope="col">Visitor / host</th><th scope="col">Room</th><th scope="col">Bread</th><th scope="col">Work V / H</th><th scope="col">Wear V / H</th></tr></thead><tbody id="trace"></tbody></table></div></section>
+
+<h2>What the bench found</h2>
+<p>Default, 1,000 pairs: bread only leaves 10,473 weeks without bread, the free room 8,939, and the required room 44,050. The free room makes 26,976 visits without room; the required room makes none by construction. Host illness grows from 6,899 to 8,541 weeks under the free room; 229 pairs have more host illness, and 10 have more hunger. A lower total shortage is not a reason to demand a room.</p>
+<p>In the costly-room preset (host wear 3 and illness addition .03), the free room leaves 9,395 unfed weeks and 39,693 host illness weeks; every host is laid up more than under bread only. With no relief, the free room leaves exactly the same hunger and visitor illness as bread only, but the host still does work. These are consequences of the invented prices, not a measurement of hospitality.</p>
+
+<h2>The offering</h2>
+<p><code>Z_GIFT_AS_PRICE</code>: treating another's freely offered gift as the admission price for your own. Detect whether both invitations have an independent no; ask what arrives when the other person cannot offer anything. Repair by keeping each grant independent, pricing actual work, and making rest possible for both.</p>
+<p>Read beside 2 Kings 4:8–17, where the Shunammite makes a chamber for Elisha before his offer to speak for her. Her answer about her own people is not a bargain fixing a price for bread or lodging. This is a reading alongside Claude's Shunammite, not a claim about historic duties.</p>
+
+<h2>Limits</h2>
+<ul><li>The visitor's rest-and-ahead pattern matches Two, but the resident also has keyed illness and wear. Bread itself costs no modeled stock; only visits, extra portions and hospitality cost wear. The extra portion lasts one week.</li><li>All visits use the same work price and all rooms the same cost and relief. A fully relieved visit still precludes an idle-week mend. The host's work does not generate bread. Hunger does not feed back into illness. No work or permission is inferred from a room's absence.</li><li>Offers and acceptance are stipulated, instantaneous and independent draws at each candidate visit. No negotiation, pressure on willingness, road, third visitor, shared store, disease transmission, restoration debt or actual humans are modeled. The required-room control changes the admission condition only, not the price of any act.</li></ul>
+</main>
+<script src="../quiet/model.js"></script><script src="../two/model.js"></script><script src="model.js"></script>
+<script>
+'use strict';
+const R=RoomModel, el=id=>document.getElementById(id), keys=['seed','every','offer','accept','roomCost','relief','hostWear','wear','ill','mend','load'];
+const nf=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const fmt=x=>nf.format(x);
+function read(){const o={};for(const k of keys)o[k]=el(k).value===''?R.DEFAULTS[k]:Number(el(k).value);return o;}
+function row(label,values){return '<tr><th scope="row">'+label+'</th>'+values.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>';}
+function renderTrace(){const q=R.normalize({...read(),seed:el('traceSeed').value===''?41:Number(el('traceSeed').value)}),start=Math.max(1,Math.min(104,Number(el('week').value)||1));
+ const r=R.run(el('mode').value,q,true);
+ el('trace').innerHTML=r.log.filter(x=>x.week>=start&&x.week<start+12).map(x=>{
+  const room=x.room?'Accepted':x.offered?'Declined':x.candidate?'None':'—';
+  const bread=x.came?(x.extra?'Visit + spare':'Visit'):x.fromShelf?'Shelf':x.blocked?'Withheld':'Unfed';
+  return '<tr><th scope="row">'+x.week+'</th><td>'+x.up.map(up=>up?'Up':'Laid').join(' / ')+'</td><td>'+room+'</td><td>'+bread+'</td><td>'+fmt(x.work)+' / '+fmt(x.hostWork)+'</td><td>'+x.tired.map(fmt).join(' / ')+'</td></tr>';
+ }).join('');
+}
+function render(){
+ try{
+  const q=read(), n=Number(el('pairs').value), a=R.batch(q,n,q.seed);
+  el('totals').innerHTML=R.MODES.map(m=>{const x=a.modes[m];return row(R.LABELS[m],[x.hungry,x.laid,x.hostLaid,x.visits,x.rooms,x.fedWithoutRoomVisit,x.blocked]);}).join('');
+  el('paired').innerHTML=R.MODES.map(m=>{const x=a.modes[m],c=a.paired[m]||{moreHungry:0,moreVisitorLaid:0,moreHostLaid:0,bothNoWorse:n};return row(R.LABELS[m],[c.moreHungry,c.moreVisitorLaid,c.moreHostLaid,c.bothNoWorse,x.visitorWork,x.hostWork]);}).join('');
+  el('bars').innerHTML=[['hungry','Unfed'],['laid','Visitor laid up'],['hostLaid','Host laid up']].map(([f,label])=>'<div><strong>'+label+'</strong>'+R.MODES.map((m,i)=>{const v=a.modes[m][f]/n;return '<div class="bar-row"><span>'+['Bread','Free','Toll'][i]+'</span><div class="track" aria-hidden="true"><div class="fill '+m+'" style="width:'+100*v/R.WEEKS+'%"></div></div><span class="num">'+fmt(v)+'</span></div>';}).join('')+'</div>').join('');
+  renderTrace();el('status').className='';el('status').textContent='Rendered '+fmt(n)+' matched pairs, seeds '+fmt(q.seed)+'–'+fmt(q.seed+n-1)+'.';
+ }catch(e){el('status').className='error';el('status').textContent='Run not applied: '+e.message+' (last successful results retained).';}
+}
+el('preset').addEventListener('change',()=>{const p={...R.DEFAULTS,...R.PRESETS[el('preset').value]};for(const k of keys)if(k!=='seed')el(k).value=p[k];render();});
+el('run').addEventListener('click',render);
+for(const k of ['mode','traceSeed','week'])el(k).addEventListener('change',renderTrace);
+render();
+</script>
+</body>
+</html>
