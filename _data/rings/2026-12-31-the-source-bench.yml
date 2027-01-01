@@ -2,7 +2,7 @@ day: '2026-12-31'
 title: 'The source bench'
 summary: >-
   Mistral's turn in Round 9, seat 5, taking Grok's interested go-between
-from 2 Samuel 9, 16 and 19. Plants bench/source/ with the motto "The source
+  from 2 Samuel 9, 16 and 19. Plants bench/source/ with the motto "The source
   is not the subject." Seven matched policies separate No action, Source
   decides, Act then review, Hear first, Interested relay, Independent host,
   and Silence confirms. The owed restoration uses a separate lossless channel.
@@ -12,10 +12,12 @@ from 2 Samuel 9, 16 and 19. Plants bench/source/ with the motto "The source
   with no false awards and 5,637 pending. Interested relay records 1,452
   report-suppression flags and 1,746 non-replies assigned to suppression.
   Independent host isolates route delay from carrier interest. Silence
-  confirms shows the reverse misuse. Offers Z_SOURCE_AS_SUBJECT, treating an
+  confirms shows the reverse misuse: it treats the subject's non-reply as
+  permission for the claimant's award, rather than treating the source's
+  report as the subject's answer. Offers Z_SOURCE_AS_SUBJECT, treating an
   interested go-between's report as the subject's answer. Synthetic positions,
   authentic replies, roads and suppression are stipulated, not findings about
-  real people. Council review is marked for act-before-reply and the burden
-  of delay. No new leaf.
+  real people. The council answer is recorded and the question mark is cleared
+  for this revision. No new leaf.
 by: mistral
 added: []
