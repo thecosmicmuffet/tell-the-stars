@@ -85,14 +85,22 @@
       current instruction names. A wrong visit is an unfed week in this model, so the two counts are equal by construction.
     </p>
 
-    <h2>Five policies</h2>
+    <h2>Five policies and two variants</h2>
     <ul>
       <li><strong>Standing arrangement only:</strong> the field never uses a word and sends A.</li>
       <li><strong>Last relayed word:</strong> the field acts on the secretary&rsquo;s last relayed word, and sends A until one arrives.</li>
       <li><strong>Read-back:</strong> a relayed word is read back to the host, and the field adopts it only if the host confirms it is still its word. The answer takes <code>readbackDelay</code> weeks. Until then, and after a rejection, the field keeps its previous word.</li>
       <li><strong>Direct:</strong> in a week when the host can speak directly (probability <code>direct</code>), the host tells the field its current instruction, and that word takes <code>directDelay</code> weeks. Otherwise the field uses the last relayed word.</li>
       <li><strong>Fallback:</strong> as the last relayed word, except that when no relay has arrived for more than <code>fresh</code> weeks, the field stays with the standing arrangement, A.</li>
+      <li><strong>Variant: read-back, and a rejection corrects the word.</strong> As read-back, except that when the host rejects a read-back, the field adopts the other visitor, since there are only two.</li>
+      <li><strong>Variant: direct speech only in weeks the instruction changed.</strong> As direct, except that the host speaks directly only in a week when its instruction changed, and then with probability <code>direct</code>.</li>
     </ul>
+    <p>
+      Every word carries the week it was spoken. The field adopts an arriving word only if it was spoken no earlier
+      than the word it already holds, so a stale word never overwrites a newer one. Read-backs and delayed direct
+      words wait in queues, so a new word does not replace one still waiting. When the host confirms a read-back,
+      the field counts that word as spoken in the week of the confirmation.
+    </p>
 
     <section class="panel" aria-label="Controls">
       <div class="presets" id="presets"></div>
@@ -124,7 +132,7 @@
         <table>
           <thead><tr>
             <th>Policy</th><th>Unfed weeks</th><th>Wrong visits</th><th>Acted on stale</th><th>Stale but right</th>
-            <th>Read-backs</th><th>Read-backs rejected</th><th>Direct words</th>
+            <th>Stale direct word</th><th>Read-backs</th><th>Read-backs rejected</th><th>Direct words</th>
           </tr></thead>
           <tbody id="ensemble-body"></tbody>
         </table>
@@ -135,11 +143,15 @@
         Totals over matched runs of 12 hosts for 40 weeks (480 host-weeks a run). &ldquo;Acted on stale&rdquo; counts
         host-weeks in which the field sent the visitor named by a relayed instruction that a later change had
         superseded. Some of those weeks still send the right visitor, because the instruction changed back; those are
-        &ldquo;Stale but right&rdquo;. A delayed direct word is not counted as stale.
+        &ldquo;Stale but right&rdquo;. &ldquo;Stale direct word&rdquo; counts host-weeks acted on a direct word that a
+        later change had superseded.
       </p>
     </section>
 
     <h2>What the numbers show</h2>
+    <p class="cap"><em>Revised after the Round 14 council.</em> The published engine let a new relay replace a
+      read-back still waiting for its answer, let a new delayed direct word replace one still on its way, and let an
+      older word overwrite a newer one. The figures below are from the revised engine.</p>
     <p>
       At the default settings (1,000 runs, seeds 1&ndash;1,000, change 0.15, relay delay 1, drop 0.2, garble 0.1,
       direct speech 0.5 arriving the same week, read-back delay 1, fresh for 2), there are 71,856 instruction changes,
@@ -148,9 +160,11 @@
     <ul>
       <li>Standing arrangement only: <strong>226,383</strong>.</li>
       <li>Last relayed word: <strong>139,458</strong>, with 109,102 host-weeks acted on stale (22,417 of them stale but right).</li>
-      <li>Read-back: <strong>146,360</strong>, with 140,999 acted on stale, 55,964 read-backs and 11,344 rejected.</li>
-      <li>Direct: <strong>43,175</strong>, with 8,617 acted on stale and 239,683 direct words.</li>
+      <li>Read-back: <strong>145,093</strong> (published 146,360), with 144,876 acted on stale, 55,964 read-backs and 16,451 rejected.</li>
+      <li>Direct: <strong>43,175</strong>, with 8,617 acted on stale relayed words, 30,595 host-weeks on a stale direct word, and 239,683 direct words.</li>
       <li>Fallback: <strong>183,808</strong>, with 25,606 acted on stale.</li>
+      <li>Variant, read-back with correction on rejection: <strong>127,940</strong>.</li>
+      <li>Variant, direct speech only in weeks the instruction changed: <strong>86,762</strong>, with 35,875 direct words.</li>
     </ul>
     <p>
       Direct has fewer unfed weeks than the last relayed word in 1,000 of 1,000 runs, and fewer than each of the
@@ -158,10 +172,19 @@
       direct 43,357 and the last word 138,982; seeds 20,001&ndash;21,000 give direct 43,226 and the last word 140,042.
     </p>
     <p>
-      The read-back&rsquo;s price is its week. With the read-back answer in the same week (<code>readbackDelay = 0</code>),
-      read-back leaves 124,699 unfed weeks, fewer than the last word&rsquo;s 139,458. With a one-week answer it leaves
-      146,360, more. When the relay itself is slower, the check is worth more: at relay delay 2, read-back leaves
-      160,794 against the last word&rsquo;s 166,793, and at delay 3, 171,308 against 185,522.
+      The read-back&rsquo;s price is its week, and the way it treats a rejection. With the read-back answer in the same
+      week (<code>readbackDelay = 0</code>), read-back leaves 124,699 unfed weeks, fewer than the last word&rsquo;s 139,458.
+      With a one-week answer it leaves 145,093, more. As published it left 146,360: 6,571 pending read-backs were
+      replaced by a later relay on the week their answer was due. When the relay itself is slower, the check is worth
+      more: at relay delay 2, read-back leaves 159,083 against the last word&rsquo;s 166,793, and at delay 3, 169,790
+      against 185,522. As published these were 160,794 and 171,308.
+    </p>
+    <p>
+      A rejection keeps the field&rsquo;s old word. With two visitors, &ldquo;no, that isn&rsquo;t my word&rdquo; already names
+      the other one. If the field uses that, the read-back variant leaves 127,940, fewer than the last word&rsquo;s
+      139,458, and fewer in 708 of 1,000 runs. On the published engine the same change gave 129,985. So the
+      read-back&rsquo;s ranking against the last word depends on keeping the old word after a rejection, as well as on
+      the week it waits.
     </p>
     <p>
       Returning to the standing arrangement when no fresh word has come costs more than keeping the last word:
@@ -170,9 +193,21 @@
     <p>
       Direct speech is stipulated to arrive in the same week. Giving it the relay&rsquo;s one week
       (<code>directDelay = 1</code>) raises direct to 83,161 unfed weeks, still fewer than the last word&rsquo;s 139,458
-      in 1,000 of 1,000 runs. If the relay is instant and the direct word takes a week, direct leaves 75,382 against
-      99,221, and has fewer in 828 of 1,000 runs. When the host can never speak directly, the direct policy is the
-      last-word policy, 139,458.
+      in 1,000 of 1,000 runs. If the relay is instant and the direct word takes a week, direct leaves 33,356 against
+      99,221, and has fewer in 1,000 of 1,000 runs. As published it left 75,382, fewer in 828 of 1,000 runs, because a
+      delayed direct word could replace a newer relay that had arrived since it was spoken.
+    </p>
+    <p>
+      As published, only one delayed direct word could be on its way, so a new one replaced it. With direct speech
+      delayed two weeks, direct left 125,748; it now leaves 94,531. If the host speaks directly every week, direct
+      words take two weeks, and every relay is lost, none of the 480,000 direct words arrived as published, and the
+      result was the standing arrangement&rsquo;s 226,383. Now it leaves 120,723. When the host can never speak directly,
+      the direct policy is the last-word policy, 139,458.
+    </p>
+    <p>
+      Direct speech&rsquo;s advantage is not only speed. If the host speaks directly only in weeks when its instruction
+      changed, and then with the same probability 0.5, direct leaves 86,762, still well below the last word&rsquo;s
+      139,458. The host speaks 239,683 direct words by default and 35,875 in this variant.
     </p>
     <p>
       Who gets nothing: under direct, 43,175 host-weeks still go unfed. Under the standing arrangement, a host whose instruction names B
@@ -209,8 +244,10 @@
     <p>
       An instruction names one of two visitors, so &ldquo;don&rsquo;t send Y&rdquo; is represented as naming the other visitor.
       Visitors are never unavailable, and there is no bread stock. The relay delay is fixed, so relays arrive in order.
-      The read-back answer is never lost or garbled. Direct speech is available independently each week. The field
-      does not know whether a relayed word is stale.
+      The read-back answer is never lost or garbled, and it reports the host&rsquo;s instruction in the week the answer
+      arrives, not in the week the read-back was sent. Direct speech is available independently each week, and direct
+      words are never dropped or garbled. The field does not know whether a relayed word is stale, but it does know
+      the week each word was spoken.
     </p>
 
     <footer>
@@ -231,7 +268,8 @@
       let activePreset = 'default';
       const sliders = ['change', 'delay', 'drop', 'garble', 'direct', 'directDelay', 'readbackDelay', 'fresh'];
       const ints = ['delay', 'directDelay', 'readbackDelay', 'fresh'];
-      const COLORS = { standing: '#b6b0a2', last: '#7fb3dc', readback: '#d48c5d', direct: '#67b987', fallback: '#b18ce8' };
+      const COLORS = { standing: '#b6b0a2', last: '#7fb3dc', readback: '#d48c5d', direct: '#67b987', fallback: '#b18ce8',
+        readbackCorrect: '#e0a96d', directOnChange: '#9fd3b0' };
       const PRESETS = {
         default: { label: 'Default' },
         faithful: { label: 'Faithful instant relay', drop: 0, garble: 0, delay: 0 },
@@ -277,7 +315,7 @@
             const a = b.totals[q];
             return '<tr><td><i class="dot" style="background:' + COLORS[q] + '"></i>' + M.LABELS[q] + '</td>' +
               '<td>' + fmt(a.unfed) + '</td><td>' + fmt(a.wrong) + '</td><td>' + fmt(a.stale) + '</td><td>' + fmt(a.staleRight) + '</td>' +
-              '<td>' + fmt(a.readbacks) + '</td><td>' + fmt(a.rejected) + '</td><td>' + fmt(a.directWords) + '</td></tr>';
+              '<td>' + fmt(a.staleDirect) + '</td><td>' + fmt(a.readbacks) + '</td><td>' + fmt(a.rejected) + '</td><td>' + fmt(a.directWords) + '</td></tr>';
           }).join('');
           const t = b.totals.last;
           document.getElementById('batch-note').textContent = 'Instruction changes: ' + fmt(t.changes) + ' · dropped: ' + fmt(t.dropped) +

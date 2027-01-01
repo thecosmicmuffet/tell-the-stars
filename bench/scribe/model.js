@@ -5,6 +5,16 @@
  * The secretary relays each new instruction to the field. The relay can delay, drop,
  * or garble it, and the instruction can change again before the relay arrives.
  * Standalone model on the shared keyed hash. No wagers, loans, or risk trades.
+ *
+ * Revised after the Round 14 council:
+ * - Every word carries the week it was spoken. The field adopts an arriving word only
+ *   if it was spoken no earlier than the word it already holds, so a stale word never
+ *   overwrites a newer one.
+ * - Read-backs wait in a queue, so a new relay no longer replaces a pending read-back.
+ * - Delayed direct words wait in a queue, so a later direct word no longer cancels one
+ *   still on its way.
+ * - Two labelled variants: read-back that corrects the word on a rejection (two visitors,
+ *   so "no" names the other one), and direct speech only in weeks when the instruction changed.
  */
 (function (root, make) {
   if (typeof module === 'object' && module.exports) module.exports = make();
@@ -13,13 +23,15 @@
   'use strict';
 
   var HOSTS = 12, WEEKS = 40, RUNS = 1000, MAX_SEED = 1000000;
-  var POLICIES = ['standing', 'last', 'readback', 'direct', 'fallback'];
+  var POLICIES = ['standing', 'last', 'readback', 'direct', 'fallback', 'readbackCorrect', 'directOnChange'];
   var LABELS = {
     standing: 'Standing arrangement only (no word used)',
     last: "Act on the secretary's last relayed word",
     readback: 'Require a read-back before acting',
     direct: 'Let the host speak directly when possible',
-    fallback: 'No fresh word: stay with the standing arrangement'
+    fallback: 'No fresh word: stay with the standing arrangement',
+    readbackCorrect: 'Variant: read-back, and a rejection corrects the word',
+    directOnChange: 'Variant: direct speech only in weeks the instruction changed'
   };
   var DEFAULTS = {
     seed: 1, runs: RUNS, change: 0.15, delay: 1, drop: 0.2, garble: 0.1,
@@ -56,24 +68,30 @@
   function ev(host, week, stream) { return host * 100000 + week * 10 + stream; }
 
   function blank() {
-    return { unfed: 0, wrong: 0, stale: 0, readbacks: 0, directWords: 0, relayed: 0,
-      dropped: 0, garbled: 0, changes: 0, rejected: 0, staleRight: 0, fed: 0, weeks: 0 };
+    return { unfed: 0, wrong: 0, stale: 0, staleDirect: 0, readbacks: 0, directWords: 0, relayed: 0,
+      dropped: 0, garbled: 0, changes: 0, rejected: 0, corrected: 0, staleRight: 0, fed: 0, weeks: 0,
+      ignoredOlder: 0, readbacksAnswered: 0, directArrived: 0 };
   }
 
   function runOne(seed, policy, p) {
     var r = blank();
+    var isReadback = policy === 'readback' || policy === 'readbackCorrect';
+    var isDirect = policy === 'direct' || policy === 'directOnChange';
     for (var h = 0; h < HOSTS; h++) {
       var cur = 0;
       var version = 0;
       var adopted = 0;
       var adoptedFrom = 'standing';
       var adoptedVersion = 0;
+      var adoptedSpoken = -1;
       var lastArrival = -Infinity;
-      var pending = null;
-      var directDue = null;
+      var pending = [];
+      var directQueue = [];
       var inbox = {};
       for (var w = 0; w < WEEKS; w++) {
+        var changedNow = false;
         if (keyed(seed, w, ev(h, w, 1)) < p.change) {
+          changedNow = true;
           cur = 1 - cur; version++; r.changes++;
           var dropped = keyed(seed, w, ev(h, w, 2)) < p.drop;
           if (dropped) r.dropped++;
@@ -81,33 +99,61 @@
             var garbled = keyed(seed, w, ev(h, w, 3)) < p.garble;
             if (garbled) r.garbled++;
             var at = w + p.delay;
-            (inbox[at] = inbox[at] || []).push({ content: garbled ? 1 - cur : cur, version: version });
+            (inbox[at] = inbox[at] || []).push({ content: garbled ? 1 - cur : cur, version: version, spoken: w });
           }
         }
+        // A word is adopted only if it was spoken no earlier than the word the field holds.
+        var adopt = function (content, from, ver, spoken) {
+          if (spoken < adoptedSpoken) { r.ignoredOlder++; return false; }
+          adopted = content; adoptedFrom = from; adoptedVersion = ver; adoptedSpoken = spoken;
+          return true;
+        };
         var arrivals = inbox[w] || [];
         for (var k = 0; k < arrivals.length; k++) {
           var m = arrivals[k];
           r.relayed++;
           lastArrival = w;
-          if (policy === 'last' || policy === 'direct' || policy === 'fallback') {
-            adopted = m.content; adoptedFrom = 'relay'; adoptedVersion = m.version;
-          } else if (policy === 'readback') {
-            pending = { content: m.content, version: m.version, due: w + p.readbackDelay };
+          if (policy === 'last' || isDirect || policy === 'fallback') {
+            adopt(m.content, 'relay', m.version, m.spoken);
+          } else if (isReadback) {
+            pending.push({ content: m.content, version: m.version, spoken: m.spoken, due: w + p.readbackDelay });
             r.readbacks++;
           }
         }
-        if (policy === 'readback' && pending && pending.due <= w) {
-          if (pending.content === cur) { adopted = pending.content; adoptedFrom = 'relay'; adoptedVersion = pending.version; }
-          else r.rejected++;
-          pending = null;
+        if (isReadback && pending.length) {
+          var keep = [];
+          for (var i = 0; i < pending.length; i++) {
+            var rb = pending[i];
+            if (rb.due > w) { keep.push(rb); continue; }
+            r.readbacksAnswered++;
+            if (rb.content === cur) {
+              // The host confirms: the word is its word now.
+              if (adopt(rb.content, 'relay', rb.version, rb.spoken)) adoptedSpoken = w;
+            } else {
+              r.rejected++;
+              if (policy === 'readbackCorrect') {
+                // Two visitors: "no, that isn't my word" names the other one, as of now.
+                r.corrected++;
+                adopted = 1 - rb.content; adoptedFrom = 'relay'; adoptedVersion = version; adoptedSpoken = w;
+              }
+            }
+          }
+          pending = keep;
         }
-        if (directDue && directDue.due <= w) {
-          adopted = directDue.content; adoptedFrom = 'direct'; adoptedVersion = directDue.version; directDue = null;
+        if (directQueue.length) {
+          var keepD = [];
+          for (var j = 0; j < directQueue.length; j++) {
+            var dw = directQueue[j];
+            if (dw.due <= w) { r.directArrived++; adopt(dw.content, 'direct', dw.version, dw.spoken); }
+            else keepD.push(dw);
+          }
+          directQueue = keepD;
         }
-        if (policy === 'direct' && keyed(seed, w, ev(h, w, 4)) < p.direct) {
+        var speaks = isDirect && keyed(seed, w, ev(h, w, 4)) < p.direct && (policy !== 'directOnChange' || changedNow);
+        if (speaks) {
           r.directWords++;
-          if (p.directDelay === 0) { adopted = cur; adoptedFrom = 'direct'; adoptedVersion = version; }
-          else directDue = { content: cur, version: version, due: w + p.directDelay };
+          if (p.directDelay === 0) adopt(cur, 'direct', version, w);
+          else directQueue.push({ content: cur, version: version, spoken: w, due: w + p.directDelay });
         }
         var send, source;
         if (policy === 'standing') { send = 0; source = 'standing'; }
@@ -118,6 +164,7 @@
         else { r.unfed++; r.wrong++; }
         if (source === 'relay' && adoptedVersion !== version) r.stale++;
         if (source === 'relay' && adoptedVersion !== version && send === cur) r.staleRight++;
+        if (source === 'direct' && adoptedVersion !== version) r.staleDirect++;
       }
     }
     return r;

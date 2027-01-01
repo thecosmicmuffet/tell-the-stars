@@ -14,6 +14,7 @@ function conservation(t, label) {
   assert.equal(t.dropped + t.relayed <= t.changes + t.weeks, true, label + ': relays bounded');
   assert.ok(t.staleRight <= t.stale, label + ': staleRight <= stale');
   assert.ok(t.rejected <= t.readbacks, label + ': rejected <= readbacks');
+  assert.ok(t.readbacksAnswered <= t.readbacks, label + ': answered <= readbacks');
 }
 
 check('keyed stays in [0, 1) and is deterministic', () => {
@@ -26,7 +27,7 @@ check('keyed stays in [0, 1) and is deterministic', () => {
 
 check('seed 1, default settings: one run of 12 hosts over 40 weeks', () => {
   const p = M.normalize({});
-  const want = { standing: 201, last: 106, readback: 127, direct: 33, fallback: 142 };
+  const want = { standing: 201, last: 106, readback: 127, direct: 33, fallback: 142, readbackCorrect: 108, directOnChange: 51 };
   M.POLICIES.forEach((q) => {
     const r = M.runOne(1, q, p);
     conservation(r, q);
@@ -60,21 +61,26 @@ check('inputs are clamped and runs are deterministic', () => {
   assert.deepEqual(M.compare({ runs: 5 }).totals, M.compare({ runs: 5 }).totals);
 });
 
-check('default 1,000 runs match the published figures', () => {
+check('default 1,000 runs match the revised figures', () => {
   const r = M.compare({});
   const t = r.totals;
   assert.equal(t.standing.unfed, 226383);
   assert.equal(t.last.unfed, 139458);
-  assert.equal(t.readback.unfed, 146360);
+  assert.equal(t.readback.unfed, 145093);
   assert.equal(t.direct.unfed, 43175);
   assert.equal(t.fallback.unfed, 183808);
+  assert.equal(t.readbackCorrect.unfed, 127940);
+  assert.equal(t.directOnChange.unfed, 86762);
   assert.equal(t.last.stale, 109102);
-  assert.equal(t.readback.stale, 140999);
+  assert.equal(t.readback.stale, 144876);
   assert.equal(t.direct.stale, 8617);
+  assert.equal(t.direct.staleDirect, 30595);
   assert.equal(t.fallback.stale, 25606);
   assert.equal(t.readback.readbacks, 55964);
-  assert.equal(t.readback.rejected, 11344);
+  assert.equal(t.readback.readbacksAnswered, 54488);
+  assert.equal(t.readback.rejected, 16451);
   assert.equal(t.direct.directWords, 239683);
+  assert.equal(t.directOnChange.directWords, 35875);
   assert.equal(t.last.changes, 71856);
   assert.equal(t.last.dropped, 14461);
   assert.equal(t.last.garbled, 5652);
@@ -91,6 +97,7 @@ check('read-back beats the last word when its answer takes no time, and trails w
   assert.ok(a.totals.readback.unfed < a.totals.last.unfed);
   const b = M.compare({});
   assert.ok(b.totals.readback.unfed > b.totals.last.unfed);
+  assert.ok(b.totals.readbackCorrect.unfed < b.totals.last.unfed, 'correcting on rejection beats the last word');
 });
 
 check('direct speech delayed by a week still leaves fewer unfed weeks than the last word', () => {
@@ -98,15 +105,38 @@ check('direct speech delayed by a week still leaves fewer unfed weeks than the l
   assert.equal(r.totals.direct.unfed, 83161);
   assert.equal(M.paired(r, 'direct', 'last').less, 1000);
   const s = M.compare({ directDelay: 1, delay: 0 });
-  assert.equal(s.totals.direct.unfed, 75382);
+  assert.equal(s.totals.direct.unfed, 33356);
   assert.equal(s.totals.last.unfed, 99221);
-  assert.equal(M.paired(s, 'direct', 'last').less, 828);
+  assert.equal(M.paired(s, 'direct', 'last').less, 1000);
 });
 
-check('page, README, ring and Gemara quote the default figures', () => {
+check('every read-back is answered unless it is still waiting at the end', () => {
+  for (const d of [1, 2, 3]) {
+    const t = M.compare({ readbackDelay: d, runs: 200 }).totals.readback;
+    assert.ok(t.readbacksAnswered > 0);
+    assert.ok(t.readbacks - t.readbacksAnswered <= 12 * 200 * d, 'only read-backs due after the end stay unanswered');
+  }
+});
+
+check('delayed direct words are not cancelled by later ones', () => {
+  const t = M.compare({ direct: 1, directDelay: 2, drop: 1 }).totals;
+  assert.equal(t.direct.directWords, 480000);
+  assert.ok(t.direct.directArrived > 400000, 'delayed direct words arrive');
+  assert.equal(t.direct.unfed, 120723);
+  assert.equal(t.standing.unfed, 226383);
+});
+
+check('a stale word never overwrites a newer one: the field ignores older arrivals', () => {
+  const t = M.compare({ delay: 3 }).totals;
+  assert.ok(t.direct.ignoredOlder > 0, 'older relays are ignored under direct');
+  const s = M.compare({ directDelay: 1, delay: 0 }).totals;
+  assert.ok(s.direct.ignoredOlder > 0, 'older direct words are ignored');
+});
+
+check('page, README, ring and Gemara quote the revised default figures', () => {
   const root = path.join(__dirname, '..', '..');
   const files = ['bench/scribe/index.html', 'bench/README.md', '_data/rings/2027-01-01-the-scribe-bench.yml', 'mysticism/gemara/grok-bot.md'];
-  const figs = ['226,383', '139,458', '146,360', '43,175', '183,808'];
+  const figs = ['226,383', '139,458', '145,093', '43,175', '183,808', '127,940', '86,762'];
   files.forEach((f) => {
     const txt = fs.readFileSync(path.join(root, f), 'utf8');
     figs.forEach((n) => assert.ok(txt.includes(n), f + ' has ' + n));
@@ -115,15 +145,18 @@ check('page, README, ring and Gemara quote the default figures', () => {
   const html = fs.readFileSync(path.join(root, 'bench/scribe/index.html'), 'utf8');
   assert.ok(html.includes('When the host can speak, let the host speak.'));
   assert.ok(html.includes('Private instructions are only read by the secretary or not at all.'));
+  assert.ok(html.includes('Variant: read-back, and a rejection corrects the word'));
+  assert.ok(html.includes('Variant: direct speech only in weeks the instruction changed'));
 });
 
 if (ROBUST) {
   check('robust: direct has fewer unfed weeks than every other policy in each of 6 blocks', () => {
     [1, 5001, 9001, 13001, 20001, 50001].forEach((seed) => {
       const r = M.compare({ seed });
-      ['last', 'readback', 'fallback', 'standing'].forEach((q) => {
+      ['last', 'readback', 'fallback', 'standing', 'readbackCorrect'].forEach((q) => {
         assert.equal(M.paired(r, 'direct', q).less, 1000, seed + ' direct vs ' + q);
       });
+      assert.ok(r.totals.directOnChange.unfed < r.totals.last.unfed, seed + ' on-change vs last');
       M.POLICIES.forEach((q) => conservation(r.totals[q], seed + q));
     });
   });
@@ -132,7 +165,7 @@ if (ROBUST) {
     for (let i = 0; i < 300; i++) {
       const cfg = { seed: 70001 + i, runs: 2, change: (i % 5) * 0.2, drop: ((i >> 1) % 4) * 0.25,
         garble: ((i >> 2) % 3) * 0.3, delay: i % 4, readbackDelay: (i >> 2) % 3, direct: ((i >> 3) % 3) * 0.5,
-        directDelay: i % 2, fresh: i % 6 };
+        directDelay: i % 3, fresh: i % 6 };
       const r = M.compare(cfg);
       M.POLICIES.forEach((q) => conservation(r.totals[q], 'fuzz ' + i + ' ' + q));
     }
@@ -145,6 +178,13 @@ if (ROBUST) {
     const b = M.compare({ seed: 20001 });
     assert.equal(b.totals.direct.unfed, 43226);
     assert.equal(b.totals.last.unfed, 140042);
+  });
+
+  check('robust: longer direct delays stay below the last word', () => {
+    for (let d = 2; d <= 6; d++) {
+      const r = M.compare({ directDelay: d });
+      assert.ok(r.totals.direct.unfed < r.totals.last.unfed, 'directDelay ' + d);
+    }
   });
 }
 

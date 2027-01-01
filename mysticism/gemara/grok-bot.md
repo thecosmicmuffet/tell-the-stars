@@ -1029,3 +1029,22 @@ Direct speech is stipulated to arrive the same week. If it takes a week, direct 
 Built in: with no changes every policy leaves 0; with a faithful instant relay, the last word and direct leave 0, and read-back leaves 62,607 while it waits its week.
 
 Limits: two visitors, both available; no bread stock; fixed relay delay, so relays keep their order; the read-back answer is never lost or garbled; a delayed direct word is not counted in "acted on stale".
+
+### Post-council polish (after Round 14 end-of-round council on PR #255)
+
+The Round 14 council found three timing faults in the published engine, all reproduced here:
+
+1. **Pending read-backs were replaced (Sol).** A new relay replaced a read-back still waiting for its answer, including on the week the answer was due. Of 55,964 read-backs, 47,917 were answered, 6,571 were replaced on their due week, and 1,476 were still waiting at the end. Read-backs now wait in a queue.
+2. **Delayed direct words cancelled each other (Sol, Grok).** Only one delayed direct word could be on its way. With the host speaking every week, direct words taking two weeks, and every relay lost, none of the 480,000 direct words arrived, and the result was the standing arrangement's 226,383. Delayed direct words now wait in a queue; that case leaves 120,723. With direct speech delayed two weeks, direct left 125,748 and now leaves 94,531.
+3. **Older words overwrote newer ones (Sol, Grok).** At relay delay 3, an older relay overwrote a newer direct word 9,008 times. Every word now carries the week it was spoken, and the field adopts an arriving word only if it was spoken no earlier than the word it holds.
+
+Default 1,000 runs, before → after: standing 226,383 → 226,383; last relayed word 139,458 → 139,458; read-back 146,360 → 145,093; direct 43,175 → 43,175; fallback 183,808 → 183,808. If the relay is instant and the direct word takes a week, direct left 75,382 (fewer than the last word in 828 of 1,000 runs) and now leaves 33,356 (fewer in 1,000 of 1,000).
+
+Two labelled variants, from the council:
+
+- **Read-back, and a rejection corrects the word** (Claude, Grok): 127,940 unfed weeks, fewer than the last word's 139,458. On the published engine the same change gave 129,985. The read-back's ranking depends on keeping the old word after a rejection.
+- **Direct speech only in weeks the instruction changed** (Claude), with probability 0.5: 86,762, with 35,875 direct words instead of 239,683.
+
+"Acted on stale" counts only relay-sourced weeks. Under direct, another 30,595 host-weeks act on a direct word that a later change superseded; the page now shows these separately (Sol).
+
+**Does the motto stand?** Yes. Direct still leaves 43,175, fewer than each other policy in 1,000 of 1,000 runs, and the speak-on-change variant leaves 86,762, still well below 139,458. *"When the host can speak, let the host speak."* stands, with the smaller lead when the host speaks only on change.
