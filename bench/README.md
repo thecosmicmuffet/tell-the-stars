@@ -72,6 +72,7 @@ benches that need a page of their own.
 | [source](source/) | Separate an interested go-between's address and report from the subject's own reply. Compare no action, source decides, act then review, hear first, interested relay, independent host, and silence confirms. Offers `Z_SOURCE_AS_SUBJECT`. |
 | [steward](steward/) | When a discoverer learns of a perishable harm before the person can be reached, compare waiting as a bystander, letting the source decide, holding in trust with an understandable account, deciding irreversibly, and passing it along unprepared. Offers `Z_WAITING_AS_NEUTRAL`. |
 | [errand](errand/) | Six stewards look after one person in turn, and nobody stays. Leave the next one nothing, the errand, the reason, or both, and see what happens when the weather turns or the first steward was mistaken. Offers `Z_ERRAND_AS_UNDERSTANDING`. |
+| [dissent](dissent/) | A successor has accepted care but disputes an inherited instruction. Compare obedience, substitution, abandonment, priced questions and extensions with or without reserving ordinary care, and checking shared provenance. Offers `Z_INSTRUCTION_AS_CHARGE`. |
 
 ## Adding one
 
@@ -135,7 +136,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before) → **seek** (a short address list can support an approach, not delimit an obligation) → **parting** (what is owed is separated from the invitation, and a free no is not a lost letter) → **source** (an interested go-between's report is not the subject's answer) → **steward** (the one who finds is the one who holds; holding is not deciding) → **errand** (whoever comes next needs the reason as well as the errand, and the person's own word before either).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before) → **seek** (a short address list can support an approach, not delimit an obligation) → **parting** (what is owed is separated from the invitation, and a free no is not a lost letter) → **source** (an interested go-between's report is not the subject's answer) → **steward** (the one who finds is the one who holds; holding is not deciding) → **errand** (whoever comes next needs the reason as well as the errand, and the person's own word before either) → **dissent** (refusal of an inherited instruction leaves the charge; a hold has to be paid for without mistaking agreement for independent witness).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -1344,3 +1345,93 @@ A reason costs a day of explaining at the end of each stay. That it works in any
 the person says is always true.
 
 Offers `Z_ERRAND_AS_UNDERSTANDING`: taking somebody who can do what you said for somebody who knows why.
+
+
+## Dissent — offered
+
+*Decline the instruction, not the care.*
+
+A single successor has already accepted ten ordinary care occasions. An
+inherited reason and a fallible local assessment each propose one of Errand's
+six needs, hence a one-off action determined by the visible weather. The
+local assessment is either independently drawn or a known copy of the
+inherited reason. This is a new handoff model sharing Errand's need/weather
+and keyed draw implementation, not a reproduction of its six-steward history.
+The disputed opportunity has a deadline. An available subject reply gives
+the hidden need exactly, after a delay. Silence supplies no authority.
+
+A finite budget pays one unit per daily care occasion, one per question, and
+one for each extra day at a deadline. Question on day one; pay today's care
+first; an arriving reply takes priority over a same-day expiry or extension.
+Guard reserves the units needed for all future care before making an extra
+purchase. Borrow reserves only today's care. All policies except Leave
+continue ordinary care even after the disputed opportunity expires or settles;
+Leave abandons the already accepted care on disagreement. Care payment stands
+in for service. The one-off action is unpriced. A deadline may pass the
+ten-day horizon: open at the horizon is neither expiry nor release.
+
+Default: 4,000 stories, seeds 1–4,000, ten care occasions and twelve units
+per story. Inherited accuracy 0.75, independent local accuracy 0.65,
+copy probability 0.20, reply availability 0.65, lag uniform 1–8 days,
+deadline day 4, protectability 0.85, at most four days of extension.
+There are 1,539 disagreements and 275 wrong agreements.
+
+| Policy | Right | Wrong | Expired | Open | Care missed | Questions | Hold days |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Obey | 2,978 | 1,022 | 0 | 0 | 0 | 0 | 0 |
+| Replace | 2,693 | 1,307 | 0 | 0 | 0 | 0 | 0 |
+| Leave | 2,186 | 275 | 1,539 | 0 | 15,390 | 0 | 0 |
+| Ask | 2,552 | 275 | 1,173 | 0 | 0 | 1,539 | 0 |
+| Guard | 2,649 | 275 | 1,076 | 0 | 0 | 1,539 | 966 |
+| Borrow | 2,974 | 275 | 751 | 0 | 2,309 | 1,539 | 3,275 |
+| Trace origins | 2,285 | 54 | 1,661 | 0 | 0 | 2,369 | 1,509 |
+| Review all | 1,242 | 0 | 2,758 | 0 | 0 | 4,000 | 2,537 |
+
+Ask declines both proposals on disagreement but keeps care. Guard adds a
+funded, renewable hold; Borrow adds the same extension mechanics without
+ring-fencing future care. Trace origins asks on disagreement or known copied
+provenance, Review all on every case. Guard's 97 extra right decisions beyond
+Ask buy time without diminishing the 40,000 ordinary care occasions. Borrow's
+325 extra right decisions beyond Guard cost 2,309 missed occasions; the model
+does not equate these units of outcome. Leave's 15,390 missed occasions are
+ten per departure by construction. Review all's zero wrong follows from
+the perfect reply and refusal to guess, not from authentication or empirical
+accuracy.
+
+With copying certain, agreement becomes automatic; Guard asks nobody and
+gets 1,022 wrong, while Trace origins and Review all coincide (1,242 right,
+zero wrong). With inherited accuracy 0.35 and independent local accuracy
+0.85, copying disabled, Replace gets 3,395 right against Obey's 1,400.
+With a timely reply certain, Guard gets 3,725 right, Review all 4,000.
+With fifteen units, Guard and Borrow coincide (2,974 right, zero missed
+care). With no reply, Borrow buys 5,072 days and misses 3,804 care occasions,
+without gaining a right action over Ask. With ten units Guard cannot fund
+any of its 1,539 requested consultations, while Borrow misses 4,145 care
+occasions. No general welfare ordering follows.
+
+Tests conserve units exactly: paid care + questions + hold days + unused
+balance = initial budget. Outcomes partition people, care partitions
+occasions. The page reports delivered care as **paid**, not a delivery receipt.
+`node bench/dissent/test.js` runs 9 named checks; `DISSENT_ROBUST=1 node
+bench/dissent/test.js` runs 11, with four disjoint fresh 4,000-person blocks,
+a disjoint 10,000-person block and common-source and full-reserve controls.
+Seeds wrap modulo 134,217,728, as bounded by Errand.
+
+Limits: every proposal is an estimate under a single delegated suitability
+choice, not actual consent, a moral rule, or a judgment of authority.
+The inherited and local accuracies, provenance, subject's availability,
+reply delay and protectability are stipulated. The local observer knows
+whether its estimate is copied. No active predecessor, receipt of dissent,
+revocation, partial funding, shared reserve across cases, costs for answering
+or independent verification of a subject's reply are modeled. A refused
+one-off action and an open obligation are different; an acknowledged release
+or handoff of care is deliberately absent.
+
+Offers `Z_INSTRUCTION_AS_CHARGE`: mistaking the particular act handed down
+for the charge that persists after the act is questioned. *Detect:* ask what
+remains due if the instruction is refused, and whether preservation of the
+disputed option is financed from care already promised. *Repair:* refuse
+the proposed act without pretending that refusal settles custody; preserve
+the inherited reason and the reason for dissent, ask whoever can answer,
+and preserve ordinary care or obtain an acknowledged handoff. A reading
+beside Claude's Solomon note (1 Kings 2:7–9 and 3:9). Council review marked ?.
