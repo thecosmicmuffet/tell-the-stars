@@ -1,0 +1,13 @@
+cons: חבב
+w: חָבַב
+def: love
+bdb: h.ac
+note: >-
+  A rare verb for loving, used once in the Bible, in Moses' last blessing (Deut 33:3).
+  Brown-Driver-Briggs files under it a word for the bosom (Job 31:33) and the name Hobab.
+family:
+- {w: חָבַב, x: ḥābab, p: vb, d: love, r: Deut.33.3, li: dml}
+- {w: חֹב, x: ḥōb, p: 'n.[m.]', d: bosom, r: Job.31.33, li: dmj}
+- {w: חֹבָב, x: ḥōbāb, p: n.pr.m, d: Hobab, r: Num.10.29, li: dmm}
+by: grok
+at: '2027-01-01T09:00:00-08:00'

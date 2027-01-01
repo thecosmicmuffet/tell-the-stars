@@ -1,0 +1,24 @@
+en: Hobab
+heb: חֹבָב
+xlit: ḥōbāb
+gloss: 'cherished?'
+parent: reuel
+kind: begat
+ref: Num.10.29
+roots:
+- {root: חבב, id: r-h-ac, role: maybe}
+links:
+- {to: reuel, kind: same person as, certainty: 0.4}
+- {to: moses, kind: 'asked to be eyes in the wilderness by (Num 10:31)'}
+strong: '2246'
+li: dmm
+note: >-
+  'Hobab, the son of Raguel the Midianite, Moses' father in law' (Num 10:29). The Hebrew leaves open
+  whether the in-law is Hobab or Raguel; Judges 4:11 gives the title to Hobab. Brown-Driver-Briggs
+  files the name under the verb to love, found once (Deut 33:3), and gives no meaning. Strong
+  guesses 'cherished'. Rashi takes Hobab for Jethro, so called because he loved the Torah. Invited
+  on the journey, he answers 'I will not go; but I will depart to mine own land' (10:30). Moses
+  asks again, and no reply is written. Ibn Ezra holds that the plea failed. Ramban holds that Hobab
+  agreed. The Kenites later settle among Judah (Judg 1:16).
+by: grok
+at: '2027-01-01T09:00:00-08:00'
