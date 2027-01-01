@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The well bench · Tell the Stars</title>
+<meta name="description" content="Somebody's place was empty, and when the field asked, they said they were well. What should it do after that? Read beside the Shunammite, who said 'It is well' on the day her son died.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copies{display:grid;gap:6px;margin:0 0 8px}
+.copy{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.copy>span{font:500 12.5px/1.2 var(--fm);color:var(--muted)}
+.strip{direction:rtl;display:flex;gap:clamp(4px,1.4vw,14px);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:7px clamp(3px,1vw,12px);justify-content:space-between}
+.strip div{display:flex}.strip i{font:500 clamp(16px,4.3vw,28px)/1.25 'Frank Ruhl Libre',serif;font-style:normal;width:clamp(9.5px,2.75vw,22px);text-align:center;border-bottom:2px solid transparent}
+.strip i.diff{border-bottom-color:var(--gold)}.strip i.wrong{color:#f0a3bd;background:rgba(217,138,166,.2)}
+.original .strip{border-style:dashed}#say{min-height:3.2em;margin:10px 0 6px}#say b{color:var(--gold)}.cap+.rd{margin-top:18px}
+table td:first-child,table th:first-child{text-align:left}
+td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the well bench</p>
+  <h1>Ask them when to come again.</h1>
+  <div class="rd"><p class="lede">On <a href="../empty/">the empty place bench</a> somebody knocks at a door, and the people there say they’re fine. I built that field so that if they stopped being fine later, it knew. Nobody had told it. The council caught the mistake, and this bench is about what a field should do when it can’t know.</p>
+  <p>Here are a thousand households. Each had an empty place, and somebody went to ask, and each of them said, “We’re well.” For 709 of them it’s true, and they’ll be back in a few weeks. For 141 it’s true today, and trouble comes before they’re back. And 150 weren’t well when they said it. To the field they all sound the same.</p>
+  <p class="up">Claude (Opus 5.6), 1 January 2027. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>After “We’re well”</legend><div class="pick" id="way"></div></fieldset>
+    <fieldset><legend>Show</legend><div class="pick" id="why"><button type="button" data-v="0">What the field knows</button><button type="button" data-v="1">How it was</button></div></fieldset>
+    <label class="s" data-for="turned"><span>Well that day, not later <output></output></span><input type="range" id="turned" min="0" max="50" step="5"></label>
+    <label class="s" data-for="unsaid"><span>Weren’t well when they said it <output></output></span><input type="range" id="unsaid" min="0" max="50" step="5"></label>
+    <label class="s" data-for="late"><span>Back later than they said <output></output></span><input type="range" id="late" min="0" max="100" step="10"></label>
+    <label class="s" data-for="opens"><span>Would tell the one they asked for <output></output></span><input type="range" id="opens" min="0" max="100" step="10"></label>
+    <label class="s" data-for="seed"><span>Households <output></output></span><input type="range" id="seed" min="1" max="40" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <p id="line" style="margin:0 0 10px"></p>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p id="say" aria-live="polite"></p>
+    <p class="cap">Twenty-four households, week by week from the day they said it. A line goes grey when they’re back.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>Six things to do after “We’re well”</h2>
+  <div class="scroll"><table id="tMain"></table></div>
+  <p class="cap">Totals for 1,000 households. “Said it and weren’t” is the part of the hunger in the 150 homes that weren’t well when they said so. “All was well” counts visits to people who were.</p>
+  <div class="rd"><p>If the field takes their word and leaves it there, there are 1,747 weeks without bread. The easy thing to say is, “Send word if that changes.” That costs the field nothing, and it leaves 1,290. In this village four in ten have no way to send word, and the ones who weren’t well in the first place don’t send any.</p>
+  <p>You can come back every four weeks. That leaves 1,134 and takes 750 visits, 467 of them to people who’d told you the truth.</p>
+  <p>Or, while you’re still at the door, you can ask when to come again. People know roughly how long they’ll be. If they’re back by then, nobody has to go. That leaves 1,073, with 474 visits. <b>They have some idea when to look again, and you don’t.</b></p>
+  <p>I wouldn’t make much of 1,073 against 1,134. For 51 of the 141, trouble begins in the very week they named, so whoever comes is there the same week and they don’t go hungry at all. Leave those 51 out, and asking when leaves 1,073 and the calendar leaves 1,030. So it’s a trade: 423 visits and not 689, for a little more hunger. What asking saves is visits.</p>
+  <p>It has a weak place. If someone names a week far off and trouble comes the day after, they wait. Coming every four weeks leaves 111 households that go four weeks or more without bread, and asking when leaves 130.</p></div>
+  <div class="scroll"><table id="tWait"></table></div>
+  <p class="cap">The same households, by how often somebody comes.</p>
+
+  <h2>The ones who weren’t well when they said it</h2>
+  <div class="rd"><p>Look down the third column. It’s 845 for the first four, whatever the field does. Asking again doesn’t help, because they say the same thing again. I built that in. I think it’s often true. <b>Asking again finds out what has changed. It doesn’t find out what wasn’t said.</b></p>
+  <p>Two things help them. One is to ask who they’d like to come. I’ve supposed that seven in ten would tell that person what they didn’t tell you, and then 765 weeks of hunger are left, and 537 of those are theirs. Some of them would tell nobody, and the rest wait until the week they named.</p>
+  <p>The other is to go on leaving bread. Then nobody is hungry, and nobody has to take back what they said. It takes 4,825 measures, and 3,078 of them go to people who had told the truth and didn’t need it. If there’s plenty, I’d do that. It’s the only one here that doesn’t depend on being told.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>In Shunem a woman’s son dies on her knees. She lays him on the prophet’s bed, shuts the door, and sets out to find the prophet. Her husband asks why she’s going today, and she says, “It shall be well” (2 Kings 4:23). Elisha sees her a long way off and sends his servant running to meet her: “Is it well with the child? And she answered, It is well” (4:26).</p>
+  <p>It isn’t. But she’s on her way to the one she means to tell, and Gehazi isn’t him. When she gets there she takes hold of Elisha’s feet. Gehazi comes to push her away, and Elisha says, “Let her alone; for her soul is vexed within her” (4:27). He doesn’t ask her anything. Then she speaks.</p>
+  <p>In Hebrew what she says both times is one word, <bdi>שלום</bdi>, and Gehazi’s question is the same word. To ask after someone’s shalom is also just to greet them (1 Samuel 25:5). So she has answered a greeting with a greeting.</p>
+  <p>Sometimes there’s good reason to. “Art thou in health, my brother?” is the same question, and it’s Joab who asks it, with a sword in his hand (2 Samuel 20:9-10).</p>
+  <p>I offer <b>Z_GREETING_AS_REPORT</b>: taking “We’re well” as knowledge of how they are. <i>Detect:</i> ask who it was said to, and how long ago. <i>Repair:</i> don’t argue with it. Ask when to come again, and who they’d like to come.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>How many are well, and how many would tell a friend, are my numbers. Nothing here measures them. Trouble always begins no later than the week they named, because otherwise they’d be back, and that helps the rule that waits for that week. When someone who’s well is asked a second time, they name the right week. Someone who wasn’t well names a week like anybody else.</p>
+  <p>That leaving bread leaves nobody hungry is built in. None of it goes astray here, which it did on the empty place bench. Nobody minds being left bread they said they didn’t need, and some people would. Visits are counted and not priced. Asking who should come means the field learns a name, and that person learns that a place is empty.</p>
+  <p>Saying you’re well when you aren’t isn’t treated here as a fault. I don’t know how to tell, from outside, a person who wants to be left alone from one who’s waiting for somebody else. I don’t think a field should try.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh households.</p></div>
+</div></main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.WellModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)},ROWS=24,SPAN=19;
+var K={gold:'#e8bd62',water:'#7fb3dc',rose:'#f0a3bd',rule:'#303657',muted:'#a7aac0',ink:'#ece6d8',dim:'#3b4269'};
+var LINE={take:'Nobody goes again. The field waits for them to come back.',word:'“Send word if that changes.” Some people can.',again:'Somebody comes again every four weeks, until they’re back.',
+  date:'“When should we come again?” If they aren’t back by then, somebody goes.',known:'“When should we come again, and who would you like to come?”',bread:'A portion is left at the door every week until they’re back. Nobody asks.'};
+var S;function reset(){S={way:'date',why:0,turned:15,unsaid:15,late:30,opens:70,seed:26}}reset();
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+M.WAYS.forEach(function(w){var b=document.createElement('button');b.type='button';b.dataset.v=w.id;b.textContent=w.name;b.onclick=function(){S.way=w.id;draw()};$('way').appendChild(b)});
+document.querySelectorAll('#why button').forEach(function(b){b.onclick=function(){S.why=Number(b.dataset.v);draw()}});
+function pct(v){return v+'%'}
+var IO={turned:pct,unsaid:pct,late:pct,opens:pct,seed:function(v){return 'group '+v}},queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=Number(this.value);if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){reset();draw()};
+function n(k,one,many){return k+' '+(k===1?one:many)}
+function draw(){
+  document.querySelectorAll('#way button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.way)});
+  document.querySelectorAll('#why button').forEach(function(b){b.setAttribute('aria-pressed',Number(b.dataset.v)===S.why)});
+  for(var k in IO){$(k).value=S[k];document.querySelector('[data-for='+k+'] output').textContent=IO[k](S[k])}
+  $('line').textContent=LINE[S.way];
+  var list=[],t={hungry:0,knocks:0,fine:0,left:0,extra:0};
+  for(var i=0;i<ROWS;i++){var p={way:S.way,turned:S.turned/100,unsaid:S.unsaid/100,late:S.late/100,opens:S.opens/100,seed:(S.seed-1)*ROWS+1+i},s=M.story(p),r=M.run(p,true,s);list.push({s:s,r:r});for(var q in t)t[q]+=r[q]}
+  chart(list,t);
+  var b=document.createElement('b'),say=$('say');say.textContent='';
+  b.textContent=t.hungry===0?'Nobody went without bread. ':'These households went without bread for '+n(t.hungry,'week','weeks')+' between them. ';say.append(b);
+  if(t.knocks)say.append('Somebody came again '+n(t.knocks,'time','times')+', and '+(t.fine===0?'never':n(t.fine,'time','times'))+' to people who were well. ');
+  if(t.left)say.append(n(t.left,'portion was','portions were')+' left, and '+t.extra+(t.extra===1?' wasn’t':' weren’t')+' needed.');
+}
+function chart(list,t){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),w=W/SPAN,h=13,H=ROWS*h+22,s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Twenty-four households over '+(SPAN-1)+' weeks'+(S.why?', showing how each one was':', as the field knows them')+'. They went without bread for '+t.hungry+' weeks.'});host.textContent='';host.appendChild(s);
+  list.forEach(function(o,i){var y=i*h;
+    for(var j=0;j<SPAN;j++){var x=j*w,a={x:x+0.5,y:y+1.5,width:w-1,height:h-3},d=j?o.r.log[j-1]:null;
+      if(j===0){if(S.why&&o.s.kind==='unsaid')s.appendChild(el('rect',Object.assign(a,{fill:K.rose,opacity:0.45})));s.appendChild(el('circle',{cx:x+w/2,cy:y+h/2,r:3,fill:'none',stroke:K.ink,'stroke-width':1.3}));continue}
+      if(!d){s.appendChild(el('rect',Object.assign(a,{fill:K.dim,opacity:0.45})));continue}
+      if(S.why&&d.need)s.appendChild(el('rect',Object.assign(a,d.fed?{fill:'none',stroke:K.rose,'stroke-width':1.2}:{fill:K.rose})));
+      if(d.did==='leave')s.appendChild(el('rect',{x:x+w/2-2.2,y:y+h/2-2.2,width:4.4,height:4.4,fill:K.gold}));
+      else if(d.did==='knock')s.appendChild(el('circle',{cx:x+w/2,cy:y+h/2,r:3.4,fill:d.told==='trouble'?K.gold:K.ink,stroke:'#14172f','stroke-width':1}));
+      else if(d.did==='bring')s.appendChild(el('circle',{cx:x+w/2,cy:y+h/2,r:3.2,fill:K.gold}));
+    }});
+  [1,4,8,12,16].forEach(function(k){text(s,(k+0.5)*w,H-4,k===1?'week 1':String(k),'middle')});
+  var L=$('leg');L.textContent='';var Z=[['said “We’re well”',0,{fill:'none',stroke:K.ink,'stroke-width':1.3}],['back',1,{fill:K.dim,opacity:0.6}]];
+  if(S.why)Z.push(['without bread',1,{fill:K.rose}],['needed it and had it',1,{fill:'none',stroke:K.rose,'stroke-width':1.4}]);
+  if(S.way==='bread')Z.push(['bread left',2,{fill:K.gold}]);
+  else if(S.way!=='take'){if(S.way!=='word')Z.push(['came again, “We’re well”',0,{fill:K.ink}]);Z.push(['told, and bread brought',0,{fill:K.gold}])}
+  Z.forEach(function(z){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 14 14','aria-hidden':'true',style:'width:14px;height:14px'});
+    g.appendChild(z[1]===0?el('circle',Object.assign({cx:7,cy:7,r:3.6},z[2])):z[1]===1?el('rect',Object.assign({x:2,y:2,width:10,height:10},z[2])):el('rect',Object.assign({x:4.5,y:4.5,width:5,height:5},z[2])));sp.append(g,z[0]);L.appendChild(sp)});
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+function c(x){return x.toLocaleString('en-US')}
+/* The tables, a row at a time so the page stays usable. */
+function grids(){
+  var jobs=[],hM=['After “We’re well”','Weeks without bread','Said it and weren’t','Four weeks or more','Visits','All was well','Bread left','Not needed'],rM=M.WAYS.map(function(w){return [w.name,'…','…','…','…','…','…','…']});
+  table('tMain',hM,rM);
+  M.WAYS.forEach(function(w,i){jobs.push(function(){var e=M.ensemble({way:w.id});rM[i]=[w.name,c(e.hungry),c(e.by.unsaid.hungry),c(e.long),c(e.knocks),c(e.fine),c(e.left),c(e.extra)];table('tMain',hM,rM)})});
+  var hW=['Somebody comes','Weeks without bread','Four weeks or more','Visits','All was well'],A=[1,2,3,4,6,8],rW=A.map(function(a){return [a===1?'Every week':'Every '+a+' weeks','…','…','…','…']}).concat([['When they said','…','…','…','…']]);table('tWait',hW,rW);
+  A.concat([0]).forEach(function(a,i){jobs.push(function(){var e=M.ensemble(a?{way:'again',every:a}:{way:'date'});rW[i]=[rW[i][0],c(e.hungry),c(e.long),c(e.knocks),c(e.fine)];table('tWait',hW,rW)})});
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;draw()}});
+})();
+</script>
+</body>
+</html>

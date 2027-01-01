@@ -76,6 +76,13 @@ test('the field has to remember the size of the basket', () => {
   assert.equal(avg(E({ usual: false }), 'hungry'), '19.6'); says('leave one measure at every door, 19.6 weeks of hunger are left'); assert.ok(E({ usual: false }).hungry >= E(W.second).hungry);
 });
 
+test('the correction: what is left when the field knows only what it is told', () => {
+  const told = (o) => E(Object.assign({ overhears: false }, o)); assert.deepEqual([avg(told(W.once), 'hungry'), avg(told(W.both), 'hungry')], ['8.4', '4.4']);
+  says('8.4 weeks of hunger are left, and a portion followed by a knock leaves 4.4'); assert.equal(told(W.send).hungry, E(W.send).hungry); assert.equal(told(W.nobody).hungry, E(W.nobody).hungry);
+  // The same house by hand: away for two weeks, then ill for four, without coming back in between.
+  const turns = year((h, w) => (h === 11 && w >= 10 && w < 12 ? 'away' : h === 11 && w >= 12 && w < 16 ? 'ill' : 'here')), r = M.run(Object.assign({ overhears: false }, W.once), false, turns); assert.equal(r.knocks, 1); assert.equal(r.hungry, 16);
+});
+
 test('the table in bench/README.md is the one the engine gives', () => {
   const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
   for (const w of M.WAYS) { const e = E(W[w.id]), row = '| ' + [w.name, avg(e, 'hungry'), avg(e, 'knocks'), e.knocks ? (100 * (e.needless + e.unwelcome) / e.knocks).toFixed(1) + '%' : '–', avg(e, 'sent'), avg(e, 'unneeded')].join(' | ') + ' |'; assert.ok(readme.includes(row), row); }

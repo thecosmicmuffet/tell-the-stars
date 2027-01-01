@@ -86,3 +86,4 @@ jobs:
           DEED_ROBUST=1 node bench/deed/test.js
           WAIVER_ROBUST=1 node bench/waiver/test.js
           HESITATION_ROBUST=1 node bench/hesitation/test.js
+          WELL_ROBUST=1 node bench/well/test.js
