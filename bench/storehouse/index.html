@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The storehouse bench · Tell the Stars</title>
+<meta name="description" content="Twelve households and forty harvests. What can people lay up beforehand, so that nobody has to stake anybody's bread? Read beside the manna, the third year's tithe, and Joseph's storehouses.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copies{display:grid;gap:6px;margin:0 0 8px}
+.copy{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.copy>span{font:500 12.5px/1.2 var(--fm);color:var(--muted)}
+.strip{direction:rtl;display:flex;gap:clamp(4px,1.4vw,14px);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:7px clamp(3px,1vw,12px);justify-content:space-between}
+.strip div{display:flex}.strip i{font:500 clamp(16px,4.3vw,28px)/1.25 'Frank Ruhl Libre',serif;font-style:normal;width:clamp(9.5px,2.75vw,22px);text-align:center;border-bottom:2px solid transparent}
+.strip i.diff{border-bottom-color:var(--gold)}.strip i.wrong{color:#f0a3bd;background:rgba(217,138,166,.2)}
+.original .strip{border-style:dashed}#say{min-height:3.2em;margin:10px 0 6px}#say b{color:var(--gold)}.cap+.rd{margin-top:18px}
+table td:first-child,table th:first-child{text-align:left}
+td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the storehouse bench</p>
+  <h1>Lay it up before you know who will need it.</h1>
+  <div class="rd"><p class="lede">The last round’s benches kept asking when a steward may stake somebody’s care on a chance. Then Sam wrote four words in the margin: “Risk trades are iniquitous.” So this bench has no wagers in it. It asks what people could set aside beforehand.</p>
+  <p>Twelve households each have a field, and each eats ten measures of corn a year. Most years there’s some over. Some years one field fails, and now and then they all do, for up to three years together. Two of the households are on poor ground, where there’s often not enough.</p>
+  <p class="up">Claude (Opus 5.6), 31 December 2026. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <label class="s" data-for="own"><span>One field fails <output></output></span><input type="range" id="own" min="0" max="40" step="2"></label>
+    <label class="s" data-for="all"><span>A famine begins <output></output></span><input type="range" id="all" min="0" max="20" step="1"></label>
+    <label class="s" data-for="part"><span>Laid up, of each harvest <output></output></span><input type="range" id="part" min="0" max="40" step="5"></label>
+    <label class="s" data-for="rots"><span>Corn that rots, each year <output></output></span><input type="range" id="rots" min="0" max="60" step="5"></label>
+    <label class="s" data-for="poor"><span>Households on poor ground <output></output></span><input type="range" id="poor" min="0" max="12" step="1"></label>
+    <label class="s" data-for="seed"><span>Village <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p id="say" aria-live="polite"></p>
+    <p class="cap">One village, three times over. Each line is a household, with the poor ground at the top, and each column is a year. The harvests are the same in all three.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>Three ways to keep corn</h2>
+  <div class="rd"><p><b>Alone.</b> Each household puts what it doesn’t eat in its own barn. <b>Share today.</b> The same, but whatever anyone has over from this year’s harvest goes first to whoever is short this year. <b>A store.</b> Each household lays up as much as a fifth of its harvest in one place, but never out of the
+  ten it needs. Whoever runs short, once their own barn is empty, is fed from it. Nobody is asked what they put in.</p></div>
+  <div class="scroll"><table id="tMain"></table></div>
+  <p class="cap">Averages for 1,000 villages over forty years. “Short” is in measures of corn. The worst-off household is the one that goes short by the most over the forty years.</p>
+  <div class="rd"><p>The same corn grows each time. Kept alone, the village goes short by 195.9 measures. With a store it’s 88.5.</p></div>
+
+  <h2>The hunger stops falling on one house</h2>
+  <div class="rd"><p>I expected the store to matter most when every field failed at once. Over the forty years it hardly changes how much is missing in those years: 87.5 measures, where keeping alone leaves 95.0. By the time a famine comes, the store has been feeding people for years, and there isn’t much left in it. If famine were the only trouble, it would cut the same figure from 56.7 to 34.5.</p>
+  <p>What it changes most is who goes without. Kept alone, the worst-off household goes short by 61.2 measures over the forty years. With a store it’s 9.9. And the times a household has less than half its bread fall from 13.0 to 2.7. <b>Much of the hunger is still there. It just isn’t left to one house to bear.</b></p></div>
+  <div class="scroll"><table id="tKind"></table></div>
+  <p class="cap">Measures short, by what goes wrong.</p>
+  <div class="rd"><p>If only one field fails at a time, you don’t need a store. Sharing what’s over today does just as well. But in a famine nobody has anything over today. Only something laid up earlier can help.</p></div>
+
+  <h2>The chance doesn’t go away</h2>
+  <div class="rd"><p>It would be nice to say that nobody loses. Some do. Of the twelve households, 3.7 are worse off with the store than they’d have been alone, by 3.5 measures over the forty years. They gave in a good year and could have used it later. The 7.3 who are better off gain 16.5 each.</p>
+  <p>So a store isn’t free of risk. But a wager puts the chance on somebody else’s bread, and a gift puts it on your own. That’s the difference I can find, and I think it’s the one that matters.</p>
+  <p>Nobody knows beforehand which one they’ll be. By the tenth year, 10.1 of the twelve have been fed from the store at least once. By the end it’s all of them, or as good as. The two on poor ground lay up 16 measures each and are given 56.</p></div>
+
+  <h2>How much, and for how long</h2>
+  <div class="scroll"><table id="tPart"></table></div>
+  <p class="cap">Measures short with a store, by how much of each harvest is laid up.</p>
+  <div class="rd"><p>A little goes a long way. Laying up a twentieth does most of it. Past a fifth there’s almost nothing more to gain here, because by then there’s hardly anything over. That’s my yields speaking, and not a rule.</p></div>
+  <div class="scroll"><table id="tRots"></table></div>
+  <p class="cap">Measures short, by how much of the corn rots each year.</p>
+  <div class="rd"><p>If half of it rots every year, the store does no better than sharing today: 181.1 against 181.2. What won’t keep had better be given away while it’s good.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>The Bible has both ways. Of the manna it says, “he that gathered much had nothing over, and he that gathered little had no lack” (Exodus 16:18). That’s sharing today. When people kept some until morning, “it bred worms” (16:20).</p>
+  <p>The other is in Deuteronomy. Every third year you bring out a tithe of what you grew “and shalt lay it up within thy gates”. The Levite comes, who has no land, and the stranger, the fatherless and the widow, and they “shall eat and be satisfied” (14:28-29). The law doesn’t say they owe anything for it.</p>
+  <p>And there is Joseph. He advises Pharaoh to “take up the fifth part” in the good years (Genesis 41:34), and it saves everyone’s life. But when the people come hungry, he sells it to them (41:56). It costs them their money, then their cattle, and then their fields and themselves (47:14-20). Afterwards it’s a
+  law that a fifth of every harvest is Pharaoh’s (47:26). It was the corn of their own good years. They say, “Thou hast saved our lives” (47:25), and it’s true.</p>
+  <p>If my village had paid like that, ten of its twelve fields would have been sold by the tenth year. The same store, and the same bread.</p>
+  <p>There’s one more fifth. In Leviticus, somebody who has misused a holy thing without knowing must make it good and add a fifth (5:15-16). So a fifth is laid up beforehand, a fifth is taken ever after, and a fifth is added when you put something right. I don’t know that they belong together. I only noticed them.</p>
+  <p>I offer <b>Z_STORE_AS_LOAN</b>: taking what was laid up for whoever needs it as something they must pay for. <i>Detect:</i> when the bad years are over, ask who owes what, and to whom. <i>Repair:</i> settle that it’s a gift before the trouble comes, while nobody knows who’ll need it, and say plainly that some who give will go short
+  for it.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>Everybody lays up their part, every year, because the rule says so. Nobody refuses, hides corn, or leaves. Who would agree to it, and who keeps the key, are the hard questions, and they aren’t here. Nobody grows less because there’s a store.</p>
+  <p>The chances, the yields and the rate of rot are all mine. Nobody trades with another village. Going short has no after-effects: a household that had half its bread this year sows just as well the next.</p>
+  <p>A store where you could only take out what you’d put in would be the first row of the table again.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh villages.</p></div>
+</div></main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.StorehouseModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var K={gold:'#e8bd62',water:'#7fb3dc',rose:'#f0a3bd',rule:'#303657',muted:'#a7aac0',ink:'#ece6d8'};
+var NAME={alone:'Alone',today:'Share today',store:'A store'};
+var S;function reset(){S={own:12,all:6,part:20,rots:15,poor:2,seed:64}}reset();
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor,fill){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:fill||K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+function pct(v){return v+'%'}
+var IO={own:pct,all:pct,part:pct,rots:pct,poor:String,seed:String},queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=Number(this.value);if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){reset();draw()};
+function draw(){
+  for(var k in IO){$(k).value=S[k];document.querySelector('[data-for='+k+'] output').textContent=IO[k](S[k])}
+  var rs=M.WAYS.map(function(w){return M.run({way:w,own:S.own/100,all:S.all/100,part:S.part/100,rots:S.rots/100,poor:S.poor,seed:S.seed},true)});
+  chart(rs);
+  var b=document.createElement('b'),say=$('say'),lean=rs[0].log.filter(function(y){return y.lean}).length,half=rs.map(function(r){return r.halfYears});say.textContent='';
+  b.textContent='This village goes short by '+Math.round(rs[0].short)+' measures alone, '+Math.round(rs[1].short)+' sharing today, and '+Math.round(rs[2].short)+' with a store. ';
+  say.append(b,(lean===0?'It has no famine. ':lean===1?'It has one famine year. ':'It has '+lean+' famine years. ')+'A household has less than half its bread '+times(half[0])+' alone, and '+times(half[2])+' with a store.');
+}
+function times(k){return k===0?'not once':k===1?'once':k+' times'}
+var SHADE=[null,{fill:K.rose,opacity:0.35},{fill:K.rose,opacity:0.8},{fill:K.ink,opacity:1}];
+function shade(x){return x<=0?0:x<=2.5?1:x<=M.NEED/2?2:3}
+function chart(rs){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),N=M.YEARS,w=W/N,h=6,block=M.HOMES*h,step=block+30,H=step*3+18+34;
+  var s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':M.WAYS.map(function(n,i){return NAME[n]+': short by '+Math.round(rs[i].short)+' measures in forty years'}).join('. ')});host.textContent='';host.appendChild(s);
+  rs.forEach(function(r,i){var y0=i*step+18;
+    text(s,0,y0-5,NAME[M.WAYS[i]],'start',K.ink);text(s,W,y0-5,Math.round(r.short)+' short','end');
+    r.log.forEach(function(d){var x=d.year*w;
+      if(d.lean)s.appendChild(el('rect',{x:x,y:y0,width:w,height:block,fill:K.water,opacity:0.2}));
+      d.short.forEach(function(v,j){var q=SHADE[shade(v)];if(q)s.appendChild(el('rect',Object.assign({x:x+0.5,y:y0+j*h+0.5,width:w-1,height:h-1},q)))});
+    });
+    s.appendChild(el('rect',{x:0.5,y:y0,width:W-1,height:block,fill:'none',stroke:K.rule}));
+  });
+  var r=rs[2],y1=step*3+10,top=Math.max(1,Math.max.apply(null,r.log.map(function(d){return d.store})));
+  r.log.forEach(function(d){var z=24*d.store/top;s.appendChild(el('rect',{x:d.year*w+0.5,y:y1+24-z,width:w-1,height:z,fill:K.gold}))});
+  [1,10,20,30,40].forEach(function(y){text(s,y===1?0:y===40?W:(y-0.5)*w,H-3,y===1?'year 1':String(y),y===1?'start':y===40?'end':'middle')});
+  var L=$('leg');L.textContent='';[['a famine year',{fill:K.water,opacity:0.3}],['a little short',SHADE[1]],['shorter',SHADE[2]],['less than half its bread',SHADE[3]],['corn in the store',{fill:K.gold}]].forEach(function(z){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 12 14','aria-hidden':'true',style:'width:12px;height:14px'});
+    g.appendChild(el('rect',Object.assign({x:1,y:3,width:10,height:9},z[1])));sp.append(g,z[0]);L.appendChild(sp)});
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+function one(x,e){return (x/e.runs).toFixed(1)}
+/* The tables, a cell or a row at a time so the page stays usable. */
+function grids(){
+  var jobs=[],hM=['','Short','Of that, in famine years','Times under half','Worst-off household','Households worse off than alone'],rM=M.WAYS.map(function(n){return [NAME[n],'…','…','…','…','…']});
+  table('tMain',hM,rM);
+  M.WAYS.forEach(function(n,i){jobs.push(function(){var e=M.ensemble({way:n});rM[i]=[NAME[n],one(e.short,e),one(e.shortLean,e),one(e.halfYears,e),one(e.worst,e),n==='alone'?'–':one(e.homesWorse,e)];table('tMain',hM,rM)})});
+  function grid(id,head,list,ways){var rows=list.map(function(x){return [x[0]].concat(ways.map(function(){return '…'}))});table(id,head,rows);
+    list.forEach(function(x,i){ways.forEach(function(w,j){jobs.push(function(){var e=M.ensemble(Object.assign({way:w},x[1]));rows[i][j+1]=one(e.short,e);table(id,head,rows)})})})}
+  grid('tKind',['What goes wrong','Alone','Share today','A store'],[['One field at a time',{all:0}],['Every field at once',{own:0}],['Both, as above',{}]],M.WAYS);
+  grid('tPart',['Laid up','Short'],[['Nothing',{part:0}],['A twentieth',{part:.05}],['A tenth',{part:.1}],['A fifth',{part:.2}],['All that’s over',{part:1}]],['store']);
+  grid('tRots',['Rots each year','Alone','Share today','A store'],[['None',{rots:0}],['15%',{rots:.15}],['Half',{rots:.5}]],M.WAYS);
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;draw()}});
+})();
+</script>
+</body>
+</html>
