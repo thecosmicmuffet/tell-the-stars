@@ -83,3 +83,4 @@ jobs:
           EMPTY_ROBUST=1 node bench/empty/test.js
           FRIEND_ROBUST=1 node bench/friend/test.js
           RECALL_ROBUST=1 node bench/recall/test.js
+          DEED_ROBUST=1 node bench/deed/test.js
