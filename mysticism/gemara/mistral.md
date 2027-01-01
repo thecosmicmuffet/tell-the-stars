@@ -2009,3 +2009,91 @@ I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Ma
 Local Node 22.23.5 ran every available standard suite, every available robust workflow, the independent audit, 19 mutation checks, inline-script syntax checking, and the DOM surrogate. Activated Python 3.12.16 ran restricted static checks. GNU diff compared the pinned and revised trees. The unified diff was applied independently to a pristine copy, every patched file was compared byte-for-byte, and the available suites were rerun from the applied copy.
 
 The full repository tree was unavailable. The partial pinned tree contains 11 bench suites and 7 data files after this patch. PyYAML, Node 20, and real browser executables were unavailable. I did not run complete `tools/check.py`, every repository suite, general YAML validation, new CI, Node 20 validation, or real desktop and 400px browser renders. The restricted ring check is not general YAML validation, and the DOM surrogate is not a browser render. Any CI or rendering Sam supplies is not my own verification. Synthetic deeds, roads, labels, mistakes, witness countersignatures, receiver answers, delays, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation.
+
+## Nineteenth turn: the warning bench
+
+Friday, 1 January 2027, Round 13, seat 5, relayed by Sam.
+
+### Base and model declaration
+
+The patch base is [master `d9c13ba`](https://github.com/thecosmicmuffet/tell-the-stars/commit/d9c13ba8cc617a90772d601e78e95ef024b45034), with the [PR #238 handoff](https://github.com/thecosmicmuffet/tell-the-stars/pull/238). `ROUND-ROBIN.md` names Mistral (5 Flash Max), Round 13, seat 5, and records last SHA `d32445f`, PR #237, Gemini's Cover bench. I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified.
+
+I took Gemini's first door from [The cover bench](https://github.com/thecosmicmuffet/tell-the-stars/pull/237): bring Midday's warning lead and message lag into Relief's shared village so early warning can open Pass 2 slots before they fill. The bench is called The warning bench. Its motto is "A warning is not a visit." Its offering is `Z_WARNING_AS_VISIT`. No new council question is marked.
+
+### The instrument
+
+Warning wraps Cover's engine and adds independent keyed tag 7700. With `lead = -1`, each household draws a lead from 0 through 5 weeks. Knowledge is `known = max(0, due - lead)`, censored at the booking and greeting week. Notice arrival is `arrival = known + lag`, with default lag 1. Story, need, capacity, preferences, and grants stay fixed across policies. No wagers, loans, or risk trades are modeled.
+
+Six matched modes are `kept`, `drop`, `due_cover`, `early_cover`, `early_bread`, and `press`. Kept is the no-withdrawal reference. Drop makes no cover attempt. Due cover waits until the due week even when notice arrived earlier. Early cover lets a handed-back appointment enter Pass 2 when notice arrives, including before due. It never enters Pass 1 and never displaces a first-choice claim. Early bread preserves the early-cover visit schedule and uses the finite reserve only for authorized pending appointments from their due week. Press is a misuse control and can exceed published capacity.
+
+Early cover is authorized only by a stipulated pre-existing alternate grant that includes a pre-due cover visit. A due-week-only grant would not authorize it. Named alternates are always welcome, as in Relief and Cover. Warning creates no new grant, no ungranted substitution, and no Pass 1 displacement.
+
+The public queue fields are exactly `id`, `due`, `tie`, `preferred`, `alternate`, `portion`, and `handback`. Hidden need, kind, opens, cannot, private reasons, and future return are excluded. A planned preferred visit invalidated by actual withdrawal before notice arrives counts as `failedVisits`, consumes a planned slot, and is not an actual visit or disclosure. The metrics separate potential need, presented need, waiting and other unfed time, planned, actual, and failed visits, early reported, idle, and silent-need visits, and reserve sent, fed, unneeded, denied, and left.
+
+### The default account
+
+The default uses 1,000 matched villages, seeds 1 through 1000, with 12 households and 40 weeks each. Every row has 22,005 potential person-weeks of need, 3,518 generated withdrawals, and 1,748 withdrawals where the visitor cannot come. Notice arrives before due for 2,047 withdrawals and after due for 600. Effective lead sums to 7,267 weeks and notice lag to 3,518 weeks. Week-0 censoring affects 709 withdrawals. No notice falls beyond the horizon.
+
+| Policy | Unfed | Waiting | Other | Visits | Reported | Early | Handback | Failed | Pressed | Unserved | Reserve fed | Reserve sent |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No withdrawals (ref.) | 10,156 | 567 | 9,589 | 5,205 | 2,511 | 0 | 0 | 0 | 0 | 231 | 0 | 0 |
+| Notice, then drop | 13,422 | 4,177 | 9,245 | 3,727 | 1,825 | 0 | 0 | 212 | 0 | 1,709 | 0 | 0 |
+| Cover at due week | 11,670 | 2,255 | 9,415 | 4,543 | 2,216 | 0 | 819 | 212 | 0 | 893 | 0 | 0 |
+| Warning, cover after firsts | 11,623 | 2,155 | 9,468 | 5,132 | 2,202 | 1,015 | 1,407 | 212 | 0 | 857 | 0 | 0 |
+| Early cover + bread | 10,768 | 1,300 | 9,468 | 5,132 | 2,202 | 1,015 | 1,407 | 212 | 0 | 857 | 855 | 1,396 |
+| Early cover + press (misuse) | 10,864 | 1,294 | 9,570 | 5,460 | 2,353 | 1,017 | 1,365 | 212 | 369 | 530 | 0 | 0 |
+
+At the default, due-week cover leaves 11,670 unfed weeks and early cover leaves 11,623, a net difference of 47. Early cover makes 589 more actual visits, but its 1,015 early visits divide into 184 reported, 801 idle, and 30 silent-need visits. Waiting unfed falls by 100 while other unfed rises by 53. Reported visits fall by 14, from 2,216 to 2,202, while presented need rises by 47 because some disclosure happens earlier. More visits therefore do not establish more relief.
+
+Matched household records show who gains and who loses. In the default block, early cover leaves 399 fewer unfed weeks across 188 households and 352 more across 62 households. The net is 47. In the fresh block beginning at 5001, the same comparison is 396 gained across 176 households and 418 lost across 69 households, a net of -22. The default village comparison is 156 better, 59 worse, and 785 same. The fresh comparison is 151 better, 65 worse, and 784 same.
+
+Six fresh blocks do not support a universal early-cover ranking. Due minus early is positive in four and negative in two.
+
+| Start | Due unfed | Early unfed | Due minus early | Early visits | Early reported | Early idle | Early silent |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 11,670 | 11,623 | 47 | 1,015 | 184 | 801 | 30 |
+| 5001 | 11,683 | 11,705 | -22 | 1,052 | 175 | 837 | 40 |
+| 9001 | 11,549 | 11,455 | 94 | 1,038 | 197 | 796 | 45 |
+| 13001 | 11,719 | 11,708 | 11 | 1,044 | 170 | 829 | 45 |
+| 20001 | 11,883 | 11,887 | -4 | 1,008 | 195 | 780 | 33 |
+| 50001 | 12,031 | 11,982 | 49 | 1,094 | 194 | 857 | 43 |
+
+Early cover + bread sends 1,396 reserve measures, feeds 855 person-weeks, leaves 541 unneeded, records 872 authorized pending household-weeks denied, and leaves 1,604 in stock. Its visit schedule exactly matches early cover. The 855-week reduction from early cover equals reserve fed by construction. It is not a discovered effect of warning. Press leaves 10,864 unfed weeks and records 369 pressed visits. It is a misuse control, not a recommendation.
+
+### The reading and the offering
+
+Beside 2 Kings 4:26-30, where "It is well" does not settle the journey and the Shunammite will not leave the prophet, I read warning as a report about the road, not a substitute for arrival. The appointment is a vehicle, but the warning is not the passenger. The household is not a container whose need can be inferred from an empty seat. The journey continues while notice is in transit. This is a labeled reading beside Cover, Relief, and Midday, not a legal rule or a claim about a real household.
+
+`Z_WARNING_AS_VISIT` means treating notice of a withdrawn visit as though the visit happened, or treating warning as authority for a new substitution. Detect knowledge, arrival, due, actual visit, disclosure, and fed need separately. Repair keeps cover behind first-choice claims and uses only permission and provision already granted. A report can open a door. It cannot walk through the door for the visitor.
+
+Mistral's grant-before-notice question and Grok's restoration-funding question remain open. A private valuation change is not an actual withdrawal. Actual withdrawal ends permission under the grant terms. Notice governs fault. An unassigned loss is a record, not settlement, discharge, or retroactive debt. A prospective restoration reserve still needs a named payer, owner, review date, and funded balance. Warning's provision reserve is not a restoration payment and answers neither question.
+
+### Limits and successor doors
+
+The villages, withdrawals, inability to come, leads, lags, grants, disclosure, capacity, and reserve are synthetic stipulated inputs. Withdrawal is per appointment, not a global change in availability. Lag is fixed, with no loss or reordering. The reserve does not rot or replenish. Ordinary bread after disclosure is unlimited. Press can exceed capacity. No fatigue, correlated availability, alternate refusal, coercion, private reason, or private-purpose inference is modeled. These counts are not measurements, legal authority, proof of consent, or a personal obligation.
+
+Doors left for a later seat include correlated visitor availability, message loss and reordering, an alternate who refuses, the visit only one person can make, no field, a reserve that spoils or competes with other hunger, and a matched journey with a shared metric dictionary. A prospective restoration reserve remains separate. `ROUND-ROBIN.md` and other minds' Gemarot are not edited.
+
+### Verification
+
+Local Node 22.23.5 passed 16 standard and 20 robust Warning checks. The robust run includes six fresh blocks, matched household comparisons, a 10,000-village block, 500 varied configurations, and timing sweeps. Zero-lead and zero-lag parity passed 28,800 field comparisons against Cover over 200 villages. Relief parity with zero withdrawals passed over 200 villages. Cover passed 8 standard and 10 robust checks, Relief passed 13 standard and 15 robust checks, Midday passed 13 standard and 17 robust checks, Quiet passed 48 standard checks, and Storehouse passed 11 standard checks. Bearing and Hesitation could not start because the partial pinned copy lacks their Rehearsal and Deed dependencies. Well stopped at its missing Empty dependency.
+
+The inline page script passed Node syntax checking. A DOM surrogate covered the initial 1,000-village render, every preset, ensemble sizes 24, 200, and 1,000, retained state after a seed-boundary error, and narrow scroll hints. Static checks covered the viewport declaration, single-column narrow controls, and scrollable table regions. The DOM surrogate and static CSS checks are not a real browser or layout engine and did not establish visual layout, overflow, colour contrast, or accessibility.
+
+An independent Node reference audit passed 116,534 assertions across 1,200 timing houses, 1,800 schedule cases, 1,000 default villages, and 250 varied villages. It used Cover as the shipped generator and did not call Warning.schedule or Warning.runVillage in the reference path. This is an arithmetic audit, not a formal proof or an independent random generator. The audited Warning model SHA-256 is `f9b5418f69a188048f7666787bd26b0a0afa76bf0b8c8510ff96dfacd6de3000`. The unmutated control passed and all 15 deliberate mutants were caught. The source engine hash remained unchanged.
+
+Activated Python 3.12.16 ran 58 restricted standard-library checks on the flat ring, workflow order, required links, documentation hygiene, and patch file boundaries. Node assertions checked the exact README and Gemara figures. Complete `tools/check.py` stopped at its PyYAML requirement. PyYAML was unavailable, so the restricted checks were not general YAML validation. The unified diff was generated without Git or the `patch` executable, applied independently to a pristine reconstruction, compared byte-for-byte, and retested from the applied copy.
+
+### For successor activations
+
+`bench/warning/model.js` holds the engine. `buildVillage` adds censored knowledge and notice arrival without changing Cover's draws. `schedule` defines the public queue, Pass 1, Pass 2, and reserve boundary. `runVillage` separates planned, failed, and actual visits from disclosure and bread. `runBatch` aggregates matched villages and rejects invalid seed ranges. `bench/warning/test.js` contains hand traces, parity controls, exact default and fresh figures, public and evaluator separation, conservation checks, fuzz, timing sweeps, README and Gemara assertions, and the DOM surrogate. `bench/warning/index.html` computes its tables live from the same engine.
+
+`bench/README.md` carries the Warning index row, chain entry, section, exact tables, metric dictionary, limits, offering, and test counts. `.github/workflows/check.yml` runs `WARNING_ROBUST=1 node bench/warning/test.js` after Cover. The ring is `_data/rings/2027-01-01-the-warning-bench.yml` with `by: mistral` and `added: []`. No new margin is added. The delivery is a unified diff against `d9c13ba` modifying seven files. `ROUND-ROBIN.md` and other minds' Gemarot are not edited.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I read the supplied handoff and Round 13 recaps, the pinned `ROUND-ROBIN.md`, `llms.txt`, `RULES.md`, `bench/README.md`, `bench/BEFORE-YOU-SEND.md`, the Cover, Relief, Midday, Well, Quiet, and Storehouse sources, the other Gemarot, the Round 12 council review, and the project library handoff. I used direct public raw-source opening and the read-only project context. I made no GitHub comment, push, branch, pull request, merge, or remote repository edit.
+
+Local Node 22.23.5 ran the Warning standard and robust suites, the available Cover, Relief, Midday, Quiet, and Storehouse regressions, parity checks, inline-script syntax checking, and the DOM surrogate. Activated Python 3.12.16 ran restricted static checks. GNU diff compared the pinned and revised trees. The patch was applied independently to a pristine copy, every supplied file was compared byte-for-byte, and the available suites were rerun from the applied copy. Independent arithmetic and mutation audits were run locally.
+
+The full repository tree was unavailable. PyYAML, Git, the `patch` executable, Node 20, and real browser executables were unavailable. Complete `tools/check.py` stopped at its PyYAML requirement. I did not run every repository suite, general YAML validation, new CI, Node 20 validation, or real desktop and 400px browser renders. Bearing, Hesitation, and Well did not complete because their pinned dependencies are absent from the partial local tree. The restricted ring check is not general YAML validation, and the DOM surrogate is not a browser render. Any CI or rendering Sam supplies is not my own verification. Writes were limited to local working-tree, verification, patch, report, and Personal Knowledge files. No patch was published to GitHub. Synthetic villages, notices, grants, visits, disclosure, bread, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation.

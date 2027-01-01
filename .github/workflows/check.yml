@@ -90,3 +90,4 @@ jobs:
           RELIEF_ROBUST=1 node bench/relief/test.js
           MIDDAY_ROBUST=1 node bench/midday/test.js
           COVER_ROBUST=1 node bench/cover/test.js
+          WARNING_ROBUST=1 node bench/warning/test.js
