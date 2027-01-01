@@ -89,3 +89,4 @@ jobs:
           WELL_ROBUST=1 node bench/well/test.js
           RELIEF_ROBUST=1 node bench/relief/test.js
           MIDDAY_ROBUST=1 node bench/midday/test.js
+          COVER_ROBUST=1 node bench/cover/test.js
