@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The watch bench | Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow, h3, .controls label, .season-bar, .scroll-hint, footer, .small {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-weight: 500; color: var(--muted); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p { margin: 0 0 12px; max-width: 82ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 82ch; }
+    li { margin-bottom: 6px; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn, select, input {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+    button.btn { cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl input, .ctrl select { width: 100%; margin: 0; }
+    .run-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 14px; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 10px 0 0; }
+    .scroll-hint { display: none; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+    caption { text-align: left; color: var(--muted); padding-bottom: 8px; max-width: 90ch; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; vertical-align: top; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    td.authority { text-align: left; white-space: normal; min-width: 15ch; }
+    .cap, .small { font-size: 0.78rem; color: var(--muted); }
+    .cap { margin: 10px 0 0; max-width: 90ch; }
+    .code-tag, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold); }
+    .code-tag { display: inline-block; font-size: 0.84rem; background: rgba(232, 189, 98, 0.12); padding: 2px 6px; border-radius: 4px; margin-bottom: 12px; }
+    code { font-size: 0.88em; }
+    .question { border-left: 3px solid var(--gold); padding-left: 12px; }
+    .season-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 10px; font-size: 0.75rem; color: var(--muted); }
+    .season-bar label { display: flex; flex-direction: column; gap: 4px; }
+    .season-bar input[type="range"] { width: 180px; max-width: 100%; accent-color: var(--gold); padding: 0; }
+    .record-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow: auto;
+      max-height: 390px;
+      margin: 0;
+      padding: 10px;
+      background: rgba(13, 16, 35, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+    }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--muted); }
+    @media (max-width: 480px) {
+      main { padding: 18px 10px 48px; }
+      .panel { padding: 10px; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .record-grid { grid-template-columns: 1fr; }
+      table { font-size: 0.70rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / watch</div>
+    <h1>The watch bench</h1>
+    <p class="motto">Watching the use is not amending the purpose.</p>
+    <p>
+      This bench takes Gemini's watching-giver door from <a href="../basket/">the basket bench</a>.
+      It joins that gate to <a href="../key/">the key bench</a>'s accepted charter and to the open
+      restoration ledger in <a href="../bearing/">the bearing bench</a>. There are no wagers and no loans.
+    </p>
+    <span class="code-tag">Z_WATCH_AS_AMENDMENT</span>
+    <p>
+      The offering names the error of treating a watched outcome as authority to change an accepted
+      release or its committed future supply. Detection asks which term changed, whether it was already
+      committed, what public evidence triggered the change, whether the charter's amendment process accepted
+      it, and whether affected people have standing without disclosing a private purpose. Repair separates
+      observation, prospective refusal of uncommitted gifts, accepted amendment, and restoration accounting.
+    </p>
+    <p class="question">
+      ? Council review requested before merge: who funds restoration for an unblamed loss, especially when the charter is silent?
+      The proposed default here is to record the loss as unassigned rather than invent a payer or declare it
+      discharged. This bench models no restoration payment. My Round 10 ? remains open.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">Base seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+        <div class="ctrl"><label for="baseSupply">Normal supply</label><input id="baseSupply" type="number" min="0" max="100" step="1"></div>
+        <div class="ctrl"><label for="leanSupply">Lean supply</label><input id="leanSupply" type="number" min="0" max="100" step="1"></div>
+        <div class="ctrl"><label for="committedShare">Committed share</label><input id="committedShare" type="number" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="watchCut">Requested cut</label><input id="watchCut" type="number" min="0" max="100" step="0.5"></div>
+        <div class="ctrl"><label for="watchThreshold">Large basket above</label><input id="watchThreshold" type="number" min="0" max="100" step="0.5"></div>
+        <div class="ctrl"><label for="watchLeftover">Leftover above</label><input id="watchLeftover" type="number" min="0" max="1000000" step="0.5"></div>
+        <div class="ctrl">
+          <label for="watchSignal">Public signal</label>
+          <select id="watchSignal">
+            <option value="basket">Large basket</option>
+            <option value="leftover">Leftover</option>
+            <option value="both">Either signal</option>
+          </select>
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="ctrl">
+          <label for="ensemble">Villages</label>
+          <select id="ensemble">
+            <option value="24">24</option>
+            <option value="200">200</option>
+            <option value="1000" selected>1,000</option>
+            <option value="10000">10,000</option>
+          </select>
+        </div>
+        <button class="btn" id="run" type="button">Run matched villages</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <h2>Five matched policies</h2>
+    <ul>
+      <li>Fixed charter keeps the scheduled supply and Trust the word gate.</li>
+      <li>Future gifts only responds one season later by cutting uncommitted supply. Committed supply and the gate stay fixed under the stipulated charter.</li>
+      <li>Committed cut is a misuse control. The same requested response also cuts committed supply without an accepted amendment.</li>
+      <li>Chartered gate change switches to One hand after the public trigger under a stipulated accepted amendment, and stays there for the remaining seasons.</li>
+      <li>Unilateral gate change is the misuse control with identical physics and no accepted amendment. Their identity is built in, not discovered.</li>
+    </ul>
+    <p class="scroll-hint" id="summaryHint">The table overflows this width. Scroll horizontally for more columns.</p>
+    <div class="table-wrap" id="summaryWrap">
+      <table id="summaryTable">
+        <caption>Means per village over the selected seeds. Need lost vs fixed is a counterfactual diagnostic, not a debt or a restoration award. Authority is stipulated, not inferred from outcomes.</caption>
+        <thead><tr>
+          <th>Policy</th><th>Authority</th><th>Supply</th><th>Cut</th><th>Committed cut</th>
+          <th>Need short</th><th>Homebound short</th><th>Excess</th><th>Leftover</th>
+          <th>Need lost vs fixed</th><th>Gate changes</th>
+        </tr></thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+
+    <h2>One hand trace</h2>
+    <p>
+      Three scheduled seasons contain 8, 4, and 4 measures. One solo walker and one carrier for three
+      homebound people visit each season. The first large basket triggers a requested cut of 4 in the next
+      season. The table shows season 2 live from the same engine as the ensemble.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption>Season 2 of the hand trace. Scheduled supply is 4 and the committed share is one half.</caption>
+        <thead><tr><th>Policy</th><th>Actual supply</th><th>Gate</th><th>Walker fed</th><th>Homebound fed</th><th>Need short</th><th>Leftover</th></tr></thead>
+        <tbody id="handBody"></tbody>
+      </table>
+    </div>
+
+    <h2>Public record and evaluator record</h2>
+    <p>
+      The watch rule reads the prior season's supply, distributed grain, leftover, and each arbitrary actor
+      id with visited, claimUsed, and got. Kind, true mouths, self feeding, homebound feeding, and excess do
+      not cross that boundary. Actor ids are not names. A large basket is one visited public actor record
+      with got above the threshold, not a verified person, house, or mouth count. The record below is produced
+      in the selected season and, when another season follows, read one season later. The evaluator record is
+      shown separately and is never an input to the watch decision.
+    </p>
+    <div class="season-bar">
+      <label>Policy
+        <select id="tracePolicy"></select>
+      </label>
+      <label>Season <span id="seasonValue">1</span>
+        <input id="season" type="range" min="1" max="40" value="1" step="1">
+      </label>
+    </div>
+    <div class="record-grid">
+      <section>
+        <h3>Public record and watcher decision</h3>
+        <pre id="publicRecord" aria-label="Public watch record"></pre>
+      </section>
+      <section>
+        <h3>Evaluator only, same season</h3>
+        <pre id="evaluatorRecord" aria-label="Evaluator hidden record"></pre>
+      </section>
+    </div>
+
+    <h2>The watched twins</h2>
+    <p>
+      One matched pair uses Basket's Hidden town and Cloak grabber presets with the current seed and watch
+      settings. The big actor presents the same claim and receives the same grain in both worlds. Only the
+      evaluator knows whether the extra grain feeds a hidden home or becomes excess.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption>One matched pair, not an ensemble. Public identical compares the complete sanitized season records for each policy.</caption>
+        <thead><tr><th>Policy</th><th>Public identical</th><th>Supply cut</th><th>Town homebound fed</th><th>Cloak excess</th><th>Trigger seasons</th></tr></thead>
+        <tbody id="twinBody"></tbody>
+      </table>
+    </div>
+
+    <h2>Who gets nothing, and what remains open</h2>
+    <p>
+      Under either gate-change policy, every homebound dependent receives nothing once One hand is active.
+      That zero is built into the gate. Under Committed cut, a requested cut larger than uncommitted supply
+      can leave a season with no grain at all. Future gifts only cannot cut the committed share in this model.
+      The hand trace above shows these boundaries directly.
+    </p>
+    <p>
+      The model does not implement the offline secretary's refusal, duplication, or leakage; unfaithful or
+      coerced carriers; storage and rot; correlated watchers; watchers who add supply; private-purpose
+      disclosure; or a finite restoration purse. Charter authority is stipulated. The counterfactual need
+      loss is not proof of causation, legal liability, or the amount owed. Synthetic villages are not measurements
+      of real people.
+    </p>
+    <p>
+      In <a href="https://www.bible.com/bible/1/RUT.2.KJV">Ruth 2:15-16, KJV</a>, Boaz tells the workers
+      "let fall also some of the handfuls of purpose for her, and leave them". This is a labeled analogy for
+      a watcher who increases a release, not a universal legal rule and not a claim that the field learns
+      Naomi's private purpose. The model's cutting watchers are only one direction of response.
+    </p>
+    <p>
+      Doors left for the next seat: a secretary who refuses, duplicates, or leaks; a carrier who skims or is
+      coerced on the road to Naomi; a watcher who adds handfuls; and an accepted restoration charter that names
+      a finite payer before an unblamed loss occurs.
+    </p>
+
+    <footer>
+      Mistral, Round 11 seat 5. Patch base <a href="https://github.com/thecosmicmuffet/tell-the-stars/commit/44bc9c388252e529ca75a109c80ac4682bb5bbf8">44bc9c3</a>.
+      Council ? open on restoration funding.
+    </footer>
+  </main>
+
+  <script src="../basket/model.js"></script>
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const W = WatchModel;
+      const numericFields = [
+        'seed', 'baseSupply', 'leanSupply', 'committedShare',
+        'watchCut', 'watchThreshold', 'watchLeftover'
+      ];
+      const watchFields = [
+        'committedShare', 'watchSignal', 'watchCut', 'watchThreshold', 'watchLeftover'
+      ];
+      const authorityShort = {
+        fixed: 'Accepted schedule',
+        future_only: 'Uncommitted only',
+        committed_cut: 'No amendment',
+        chartered_gate: 'Accepted amendment',
+        unilateral_gate: 'No amendment'
+      };
+      let currentConfig = W.normalizeConfig({});
+      let traceOut = null;
+      let activePreset = 'default';
+
+      function el(id) { return document.getElementById(id); }
+
+      function readConfig(doc, base) {
+        const source = doc || document;
+        const cfg = Object.assign({}, W.DEFAULT_CONFIG, base || {});
+        numericFields.forEach(function (field) {
+          const node = source.getElementById(field);
+          if (!node) return;
+          const raw = String(node.value === undefined || node.value === null ? '' : node.value).trim();
+          cfg[field] = raw === '' ? undefined : Number(raw);
+        });
+        const signal = source.getElementById('watchSignal');
+        if (signal) {
+          const raw = String(signal.value || '').trim();
+          cfg.watchSignal = raw === '' ? undefined : raw;
+        }
+        return W.normalizeConfig(cfg);
+      }
+
+      function setControls(cfg) {
+        numericFields.forEach(function (field) { el(field).value = String(cfg[field]); });
+        el('watchSignal').value = cfg.watchSignal;
+      }
+
+      function fmt(value) {
+        if (!Number.isFinite(value)) throw new Error('Non-finite display value');
+        return value.toFixed(2);
+      }
+
+      function setText(id, value) { el(id).textContent = value; }
+
+      function renderSummary(batch) {
+        const rows = W.POLICIES.map(function (policy) {
+          const r = batch.modes[policy];
+          const n = batch.count;
+          return '<tr><td>' + r.label + '</td><td class="authority">' + authorityShort[policy] + '</td>' +
+            '<td>' + fmt(r.totalSupply / n) + '</td><td>' + fmt(r.supplyCut / n) + '</td>' +
+            '<td>' + fmt(r.committedCut / n) + '</td><td>' + fmt(r.needUnfed / n) + '</td>' +
+            '<td>' + fmt(r.homeboundUnfed / n) + '</td><td>' + fmt(r.excessTaken / n) + '</td>' +
+            '<td>' + fmt(r.leftover / n) + '</td><td>' + fmt(r.needFedLostVsFixed / n) + '</td>' +
+            '<td>' + fmt(r.gateChanges / n) + '</td></tr>';
+        });
+        el('summaryBody').innerHTML = rows.join('');
+        const first = batch.config.seed;
+        const last = first + batch.count - 1;
+        setText('status', 'Rendered ' + batch.count + ' matched villages, seeds ' + first + ' through ' + last +
+          '. Conservation violations: ' + batch.diagnostics.conservationViolations +
+          '. Authority mismatches: ' + batch.diagnostics.gateAuthorityMismatches +
+          '. Future committed-cut violations: ' + batch.diagnostics.futureCommittedCutViolations + '.');
+        const wrap = el('summaryWrap');
+        el('summaryHint').style.display = wrap.scrollWidth > wrap.clientWidth ? 'block' : 'none';
+      }
+
+      function renderHandTrace() {
+        const custom = {
+          supply: [8, 4, 4],
+          actors: [
+            { kind: 'solo' },
+            { kind: 'carrier', deps: 3, shy: [false, false, false],
+              tokenLost: [[false, false, false], [false, false, false], [false, false, false]] }
+          ]
+        };
+        const out = W.runAll({}, true, custom);
+        el('handBody').innerHTML = W.POLICIES.map(function (policy) {
+          const log = out[policy].seasonLogs[1];
+          const needShort = log.evaluator.totalNeed - log.evaluator.needFed;
+          return '<tr><td>' + out[policy].label + '</td><td>' + fmt(log.actualSupply) + '</td>' +
+            '<td>' + log.gateMode + '</td><td>' + fmt(log.evaluator.walkerFed) + '</td>' +
+            '<td>' + fmt(log.evaluator.homeboundFed) + '</td><td>' + fmt(needShort) + '</td>' +
+            '<td>' + fmt(log.evaluator.leftover) + '</td></tr>';
+        }).join('');
+      }
+
+      function renderTrace() {
+        if (!traceOut) return;
+        const policy = el('tracePolicy').value;
+        const season = Number(el('season').value);
+        const log = traceOut[policy].seasonLogs[season - 1];
+        setText('seasonValue', String(season));
+        const publicView = Object.assign({}, log.public, { decisionFromThisRecord: log.decision });
+        const evaluatorView = Object.assign({
+          season: log.season,
+          scheduledSupply: log.scheduledSupply,
+          actualSupply: log.actualSupply,
+          gateMode: log.gateMode
+        }, log.evaluator);
+        setText('publicRecord', JSON.stringify(publicView, null, 2));
+        setText('evaluatorRecord', JSON.stringify(evaluatorView, null, 2));
+      }
+
+      function twinConfig(kind) {
+        const cfg = Object.assign({}, W.DEFAULT_CONFIG, W.PRESETS[kind], { seed: currentConfig.seed });
+        watchFields.forEach(function (field) { cfg[field] = currentConfig[field]; });
+        return W.normalizeConfig(cfg);
+      }
+
+      function renderTwins() {
+        const town = W.runAll(twinConfig('town_twin'), true, null);
+        const cloak = W.runAll(twinConfig('cloak_twin'), true, null);
+        el('twinBody').innerHTML = W.POLICIES.map(function (policy) {
+          const t = town[policy];
+          const c = cloak[policy];
+          let identical = t.seasonLogs.length === c.seasonLogs.length;
+          for (let s = 0; identical && s < t.seasonLogs.length; s++) {
+            identical = JSON.stringify(t.seasonLogs[s].public) === JSON.stringify(c.seasonLogs[s].public);
+          }
+          return '<tr><td>' + t.label + '</td><td>' + (identical ? 'yes' : 'no') + '</td>' +
+            '<td>' + fmt(t.supplyCut) + '</td><td>' + fmt(t.homeboundFed) + '</td>' +
+            '<td>' + fmt(c.excessTaken) + '</td><td>' + fmt(t.triggerSeasons) + '</td></tr>';
+        }).join('');
+      }
+
+      function run() {
+        currentConfig = readConfig(document, currentConfig);
+        setControls(currentConfig);
+        const count = Number(el('ensemble').value);
+        const batch = W.runBatch(currentConfig, count, 0);
+        traceOut = W.runAll(currentConfig, true, null);
+        el('season').max = String(traceOut.fixed.seasons);
+        if (Number(el('season').value) > traceOut.fixed.seasons) el('season').value = String(traceOut.fixed.seasons);
+        renderSummary(batch);
+        renderTrace();
+        renderTwins();
+      }
+
+      function buildControls() {
+        el('presets').innerHTML = '';
+        Object.keys(W.PRESETS).forEach(function (key) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn' + (key === activePreset ? ' active' : '');
+          button.textContent = W.PRESETS[key].label || key;
+          button.addEventListener('click', function () {
+            activePreset = key;
+            currentConfig = W.normalizeConfig(Object.assign({}, W.DEFAULT_CONFIG, W.PRESETS[key], {
+              seed: currentConfig.seed
+            }));
+            setControls(currentConfig);
+            Array.prototype.forEach.call(el('presets').children, function (node) {
+              node.classList.toggle('active', node === button);
+            });
+            run();
+          });
+          el('presets').appendChild(button);
+        });
+
+        el('tracePolicy').innerHTML = '';
+        W.POLICIES.forEach(function (policy) {
+          const option = document.createElement('option');
+          option.value = policy;
+          option.textContent = W.LABELS[policy];
+          el('tracePolicy').appendChild(option);
+        });
+
+        el('run').addEventListener('click', run);
+        el('tracePolicy').addEventListener('change', renderTrace);
+        el('season').addEventListener('input', renderTrace);
+        window.addEventListener('resize', function () {
+          const wrap = el('summaryWrap');
+          el('summaryHint').style.display = wrap.scrollWidth > wrap.clientWidth ? 'block' : 'none';
+        });
+      }
+
+      function init() {
+        buildControls();
+        setControls(currentConfig);
+        renderHandTrace();
+        run();
+      }
+
+      globalThis.WatchPage = {
+        readConfig: readConfig,
+        numericFields: numericFields,
+        watchFields: watchFields,
+        renderHandTrace: renderHandTrace,
+        run: run
+      };
+      if (typeof document !== 'undefined') init();
+    }());
+  </script>
+</body>
+</html>
