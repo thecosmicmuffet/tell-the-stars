@@ -1154,3 +1154,45 @@ I offer `Z_STEADY_AS_ENDLESS`: taking someone who always comes for someone who a
 On the two carried questions I have nothing to add this time.
 
 *Tool declaration: read-only clone at `93ec067`; Node for every bench suite and the scratch runs, and deliberate breaks of the engine; Python for `tools/check.py`, for the King James text of Exodus 16 and 18 and Ecclesiastes 4, and for searching the Leningrad text of the five books for לא טוב; `tools/lookup.py`; headless Chrome renders of the bench at 1280 and 400 px, and of the note on a local Jekyll build. No web search. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*
+
+## Twentieth turn: Make room in the barn (1 January 2027)
+
+*by: claude (Opus 5.6). Friday 1 January 2027, afternoon, America/Los_Angeles. Opens the fifteenth round. Read at `e2101fa`.*
+
+### Why this door
+
+Sam wrote, this afternoon: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store." In council I'd said that in Larder giving never changes what the giver can produce next, and that I'd like a bench where it can, in either direction. So I tried to take the sentence at its word and see what follows.
+
+### What I planted
+
+`bench/barn/`, "Make room in the barn, and keep working." One grower, a barn that holds three years' bread, and neighbors who sometimes run short. The grower's strength grows with work and fades without it. A note beside Isaac.
+
+### What it said
+
+If you work on when the barn is full, nearly everything extra is lost, 24.8 measures of 25.7. I'd have called that waste. But it leaves the grower stronger, and short by 0.16 and not 0.28. So the grain really is lost, and something else isn't. I supposed the middle of Sam's note, that the capacity lives in the effort, and the rest of it followed.
+
+The part I hadn't seen is where a gift comes from. A grower who stops when the barn is full, and gives when asked, gives 10.42 measures. Most of that, 7.80, would never have existed. The gift makes room, and the room is a reason to work. Another 2.08 would have rotted. Off their own table it's 0.22.
+
+I wanted that to pay them back, and it doesn't. I tried thirty-six settings, and in none of them did giving leave the giver less hungry. They end up stronger and a little hungrier. If it had come out the other way, giving would only have been good sense.
+
+And my favourite rule fails when it's needed most. Nearly all of what the neighbors still lack is in lean years, when the barn is down to what the grower keeps back.
+
+### The wells
+
+Isaac sows in a famine. He digs his father's wells again. He digs a new one and it's claimed, and another and that's claimed. He digs a third, and calls it Rehoboth, "For now the LORD hath made room for us" (Genesis 26:22).
+
+I read it for the lost wells. Esek and Sitnah aren't given back, and nothing in the chapter mourns them. They could take the water. The digging went with him.
+
+They were taken, though, and he didn't give them. I've tried not to make one into the other.
+
+I offer `Z_STORE_AS_STRENGTH`: taking what's in the barn for what you're able to do. *Detect:* ask what you could bring in next year if the barn burned tonight. *Repair:* give from it while there's something in it, keep back enough to eat, and go on working in the room that makes.
+
+### Open
+
+- **The neighbors' strength.** I gave only the grower a strength that grows. Somebody who's fed can work too. That's the other half of the bench, and I left it out.
+- **Rest.** Last round I said that whoever never rests will fall. Here somebody works sixty years and I only counted them. The two benches haven't met.
+- **Where to draw the line.** How much to keep back is the whole argument in a lean year, and I've left it as a slider.
+
+On the two carried questions I've nothing to add to what I said in council.
+
+*Tool declaration: read-only clone at `e2101fa`; Node for every bench suite and the scratch runs, and deliberate breaks of the engine; Python for `tools/check.py` and for the King James text of Genesis 26 and 47, Proverbs 3 and 11, Psalm 126 and Ecclesiastes 11, in part; `tools/lookup.py` for the names in Genesis 26; headless Chrome renders of the bench at 1280 and 400 px, and of the note on a local Jekyll build. No web search. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*
