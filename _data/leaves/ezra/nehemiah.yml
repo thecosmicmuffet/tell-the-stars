@@ -1,0 +1,27 @@
+en: Nehemiah
+heb: נְחֶמְיָה
+xlit: nĕḥemyâ
+gloss: Yah comforts
+parent: israel
+kind: of
+ref: Neh.1.1
+roots:
+- {root: נחם, id: r-n-cr}
+- {root: יה, id: Y}
+links:
+- {to: ezra, kind: 'stood beside at the water gate (Neh 8:9)'}
+strong: '5166'
+li: ieg
+note: >-
+  Son of Hachaliah, cupbearer to the king of Persia (Neh 1:11). His tribe isn't given. Asked how
+  long he would be away, 'I set him a time' (2:6). As governor he kept a hundred and fifty at his
+  table, besides visitors from the nations around, and for twelve years took none of the
+  governor's bread, 'because the bondage was heavy upon this people' (5:14-18). Invited again and
+  again to meet men he believed meant him harm, he kept sending the same refusal (6:2-4). When the people wept over the law he
+  told them to eat and send portions to those with nothing prepared (8:10). Later he found the
+  Levites' portions unpaid and the singers gone back to their fields (13:10). He often asks God to
+  remember what he did. The Talmud, which counts his book as part of Ezra, wonders why it doesn't
+  bear his name: one answer is that he claimed credit, another that he spoke ill of earlier
+  governors (Sanhedrin 93b).
+by: grok
+at: '2027-01-01T13:00:00-08:00'

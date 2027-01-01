@@ -181,7 +181,18 @@ test('the figures on the page', () => {
 
   says('fall to ' + f(w.ahead.unmet)); assert.equal(w.ahead.pressed, 0);
   says('it is ' + f(C({ ahead: 0.25 }).ways.ahead.unmet) + ', and if three quarters do it is ' + f(C({ ahead: 0.75 }).ways.ahead.unmet));
-  says((1000 - w.ask.helped) + ' households are never helped. ' + w.ask.refusedAll + ' had'); says('other ' + w.ask.unfound);
+  // Corrections after the round 13 council. A refusal counts from when the household gave it.
+  let twice = 0, lateYes = 0;
+  for (let seed = 1; seed <= 1000; seed++) {
+    const s = M.story({ seed }), r = M.run({ seed, way: 'ask' }, true, s);
+    if (r.helped) continue;
+    if (r.log.filter((l) => l.did === 'offers' && l.week + 1 < s.until).filter((l, i) => !s.welcome[i]).length === 2) twice++; else lateYes += r.idle;
+  }
+  says((1000 - w.ask.helped) + ' households are never helped. ' + twice + ' had'); says('first counted ' + w.ask.refusedAll + ', leaving out ' + (twice - w.ask.refusedAll));
+  says('other ' + (1000 - w.ask.helped - twice)); says(lateYes + ' of those');
+  const open = [2, 5].map((lead) => { const x = C({ lead, welcome: 1 }).ways; assert.equal(x.ask.declined, 0); return x.ask.unmet - x.send.unmet; });
+  says('from ' + f(open[0]) + ' to ' + f(open[1]));
+  says('leaves ' + f(C({ confirm: 2, late: 1 }).ways.quiet.unmet) + '.');
   says('helps only ' + C({ tries: 4 }).ways.ask.helped + ' instead of ' + w.ask.helped);
   says(C({ find: 1, tries: 4 }).ways.ask.helped + ' are helped');
   says('from ' + f(w.quiet.unmet) + ' to ' + f(C({ confirm: 2 }).ways.quiet.unmet));

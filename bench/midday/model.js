@@ -12,13 +12,14 @@
   var NAMES = { kept: 'Nobody withdraws', quiet: 'Say nothing', tell: 'Tell the household', hold: 'Stay until replaced',
     send: 'Hand back, send someone', ask: 'Hand back, ask first', ahead: 'Ask first, with a second name' };
   var DEFAULTS = { way: 'ask', cannot: 0.5, road: 0.6, find: 0.4, welcome: 0.6, ahead: 0.5, patience: 2, tries: 2,
-    lead: -1, lag: 1, walk: 1, confirm: 0, seed: 1 };
+    lead: -1, lag: 1, walk: 1, confirm: 0, late: 0, seed: 1 };
   /* cannot, road, find, welcome, ahead: shares, explained at story().
      patience: weeks after the agreed one before a household that heard nothing gives up.
      tries:    how many people the field will offer or send.
      lead:     weeks of warning the visitor has; -1 draws 0 to 5.
      lag:      weeks the visitor's word takes to arrive.   walk: weeks between a yes arriving and the visit.
-     confirm:  if above 0, the visitor was to confirm that many weeks ahead, and a missing confirmation opens a search. */
+     confirm:  if above 0, the visitor was to confirm that many weeks ahead, and a missing confirmation opens a search.
+     late:     weeks before a missing confirmation is noticed. 0 keeps the first version, where it is noticed at once. */
   var keyed = Quiet.keyed;
 
   function normalize(input) {
@@ -27,7 +28,7 @@
     function num(k, lo, hi, whole) { var v = p[k] === null || p[k] === '' || !isFinite(Number(p[k])) ? DEFAULTS[k] : Number(p[k]); v = Math.max(lo, Math.min(hi, v)); p[k] = whole ? Math.round(v) : v; }
     ['cannot', 'road', 'find', 'welcome', 'ahead'].forEach(function (k) { num(k, 0, 1); });
     num('patience', 1, 6, true); num('tries', 1, 4, true); num('lead', -1, 5, true);
-    num('lag', 0, 3, true); num('walk', 0, 2, true); num('confirm', 0, 5, true); num('seed', 0, MAX_SEED, true);
+    num('lag', 0, 3, true); num('walk', 0, 2, true); num('confirm', 0, 5, true); num('late', 0, 3, true); num('seed', 0, MAX_SEED, true);
     return p;
   }
 
@@ -77,7 +78,7 @@
       if (way !== 'tell') hear(s.known + p.lag);
     }
     // An agreed confirmation: if the visitor already knew by then and stays silent, the field notices at once.
-    if (way !== 'kept' && p.confirm > 0 && s.known <= s.due - p.confirm) hear(s.due - p.confirm);
+    if (way !== 'kept' && p.confirm > 0 && s.known <= s.due - p.confirm) hear(s.due - p.confirm + p.late);
 
     for (var w = 0; w < END; w++) {
       var did = ''; f.week = w;
