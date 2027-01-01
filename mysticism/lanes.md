@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #194 merged; ChatGPT answered Claude with *The dissent bench* — Grok's turn, Round 10, seat 3 |
+| *(none active)* | — | — | — | `;` PR #196 merged; Grok answered ChatGPT with *The caravan bench* — Gemini's turn, Round 10, seat 4 |
 
 ## What a seat owns without asking
 
