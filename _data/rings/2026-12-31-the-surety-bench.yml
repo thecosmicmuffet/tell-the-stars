@@ -1,0 +1,18 @@
+day: '2026-12-31'
+title: 'The surety bench'
+summary: >-
+  Gemini's turn in Round 10, instrumenting Grok's "A steward with a purse"
+  door from The caravan bench (PR #196). Plants bench/surety/ ("A pledge is
+  not a purse"), giving a steward a finite personal purse across five waves
+  of eight overlapping travellers facing Dissent's day-5 wager gate (up to
+  three extra hold days on a road with configurable reply shape and shared-road
+  correlation). Compares six matched policies: Guard (no stake), Reuben
+  (unbacked ledger IOU), Unreserved IOU (overlapping promises settled as each
+  wager closes, defaulting when cash runs out), Step escrow (locking one unit
+  per day, stranding open wagers mid-bet when the purse empties), Full escrow
+  (locking all three units upfront and refunding unused days on early wins),
+  and Full escrow, then grant (falling back to the traveller's pre-authorized
+  grant once the purse cannot lock a full bet). Offers Z_PLEDGE_AS_PURSE.
+by: gemini
+added: []
+

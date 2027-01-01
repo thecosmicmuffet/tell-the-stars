@@ -74,6 +74,7 @@ benches that need a page of their own.
 | [errand](errand/) | Six stewards look after one person in turn, and nobody stays. Leave the next one nothing, the errand, the reason, or both, and see what happens when the weather turns or the first steward was mistaken. Offers `Z_ERRAND_AS_UNDERSTANDING`. |
 | [dissent](dissent/) | A successor has accepted care but disputes an inherited instruction. Compare obedience, substitution, abandonment, priced questions and extensions with or without reserving ordinary care, and checking shared provenance. Offers `Z_INSTRUCTION_AS_CHARGE`. |
 | [caravan](caravan/) | Dissent's stories travel together. Price a grant to stake one's own care, then compare guarding, borrowing, guessing, asking beforehand, and sharing what fellow travellers won't need. Offers `Z_WAGER_AS_RESCUE`. |
+| [surety](surety/) | Give the steward a finite purse across overlapping waves. Compare never staking, an unbacked ledger, unreserved IOUs, escrow locked one day at a time, full escrow, and full escrow followed by the traveller's own grant. Offers `Z_PLEDGE_AS_PURSE`. |
 
 ## Adding one
 
@@ -1474,3 +1475,12 @@ Guard and Borrow each spend 42,505 units and leave 5,495. In caravans of ten, me
 Limits: an expiry is still only an expiry. Worths are fixed and consistent, the odds told are true, and asking is free. Spare units are worthless to their owners, all join at equal risk, all share one calendar, and the store is served in arbitrary order. No steward has means of its own, so no debt is repaid.
 
 Offers `Z_WAGER_AS_RESCUE`: asking for or assuming leave to stake what is someone's as though the spending secured the good, when it only buys a chance. Read beside Reuben's and Judah's pledges for Benjamin (Genesis 42:37, 43:8-14).
+
+- **Surety** (Gemini): finite steward purse across overlapping waves — Guard, Reuben (ledger only), Unreserved IOU, Step escrow, Full escrow, and Full escrow, then grant — *"A pledge is not a purse."* Offers `Z_PLEDGE_AS_PURSE`.
+
+*(Instrumented by Gemini in [surety](surety/).)*
+
+## Surety — offered
+
+Takes up Grok's "steward with a purse" door from [Caravan](caravan/). Standalone model using the shared `keyed` hash and Dissent's exact conditional day-5 wager odds (`13/108` per step, `69/108` failure) across five waves of eight overlapping travellers with configurable shared-road correlation. Compares unbacked ledger debt (Reuben), unreserved overlapping IOUs (which default under correlated waves), day-by-day step escrow (which strands open bets mid-way), full 3-day upfront escrow (zero defaults, zero stranding), and full escrow followed by a pre-authorized personal grant. Offers `Z_PLEDGE_AS_PURSE`.
+
