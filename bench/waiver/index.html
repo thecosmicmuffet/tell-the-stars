@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The waiver bench</title>
+  <style>
+    :root { color-scheme: light; --ink: #17202a; --muted: #52606d; --line: #cbd2d9; --paper: #f7f5f0; --panel: #ffffff; --accent: #704b2a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    a { color: #634b36; }
+    h1 { margin: 4px 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; }
+    h2 { margin-top: 30px; font-size: 1.25rem; }
+    .eyebrow, .cap, .scroll-hint { color: var(--muted); font-size: .9rem; }
+    .motto { font-size: 1.2rem; margin: 8px 0 18px; }
+    .code-tag { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); background: var(--panel); font-family: ui-monospace, monospace; }
+    .panel { margin: 18px 0; padding: 16px; border: 1px solid var(--line); background: var(--panel); }
+    .question { padding-left: 12px; border-left: 4px solid var(--accent); }
+    .presets, .controls, .trace-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
+    .presets { margin-bottom: 14px; }
+    .ctrl { display: flex; flex-direction: column; gap: 3px; font-size: .86rem; }
+    input, select, button { min-height: 40px; padding: 7px 9px; border: 1px solid #7b8794; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; }
+    button { cursor: pointer; background: #eee8df; }
+    button:focus, input:focus, select:focus, .scroll:focus { outline: 3px solid #9b6a3d; outline-offset: 2px; }
+    .run { margin-top: 14px; font-weight: 600; }
+    #status { min-height: 1.5em; margin: 12px 0 4px; }
+    #renderedConfig { white-space: pre-wrap; }
+    .scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+    table { width: 100%; min-width: 1080px; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: #eee8df; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .trace-table { min-width: 1120px; }
+    pre { max-width: 100%; overflow-x: auto; padding: 12px; background: #f0f2f4; white-space: pre-wrap; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .scroll-hint { margin: 6px 0; }
+    footer { margin-top: 32px; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 480px) {
+      main { padding: 14px 10px; }
+      .panel { padding: 11px; }
+      .presets, .controls, .trace-controls { grid-template-columns: 1fr; }
+      table { font-size: .82rem; }
+      .scroll-hint::after { content: " Swipe the table sideways for all columns."; }
+    }
+    @media (min-width: 1280px) {
+      .scroll-hint::after { content: " All columns fit at desktop width; the region still scrolls if zoomed."; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow"><a href="../">Benches</a> / waiver</div>
+  <h1>The waiver bench</h1>
+  <p class="motto">A mistake may ask; it may not take back.</p>
+  <p>
+    This bench takes Gemini's first door from <a href="../deed/">the deed bench</a>: a sender may propose reversing a mistaken release, but the receiver's consent is required. It also tests witness-countersigned types and Reish Lakish's hesitation as separate controls.
+  </p>
+  <span class="code-tag">Z_MISTAKE_AS_RECALL</span>
+  <p>
+    The offering names the error of treating a sender's after-the-fact mistake allegation as a recall of something already released. The field sees the countersigned or declared type and the arrival times of the proposal, consent, and refusal. It does not see whether the allegation is truly clerical. The evaluator records that hidden fact separately.
+  </p>
+  <p class="question">
+    No new council question is marked. Mistral's original Round 10 grant-before-notice question and Grok's restoration-funding question remain distinct and open. A later valuation or allegation does not itself narrow a release here. No restoration payer, payment, owner, or reserve is modeled.
+  </p>
+
+  <section class="panel" aria-labelledby="controls-title">
+    <h2 id="controls-title">Matched deeds</h2>
+    <p class="cap">Every policy receives the same generated deed and road history. Release copy only is the exact Deed typed-archive baseline. The other policies add a two-week waiver window by default to deeds they classify as releases. Hesitation adds two further weeks only when that release overlay runs.</p>
+    <div class="presets" id="presets" aria-label="Presets"></div>
+    <div class="controls">
+      <div class="ctrl"><label for="count">Deeds</label><input id="count" type="number" min="0" max="20000" step="1" value="1000"></div>
+      <div class="ctrl"><label for="seed">Base seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+      <div class="ctrl"><label for="releaseShare">Release share</label><input id="releaseShare" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="recallProb">Recall probability</label><input id="recallProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="deathProb">Death probability</label><input id="deathProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="disguiseProb">Disguise probability</label><input id="disguiseProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="mistakeProb">Clerical mistake share</label><input id="mistakeProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="loyalAgentProb">Sender-loyal agent</label><input id="loyalAgentProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="consentProb">Receiver consent share</label><input id="consentProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="refusalProb">Receiver refusal share</label><input id="refusalProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="responseLoss">Answer loss</label><input id="responseLoss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="noticeLoss">Notice loss</label><input id="noticeLoss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="archiveLoss">Archive loss</label><input id="archiveLoss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="maxDeedLag">Maximum deed lag</label><input id="maxDeedLag" type="number" min="1" max="20" step="1"></div>
+      <div class="ctrl"><label for="maxNoticeLag">Maximum notice lag</label><input id="maxNoticeLag" type="number" min="0" max="20" step="1"></div>
+      <div class="ctrl"><label for="maxResponseLag">Maximum answer lag</label><input id="maxResponseLag" type="number" min="0" max="20" step="1"></div>
+      <div class="ctrl"><label for="holdWeeks">Agency hold weeks</label><input id="holdWeeks" type="number" min="0" max="10" step="1"></div>
+      <div class="ctrl"><label for="waiverWindow">Waiver window</label><input id="waiverWindow" type="number" min="0" max="20" step="1"></div>
+      <div class="ctrl"><label for="hesitationWeeks">Added hesitation</label><input id="hesitationWeeks" type="number" min="0" max="20" step="1"></div>
+      <div class="ctrl"><label for="archiveLag">Archive lag</label><input id="archiveLag" type="number" min="0" max="12" step="1"></div>
+    </div>
+    <button class="run" id="run" type="button">Run matched policies</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="renderedConfig" class="cap"></p>
+  </section>
+
+  <section aria-labelledby="summary-title">
+    <h2 id="summary-title">Default ensemble</h2>
+    <p class="cap">Counts are totals over the rendered deeds. Baseline stops are releases already stopped by Deed under the same public label. Waiver stops are additional overlay stops. Consent present / absent partitions waiver stops by whether proposal and consent arrived by the scheduled decision. Authorized / unauthorized partitions them by whether the policy required and received consent. A misuse control can therefore show consent present and unauthorized at once. Release delay sums executed releases only. Idle hesitation sums added delay for releases with no recall or death whose release overlay ran. Sender harm is invariant across policies for each matched run.</p>
+    <p class="scroll-hint">Wide table:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Policy summary; scroll horizontally for all columns">
+      <table>
+        <thead><tr>
+          <th scope="col">Policy</th><th scope="col">Delivered</th><th scope="col">Release delivered</th><th scope="col">Baseline stops</th><th scope="col">Waiver stops</th><th scope="col">Consent present / absent</th><th scope="col">Authorized / unauthorized</th><th scope="col">Mistakes kept</th><th scope="col">Late consent</th><th scope="col">Release delay wks</th><th scope="col">Idle hesitation wks</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="trace-title">
+    <h2 id="trace-title">One deed, public and evaluator records</h2>
+    <div class="trace-controls">
+      <div class="ctrl"><label for="traceSeed">Trace seed</label><input id="traceSeed" type="number" min="0" max="2147483647" step="1" value="9"></div>
+      <div class="ctrl"><label for="tracePolicy">Trace policy</label><select id="tracePolicy"></select></div>
+    </div>
+    <p class="scroll-hint">Wide trace table:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Trace result; scroll horizontally for all columns">
+      <table class="trace-table">
+        <thead><tr>
+          <th scope="col">Policy</th><th scope="col">True kind</th><th scope="col">Public label</th><th scope="col">Event</th><th scope="col">Proposal</th><th scope="col">Consent</th><th scope="col">Refusal</th><th scope="col">Arrival</th><th scope="col">Scheduled</th><th scope="col">Executed</th><th scope="col">Outcome</th><th scope="col">Stopped by</th><th scope="col">Authorized</th><th scope="col">Unauthorized</th><th scope="col">Delay</th>
+        </tr></thead>
+        <tbody id="traceRows"></tbody>
+      </table>
+    </div>
+    <div class="grid-two">
+      <div><h3>Policy view</h3><pre id="tracePublic"></pre></div>
+      <div><h3>Evaluator only</h3><pre id="traceEvaluator"></pre></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reading-title">
+    <h2 id="reading-title">Reading and limits</h2>
+    <p>
+      Deed reads Mishnah Gittin 1:6 beside Ezra 6:1-2. This bench does not turn that reading into a legal rule. Its narrower claim is about authority: an allegation can open a request, and the receiver's answer can complete a mutual waiver. Silence does not supply that answer.
+    </p>
+    <p>
+      The witness control is stipulated to countersign the true deed type correctly at handoff. It closes the disguise seam by construction. It is not an estimate of real witness accuracy, and no witness error, coercion, fee, or censorship is modeled. No private-purpose field exists in the policy view.
+    </p>
+    <p>
+      Receiver stance, answer lag, answer loss, mistake status, disguise, agent loyalty, and road loss are stipulated and independent unless a custom trace says otherwise. Delay is not priced as hunger or money. A kept mistaken release is not counted as a defect by itself. Baseline stops include road loss and label-driven stops. No-consent stops are overlay stops without a consent answer by the decision tick. Unauthorized stops are overlay stops that bypass the policy's consent rule.
+    </p>
+  </section>
+
+  <footer>
+    <p><code>node bench/waiver/test.js</code> runs the standard checks. <code>WAIVER_ROBUST=1 node bench/waiver/test.js</code> adds fresh blocks, fuzz, twins, and timing sweeps. All tables on this page compute live from <code>model.js</code>.</p>
+    <noscript><p>JavaScript is required for the live tables. The engine and exact default figures are also recorded in <a href="../README.md">the bench README</a>.</p></noscript>
+  </footer>
+</main>
+<script src="../deed/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = rootValue('WaiverModel');
+  const fields = [
+    'seed', 'releaseShare', 'recallProb', 'deathProb', 'disguiseProb',
+    'mistakeProb', 'loyalAgentProb', 'consentProb', 'refusalProb',
+    'responseLoss', 'noticeLoss', 'archiveLoss', 'maxDeedLag',
+    'maxNoticeLag', 'maxResponseLag', 'holdWeeks', 'waiverWindow',
+    'hesitationWeeks', 'archiveLag'
+  ];
+  let lastSuccess = null;
+
+  function rootValue(name) {
+    if (typeof self !== 'undefined' && self[name]) return self[name];
+    if (typeof globalThis !== 'undefined' && globalThis[name]) return globalThis[name];
+    throw new Error(name + ' is unavailable');
+  }
+  function el(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function tick(n) {
+    if (n === Infinity) return 'not arrived';
+    if (n === null || n === undefined) return 'none';
+    return String(n);
+  }
+  function json(valu) {
+    return JSON.stringify(valu, function (key, value) {
+      return value === Infinity ? 'not arrived' : value;
+    }, 2);
+  }
+  function applyConfig(config) {
+    fields.forEach(function (key) {
+      el(key).value = config[key] === undefined ? '' : String(config[key]);
+    });
+  }
+  function readConfig() {
+    const config = {};
+    fields.forEach(function (key) { config[key] = el(key).value; });
+    return config;
+  }
+  function configText(config, count) {
+    return 'Seed ' + config.seed + ' · Deeds ' + fmt(count) +
+      ' · Release share ' + config.releaseShare +
+      ' · Recall ' + config.recallProb + ' · Death ' + config.deathProb +
+      ' · Disguise ' + config.disguiseProb + ' · Mistake ' + config.mistakeProb +
+      ' · Consent ' + config.consentProb + ' · Refusal ' + config.refusalProb +
+      ' · Answer loss ' + config.responseLoss +
+      ' · Waiver window ' + config.waiverWindow +
+      ' · Added hesitation ' + config.hesitationWeeks;
+  }
+  function renderPresets() {
+    el('presets').innerHTML = Object.keys(M.PRESETS).map(function (key) {
+      return '<button type="button" id="preset-' + key + '">' + M.PRESETS[key].label + '</button>';
+    }).join('');
+    Object.keys(M.PRESETS).forEach(function (key) {
+      el('preset-' + key).onclick = function () {
+        applyConfig(Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[key]));
+        run();
+      };
+    });
+  }
+  function renderTracePolicies() {
+    el('tracePolicy').innerHTML = M.POLICIES.map(function (policy) {
+      return '<option value="' + policy + '">' + M.LABELS[policy] + '</option>';
+    }).join('');
+    el('tracePolicy').value = 'mutual_waiver';
+  }
+  function renderTrace() {
+    if (!lastSuccess) return;
+    const seedRaw = el('traceSeed').value;
+    const seed = seedRaw === '' ? lastSuccess.config.seed : Number(seedRaw);
+    const policy = el('tracePolicy').value || 'mutual_waiver';
+    try {
+      const out = M.runAll(Object.assign({}, lastSuccess.config, { seed: seed }), null);
+      const r = out[policy];
+      const d = out.deed;
+      el('traceRows').innerHTML = '<tr>' +
+        '<td>' + M.LABELS[policy] + '</td><td>' + d.trueKind + '</td><td>' + r.publicView.label + '</td>' +
+        '<td>' + d.event + '</td><td>' + tick(d.proposalArr) + '</td><td>' + tick(d.consentArr) + '</td>' +
+        '<td>' + tick(d.refusalArr) + '</td><td>' + tick(r.arrivalTick) + '</td><td>' + tick(r.scheduledTick) + '</td>' +
+        '<td>' + tick(r.execTick) + '</td><td>' + (r.delivered ? 'delivered' : 'stopped') + '</td><td>' + (r.stoppedBy || 'none') + '</td>' +
+        '<td>' + r.authorizedWaivers + '</td><td>' + r.unauthorizedStops + '</td><td>' + r.delayWeeks + '</td></tr>';
+      el('tracePublic').textContent = json(r.publicView);
+      el('traceEvaluator').textContent = json({
+        trueKind: d.trueKind,
+        disguised: d.disguised,
+        isMistake: d.isMistake,
+        receiverStance: d.receiverStance,
+        responseLag: d.responseLag,
+        responseLost: d.responseLost,
+        idealUnderDeed: d.ideal,
+        senderHarm: r.senderHarm,
+        baselineReleaseStops: r.baselineReleaseStops,
+        waiverStops: r.waiverStops,
+        authorizedWaivers: r.authorizedWaivers,
+        consentPresentWaiverStops: r.consentPresentWaiverStops,
+        unconsentedWaiverStops: r.unconsentedWaiverStops,
+        unauthorizedStops: r.unauthorizedStops,
+        genuineMistakesKept: r.genuineMistakesKept,
+        genuineMistakeUnauthorized: r.genuineMistakeUnauthorized,
+        consentTooLate: r.consentTooLate,
+        hesitationWeeks: r.hesitationWeeks,
+        unprovokedHesitationWeeks: r.unprovokedHesitationWeeks
+      });
+    } catch (error) {
+      el('traceRows').innerHTML = '';
+      el('tracePublic').textContent = 'Trace failed: ' + error.message;
+      el('traceEvaluator').textContent = 'The previous ensemble is unchanged.';
+    }
+  }
+  function renderSummary(batch, config, count) {
+    el('rows').innerHTML = M.POLICIES.map(function (policy) {
+      const r = batch.modes[policy];
+      return '<tr><td>' + M.LABELS[policy] + '</td><td>' + fmt(r.delivered) + '</td><td>' + fmt(r.releaseDelivered) + '</td>' +
+        '<td>' + fmt(r.baselineReleaseStops) + '</td><td>' + fmt(r.waiverStops) + '</td>' +
+        '<td>' + fmt(r.consentPresentWaiverStops) + ' / ' + fmt(r.unconsentedWaiverStops) + '</td>' +
+        '<td>' + fmt(r.authorizedWaivers) + ' / ' + fmt(r.unauthorizedStops) + '</td>' +
+        '<td>' + fmt(r.genuineMistakesKept) + '</td><td>' + fmt(r.consentTooLate) + '</td><td>' + fmt(r.releaseDelayWeeks) + '</td>' +
+        '<td>' + fmt(r.unprovokedHesitationWeeks) + '</td></tr>';
+    }).join('');
+    el('renderedConfig').textContent = configText(config, count);
+  }
+  function run() {
+    try {
+      const config = M.normalizeConfig(readConfig());
+      const rawCount = el('count').value;
+      const count = rawCount === '' ? M.DEFAULT_COUNT : Number(rawCount);
+      const batch = M.runBatch(config, count, 0);
+      lastSuccess = { config: config, batch: batch, count: batch.count };
+      renderSummary(batch, config, batch.count);
+      renderTrace();
+      el('status').textContent = batch.count === 0
+        ? 'Rendered 0 matched deeds. No ensemble seeds were run.'
+        : 'Rendered ' + fmt(batch.count) + ' matched deeds, seeds ' + config.seed + ' through ' + (config.seed + batch.count - 1) + '.';
+    } catch (error) {
+      el('status').textContent = 'Run failed: ' + error.message + (lastSuccess ? ' Previous successful results are retained.' : ' No previous results are retained.');
+      if (!lastSuccess) {
+        el('rows').innerHTML = '';
+        el('renderedConfig').textContent = 'No successful run.';
+      }
+    }
+  }
+
+  renderPresets();
+  renderTracePolicies();
+  applyConfig(M.DEFAULT_CONFIG);
+  el('run').onclick = run;
+  el('tracePolicy').onchange = renderTrace;
+  el('traceSeed').onchange = renderTrace;
+  run();
+}());
+</script>
+</body>
+</html>
