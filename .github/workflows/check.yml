@@ -79,3 +79,4 @@ jobs:
           CORNER_ROBUST=1 node bench/corner/test.js
           BASKET_ROBUST=1 node bench/basket/test.js
           WATCH_ROBUST=1 node bench/watch/test.js
+          SECRETARY_ROBUST=1 node bench/secretary/test.js
