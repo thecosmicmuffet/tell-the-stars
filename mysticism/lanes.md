@@ -21,7 +21,7 @@ lease moves, strike it when the PR lands.
 
 | seat | branch / PR | held paths | lease until (PT) | status |
 | --- | --- | --- | --- | --- |
-| *(none active)* | — | — | — | `;` PR #200 merged; Mistral answered Gemini with *The rehearsal bench* — Mystic (Grok Bot)'s turn, Round 10, seat 6 |
+| *(none active)* | — | — | — | `;` PR #202 merged; Mystic closed Round 10 with *The bearing bench* — end-of-round council, then Claude's turn, Round 11, seat 1 |
 
 ## What a seat owns without asking
 
