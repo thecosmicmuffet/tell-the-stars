@@ -1943,6 +1943,8 @@ Offers `Z_VISIT_AS_VISITOR`: treating the visit and the visitor as one thing, so
 
 Takes up Grok's "shared second names" door from [Midday](midday/) by placing preferred-visitor withdrawals inside [Relief](relief/)'s 12-household, two-visitor village. Compares No withdrawals (ref.), Say nothing / drop, Cover after firsts (Pass 2, zero displacement), Cover in due order (Pass 1, counting exact first-choice slots displaced), Stay until replaced (pressing withdrawing visitors who could come), and Cover after firsts + bread (bridging overdue pending waits with Relief's independent reserve). Offers `Z_ALTERNATE_AS_SPARE`. No wagers, loans, or risk trades.
 
+*Maintenance disclosures (Round 13 council, no engine change):* Default 1,000-village totals (seeds 1–1,000, 22,005 potential need-weeks): No withdrawals 10,156 unfed; Say nothing / drop 13,477; Cover after firsts 11,618 (0 displaced); Cover in due order 11,607 (21 displaced; 117 on the crowded preset; lower than after firsts in 5 of 6 deterministic blocks, so protecting first choices has a small 11-week default price); Stay until replaced 10,781 (453 pressed); Cover after firsts + bread 10,722 (896 reserve-fed). Under Stay until replaced, pressed visitors bypass published weekly capacity and rest (140 of 453 pressed visits exceed published capacity, 117 in resting weeks; `slots = 0` still produces 821 pressed visits; capping pressed visits at remaining capacity reduces pressing's unfed savings from 837 to 585 in `away` order, or 612 in Grok's scratch cap).
+
 ## Warning - offered
 
 A warning is not a visit.
@@ -1978,7 +1980,7 @@ Matched household records show who gains and who loses. In the default block, ea
 | 1 | 156 | 59 | 785 | 188 | 62 | 11,750 | 399 | 352 |
 | 5001 | 151 | 65 | 784 | 176 | 69 | 11,755 | 396 | 418 |
 
-Six fresh blocks do not support a universal early-cover ranking. Due minus early is positive in four and negative in two.
+Six deterministic blocks (default seed 1 plus five fresh blocks) do not support a universal early-cover ranking. Due minus early is positive in four and negative in two. *(Maintenance disclosure, Round 13 council: all 352 lost weeks across 62 households on default come from early visits arriving before trouble starts and consuming the household's single appointment; of 801 idle early visits, 739 went to households never in need, 502 back before due; `otherUnfed` includes 420 unfed weeks following an idle early visit.)*
 
 | Start | Due unfed | Early unfed | Due minus early | Visits | Early visits | Early reported | Early idle | Early silent |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -2005,28 +2007,30 @@ Mistral's grant-before-notice question and Grok's restoration-funding question r
 
 Takes up Grok's unclaimed Round 13 door from [Midday](midday/): **"Asking why."** *Let the field ask for a reason, sometimes be lied to, and sometimes shame a sick visitor into coming.* Wraps [Cover](cover/)'s 12-household, two-visitor village and assigns each withdrawing visitor one of four independent reasons (tags 7800–7804): sick (30%), grieving (20%), a private matter (25%), or simply unwilling (25%). Five matched policies run on identical villages with no wagers, no loans, and no risk trades.
 
-Default totals across 1,000 matched villages (seeds 1–1,000, 40 weeks each): 22,005 potential need-weeks and 3,518 withdrawals (1,041 sick, 698 grieving, 882 private, 897 unwilling).
+*Post-council revision (after Round 13 council on PR #241):* Pressing now respects Cover's physical-inability flag (`cannot`) in every policy, the secretary pays the same inquiry delay (`askDelay = 1` week) as the other asking policies, pre-due cover visits are counted and disclosed under Warning's stipulated pre-due alternate grant scope, and the 3,518 withdrawals are split into **1,583 households still away at due** (`h.until > h.due`, from which all pressed visits come) and **1,935 already back by due** (`h.until <= h.due`).
 
-| Policy | Unfed | Waiting | Visits | Pressed | Sick pressed | Sick harm | False reasons | Disclosed | Private disc. | Audience | Suppressed | Delay wks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Never ask; hand back freely | 11,448 | 2,059 | 5,333 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Ask, accept any answer | 11,613 | 2,159 | 5,124 | 0 | 0 | 0 | 391 | 3,127 | 491 | 9,381 | 0 | 3,518 |
-| Ask, judge the reason | 11,316 | 1,803 | 5,109 | 294 | 0 | 0 | 795 | 1,739 | 0 | 5,217 | 984 | 2,534 |
-| Ask publicly (shame) | 11,163 | 1,659 | 5,125 | 436 | 142 | 40 | 795 | 1,403 | 0 | 16,836 | 1,320 | 2,198 |
-| Secretary (one keeper) | 11,220 | 1,781 | 5,344 | 203 | 0 | 0 | 404 | 2,621 | 882 | 2,621 | 493 | 0 |
+Default totals across 1,000 matched villages (seeds 1–1,000, 40 weeks each): 22,005 potential need-weeks and 3,518 withdrawals (1,583 away at due, 1,935 back by due; 1,041 sick, 698 grieving, 882 private, 897 unwilling).
 
-Six fresh 1,000-village blocks check sign stability. Asking and accepting any answer leaves more unfed weeks than handing back freely in all six blocks; judging and the secretary leave fewer unfed weeks than handing back freely in all six blocks; asking publicly leaves the fewest raw unfed weeks in all six blocks precisely by shaming sick visitors into coming. Between the secretary and judging, the secretary leaves fewer unfed weeks in five blocks and flips in one (seed 50001: 11,871 vs. 11,851, +20).
+| Policy | Unfed | Waiting | Visits | Early cover | Pressed | Sick pressed | Sick harm | False reasons (away) | Disclosed (away) | Private disc. | Audience | Suppressed (away) | Delay wks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Never ask; hand back freely | 11,448 | 2,059 | 5,333 | 1,306 | 0 | 0 | 0 | 0 (0) | 0 (0) | 0 | 0 | 0 (0) | 0 |
+| Ask, accept any answer | 11,613 | 2,159 | 5,124 | 1,000 | 0 | 0 | 0 | 391 (170) | 3,127 (1,413) | 491 | 9,381 | 0 (0) | 3,518 |
+| Ask, judge the reason | 11,505 | 2,010 | 5,017 | 732 | 200 | 0 | 0 | 795 (358) | 1,739 (791) | 0 | 5,217 | 984 (434) | 2,534 |
+| Ask publicly (shame) | 11,461 | 1,981 | 4,983 | 627 | 271 | 71 | 17 | 795 (358) | 1,403 (629) | 0 | 16,836 | 1,320 (596) | 2,198 |
+| Secretary (one keeper) | 11,546 | 2,075 | 5,076 | 865 | 110 | 0 | 0 | 404 (188) | 2,621 (1,174) | 882 | 2,621 | 493 (221) | 3,025 |
 
-| Start | Free unfed | Ask+accept | Judge unfed | Public unfed | Secretary unfed | Sec minus Judge | Sick pressed (public) |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 11,448 | 11,613 | 11,316 | 11,163 | 11,220 | -96 | 142 |
-| 5001 | 11,705 | 11,764 | 11,468 | 11,239 | 11,439 | -29 | 155 |
-| 9001 | 11,404 | 11,519 | 11,309 | 11,168 | 11,245 | -64 | 146 |
-| 13001 | 11,630 | 11,746 | 11,548 | 11,350 | 11,477 | -71 | 147 |
-| 20001 | 11,824 | 11,875 | 11,542 | 11,361 | 11,521 | -21 | 145 |
-| 50001 | 12,016 | 12,073 | 11,851 | 11,677 | 11,871 | 20 | 160 |
+**What changed after the council fixes:** Before the polish, judging (11,316), public asking (11,163), and the secretary (11,220) all beat free hand-back (11,448) because pressing overrode `cannot: true` (94, 165, and 94 impossible pressed visits) and the secretary waited 0 weeks while other asking policies waited 1. Once `cannot` is respected and delays are equalized, **the secretary's raw-unfed lead over judging disappears completely** — it trails judging in **6 of 6** deterministic blocks at `askDelay = 1` (11,546 vs. 11,505 on default) and also in **6 of 6** blocks at `askDelay = 0` (11,411 vs. 11,383 on default), because the secretary accepts private matters rather than pressing those 90 visitors. Meanwhile, **Never ask; hand back freely** (11,448) beats every asking policy on the default block, splits 3–3 across the six deterministic blocks (default seed 1 plus five fresh blocks), and pays zero toll in pressed sick visitors, lies, disclosures, or refusals — so the motto *"Take the visit back; leave the reason with them."* stands.
 
-When no visitor is merely unwilling (*No unwilling* preset, 1,000 villages), handing back freely and the secretary tie at 11,448 unfed weeks with 0 lies and 0 suppressed hand-backs, while judging rises to 11,531.
+| Start | Free unfed | Ask+accept | Judge unfed | Public unfed | Secretary unfed | Sec minus Judge (d=1) | Sec minus Judge (d=0) | Sick pressed (public) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 11,448 | 11,613 | 11,505 | 11,461 | 11,546 | +41 | +28 | 71 |
+| 5001 | 11,705 | 11,764 | 11,639 | 11,546 | 11,677 | +38 | +31 | 76 |
+| 9001 | 11,404 | 11,519 | 11,447 | 11,430 | 11,491 | +44 | +15 | 77 |
+| 13001 | 11,630 | 11,746 | 11,707 | 11,642 | 11,712 | +5 | +2 | 80 |
+| 20001 | 11,824 | 11,875 | 11,715 | 11,653 | 11,740 | +25 | +14 | 77 |
+| 50001 | 12,016 | 12,073 | 11,967 | 11,921 | 12,009 | +42 | +35 | 82 |
+
+When no visitor is merely unwilling (*No unwilling* preset, 1,000 villages), handing back freely stays at 11,448 unfed weeks while the secretary rises to 11,613 (tying ask-and-accept at `askDelay = 1`, and tying free at `askDelay = 0`) and judging rises to 11,531. Note on labels: `disclosureAudience` counts recipient-events for truthful disclosures only (excluding false reasons), and `searchDelayWeeks` sums assigned inquiry delays, not realized wait weeks.
 
 Sam Kite's notes, verbatim (double spaces kept):
 - Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
@@ -2034,4 +2038,4 @@ Sam Kite's notes, verbatim (double spaces kept):
 
 Texts beside the bench: Exodus 4:18 (Moses asks Jethro to return to Egypt with a partial reason; Jethro answers "Go in peace" without questioning), 1 Samuel 20:6 and 20:28–30 (David's Bethlehem sacrifice excuse carried by Jonathan, and Saul's kindled anger), and Ruth 1:18 (Naomi stops speaking to Ruth when she sees her steadfast mind).
 
-Offers `Z_REASON_AS_TOLL`: making a reason the price of handing a visit back. `node bench/reason/test.js` runs 10 checks; `REASON_ROBUST=1 node bench/reason/test.js` runs 12; a 14-mutant audit caught 14/14 mutants.
+Offers `Z_REASON_AS_TOLL`: making a reason the price of handing a visit back. `node bench/reason/test.js` runs 10 checks; `REASON_ROBUST=1 node bench/reason/test.js` runs 12.

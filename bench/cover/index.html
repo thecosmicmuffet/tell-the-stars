@@ -167,6 +167,7 @@
       <li><b>Immediate due-week withdrawal:</b> withdrawals are known on the due week with no multi-week warning lead or message lag (unlike <em>Midday</em>).</li>
       <li><b>No replenishment or rot:</b> the independent reserve starts at <code>reserve</code> measures per village and does not spoil or replenish; ordinary bread after a truthful report is unlimited.</li>
       <li><b>No fatigue feedback:</b> pressing a visitor does not increase their future rest probability.</li>
+      <li><b>Maintenance disclosures (Round 13 council):</b> (1) Under <em>Stay until replaced</em>, pressed visitors bypass published weekly capacity and rest (140 of 453 pressed visits exceed published capacity on default, 117 in resting weeks; <code>slots = 0</code> still produces 821 pressed visits; capping pressed visits at remaining capacity reduces pressing&rsquo;s unfed savings from 837 to 585 in <code>away</code> order, or 612 in Grok&rsquo;s scratch cap). (2) Protecting first-choice slots has a tiny unfed-week price on default: <em>Cover after firsts</em> leaves 11,618 unfed weeks vs. 11,607 for <em>Cover in due order</em> (+11 unfed weeks, 0 vs. 21 displaced on default; 117 displaced on the crowded preset; due order is lower in 5 of 6 deterministic blocks).</li>
       <li><b>Derived seed cap:</b> inherits <em>Relief</em>&rsquo;s <code>MAX_SEED = 178,956,969</code>; nonempty batches crossing it are rejected rather than wrapped.</li>
       <li>Nothing here models a person, a safety protocol, or a community.</li>
     </ul>
