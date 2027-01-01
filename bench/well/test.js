@@ -59,7 +59,13 @@ test('taking their word, and asking them to send word', () => {
 test('asking when to come again, against coming by the calendar', () => {
   const a = W('again'), d = W('date'); assert.deepEqual([c(a.hungry), a.knocks, a.fine, a.long], ['1,134', 750, 467, 111]); says('That leaves 1,134 and takes 750 visits, 467 of them');
   assert.deepEqual([c(d.hungry), d.knocks, d.long], ['1,073', 474, 130]); says('That leaves 1,073, with 474 visits'); says('leaves 111 households that go four weeks or more without bread, and asking when leaves 130');
-  const t = W('again', { every: 3 }); assert.ok(t.hungry < d.hungry && d.hungry < a.hungry); assert.equal(c(t.knocks), '1,160'); says('every three weeks is 1,160 visits');
+});
+
+// Without the households whose trouble begins in the very week they named.
+const without = (way, from, count) => { const t = { left: 0, hungry: 0, knocks: 0 }; for (let seed = from; seed < from + count; seed++) { const s = M.story({ seed }); if (s.kind === 'turned') assert.ok(s.from <= s.names[0]); if (s.kind === 'turned' && s.from === s.names[0]) { t.left++; if (way === 'date') assert.equal(M.run({ way, seed }, false, s).hungry, 0); continue; } const r = M.run({ way, seed }, false, s); t.hungry += r.hungry; t.knocks += r.knocks; } return t; };
+test('the lead in hunger comes from trouble that begins in the week they named, and the saving in visits does not', () => {
+  const d = without('date', 1, 1000), a = without('again', 1, 1000); assert.deepEqual([d.left, c(d.hungry), d.knocks, c(a.hungry), a.knocks], [51, '1,073', 423, '1,030', 689]);
+  says('For 51 of the 141, trouble begins in the very week they named'); says('asking when leaves 1,073 and the calendar leaves 1,030'); says('423 visits and not 689'); says('begins no later than the week they named');
 });
 
 test('asking who should come', () => {
@@ -81,8 +87,9 @@ for (const from of robust ? [50001, 90001, 130001, 170001] : [50001]) test('the 
   const g = (way, more) => E(Object.assign({ way }, more), 5000, from), d = g('date'), a = g('again');
   assert.ok(d.hungry < a.hungry && d.knocks < 0.7 * a.knocks && d.long > a.long); assert.ok(g('again', { every: 3 }).hungry < d.hungry);
   assert.ok(g('take').hungry > g('word').hungry && g('word').hungry > a.hungry && g('known').hungry < d.hungry); assert.equal(g('date').by.unsaid.hungry, g('take').by.unsaid.hungry);
+  const x = without('date', from, 5000), y = without('again', from, 5000); assert.ok(x.hungry > y.hungry && x.knocks < 0.7 * y.knocks);
 });
-if (robust) test('asking when beats the calendar whether people are on time or late', () => {
+if (robust) test('with everybody counted, asking when leaves less hunger and takes fewer visits, whether people are on time or late', () => {
   for (const late of [0, 0.3, 0.6, 1]) { const o = { late }, d = E(Object.assign({ way: 'date' }, o), 20000, 300001), a = E(Object.assign({ way: 'again' }, o), 20000, 300001); assert.ok(d.hungry < a.hungry && d.knocks < a.knocks, 'late ' + late); }
 });
 

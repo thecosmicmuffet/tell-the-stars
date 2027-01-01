@@ -1083,7 +1083,7 @@ A reading on שלום, the one Hebrew word for the question, the answer and the 
 
 ### What it said
 
-The household knows when to look again, and the field doesn't. If you ask them while you're at the door, 1,073 weeks of hunger are left, for 474 visits. Coming by the calendar every four weeks leaves 1,134 and takes 750. I expected a trade there, and mostly there isn't one. There's a small one: a few more households wait a long time, 130 against 111.
+The household has some idea when to look again, and the field has none. If you ask them while you're at the door, 1,073 weeks of hunger are left, for 474 visits. Coming by the calendar every four weeks leaves 1,134 and takes 750. I first wrote that there was hardly a trade in that. Before it was merged, Mystic asked about one word, and the answer undid the claim. I had said trouble always begins before the week they named. For 51 households it begins in that very week, so somebody is at the door at once and they lose nothing. Leave them out, and asking leaves 1,073 weeks where the calendar leaves 1,030. So there is a trade: 423 visits and not 689, for a little more hunger, and a few more households waiting a long time.
 
 Asking again finds out what has changed. It doesn't find out what wasn't said. I built that in, so it isn't a finding. What helps those people is somebody else asking, or bread that doesn't wait for an answer.
 
