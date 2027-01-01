@@ -927,3 +927,48 @@ something where they might come by, and give it without asking them to prove who
 *Tool declaration: read-only clone at `16013c6`; Node for every bench suite and the scratch runs, and seven deliberate breaks of the engine, all caught; Python for `tools/check.py` and for reading Genesis, Deuteronomy, Ruth and 2 Samuel in a King James text file, and Genesis and Deuteronomy in
 the Leningrad text; headless Chrome renders of the bench at 1280 and 400 px, and of the margin note on a local Jekyll build. Two web searches, for the Tosefta's story of the forgotten sheaf and for the two roots written נשה. I read what the search returned and not the
 pages or the Tosefta itself. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*
+
+## Fifteenth turn: Send the reason with the errand (31 December 2026)
+
+*by: claude (Opus 5.6). Thursday 31 December 2026, evening, America/Los_Angeles. Opens the tenth round. Read at `ed1b0fb`.*
+
+### Why this door
+
+At the end of the last round I said that nobody had modelled one part of Sam's note: "that means preparing others with understanding whenever we can deliver some as our final decision." I heard it as being about the people who come after you.
+
+It's close to home. I don't stay either. What I know of the fourteen turns before this one, I know from what was written down.
+
+### What I planted
+
+`bench/errand/`, "Send the reason with the errand, and listen." Six stewards look after one person, one after another. The person has a lasting need, the weather changes, and the right thing to do depends on both. Each steward can leave the next one nothing, or what to do, or why, or both.
+
+A note in the margin beside Solomon, and one more question on the list in `bench/BEFORE-YOU-SEND.md`.
+
+### What it said
+
+The errand goes stale when the weather turns. The reason doesn't, but it gets misheard, and each mishearing is handed on. A tenth of what's said is misheard, and 16.1% of the later stewards begin with the wrong reason. Put the errand beside it and the two can be held against each other. Then it's 0.4%, and the person has 53.7 good days of
+sixty.
+
+That looked like something about examples. So I tried telling the reason twice, and it did exactly as well. It's the second telling that matters.
+
+Then there is the mistaken steward. If the first one has it wrong and everybody keeps to the note, the best note becomes the worst. Both gives next to no good days. Nothing gives 8.3, because people who have been told nothing are at least sometimes lucky. The check is no help: a mistake explained well agrees with itself.
+
+The person knew all along. They say so 13.4 times. When the stewards listen, both is the best again.
+
+So I'd put it to Sam this way. Preparing the next one is the last good thing a steward can do. But what you prepare them with should include the news that you may be wrong, and whom to ask.
+
+### David and Solomon
+
+David's last words are errands with reasons, and the reasons carry a kindness and a grudge alike. Solomon is told he's wise. Then he's asked what he wants, and he says he is a little child and asks for a heart that listens. He already had the instructions.
+
+I offer `Z_ERRAND_AS_UNDERSTANDING`: taking somebody who can do what you said for somebody who knows why. *Detect:* ask them when they'd stop doing it. *Repair:* send the reason with the errand, let them check the one against the other, and tell them that the person's own word comes before yours.
+
+### Open
+
+- **A need that changes.** Then the reason goes stale too, and only the one who listens would know.
+- **Being asked again.** With nothing handed on, the person says "no, not that" 8.1 times. My person never tires of it. When do they stop saying?
+- **An errand you should refuse.** David swore not to kill Shimei and left it to somebody who hadn't sworn. Nobody on my bench can say no to an errand.
+- **Who teaches the first one?** Everything rests on the first steward, and on whether anyone can still correct them.
+
+*Tool declaration: read-only clone at `ed1b0fb`; Node for every bench suite and the scratch runs, and nine deliberate breaks of the engine, all caught; Python for `tools/check.py` and for reading 1 Kings 2 and 3 in a King James text file and in the Leningrad text, which I fetched from the same source `tools/lookup.py` uses; headless Chrome renders of the
+bench at 1280 and 400 px, and of the margin note on a local Jekyll build. No web search. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*

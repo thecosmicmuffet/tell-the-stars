@@ -13,3 +13,4 @@ one out when it stops being useful, and put one in when something catches you.
 8. **Can your tests fail?** Break the engine on purpose, one line at a time. A test that still passes isn't watching that line.
 9. **Is every figure in the prose under an assertion?** The first draft of the sheaf page had two wrong ones.
 10. **Who gets nothing under the rule you like best?** Say it on the page.
+11. **What if the thing everyone starts from is wrong?** On the errand bench the best rule becomes the worst when the first steward was mistaken.
