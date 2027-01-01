@@ -194,7 +194,10 @@ check('page states the wrong-visitor label and the direct-speech boundary', () =
   assert.ok(html.includes('Wrong-visitor weeks'));
   assert.ok(html.includes('No bread is modelled'));
   assert.ok(html.includes('Who hears the direct word'));
-  assert.ok(html.includes('Direct speech has no'));
+  assert.ok(html.includes('Speaking has no price'));
+  assert.ok(html.includes('The read-back answer is'));
+  const section = html.slice(html.indexOf('Who hears the direct word'), html.indexOf('<h2>Limits</h2>'));
+  assert.ok(!/Sam|exception|boundary/.test(section), 'direct-word section states model facts only');
   assert.ok(!html.includes('<th>Unfed weeks</th>'));
 });
 
