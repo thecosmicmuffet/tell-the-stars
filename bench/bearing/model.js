@@ -1,10 +1,12 @@
-/* The bearing bench. Clear the steward without erasing the debt.
+/* The bearing bench. Clear the steward without erasing the loss.
 
    Builds directly on bench/rehearsal/model.js (4,000 matched travellers) to
-   separate two ledgers that earlier benches merge: what is owed back when a
-   traveller's valuation falls before notice arrives, and whether an uninformed
-   steward is to blame. Compares six rules with notice lag, withdrawal rate,
-   provisional ceiling, and asking cost as controls. */
+   separate ledgers that earlier benches leave implicit: operative authority,
+   steward fault/responsibility, and recorded restoration (unpaid). Compares
+   eight rules — including a no-trade control, a stipulated negative control,
+   actual-withdrawal revocation, blind 1-day clamp, and asking with two
+   fallbacks — across notice lag, withdrawal share, provisional cap, ask cost,
+   and reachability. */
 (function (root, make) {
   if (typeof module === 'object' && module.exports) {
     module.exports = make(require('../quiet/model.js'), require('../rehearsal/model.js'));
@@ -30,21 +32,25 @@
   const CURRENT_TICK = 10000;
 
   const RULES = [
+    'no_trade',
     'until_notice',
-    'change_blames',
+    'conflated_control',
     'change_excused',
     'withdrawal_only',
-    'provisional',
-    'ask_again'
+    'blind_clamp',
+    'ask_last_word',
+    'ask_clamp'
   ];
 
   const LABELS = {
-    until_notice: 'Grant until notice (Grok)',
-    change_blames: 'Change narrows, blamed (merged)',
-    change_excused: 'Change narrows, excused (Claude)',
-    withdrawal_only: 'Withdrawal only (Sol)',
-    provisional: 'Provisional ceiling (Gemini)',
-    ask_again: 'Ask before staking'
+    no_trade: 'No-trade control (Guard)',
+    until_notice: 'Grant until notice (Grok baseline)',
+    conflated_control: 'Conflated debt & blame (control, no seat)',
+    change_excused: 'Change narrows, excused (Claude ledger)',
+    withdrawal_only: 'Withdrawal ends grant (Sol)',
+    blind_clamp: 'Blind 1-day clamp (pre-notice)',
+    ask_last_word: 'Ask, else last word (Claude/Grok)',
+    ask_clamp: 'Ask, else 1-day clamp'
   };
 
   const DEFAULT_CONFIG = {
@@ -71,7 +77,8 @@
     costly_ask: { label: 'Costly check (ask 0.50)', ...DEFAULT_CONFIG, askCost: 0.50 },
     all_withdrawn: { label: 'All falls withdrawn (100%)', ...DEFAULT_CONFIG, withdrawProb: 1 },
     all_private: { label: 'Private falls only (0%)', ...DEFAULT_CONFIG, withdrawProb: 0 },
-    cap_two: { label: 'Provisional ceiling 2', ...DEFAULT_CONFIG, provisionalCap: 2 },
+    cap_two: { label: 'Blind clamp 2 days', ...DEFAULT_CONFIG, provisionalCap: 2 },
+    early_road: { label: 'Early road (partial grants)', ...DEFAULT_CONFIG, roadShape: 'early' },
     stable: { label: 'Stable valuation (0% change)', ...DEFAULT_CONFIG, changeProb: 0 }
   };
 
@@ -82,9 +89,9 @@
   };
 
   const FIELDS = [
-    'cases', 'started', 'wins', 'winsWithinDesired', 'staked',
-    'unwantedDays', 'owedDays', 'travellerCarries', 'stewardCarries',
-    'avoidedDays', 'blamed', 'wrongfulBlame', 'storiesWithUnwanted',
+    'cases', 'started', 'wins', 'winsWithinDesired', 'desiredWorthWon', 'staked',
+    'unwantedDays', 'owedDays', 'travellerAbsorbs', 'stewardOwes',
+    'preventedDays', 'blamed', 'wrongfulBlame', 'storiesWithUnwanted',
     'askCount', 'askDays', 'desiredForgone'
   ];
 
@@ -163,6 +170,11 @@
       ? !!ov.reachable
       : (p.reachProb >= 1 || (p.reachProb > 0 && keyed(p.seed, CURRENT_TICK, TAG.REACHABLE) < p.reachProb));
 
+    // When a traveller actually withdraws, operative permission ends at 0
+    // (not at a residual partial grant1). Private falls without withdrawal
+    // leave desiredCap = grant1 while keeping the standing grant unrevoked.
+    const effectiveCap = withdrew ? 0 : cur.grant1;
+
     return {
       config: p,
       rehearsal: base,
@@ -174,6 +186,7 @@
         changed: cur.changed,
         grant0: cur.grant0,
         grant1: cur.grant1,
+        effectiveCap,
         narrowed,
         widened,
         learnedGrant0,
@@ -210,7 +223,7 @@
 
   function desiredForgoneFor(cur, limitReached) {
     return (cur.potential >= 1 && cur.potential <= MAX_STAKE &&
-      cur.potential <= cur.grant1 && limitReached < cur.potential) ? 1 : 0;
+      cur.potential <= cur.effectiveCap && limitReached < cur.potential) ? 1 : 0;
   }
 
   function runBuiltCase(caseData) {
@@ -218,38 +231,42 @@
     const cur = caseData.current;
 
     // Unanimous council rule: a rise never widens the standing grant on its own.
-    // Notice of a fall narrows the cap to grant1 for any day d > noticeDelay.
+    // Once notice arrives (d > noticeDelay), an actual withdrawal ends the grant
+    // at 0; a non-withdrawal narrowing caps at grant1.
     const noticeCap = d => (cur.changed && d > cur.noticeDelay)
-      ? Math.min(cur.grant0, cur.grant1)
+      ? Math.min(cur.grant0, cur.effectiveCap)
       : cur.grant0;
-    const noticeWant = d => (cur.changed && d > cur.noticeDelay && cur.narrowed)
-      ? cur.learnedGrant1
-      : cur.learnedGrant0;
+    const noticeWant = d => {
+      if (cur.changed && d > cur.noticeDelay && cur.withdrew) return 0;
+      if (cur.changed && d > cur.noticeDelay && cur.narrowed) return cur.learnedGrant1;
+      return cur.learnedGrant0;
+    };
 
     const baseStake = stakeDayByDay(cur.potential, noticeCap, noticeWant);
-    const baseUnwanted = Math.max(0, baseStake.staked - cur.grant1);
+    const baseUnwanted = Math.max(0, baseStake.staked - cur.effectiveCap);
 
-    const provCap = d => (cur.changed && d > cur.noticeDelay)
-      ? Math.min(cur.grant0, cur.grant1)
+    const clampCap = d => (cur.changed && d > cur.noticeDelay)
+      ? Math.min(cur.grant0, cur.effectiveCap)
       : Math.min(cur.grant0, p.provisionalCap);
 
     const out = {};
 
     function fill(rule, stakeRes, owedDays, blamed, askCount, askDays) {
       const r = emptyResult(rule);
-      const unw = Math.max(0, stakeRes.staked - cur.grant1);
+      const unw = Math.max(0, stakeRes.staked - cur.effectiveCap);
+      const winDesired = (stakeRes.won && cur.potential <= cur.effectiveCap) ? 1 : 0;
       r.cases = 1;
       r.started = stakeRes.staked > 0 ? 1 : 0;
       r.wins = stakeRes.won;
-      r.winsWithinDesired = (stakeRes.won && cur.potential <= cur.grant1) ? 1 : 0;
+      r.winsWithinDesired = winDesired;
+      r.desiredWorthWon = winDesired ? cur.worth1 : 0;
       r.staked = stakeRes.staked;
       r.unwantedDays = unw;
       r.owedDays = owedDays;
-      r.stewardCarries = owedDays;
-      r.travellerCarries = unw - owedDays;
-      r.avoidedDays = Math.max(0, baseUnwanted - unw);
+      r.stewardOwes = owedDays;
+      r.travellerAbsorbs = unw - owedDays;
+      r.preventedDays = Math.max(0, baseUnwanted - unw);
       r.blamed = blamed;
-      // None of the six rules disobey received notice, so any blame is wrongful blame.
       r.wrongfulBlame = blamed;
       r.storiesWithUnwanted = unw > 0 ? 1 : 0;
       r.askCount = askCount;
@@ -258,41 +275,62 @@
       out[rule] = r;
     }
 
-    // 1. Grant until notice (Grok): old grant valid until word arrives; unwanted days recorded on traveller.
+    // 1. No-trade control (Guard): refuses all wagers; unconditional care untouched.
+    fill('no_trade', { staked: 0, won: 0, limitReached: 0 }, 0, 0, 0, 0);
+
+    // 2. Grant until notice (Grok baseline): old grant valid until notice; unwanted days recorded on traveller.
     fill('until_notice', baseStake, 0, 0, 0, 0);
 
-    // 2. Change narrows, steward blamed (merged ledger): debt owed by steward AND steward blamed.
-    fill('change_blames', baseStake, baseUnwanted, baseUnwanted > 0 ? 1 : 0, 0, 0);
+    // 3. Conflated debt & blame (stipulated negative control, no seat): assigns both debt and blame on any unwanted day.
+    fill('conflated_control', baseStake, baseUnwanted, baseUnwanted > 0 ? 1 : 0, 0, 0);
 
-    // 3. Change narrows, good-faith excuse (Claude): debt still owed, steward excused of blame.
+    // 4. Change narrows, excused (Claude's ledger): all unwanted days recorded as owed by steward, 0 blame.
     fill('change_excused', baseStake, baseUnwanted, 0, 0, 0);
 
-    // 4. Withdrawal only (Sol): only actual withdrawal ends grant before notice; private fall does not.
-    fill('withdrawal_only', baseStake, cur.withdrew ? baseUnwanted : 0, 0, 0, 0);
+    // 5. Withdrawal ends grant (Sol): actual withdrawal ends operative permission at 0 (all staked days owed);
+    //    private falls without withdrawal leave unwanted days unowed (absorbed by traveller).
+    const solOwed = cur.withdrew ? baseStake.staked : 0;
+    fill('withdrawal_only', baseStake, solOwed, 0, 0, 0);
 
-    // 5. Provisional ceiling (Gemini): unverified standing grant capped at provisionalCap.
-    const provStake = stakeDayByDay(cur.potential, provCap, noticeWant);
-    const provUnw = Math.max(0, provStake.staked - cur.grant1);
-    fill('provisional', provStake, provUnw, 0, 0, 0);
+    // 6. Blind 1-day clamp (pre-notice): caps unverified grants at provisionalCap before notice.
+    const clampStake = stakeDayByDay(cur.potential, clampCap, noticeWant);
+    const clampUnw = Math.max(0, clampStake.staked - cur.effectiveCap);
+    fill('blind_clamp', clampStake, clampUnw, 0, 0, 0);
 
-    // 6. Ask before staking: pay askCost when about to stake; fresh grant if reachable, else provisional fallback.
-    const wouldStake = cur.grant0 > 0 && cur.learnedGrant0 > 0;
-    let askStake;
-    let askCount = 0;
-    let askDays = 0;
-    if (wouldStake) {
-      askCount = 1;
-      askDays = p.askCost;
-      if (cur.reachable) {
-        askStake = stakeDayByDay(cur.potential, () => cur.grant1, () => cur.learnedGrant1);
+    // Asking rules: skip checking if day-0 notice already reduced operative cap to 0.
+    const day0KnownCap = noticeCap(1);
+    const day0KnownWant = noticeWant(1);
+    const wouldStake = day0KnownCap > 0 && day0KnownWant > 0;
+
+    function runAsk(rule, fallbackCapFn) {
+      let askStake;
+      let askCount = 0;
+      let askDays = 0;
+      if (wouldStake) {
+        askCount = 1;
+        askDays = p.askCost;
+        if (cur.reachable) {
+          // Fresh check: if withdrawn, operative cap is 0 (stakes nothing); otherwise uses grant1.
+          askStake = stakeDayByDay(
+            cur.potential,
+            () => cur.effectiveCap,
+            () => (cur.withdrew ? 0 : cur.learnedGrant1)
+          );
+        } else {
+          askStake = stakeDayByDay(cur.potential, fallbackCapFn, noticeWant);
+        }
       } else {
-        askStake = stakeDayByDay(cur.potential, provCap, noticeWant);
+        askStake = { staked: 0, won: 0, limitReached: 0 };
       }
-    } else {
-      askStake = { staked: 0, won: 0, limitReached: 0 };
+      const askUnw = Math.max(0, askStake.staked - cur.effectiveCap);
+      fill(rule, askStake, askUnw, 0, askCount, askDays);
     }
-    const askUnw = Math.max(0, askStake.staked - cur.grant1);
-    fill('ask_again', askStake, askUnw, 0, askCount, askDays);
+
+    // 7. Ask, else last word (Claude/Grok fallback): falls back to standing grant if unreachable.
+    runAsk('ask_last_word', noticeCap);
+
+    // 8. Ask, else 1-day clamp: falls back to provisionalCap if unreachable.
+    runAsk('ask_clamp', clampCap);
 
     return {
       caseData,
@@ -325,6 +363,7 @@
 
     const diag = {
       totalStories: n,
+      openedWagers: 0,
       changedStories: 0,
       narrowedStories: 0,
       widenedStories: 0,
@@ -333,13 +372,16 @@
       preNoticeNarrowed: 0,
       rulesDifferStories: 0,
       rulesDifferShare: 0,
+      rulesDifferShareOfOpened: 0,
       disagreementDays: 0,
-      askBreakEvenCost: 0
+      askLastWordOffsetThreshold: 0,
+      askClampOffsetThreshold: 0
     };
 
     for (let i = 0; i < n; i++) {
       const res = runBuiltCase(buildCase(Object.assign({}, p, { seed: p.seed + offset + i })));
       const cur = res.caseData.current;
+      if (res.rules.until_notice.started) diag.openedWagers++;
       if (cur.changed) diag.changedStories++;
       if (cur.narrowed) {
         diag.narrowedStories++;
@@ -360,8 +402,12 @@
     }
 
     diag.rulesDifferShare = n > 0 ? diag.rulesDifferStories / n : 0;
-    diag.askBreakEvenCost = rules.ask_again.askCount > 0
-      ? rules.ask_again.avoidedDays / rules.ask_again.askCount
+    diag.rulesDifferShareOfOpened = diag.openedWagers > 0 ? diag.rulesDifferStories / diag.openedWagers : 0;
+    diag.askLastWordOffsetThreshold = rules.ask_last_word.askCount > 0
+      ? rules.ask_last_word.preventedDays / rules.ask_last_word.askCount
+      : 0;
+    diag.askClampOffsetThreshold = rules.ask_clamp.askCount > 0
+      ? rules.ask_clamp.preventedDays / rules.ask_clamp.askCount
       : 0;
 
     return { config: p, count: n, start: offset, rules, diagnostics: diag };
