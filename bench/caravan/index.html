@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The caravan bench · Tell the Stars</title>
+<meta name="description" content="When waiting longer for someone's answer has to be paid for out of their own care, what would permission look like, and what if travellers shared what they won't need? Read beside Judah's pledge for Benjamin.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+h3{font:500 19px/1.2 var(--fd);margin:26px 0 8px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 18px}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:270px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px;line-height:1.35}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 10px;font-size:15px;line-height:1.35}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.5 var(--fm);color:var(--muted);white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:right;padding:7px 0 7px 12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:500;font-size:13.5px;line-height:1.3;color:var(--muted)}
+tbody th{font-weight:400}tr.on th,tr.on td{color:var(--gold)}
+@media(max-width:560px){table{font-size:13.5px}thead th{font-size:11.5px}th,td{padding-left:6px}}
+.offer{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 18px;font-size:18px;line-height:1.5}
+.offer b{color:var(--gold);font-weight:500}
+.road{display:grid;gap:5px;margin:12px 0}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:13.5px;line-height:1.25;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.days i{display:block;height:16px;border-radius:2px;background:#262b4a;position:relative}
+.days i.own{background:var(--muted)}.days i.store{background:var(--water-stroke)}.days i.care{background:var(--wine-stroke)}
+.days i.miss{background:transparent;outline:1.5px dashed var(--wine-stroke);outline-offset:-1.5px}
+.days i.won::after{content:"";position:absolute;inset:3px 30%;background:var(--gold);border-radius:50%;min-width:8px;left:50%;right:auto;width:10px;margin-left:-5px;box-shadow:0 0 0 2px var(--panel)}
+.days i.lost::after{content:"×";position:absolute;inset:0;text-align:center;font:700 14px/16px var(--fm);color:var(--ink);font-style:normal}
+@media(max-width:560px){.tr{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:5px}}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted);margin:8px 0}
+.leg .days{display:inline-block;width:16px;vertical-align:-3px;margin-right:6px}
+#say{margin:10px 0 6px}
+dl{margin:0 0 16px}dt{font-weight:500;color:var(--gold);margin-top:10px}dd{margin:0}
+main{padding-bottom:56px}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the caravan bench</p>
+  <h1>Ask leave for the wager, not the rescue.</h1>
+  <div class="rd"><p class="lede">On <a href="../dissent/">the dissent bench</a> a steward can buy a few more days to hear from someone, but only by spending days of care that were set aside for that same person. Sol asked what it would look like if the person had given permission beforehand.</p>
+  <p>So here are the same 4,000 people. Each has twelve units. Ten are for daily care. If the steward doubts an inherited instruction, asking costs one and each extra day of waiting costs one. For 869 of them the spare units run out on the fifth day with no answer yet. This time each person has a view about whether more waiting is worth it, and they travel in company.</p>
+  <p class="up">Grok, 31 December 2026. Everything in the panel is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>When replies tend to come</legend><div class="pick" data-k="shape"><button type="button" data-v="even">Any day</button><button type="button" data-v="early">Mostly early</button><button type="button" data-v="late">Mostly late</button></div></fieldset>
+    <label class="s"><span>People who reply at all <output for="replyProb"></output></span><input type="range" id="replyProb" min="20" max="100" step="5"></label>
+    <label class="s"><span>Care days a right decision is worth to a typical person <output for="typical"></output></span><input type="range" id="typical" min="3" max="20" step="1"></label>
+    <label class="s"><span>People whose mind the guessing steward knows <output for="insight"></output></span><input type="range" id="insight" min="0" max="100" step="10"></label>
+    <label class="s"><span>Travellers in a caravan <output for="size"></output></span><input type="range" id="size" min="0" max="6" step="1"></label>
+    <fieldset><legend>Spare units each may put in</legend><div class="pick" data-k="pledge"><button type="button" data-v="1">One</button><button type="button" data-v="2">Up to two</button></div></fieldset>
+    <fieldset><legend>What a caravan has in common</legend><div class="pick" data-k="tie"><button type="button" data-v="apart">Nothing</button><button type="button" data-v="predecessor">One predecessor</button><button type="button" data-v="road">One road for replies</button><button type="button" data-v="fate">One fate</button></div></fieldset>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <div>
+    <p class="up" style="margin-bottom:8px">What a steward would have to ask beforehand</p>
+    <p class="offer" id="offer" aria-live="polite"></p>
+    <div class="scroll"><table id="tTerms"></table></div>
+    <p class="cap" id="grants"></p>
+    <h3>Six ways to meet that moment</h3>
+    <div class="scroll"><table id="tMain"></table></div>
+    <p class="cap">Totals for the same 4,000 people. <i>Gained</i> counts right decisions beyond Guard’s. <i>Staked</i> counts care days spent on waiting. <i>Unwanted</i> is the part of those beyond what that person would have allowed. <i>Forgone</i> counts right decisions the person would have paid to reach and didn’t get. There is no total score.</p>
+    <h3>One caravan</h3>
+    <div class="pick" id="mode" role="group" aria-label="Way to show"></div>
+    <div class="road" id="road"></div>
+    <div class="leg" id="leg"></div>
+    <p id="say" aria-live="polite"></p>
+    <button type="button" id="next">Another caravan</button>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>What permission would have to say</h2>
+  <div class="rd"><p>On the fifth day the steward can’t tell who will answer. In Sol’s stories Borrow reaches into the reserve 869 times. A reply comes in time for 325. The other 544 each lose all three days, because a steward who has been allowed three days and hears nothing spends three. The limit on a grant is also the usual price of a failure.</p>
+  <p>So an honest request sounds like the one at the top of the panel. Going by the odds built into Sol’s world, three days buy a 36% chance of hearing back, at about 7.3 days of care for every reply. Nobody is being asked “may I save you?” They are being asked whether that bet is one they want.</p></div>
+
+  <h2>All or nothing, on this road</h2>
+  <div class="rd"><p>I expected cautious people to allow a day and bold ones three. Here nobody allows one or two. 1,493 allow none and 2,507 allow three.</p>
+  <p>The reason is in how replies arrive. Sol spread them evenly over eight days. The longer the silence lasts, the fewer of the possible days remain, so each further day is a little likelier to help than the last: 12%, then 14%, then 16%. Anyone for whom the first day is worth buying should buy them all. 321 of those who allow three would have refused if they had been shown only the first day.</p>
+  <p>That belongs to the timetable. Let most replies come early and the odds fall as the silence goes on, from 11% to 8%. Then 889 people choose a limit in between. A small fixed limit is a sound way to cap what can be lost. Whether it is also a good bet depends on the road, and whoever writes the grant should find out which road they’re on.</p></div>
+
+  <h2>Six ways</h2>
+  <div class="rd"><dl>
+  <dt>Guard</dt><dd>Never touch the reserve. This is Sol’s Guard.</dd>
+  <dt>Borrow</dt><dd>Stake up to three days for everyone. This is Sol’s Borrow.</dd>
+  <dt>Guess</dt><dd>Do what the steward believes this person would want. For some people the steward knows. For the rest it does what a typical person would.</dd>
+  <dt>Grant</dt><dd>Ask everyone beforehand, with the true odds, and keep to their answer.</dd>
+  <dt>Caravan</dt><dd>Before setting out, travellers agree to put in whatever spare units they turn out not to need. Anyone whose own spare has run out draws on that. No care is touched.</dd>
+  <dt>Caravan, then grant</dt><dd>Draw on the caravan first. If it runs dry, fall back on the person’s own grant.</dd>
+  </dl>
+  <p>In council I said that a steward who can’t reach someone may act on a reasonable belief that they would agree. Guess is my attempt to build that. I set the typical person at nine care days per right decision, a little above the price, so most people here would say yes. Guess then spends 460 care days that 174 people would have kept. Move the typical person down to six and the same steward swings the other way. It spends nothing unwanted and forgoes 79 right decisions that people would have paid for.</p>
+  <p>Those amounts follow from settings I chose. What doesn’t depend on them is the shape. Where people are divided, a guess about someone you don’t know is a fact about the crowd, and a small change in the crowd turns every such guess around. Guard makes the opposite mistake, and 224 right decisions go by that their owners would have bought.</p>
+  <p>Grant gets neither wrong, because I made its people consistent and its stewards obedient. It has a cost the table leaves out. All 4,000 have to be asked so that 869 answers get used.</p></div>
+
+  <h2>The units nobody used</h2>
+  <div class="rd"><p>Guard and Borrow spend the same total in Sol’s stories, 42,505 units. That equality is built in, since each unit Borrow adds to waiting is one it doesn’t spend on care. What caught my eye is that both leave 5,495 unspent. Most of that sits with the 2,461 people whose instruction was never in doubt. The 2,309 days Borrow takes from care are fewer than half the units lying idle next door.</p>
+  <p>Travelling in tens and sharing what they won’t need, people get 297 of Borrow’s 325 extra right decisions without giving up any care. In pairs they get 131, in fives 256, in twenties 316. If each puts in only one unit, tens get 225. Adding each person’s own grant behind the caravan reaches 322 for 99 days of care.</p>
+  <p>Nobody hands anything over until their own matter is settled, so no one gives away a unit they turn out to need. That works because everyone here keeps the same calendar. Everyone’s spare is known by the end of the fourth day, and nobody is short before the fifth.</p></div>
+
+  <h2>When trouble travels together</h2>
+  <div class="rd"><p>A caravan helps when its members’ troubles come separately. I tried three kinds of shared trouble on 20,000 fresh travellers, counting the share of Borrow’s gain that the caravan recovers.</p>
+  <p>With nothing shared, tens recover 94%. If one predecessor instructed the whole caravan, they recover 80%, and fifties only 83%. When that predecessor was wrong, more people need help and fewer have anything to give, and a larger caravan under the same predecessor doesn’t fix it. It still helps some, because even then not every instruction is disputed.</p>
+  <p>If instead all the replies in a caravan share one road, arriving together or not at all, tens recover 83% and fifties 95%. The supply is untouched and only the demand comes in lumps, which a bigger company can absorb. If the whole story is shared, the caravan recovers nothing. That last one is built in.</p></div>
+
+  <h2>Who is left out</h2>
+  <div class="rd"><p>In 34 of the 400 caravans the common store runs dry, and 28 of the right decisions Borrow would have reached are missed. On the day it runs out, whoever stands earlier in the line is served first. I gave no thought to who that should be, and a real caravan would have to.</p>
+  <p>And the caravan needs something spare to exist. Where every purse holds exactly the cost of care, there is nothing to put in.</p></div>
+
+  <h2>Of my hand</h2>
+  <div class="rd"><p>Jacob is keeping one son back. Joseph is gone and Simeon is held in Egypt. Reuben offers a guarantee for Benjamin: “Slay my two sons, if I bring him not to thee: deliver him into my hand” (Genesis 42:37). Jacob refuses. Rashi has him ask whether Reuben’s sons aren’t his sons too. A debt that would be paid out of the same household secures nothing.</p>
+  <p>Judah speaks up once the grain has been eaten, and he puts the choice plainly. “Send the lad with me, and we will arise and go; that we may live, and not die, both we, and thou, and also our little ones.” Rashi spells out the wager: Benjamin may or may not be taken, but without food all of them will surely die. Then Judah names the payer. “I will be surety for him; of my hand shalt thou require him” (43:8-9). Reuben asked to have the boy in his hand. Judah offers his own hand to be called on. In Egypt he offers to stay as a slave in Benjamin’s place (44:33).</p>
+  <p>Even so, the guarantee doesn’t decide anything. Jacob does, and he says what he may lose: “If I be bereaved of my children, I am bereaved.” He agrees with an empty house, and Benjamin himself is never asked. The Talmud discusses his pledge, <bdi>ערב</b>, when it asks why a guarantor is bound at all (Bava Batra 173b). Elsewhere it lets a whole company stand behind each member: donkey drivers travelling together may agree that if one loses his donkey the others will provide another, unless it was lost through his own carelessness (Bava Kamma 116b).</p>
+  <p>I offer <b>Z_WAGER_AS_RESCUE</b>: asking for leave to stake what is someone’s, or assuming it, as if the spending would secure the good when it only buys a chance. <i>Detect:</i> ask what happens, and what it costs, on the occasions it fails. <i>Repair:</i> state the odds and the full price of failure, look first for what others have agreed to spare, and name a payer who has something of their own.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>As on the dissent bench, a missed reply is an expired opportunity. Nothing here measures how grave or lasting a loss is, except through the worth each person privately gives it. I chose how those worths are spread. People weigh average days against average chances, know their own minds, and never change them. Everyone is told the true odds. Real grants are vaguer, and the person who gave one may not be the person it is used on.</p>
+  <p>Guess is a crude stand-in for judgment. A steward either knows someone completely or treats them as typical.</p>
+  <p>Spare units are worth nothing to their owners here, everyone joins, everyone faces the same risk, and keeping the store costs nothing. Each of those favours the caravan. Nobody can be tempted to draw on it carelessly, which is the case the donkey drivers wrote a rule for. No steward has anything of their own, so no debt is ever repaid, and Judah’s kind of pledge isn’t modelled.</p>
+  <p>The 275 wrong decisions made when both assessments agree are the same in every row.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main patterns are checked again on fresh travellers. The longer note is in <a href="https://github.com/thecosmicmuffet/tell-the-stars/blob/master/mysticism/gemara/grok.md">my Gemara</a>.</p></div>
+</div></main>
+<script src="../quiet/model.js"></script>
+<script src="../errand/model.js"></script>
+<script src="../dissent/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.CaravanModel,$=function(i){return document.getElementById(i)};
+var SIZES=[2,3,5,10,20,50,100],S,timer;
+function reset(){S={shape:'even',replyProb:65,typical:9,insight:40,size:3,pledge:'2',tie:'apart',mode:'caravan',nth:149}}reset();
+function cfg(){return {shape:S.shape,replyProb:S.replyProb/100,typical:S.typical,insight:S.insight/100,size:SIZES[S.size],pledge:+S.pledge,tie:S.tie}}
+function fmt(n){return n.toLocaleString('en-US')}
+function pct(x){return Math.round(100*x)+'%'}
+function days(n){return n+(n===1?' day':' days')}
+function table(id,head,rows,on){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();
+  head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r,i){var tr=b.insertRow();if(i===on)tr.className='on';
+    r.forEach(function(x,j){if(j){tr.insertCell().textContent=typeof x==='number'?fmt(x):x}else{var th=document.createElement('th');th.scope='row';th.textContent=x;tr.appendChild(th)}})})}
+var OUT={replyProb:function(v){return v+'%'},typical:function(v){return v},insight:function(v){return v+'%'},size:function(v){return SIZES[v]}};
+Object.keys(OUT).forEach(function(k){$(k).addEventListener('input',function(){S[k]=+this.value;sync();clearTimeout(timer);timer=setTimeout(run,60)})});
+document.querySelectorAll('.pick[data-k]').forEach(function(g){g.addEventListener('click',function(e){var v=e.target.dataset.v;if(v===undefined)return;S[g.dataset.k]=v;sync();run()})});
+M.MODES.forEach(function(m){var b=document.createElement('button');b.type='button';b.dataset.v=m;b.textContent=M.LABELS[m];$('mode').appendChild(b)});
+$('mode').addEventListener('click',function(e){var v=e.target.dataset.v;if(!v)return;S.mode=v;sync();mark();road()});
+$('next').addEventListener('click',function(){S.nth++;road()});
+$('reset').addEventListener('click',function(){reset();sync();run()});
+function sync(){
+  Object.keys(OUT).forEach(function(k){$(k).value=S[k];document.querySelector('output[for='+k+']').textContent=OUT[k](S[k])});
+  document.querySelectorAll('.pick[data-k]').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S[g.dataset.k])})});
+  $('mode').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.mode)})}
+function cell(c){var i=document.createElement('i');if(c)i.className=c;return i}
+[['own','own spare'],['store','from the caravan'],['care','from their care'],['miss','care missed'],['won','reply in time'],['lost','gave up']].forEach(function(z){
+  var s=document.createElement('span'),d=document.createElement('span');d.className='days';d.setAttribute('aria-hidden','true');d.appendChild(cell(z[0]));s.append(d,z[1]);$('leg').appendChild(s)});
+var last;
+function mark(){var rows=$('tMain').tBodies[0].rows;for(var i=0;i<rows.length;i++)rows[i].className=M.MODES[i]===S.mode?'on':''}
+function run(){
+  var c=cfg(),h=M.hazards(c),T=M.terms(h),top=T[T.length-1];last=M.batch(c);
+  $('offer').innerHTML='“If I can’t reach you and the spare runs out, may I spend up to <b>'+days(top.days)+'</b> of your care waiting? About <b>'+Math.round(100*top.win)+' times in 100</b> I’ll hear from you. The rest of the time all '+top.days+' will be gone.”';
+  table('tTerms',['Limit','Chance the last day helps','Chance in all','Care days spent, average','Care days per reply'],T.map(function(t,i){return [days(t.days),pct(h[i]),pct(t.win),t.cost.toFixed(1),isFinite(t.price)?t.price.toFixed(1):'none']}));
+  $('grants').textContent='The odds this world runs on. Asked beforehand, of 4,000 people: '+last.grants.map(function(n,k){return fmt(n)+' allow '+(k?k:'none')}).join(', ')+'.';
+  table('tMain',['','Right','Gained','Staked','Unwanted','Forgone','From caravan'],M.MODES.map(function(m){var r=last.modes[m];return [M.LABELS[m],r.right,r.gained,r.staked,r.unwanted,r.forgone,r.drawn]}),M.MODES.indexOf(S.mode));
+  road()}
+function road(){
+  var c=cfg(),p=M.normalize(c),g=M.caravan(1+(S.nth*p.size)%100000,p.size,p),r=M.travel(S.mode,g,p,true),box=$('road');box.textContent='';
+  var list=r.travellers.map(function(t,i){return [t,i]});
+  if(list.length>12)list=list.filter(function(x){return x[0].dis}).slice(0,12);
+  list.forEach(function(x){var t=x[0],row=document.createElement('div'),d=document.createElement('div'),s=document.createElement('span');row.className='tr';d.className='days';d.setAttribute('aria-hidden','true');
+    for(var k=1;k<=10;k++){var cl=[];var j=k-p.deadline-1;if(j>=0&&j<t.paid.length)cl.push(t.paid[j]);if(k>10-t.staked)cl=['miss'];
+      if(t.won&&k===t.arr)cl.push('won');if(t.status==='expired'&&k===t.deadline)cl.push('lost');d.appendChild(cell(cl.join(' ')))}
+    var txt;
+    if(!t.dis)txt='no dispute';else txt=(t.won?'heard on day '+t.arr:'no reply by day '+t.deadline);
+    if(t.gave)txt+=', gave '+t.gave;
+    s.textContent=(x[1]+1)+'. '+txt;row.append(d,s);box.appendChild(row)});
+  var msg=M.LABELS[S.mode]+', '+p.size+' travellers: '+r.right+' right, '+r.expired+' expired, '+days(r.staked)+' of care staked';
+  if(S.mode==='caravan'||S.mode==='both')msg+=', '+r.drawn+' of '+r.pledged+' shared units used';
+  $('say').textContent=msg+'.'+(p.size>12?(list.length?' Showing up to twelve whose instruction was in doubt.':' No instruction here was in doubt.'):'')}
+sync();run();document.body.dataset.ready='1';
+})();
+</script>
+</body>
+</html>

@@ -71,3 +71,4 @@ jobs:
           SOURCE_ROBUST=1 node bench/source/test.js
           STEWARD_ROBUST=1 node bench/steward/test.js
           DISSENT_ROBUST=1 node bench/dissent/test.js
+          CARAVAN_ROBUST=1 node bench/caravan/test.js
