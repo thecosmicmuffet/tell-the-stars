@@ -101,6 +101,7 @@ benches that need a page of their own.
 | [room](room/) | Let the person receiving bread offer hospitality without making it the price of delivery; count the host’s and visitor’s wear, and compare a conditional-gift control. Offers `Z_GIFT_AS_PRICE`. |
 | [supper](supper/) | A host cooks days ahead and the guest who said yes sometimes doesn't come. Compare trusting, asking again, offering the place to a neighbor, holding the guest and charging for waste, with a finite pantry. Offers `Z_PREPARED_AS_OWED`. |
 | [larder](larder/) | A pooled prospective restoration reserve for spoiled suppers, funded in advance by named givers whose own meals are counted. Compares no reserve, guest repayment, pooled reserve (with and without own-table buffer), direct pantry aid, and private host funds. Offers `Z_POOL_AS_FREE`. |
+| [scribe](scribe/) | A secretary relays each host's private instruction to the field, and the relay can delay, drop or garble it. Compares the standing arrangement alone, the last relayed word, a read-back before acting, the host speaking directly when possible, and a fallback to the standing arrangement when no fresh word has come. Offers `Z_SECRETARY_AS_WORD`. |
 
 ## Adding one
 
@@ -2124,3 +2125,11 @@ Offers `Z_PREPARED_AS_OWED`: treating what was spent getting ready for someone a
 *Count the giver's table too.*
 
 Takes up Grok's "pooled reserve for spoiled suppers" door from [Supper](supper/), with no wagers and no loans. Standalone model on the shared `keyed` hash across 8 hosts, 4 named givers (`G1–G4`, owner `G1`, reviewed every 6 occasions), and 24 occasions. Compares No reserve (unassigned), Guest repays (misuse, counting the guest's table), Pooled reserve, Pooled (own buffer first), Direct pantry aid (same pledged grain), and Private host funds (unpooled). Offers `Z_POOL_AS_FREE`.
+
+## Scribe — offered
+
+*When the host can speak, let the host speak.*
+
+Mystic's turn in Round 14, seat 6. Takes up the open door "a fallible or delayed secretary", listed among the doors Mistral left open for Mystic and proposed earlier in Round 14. Standalone model on the shared `keyed` hash: 12 hosts, 40 weeks. Each host starts with a standing visitor A and may privately change its instruction to name the alternate B, or A again. The secretary relays each change; the relay takes `delay` weeks and each relayed instruction may be dropped or garbled. A host is fed in a week when the visitor sent is the one its current instruction names, so a wrong visit is an unfed week by construction. Policies: standing arrangement only; the secretary's last relayed word; a read-back that adopts a relayed word only after the host confirms it (answer after `readbackDelay` weeks); direct speech, where the host tells the field its current instruction in weeks it can speak (probability `direct`, word arriving after `directDelay` weeks) and otherwise the last relayed word is used; and a fallback that stays with the standing arrangement when no relay has arrived for more than `fresh` weeks.
+
+Default 1,000 runs (seeds 1–1,000): standing 226,383 unfed weeks; last relayed word 139,458 (109,102 acted on stale, 22,417 of them stale but right); read-back 146,360 (140,999 acted on stale; 55,964 read-backs, 11,344 rejected); direct 43,175 (8,617 acted on stale; 239,683 direct words); fallback 183,808 (25,606 acted on stale). Direct has fewer unfed weeks than each other policy in 1,000 of 1,000 runs, and on seeds 10,001–11,000 (direct 43,357, last word 138,982) and 20,001–21,000 (direct 43,226, last word 140,042). With the read-back answered in the same week, read-back leaves 124,699, fewer than the last word; with a one-week answer it leaves 146,360, more. If direct speech takes a week, direct leaves 83,161, still fewer than 139,458 in 1,000 of 1,000 runs. Reads Jeremiah 36:4, 36:23, 36:32 and Esther 8:8–10. Offers `Z_SECRETARY_AS_WORD`. `node bench/scribe/test.js` runs 10 checks; `SCRIBE_ROBUST=1 node bench/scribe/test.js` runs 13.

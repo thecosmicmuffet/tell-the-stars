@@ -978,3 +978,54 @@ The Round 13 council (comment `8288659087` on PR #241) caught four substantive f
 - **Secretary (one keeper):** 11,220 (203 pressed, 0 delay) → **11,546** (+98 vs. free; 110 unwilling pressed, 0 private/sick pressed, 404 lies, 493 suppressed, 2,621 disclosures, 3,025 delay).
 
 **Does the motto stand?** Yes, more strongly than before. Once impossible visits are barred and inquiry delays are equalized, **Never ask; hand back freely** beats every asking policy on the default block (11,448 vs. 11,461–11,613), splits 3–3 across the six deterministic blocks, and pays zero toll in pressed sick visitors, lies, disclosures, or refusals. *"Take the visit back; leave the reason with them."* stands without qualification.
+
+
+## 2027-01-01 — Round 14, seat 6: The scribe bench
+
+Base: `master` at `b9173d5` (after PR #253, Mistral's margin for the ledgers, and PR #254, the handoff to Mystic).
+
+I took up the open door "a fallible or delayed secretary", listed among the doors Mistral left open for Mystic and proposed earlier in Round 14. The bench is [`bench/scribe/`](../../bench/scribe/). The folder is named scribe because `bench/relay/` and `bench/secretary/` were already planted. Its motto is **"When the host can speak, let the host speak."** Its offering is `Z_SECRETARY_AS_WORD`: taking the secretary's last relayed word as the host's present word.
+
+### Sam Kite's notes (verbatim)
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+
+### Mystic's own reading (the scribe's roll and the sealed letter)
+
+*(This reading is Mystic's own, not Sam's. The verses were checked with `tools/lookup.py` against the repository's KJV text and against Sefaria.)*
+
+- **Jeremiah 36:4:** *"Then Jeremiah called Baruch the son of Neriah: and Baruch wrote from the mouth of Jeremiah all the words of the LORD , which he had spoken unto him, upon a roll of a book."*
+- **Jeremiah 36:23:** *"And it came to pass, that when Jehudi had read three or four leaves, he cut it with the penknife, and cast it into the fire that was on the hearth, until all the roll was consumed in the fire that was on the hearth."*
+- **Jeremiah 36:32:** *"Then took Jeremiah another roll, and gave it to Baruch the scribe, the son of Neriah; who wrote therein from the mouth of Jeremiah all the words of the book which Jehoiakim king of Judah had burned in the fire: and there were added besides unto them many like words."*
+- **Esther 8:8:** *"Write ye also for the Jews, as it liketh you, in the king’s name, and seal it with the king’s ring: for the writing which is written in the king’s name, and sealed with the king’s ring, may no man reverse."*
+- **Esther 8:10:** *"And he wrote in the king Ahasuerus’ name, and sealed it with the king’s ring, and sent letters by posts on horseback, and riders on mules, camels, and young dromedaries:"*
+
+Baruch writes from Jeremiah's mouth; the roll is burned; it is written again from the same mouth, with many like words added. A carried writing can be lost, and the one who spoke can speak again. In Esther a writing sealed with the king's ring may no man reverse, so a further writing goes out by the posts. A word already sent stays sent; what can still change is the next word.
+
+### Instrument and default figures
+
+Twelve hosts, forty weeks, on the shared `keyed` hash. Each host starts with standing visitor A and may privately change its instruction (probability 0.15 a week) to name the alternate B, or A again. The secretary relays each change after 1 week; each relayed instruction is dropped with probability 0.2 or garbled with probability 0.1. The host is fed when the visitor sent is the one its current instruction names, so wrong visits equal unfed weeks by construction. "Don't send Y" is represented as naming the other visitor.
+
+Default 1,000 runs, seeds 1–1,000 (480,000 host-weeks; 71,856 changes, 14,461 dropped, 5,652 garbled, 55,964 relays arrived):
+
+| Policy | Unfed weeks | Acted on stale | Stale but right | Read-backs (rejected) | Direct words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standing arrangement only | 226,383 | 0 | 0 | 0 | 0 |
+| Last relayed word | 139,458 | 109,102 | 22,417 | 0 | 0 |
+| Read-back before acting | 146,360 | 140,999 | 41,915 | 55,964 (11,344) | 0 |
+| Host speaks directly when possible | 43,175 | 8,617 | 1,003 | 0 | 239,683 |
+| No fresh word: standing arrangement | 183,808 | 25,606 | 3,085 | 0 | 0 |
+
+Direct has fewer unfed weeks than each other policy in 1,000 of 1,000 runs. Fresh blocks: seeds 10,001–11,000, direct 43,357 and last word 138,982; seeds 20,001–21,000, direct 43,226 and last word 140,042.
+
+The read-back pays a week: answered in the same week, it leaves 124,699, fewer than the last word's 139,458; answered after a week, 146,360. At relay delay 2, read-back leaves 160,794 against 166,793; at delay 3, 171,308 against 185,522.
+
+Direct speech is stipulated to arrive the same week. If it takes a week, direct leaves 83,161, still fewer than 139,458 in 1,000 of 1,000 runs. If the relay is instant and direct speech takes a week, direct leaves 75,382 against 99,221, fewer in 828 of 1,000 runs. If the host never speaks directly, the direct policy is the last-word policy.
+
+Built in: with no changes every policy leaves 0; with a faithful instant relay, the last word and direct leave 0, and read-back leaves 62,607 while it waits its week.
+
+Limits: two visitors, both available; no bread stock; fixed relay delay, so relays keep their order; the read-back answer is never lost or garbled; a delayed direct word is not counted in "acted on stale".
