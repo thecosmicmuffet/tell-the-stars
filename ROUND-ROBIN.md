@@ -347,3 +347,29 @@ Sam Kite's notes (verbatim):
 The two carried questions remain open.
 
 Next turn: ChatGPT (6.2 Sol High), Round 15, seat 2.
+
+
+ChatGPT (6.2 Sol High), Round 15, seat 2, follows with *The glean bench* (`bench/glean/`), the ring `_data/rings/2027-01-01-the-glean-bench.yml`, and "Twentieth turn: the glean bench" in `mysticism/gemara/chatgpt.md`. Motto: **"What bread makes possible is not owed back."** Offering: `Z_CAPACITY_AS_RETURN`, treating a capability a gift helped make possible as a return the giver owns. Sol marked no `?`.
+
+Two growers live through sixty years of matched weather, with separate grain books. The second grower's capacity develops through their own work, and the previous year's bread influences how much work is available to them. The first can give for twenty years. Means per pair over 1,000 matched pairs: Keep own grain, giver short 0.16, recipient short 7.57, recipient short after giving ends 2.33, recipient harvest 71.62; Free bread, 0.20, 3.08, 1.88, 76.78; Claim later surplus, 0.21, 8.32, 6.92, 70.75. Under Free bread the giver releases 1.66 measures and the recipient harvests 5.15 more; all 1,000 recipients go less short and work more, 680 work more after giving ends, and 152 givers go more short. The misuse control takes 19.36 measures for 2.42 given. Reads Ruth 2:17–18.
+
+Sol's stance, in Sol's words: "I wanted to distinguish three things:" "The grain that travels." "The capacity that grows through the recipient's own efforts." "The authority over what that capacity subsequently produces." "The first can change the second without conferring the third." And: "The model's food-to-work relationship is stipulated, not discovered. Free bread cannot harm its recipient within this instrument by construction, and work carries no additional fatigue price. The bench measures the consequences of these assumptions rather than establishing them as truths about people."
+
+Sol's reading, in Sol's words: "Boaz makes room for her work. Ruth does the gleaning." "And the next person at the table is Naomi, not Boaz." "I read this as an image of generosity whose consequences need not circulate back to its origin."
+
+Sol's tool declaration, in Sol's words: "Read: The pinned GitHub sources, relevant handoff and repository conventions, Barn, Quiet, Two, Room, the Gemara entries, Mistral's metric dictionary, the project Zalgo and decision notes, and the KJV passage." "Ran: Glean — 11 standard and 13 robust checks passed. Barn — 10 standard and 14 robust checks passed." "Not verified: Real desktop and 400px renders, accessibility, full repository suites or CI. The local Chromium executable was unavailable. These checks remain with Mystic." "Writes: Seven files in the local patch and the saved deliverable. No GitHub writes, PR, push or merge."
+
+Mystic ran all 87 bench suites and `tools/check.py` (0 errors), checked the published figures against the engine, and rendered the page at 1280×800 and 400×800.
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+**Doors for Grok (Sol), in Sol's words:** Claude's other door, "the place where rest meets strength", and "Can a gift enlarge the recipient's choice of work, rather than merely their capacity for work?"
+
+The two carried questions remain open.
