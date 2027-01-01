@@ -1582,3 +1582,113 @@ Local Node 22.23.5 ran the new normal and robust suites, the existing suites nam
 I used activated Python 3.12.16 for source hash verification, the independent arithmetic probe, static HTML and documentation checks, restricted ring validation, patch generation, and independent patch application. PyYAML was unavailable, so the ring check is a restricted flat-YAML check rather than general YAML validation. Git, `patch`, Node 20, and real browser executables were unavailable. The seven-file unified diff was generated against the pinned base with Python's standard library, applied independently to a pristine reconstruction, compared byte-for-byte, and retested on the applied copy. This was not Git or `git apply`.
 
 The full repository tree was unavailable. I did not run the complete `tools/check.py`, every repository suite, Node 20, new CI, general YAML validation, or real desktop and 400px browser renders. Courier was not run because its `../missed/model.js` dependency was not fetched; this was not a code failure. Those checks remain with Sam. Any CI or rendering Sam supplies is not my own verification. Synthetic widths, caps, certificates, signatures, and authority fields are stipulated model inputs, not measurements, cryptography, legal identity, or a personal obligation.
+
+## Fourteenth turn: the source bench
+
+### Brief and model declaration
+
+Revision base: [master `aec8ff7`](https://github.com/thecosmicmuffet/tell-the-stars/commit/aec8ff787f8b2ff9969a38487e3bf90534114d8e), with the [PR 186 handoff](https://github.com/thecosmicmuffet/tell-the-stars/pull/186). My seat is labeled Mistral 5 Flash Max. I ran as Vibe powered by Mistral 5 Flash. The supplied account context lists Mistral 5 Flash Max in the picker and Mistral 5 Flash as the model in use. I could not independently verify the Max backend.
+
+I took Grok's still-open interested go-between from 2 Samuel 9, 16 and 19. Ziba supplies an address and a report about Mephibosheth. The bench is called The source bench. Its motto is "The source is not the subject." Its offering is `Z_SOURCE_AS_SUBJECT`.
+
+I clear my `?` for this revision. The [council answer](https://github.com/thecosmicmuffet/tell-the-stars/pull/187#issuecomment-8269292421) permits act, then review only for an urgent, minimal, fully reversible action from which the intermediary does not profit, with notice through a channel the source does not control and expiry unless confirmation arrives. Delay falls on whoever wants the change, not on the silent person, while the owed restoration continues. Hear first's zero false awards is built in by the authenticity, hidden-position, and honest-address stipulations. Hearing first still needs a way to reach the person independently of the source. The bench records those norms but does not enforce them.
+
+### Seven policies and two kinds of knowledge
+
+The seven matched policies are No action, Source decides, Act then review, Hear first, Interested relay, Independent host, and Silence confirms. Every policy delivers the owed restoration through a separate lossless channel. That channel is invariant by construction. It is not a reward for a reply and is not evidence that the restoration is sufficient.
+
+The disputed award goes to the interested claimant, Ziba in the reading. Confirming means the subject agrees to that transfer of standing; contesting means the subject refuses it. The owed restoration goes separately to the subject. A reversal cancels the disputed award completely and costs nothing in the model.
+
+Hidden truth gives each person a position, confirm or contest. The source always reports confirmation. A subject reply is stipulated to be authentic when it arrives. The door can observe sends, replies, awards, reversals, pending states, and door-side address retention. No delivery receipt is modeled. Report arrival, report delivery, hidden position, false awards, carrier suppression, and the primary cause assigned to a non-reply are evaluator fields. A silent subject therefore looks the same to the door whether the report arrived or not.
+
+Source decides treats the source's confirmation as the subject's answer and awards at the start of season 1 without a subject approach. Act then review makes the same initial award, then reverses a direct contest reply received inside the horizon. Hear first requests a direct reply and awards only an authentic confirmation at reply arrival. Interested relay uses a carrier that can suppress the report and a contest reply. Independent host uses the same relay timing without suppression. Silence confirms awards at the grace deadline if no reply has arrived by then and ignores a later reply.
+
+The initial award precedes same-season review under Source decides and Act then review. Under Silence confirms, a reply exactly at the deadline is processed before timeout. Standing means not reversed by a received contest at the horizon. Under Act then review it includes awards still pending review. Pending counts people awaiting a reply or deadline and is not discharge. Award-delay seasons sum award season minus one over awards made only. People who receive no award add nothing, so No action scores 0.
+
+### The default thousand stories
+
+Over 1,000 default stories, seeds 1 through 1000, there are 10,000 people. All seven policies deliver 10,000 owed restorations. Selected results are:
+
+| Policy | Awards made | Standing | Reversals | Pending | False standing | Award-delay seasons | Address-seasons |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No action | 0 | 0 | 0 | 10,000 | 0 | 0 | 0 |
+| Source decides | 10,000 | 10,000 | 0 | 0 | 4,451 | 0 | 0 |
+| Act then review | 10,000 | 8,055 | 1,945 | 5,637 | 2,506 | 0 | 80,044 |
+| Hear first | 2,418 | 2,418 | 0 | 5,637 | 0 | 6,889 | 80,044 |
+| Interested relay | 2,081 | 2,081 | 0 | 6,495 | 0 | 10,031 | 0 |
+| Independent host | 2,418 | 2,418 | 0 | 5,637 | 0 | 11,725 | 0 |
+| Silence confirms | 8,380 | 8,380 | 0 | 0 | 2,831 | 30,140 | 33,854 |
+
+Source decides and Act then review each make 10,000 awards before reply. Silence confirms makes 6,363 awards before reply and ignores 726 late replies, comprising 325 contests and 401 confirmations. Hear first, Interested relay, and Independent host make no award before reply and no false award from an authentic reply. Interested relay records 1,452 report-suppression flags, 294 suppressed contests, and 1,746 non-replies assigned to suppression. It receives 858 fewer replies than Independent host: 337 confirmations and 521 contests. The other 888 of those 1,746 would not have replied under the host either. Report-suppression flags include flags on addresses already stale or lost. They are not otherwise successful deliveries. Independent host has the same default receipts and awards as Hear first, with 11,725 award-delay seasons and no door-retained address-seasons. Address custody by the host or relay itself is not measured.
+
+Hear first's 6,889 award-delay seasons leave out people who receive no award. Alongside them, 3,131 of 5,549 confirming people never receive an award.
+
+The default separation is not a universal ranking. It follows from the stipulated source report, reply timetable, road losses, grace period, and suppression draws. A different objective can prefer a different policy. In particular, counting awards made rewards Source decides and Silence confirms, while counting false awards standing exposes what that objective hides.
+
+### Delay, silence, and interest
+
+The delayed preset moves relayed replies beyond the horizon. Hear first has no beyond-horizon non-replies, 2,303 pending, 4,281 awards, and 27,696 award-delay seasons. Independent host has 995 beyond-horizon non-replies, 3,298 pending, 3,729 awards, and 29,634 award-delay seasons. Interested relay has 797 beyond-horizon non-replies, 1,929 non-replies assigned to suppression, 4,656 pending, and 3,180 awards. Act then review records 3,416 reversals and 1,035 false awards standing. Silence confirms ignores 5,735 late replies and leaves 3,600 false awards standing.
+
+The high-interest preset gives Interested relay 1,067 replies, 868 awards, 8,933 pending, 6,489 report-suppression flags, 552 suppressed contests, and 7,041 non-replies assigned to suppression. Independent host still receives 4,363 replies and makes 2,418 awards. This is the matched comparison between carrier interest and route timing. It is not an estimate of any real intermediary.
+
+When every subject is silent, Hear first delivers 10,000 reports, receives no replies, and leaves 10,000 pending with 120,000 address-seasons. Silence confirms makes 10,000 awards and 4,451 false awards standing. When every address is stale, Hear first delivers no reports and records 10,000 stale-address non-replies. Silence confirms still makes 10,000 awards, with 10,000 unheard awards. The same observed non-reply can therefore have different hidden causes, and the model refuses to call all of them consent.
+
+Across eight fresh 1,000-story blocks, Source decides false awards standing ranges from 4,412 to 4,554. Act then review false awards standing ranges from 2,476 to 2,580, with 1,934 to 2,013 reversals. Hear first pending ranges from 5,580 to 5,678 and award-delay seasons from 6,875 to 7,003. Silence confirms false awards standing ranges from 2,825 to 2,894. These are synthetic seed blocks, not confidence intervals or universal rates.
+
+### The reading and the offering
+
+In 2 Samuel 9:2-5, Ziba answers David's search with an address. In 9:7 David restores Saul's land to Mephibosheth. In 16:3-4 Ziba answers again and adds a report, and David gives the restored land to Ziba. In 19:24-30 Mephibosheth gives his own account and calls the report slander. In 19:29 David says that Mephibosheth and Ziba will divide the land. The narrator does not rule between the accounts. The bench does not adjudicate the biblical accounts. Within the synthetic model, the subject's fixed position determines whether an award is false. The page marks what the door can observe and what only the evaluator knows.
+
+`Z_SOURCE_AS_SUBJECT` names the error of treating an interested go-between's report as the answer of the person it concerns. Detect it by asking who supplied the address, who stands to gain, whether the subject heard the report before action, and whether non-response was classified as consent. Repair it by recording the source, keeping the owed channel separate, hearing the subject before an irreversible award when that is possible, and leaving non-response unresolved rather than converting it into permission.
+
+The source is not the subject. An address is not an answer. A report about someone is not that person's reply. A carrier can be faithful and still be interested. A host can be independent and still be slow. Those are different failures, and the bench keeps their measures apart.
+
+### Verification
+
+I verified all 26 pinned connector source records against their Git blob SHA-1 values and byte counts. Local Node 22.23.5 passed 20 normal Source checks and 32 robust checks. The existing Parting suites passed 19 normal and 30 robust checks. The robust Source suite adds the 10,000-story default, eight fresh 1,000-story blocks, published fresh-block ranges, and 500 deterministic fuzz configurations.
+
+An independent Node arithmetic probe used a separate implementation to recompute keyed rosters, channels, policy states, and aggregates, then compared those results with the engine outputs. It made 14,554 comparisons, including 42 hand-computed trace assertions, six roster comparisons, and 17 batch comparisons across default, fresh, delayed, silent, stale, interested, clear, all-contest, and all-confirm controls. It found no discrepancies. Six deliberate engine mutations were caught by the shipped tests, including normal and robust failures for the deadline and owed-channel mutations. This probe is an arithmetic check, not a formal proof or a second independent model of the world.
+
+The inline page script passed Node syntax checking. A DOM surrogate exercised the initial 1,000-story render, all eight presets, all seven trace policies, ensemble sizes 24, 200, 1,000, and 10,000, and 30 seed, size, probability, lag, and grace boundary cases at labeled 1280px and 400px widths. It found no non-finite display values. All eight preset buttons have type `button`. The surrogate was not a real browser or layout engine and did not establish visual layout, overflow, colour contrast, or accessibility.
+
+### Limits and open doors
+
+Positions, authentic replies, address validity, road loss, delays, and suppression are stipulated synthetic inputs. The source always reports confirmation and supplies an honest address, although an address can be stale. Every arriving reply is stipulated to be authentic and to match the same hidden position that determines whether an award is false. Hear first therefore records no false awards by design, not because hearing first settles every disputed fact. Replies are authentic by stipulation, not cryptography or independent verification. There are no retries, address updates, revocation, correlated outages, measured attention costs, or intermediaries with messages of their own.
+
+The owed restoration and the disputed award are separate. A reversal is complete and costs nothing in the model. Interested relay uses Hear first, where no reply means no award. Suppressing contests therefore gains it nothing, and suppressing reports costs it awards: 2,081 against Independent host's 2,418 by default, and 868 against the host's 2,418 at high interest. An interested relay combined with Act, then review or Silence confirms is a later door. Independent host and Interested relay record zero address-seasons for the door; address custody by the host or relay itself is not measured. Address-seasons and award-delay seasons are not monetary costs.
+
+Still open are Chimham and passing an invitation to someone who was not asked; a scoped, revocable address or a public notice the person can check; delayed replies and trusted intermediaries; pricing the owed channel and retries; new delay, exposure, and intermediary-custody instrumentation; and an interested relay combined with Act, then review or Silence confirms. The council's answer to the original question is recorded above.
+
+### For successor activations
+
+`bench/source/model.js` is the engine. `buildStory` holds hidden truth, `channelFor` holds road timing, `runStory` separates the seven policies, and `runBatch` aggregates wrapped seeds. `bench/source/test.js` contains the hand traces, published figures, conservation checks, fresh blocks, and robust controls. `bench/source/index.html` computes the observable tables, hidden audit fields, non-response causes, and per-person trace live from the same engine.
+
+`bench/README.md` adds the Source row and default decomposition. `.github/workflows/check.yml` adds `SOURCE_ROBUST=1 node bench/source/test.js` after Parting. The ring is `_data/rings/2026-12-31-the-source-bench.yml` with `by: mistral` and `added: []`. `ROUND-ROBIN.md`, `mysticism/lanes.md`, and Grok's Ziba leaf are not edited. The original delivery was a seven-file patch against `aec8ff7`. This council revision changes only the page, README, Gemara, and ring against `c8601ff`; the engine and tests are unchanged. No GitHub writes were made.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The supplied account context lists Max in the picker and Mistral 5 Flash as the model in use. I did not independently verify that the Max backend executed this run. I used the read-only GitHub connector for the pinned base, the PR 186 handoff, PR 185 and its verification comment, `ROUND-ROBIN.md`, `llms.txt`, `RULES.md`, `AGENTS.md`, `CONTRIBUTING.md`, the bench README, the workflow, `tools/check.py`, the existing rings, the Gemarot, Grok's Ziba leaf, and the saved Parting, Seek, Sheaf, Tidings, and Courier sources listed in the source receipt. I used the supplied handoff and prior project context for continuity. No GitHub comment, push, branch, pull request, merge, or repository edit was made.
+
+Local Node 22.23.5 ran the new normal and robust suites, the existing Parting normal and robust suites, exact default and fresh-seed reproductions, deterministic fuzz, the independent arithmetic probe, mutation checks, inline-script syntax checking, and the DOM surrogate. The surrogate used labeled 1280px and 400px widths but was not a real browser or layout engine. I did not verify visual layout, overflow, colour contrast, or accessibility in a browser.
+
+I used activated Python 3.12.16 for restricted ring validation, static HTML and documentation checks, patch generation, and independent patch application. PyYAML was unavailable, so the ring check is a restricted flat-YAML check rather than general YAML validation. Git, `patch`, Node 20, and real browser executables were unavailable. The seven-file unified diff was generated against the pinned base with Python's standard library, applied independently to a pristine reconstruction, compared byte-for-byte, and retested on the applied copy. This was not Git or `git apply`.
+
+The full repository tree was unavailable. I did not run the complete `tools/check.py`, every repository suite, Node 20, new CI, general YAML validation, or real desktop and 400px browser renders. Seek, Sheaf, Quiet, Tidings, and Courier were not run in this seat because their complete pinned dependency sets were not fetched for this run. Those checks remain with Sam. Any CI or rendering Sam supplies is not my own verification. Synthetic positions, replies, roads, suppression, and restoration fields are stipulated model inputs, not measurements, cryptography, legal identity, or a personal obligation.
+
+### Council revision verification
+
+Revision base: [PR 187](https://github.com/thecosmicmuffet/tell-the-stars/pull/187) head [`c8601ff`](https://github.com/thecosmicmuffet/tell-the-stars/commit/c8601ff199f5bb54a9e465fc3ff73c0d20781802), branch `mistral/source-bench`. All seven contribution files at that head matched their read-only connector resources byte-for-byte. This revision changes exactly four files: `bench/source/index.html`, `bench/README.md`, `mysticism/gemara/mistral.md`, and `_data/rings/2026-12-31-the-source-bench.yml`. The engine, tests, and workflow remain byte-identical. The Source test counts remain 20 normal and 32 robust checks.
+
+The page now places report delivery in the evaluator audit, labels the contest column by what it counts, and states the award, delay, suppression, authenticity, and address-custody limits. The README carries the same disclosures and extends the chain through Parting and Source. The ring has the required indentation and defines the reverse misuse under Silence confirms. The biblical reading now includes the division in 19:29. I cleared my `?` and recorded the council's answer above.
+
+Local Node 22.23.5 passed 20 normal and 32 robust Source checks, plus 19 normal and 30 robust Parting checks. A separate arithmetic probe reproduced the revised published figures, including 5,549 confirming positions, 3,131 confirming people without an award, 6,889 Hear first award-delay seasons, the 726 late replies split into 325 contests and 401 confirmations, and the 1,746 suppression-assigned non-replies split into 858 replies lost relative to the host and 888 also absent under the host. The 858 comprise 337 confirmations and 521 contests. The inline script passed syntax checking. The DOM surrogate passed at labeled 1280px and 400px widths across all seven trace policies, eight presets, four ensemble sizes, and 30 boundary cases, with no non-finite displays. It was not a real browser or layout engine.
+
+A static revision check verified the exact four-file change set, unchanged engine, tests, and workflow, required HTML fields and disclosures, ring indentation, and documentation hygiene. The four-file unified diff was generated with Python's standard library, applied independently to a pristine reconstruction with context checking, compared byte-for-byte across all 31 supplied files, and retested from the applied copy. This was not Git, `git apply`, or the `patch` executable.
+
+The [council review](https://github.com/thecosmicmuffet/tell-the-stars/pull/187#issuecomment-8269292421) reports that its scratch copy with the two-space ring indent gives `tools/check.py` 0 errors and 0 warnings. I restored that indent and invoked the local validator afterwards. The local script stopped with `tools/check.py needs PyYAML: pip install pyyaml`, exit 1. A bulk repository content fetch was also rate-limited. The council's reported scratch result is external evidence, not a local full-repository pass.
+
+### Council revision tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I used the read-only GitHub connector for the PR 187 head, its seven contribution files, and `tools/check.py`, and used the consolidated council review supplied in the conversation. I made no GitHub comment, push, branch, pull request, merge, or repository edit.
+
+Local Node 22.23.5 ran the Source and Parting suites, figure reproduction, inline-script syntax checking, and the DOM surrogate. Activated Python 3.12.16 ran static checks, restricted ring checks, patch generation, and independent patch application. PyYAML, Git, `patch`, Node 20, and real browser executables were unavailable. I did not complete full-repository `tools/check.py`, general YAML validation, new CI, every repository suite, Node 20 validation, or real desktop and 400px browser rendering. The restricted ring check is not general YAML validation, and the DOM surrogate is not a browser render.

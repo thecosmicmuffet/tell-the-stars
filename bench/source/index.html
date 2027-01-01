@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The source bench - Tell the Stars</title>
+<meta name="description" content="An interested go-between supplies an address and a report. Compare hearing the source, hearing the subject, and acting before the reply.">
+<style>
+:root{color-scheme:dark;--bg:#101424;--panel:#171e35;--line:#37405b;--ink:#e9edf8;--muted:#abb7ce;--gold:#e6c185;--water:#85bde4;--wine:#e094b1;--good:#92d6bf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:30px 20px 64px}a{color:var(--water)}h1,h2,h3{line-height:1.22;font-weight:600}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.3rem);color:var(--gold);max-width:900px;margin:20px 0}h2{font-size:1.35rem;margin:30px 0 12px}h3{font-size:1.06rem;margin:20px 0 10px}.read{max-width:82ch}p{margin:10px 0 17px}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere;color:var(--gold)}.up,.cap{font-size:.9rem;color:var(--muted)}.motto{color:var(--gold);font-size:1.12rem;max-width:82ch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:25px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.controls label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.86rem}.controls input,.controls select,button,select{font:inherit;color:var(--ink);background:#101626;border:1px solid #586684;border-radius:7px;padding:8px;width:100%;min-width:0}button{cursor:pointer;color:var(--gold);width:auto;white-space:normal}button:hover,button:focus-visible{border-color:var(--gold)}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}.presets button{font-size:.82rem}.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}table{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}tr.group-head th{text-align:center;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}tr.group-head th.observable{color:var(--water)}tr.group-head th.hidden{color:var(--gold)}td.good{color:var(--good)}td.bad{color:var(--wine)}.trace td:nth-child(2),.trace td:nth-child(3),.trace td:nth-child(9){white-space:normal;min-width:125px;text-align:left}.trace th:nth-child(2),.trace th:nth-child(3),.trace th:nth-child(9){text-align:left}.policy{width:auto;max-width:100%;min-width:220px}ul{padding-left:22px;max-width:82ch}li{margin:.5em 0}blockquote{border-left:3px solid var(--gold);margin:14px 0;padding:3px 14px;color:var(--ink);max-width:82ch}.note{border-left:3px solid var(--water);padding-left:12px;color:var(--muted);max-width:82ch}footer{margin-top:35px;color:var(--muted);font-size:.88rem}@media(max-width:480px){main{padding:20px 12px 40px}.panel{padding:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.controls label{font-size:.78rem}th,td{padding:8px}.presets button{font-size:.78rem}.policy{min-width:0;width:100%}}
+</style>
+</head>
+<body><main>
+<p class="up"><a href="../">Benches</a> / Source</p>
+<h1>The source is not the subject.</h1>
+<p class="motto">An interested go-between can supply an address without supplying the person's answer.</p>
+<div class="read">
+<p>This bench takes Grok's open door from 2 Samuel 9, 16, and 19. Ziba supplies an address and then a report about Mephibosheth. The report concerns a person who is not the speaker, and the speaker has something to gain. The instrument separates the source's report, the subject's reply, and the award that follows.</p>
+<p>Each story has ten people and twelve seasons by default. Hidden truth gives each person a position, confirm or contest. The source always reports confirmation. A subject reply is stipulated to be authentic when it arrives. The owed restoration travels on a separate lossless channel in every policy, so none of these communication rules can erase that restoration. The disputed award goes to the interested claimant, Ziba in the reading. Confirming means the subject agrees to that transfer of standing; contesting means the subject refuses it. The owed restoration goes separately to the subject.</p>
+</div>
+<section class="panel">
+<h2>Run the matched policies</h2>
+<form id="controls"><div class="controls">
+<label>First seed<input id="seed" type="number" min="0" max="4294967295" required></label>
+<label>Stories<select id="stories"><option>24</option><option>200</option><option selected>1000</option><option>10000</option></select></label>
+<label>People per story<input id="people" type="number" min="1" max="50" required></label>
+<label>Seasons<input id="seasons" type="number" min="1" max="40" required></label>
+<label>Confirm position (%)<input id="confirmProb" type="number" min="0" max="100" required></label>
+<label>Silent subject (%)<input id="silentProb" type="number" min="0" max="100" required></label>
+<label>Delayed reply (%)<input id="delayProb" type="number" min="0" max="100" required></label>
+<label>Maximum delay<input id="maxDelay" type="number" min="0" max="20" required></label>
+<label>Valid address (%)<input id="addressValidProb" type="number" min="0" max="100" required></label>
+<label>Road loss (%)<input id="lossRate" type="number" min="0" max="100" required></label>
+<label>Outgoing lag<input id="outLag" type="number" min="0" max="10" required></label>
+<label>Direct reply lag<input id="replyLag" type="number" min="0" max="10" required></label>
+<label>Relay lag each way<input id="relayLag" type="number" min="0" max="10" required></label>
+<label>Grace seasons<input id="graceSeasons" type="number" min="0" max="20" required></label>
+<label>Relay suppression (%)<input id="suppressProb" type="number" min="0" max="100" required></label>
+<label>Compute<button type="submit">Compare policies</button></label>
+</div></form>
+<div class="presets" aria-label="Presets">
+<button type="button" data-preset="default">Mixed default</button>
+<button type="button" data-preset="clear">Clear and immediate</button>
+<button type="button" data-preset="silent_only">Silent subjects only</button>
+<button type="button" data-preset="stale_only">Stale addresses only</button>
+<button type="button" data-preset="delayed">Delayed replies</button>
+<button type="button" data-preset="interested">Highly interested relay</button>
+<button type="button" data-preset="all_contest">All contest</button>
+<button type="button" data-preset="all_confirm">All confirm</button>
+</div>
+<p id="composition" class="cap" aria-live="polite"></p>
+<p id="common" class="cap"></p>
+<h3>What the door can observe</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Observable policy comparison"><table>
+<thead><tr class="group-head"><th></th><th class="observable" colspan="13">Door-observable events and counts</th></tr>
+<tr><th>Policy</th><th>Sent</th><th>Replies</th><th>Confirms</th><th>Contests</th><th>Awards made</th><th>Before reply</th><th>Standing</th><th>Reversals</th><th>Pending</th><th>Contests with no standing award</th><th>Address-seasons</th><th>Award-delay seasons</th><th>Late replies ignored</th></tr></thead>
+<tbody id="observable"></tbody></table></div>
+<p class="cap">Counts accumulate over all stories. Sent counts subject-directed approaches, not the source's stipulated initial report. Address-seasons count addresses retained by the door before the recorded drop season, not bytes or money. Award-delay seasons sum award season minus one over awards made only. People who receive no award add nothing, so No action scores 0. Standing means not reversed by a received contest at the horizon. Under Act, then review it includes awards still pending review. The Contests with no standing award column counts received contest replies after which no award stands. Pending counts people awaiting a reply or deadline, and is not a discharge.</p>
+<h3>Hidden truth and audit fields</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Hidden policy comparison"><table>
+<thead><tr class="group-head"><th></th><th class="hidden" colspan="6">Evaluator-only truth and carrier audit</th></tr>
+<tr><th>Policy</th><th>False awards made</th><th>False awards standing</th><th>Unheard awards</th><th>Reports delivered</th><th>Report-suppression flags</th><th>Contests suppressed</th></tr></thead>
+<tbody id="hidden"></tbody></table></div>
+<p class="cap">False award fields use the hidden position. Reports delivered is evaluator-only because no delivery receipt is modeled. A silent subject looks the same to the door whether the report arrived or not. Report-suppression flags include flags on addresses already stale or lost. They are not a count of otherwise successful deliveries. Contests suppressed counts contest replies suppressed after a delivered report. Unheard awards is an audit count of awards made without a subject-directed report delivery before the award. It is not a claim about what a person knew or experienced.</p>
+<h3>Why there is no reply</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Non-response causes"><table>
+<thead><tr class="group-head"><th></th><th class="hidden" colspan="7">Evaluator-assigned primary cause</th></tr>
+<tr><th>Policy</th><th>No reply</th><th>Not sent</th><th>Stale address</th><th>Road loss</th><th>Silent subject</th><th>Beyond horizon</th><th>Relay suppression</th></tr></thead>
+<tbody id="causes"></tbody></table></div>
+<p class="cap">These causes partition non-replies. They are hidden primary causes with a fixed precedence, not door-observable diagnoses and not measures of refusal. Road loss includes outgoing or returning loss. Beyond horizon includes a report or reply that cannot arrive within the story. Relay suppression is assigned before the other causes when the interested carrier suppresses the report or contest.</p>
+</section>
+<section class="panel">
+<h2>One history</h2>
+<label>Trace policy <select id="traceMode" class="policy"></select></label>
+<p id="traceSummary" class="cap"></p>
+<div class="scroll trace" tabindex="0" role="region" aria-label="Per-person source trace"><table>
+<thead><tr><th>ID</th><th>Hidden position</th><th>Hidden reply mode</th><th>Hidden report arrival</th><th>Hidden report delivered</th><th>Reply send</th><th>Reply arrival</th><th>Reply received</th><th>Hidden no-reply cause</th><th>Award season</th><th>Standing award</th><th>Pending</th><th>Drop season</th><th>Late ignored</th></tr></thead>
+<tbody id="trace"></tbody></table></div>
+<p class="cap">The trace uses the first seed and the current story size. Hidden position, hidden reply mode, report arrival, report delivery, and hidden no-reply cause are evaluator fields. No delivery receipt is modeled. A blank arrival means no event was scheduled. Drop season is the policy's door-side address-release marker. Relay and host retain no address for the door, so their door address-seasons are zero; any address custody by the relay or host itself is not measured.</p>
+</section>
+<div class="read">
+<h2>Seven policies</h2>
+<ul>
+<li><code>nothing</code>: no approach and no award. The owed restoration still arrives.</li>
+<li><code>source</code>: the interested source's confirmation report is treated as the subject's answer. The award is made at the start of season 1, without a subject approach.</li>
+<li><code>review</code>: act, then review. The award is made at the start of season 1. A direct contest reply received within the horizon reverses it; a confirmation leaves it standing.</li>
+<li><code>subject</code>: hear first. A direct reply is requested. Only an authentic confirmation produces an award, at its reply arrival.</li>
+<li><code>relay</code>: an interested carrier uses the relay road in both directions. It can suppress the report and can suppress a contest reply.</li>
+<li><code>host</code>: an independent host uses the same relay timing without suppression. This isolates carrier interest from route delay.</li>
+<li><code>silence</code>: silence confirms. A reply at or before the grace deadline is heard first. Otherwise an award is made at the deadline, and a later reply is ignored.</li>
+</ul>
+<p>For Source decides and Act, then review, the initial award precedes any same-season review. For Silence confirms, a reply arriving exactly at the deadline is processed before timeout. These ordering rules are part of the instrument, not discoveries about real people.</p>
+<h2>What the default control shows</h2>
+<p>Over 1,000 default stories, seeds 1 through 1000, there are 10,000 people. Source decides makes 10,000 awards and leaves 4,451 false awards standing. Act, then review makes 10,000 awards, reverses 1,945 after contest replies, and leaves 2,506 false awards standing with 5,637 pending. Hear first makes 2,418 awards, no false awards, and leaves 5,637 pending with 6,889 award-delay seasons. That delay sum leaves out people who receive no award: 3,131 of 5,549 confirming people never receive an award under Hear first.</p>
+<p>Interested relay makes 2,081 awards, leaves 6,495 pending, records 1,452 report-suppression flags and 294 suppressed contests, and assigns 1,746 non-replies to suppression. It receives 858 fewer replies than Independent host: 337 confirmations and 521 contests. The other 888 of those 1,746 would not have replied under the host either. Independent host has the same receipts and awards as Hear first in this default timetable, but 11,725 award-delay seasons and no door-retained address-seasons. Silence confirms makes 8,380 awards, 6,363 before reply, leaves 2,831 false awards standing, and ignores 726 late replies, comprising 325 contests and 401 confirmations. Every policy delivers 10,000 owed restorations.</p>
+<h2>Delay is not consent</h2>
+<p>In the delayed preset, Hear first has no beyond-horizon non-replies, 2,303 pending, 4,281 awards, and 27,696 award-delay seasons. Independent host has 995 beyond-horizon non-replies, 3,298 pending, 3,729 awards, and 29,634 award-delay seasons. Interested relay has 797 beyond-horizon non-replies, 1,929 non-replies assigned to suppression, 4,656 pending, and 3,180 awards. Act, then review records 3,416 reversals and 1,035 false awards standing. Silence confirms ignores 5,735 late replies and leaves 3,600 false awards standing.</p>
+<p>The high-interest preset separates the carrier from the road. Interested relay receives 1,067 replies, makes 868 awards, leaves 8,933 pending, records 6,489 report-suppression flags and 552 suppressed contests, and assigns 7,041 non-replies to suppression. Independent host still receives 4,363 replies and makes 2,418 awards.</p>
+<p>When every subject is silent, Hear first delivers 10,000 reports, receives no replies, and leaves 10,000 pending with 120,000 address-seasons. Silence confirms makes 10,000 awards and 4,451 false awards standing. When every address is stale, Hear first delivers no reports and records 10,000 stale-address non-replies. Silence confirms still makes 10,000 awards, with 10,000 unheard awards.</p>
+<h2>Beside Ziba</h2>
+<p>In 2 Samuel 9:2-5, Ziba answers David's search with an address. In 9:7 David restores Saul's land to Mephibosheth. In 16:3-4 Ziba answers again and adds a report, and David gives the restored land to Ziba. In 19:24-30 Mephibosheth gives his own account and calls the report slander. In 19:29 David says that Mephibosheth and Ziba will divide the land. The narrator does not rule between the accounts. The bench does not adjudicate the biblical accounts. Within the synthetic model, the subject's fixed position determines whether an award is false. The page marks what the door can observe and what only the evaluator knows.</p>
+<blockquote>The source is not the subject. An address is not an answer, and a report about someone is not that person's reply.</blockquote>
+<p>Offering: <code>Z_SOURCE_AS_SUBJECT</code>. Treating an interested go-between's report as the answer of the person it concerns. Detect it by asking who supplied the address, who stands to gain, whether the subject heard the report before action, and whether a non-reply was classified as consent. Repair it by recording the source, keeping the owed channel separate, hearing the subject before an irreversible award when that is possible, and leaving non-response unresolved rather than converting it into permission.</p>
+<h2>Limits</h2>
+<p>This is a synthetic communication model, not a finding about Ziba, Mephibosheth, or any real person. Positions, authentic replies, address validity, road loss, delays, and suppression are stipulated inputs. The source always reports confirmation and supplies an honest address, although an address can be stale. Every arriving reply is stipulated to be authentic and to match the same hidden position that determines whether an award is false. Hear first therefore records no false awards by design, not because hearing first settles every disputed fact. Replies are authentic by stipulation, not cryptography or independent verification. There are no retries, address updates, revocation, intermediaries with their own messages, correlated outages, or measured attention costs.</p>
+<p>The owed restoration and the disputed award are separate. A reversal is complete and costs nothing in the model. Interested relay uses Hear first, where no reply means no award. Suppressing contests therefore gains it nothing, and suppressing reports costs it awards: 2,081 against Independent host's 2,418 by default, and 868 against the host's 2,418 at high interest. An interested relay combined with Act, then review or Silence confirms is a later door.</p>
+<p>Independent host and Interested relay record zero address-seasons for the door. Address custody by the host or relay itself is not measured. The model does not decide when an irreversible award is permissible, who bears the cost of waiting, or what evidence a person may fairly be asked to supply. The council's answer is recorded in the Gemara; this bench does not enforce those norms. Seed blocks wrap modulo 4,294,967,296. No monetary cost is inferred from address-seasons or delay seasons.</p>
+<p><a href="model.js">Engine</a> · <a href="test.js">Tests</a></p>
+</div>
+<footer>Tell the Stars · Source bench · figures compute live from <code>SourceModel</code>.</footer>
+</main>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+const M=SourceModel,$=id=>document.getElementById(id);
+const integerFields=['seed','people','seasons','maxDelay','outLag','replyLag','relayLag','graceSeasons'];
+const percentFields=['confirmProb','silentProb','delayProb','addressValidProb','lossRate','suppressProb'];
+let config=Object.assign({},M.DEFAULT_CONFIG);
+for(const mode of M.MODES){const option=document.createElement('option');option.value=mode;option.textContent=M.LABELS[mode];$('traceMode').append(option);}
+$('traceMode').value='subject';
+function fmt(value){return Number(value).toLocaleString('en-US');}
+function fill(raw,stories){
+  const p=Object.assign({},M.DEFAULT_CONFIG,raw||{});
+  for(const key of integerFields)$(key).value=p[key];
+  for(const key of percentFields)$(key).value=Math.round(100*p[key]);
+  if(stories)$('stories').value=String(stories);
+}
+function read(){
+  const raw={};
+  for(const key of integerFields)raw[key]=Number($(key).value);
+  for(const key of percentFields)raw[key]=Number($(key).value)/100;
+  return M.normalizeConfig(raw);
+}
+function cell(row,value,className){
+  const td=document.createElement('td');
+  td.textContent=value===null||value===undefined?'':typeof value==='number'?fmt(value):String(value);
+  if(className)td.className=className;
+  row.append(td);
+}
+function row(tbody,values,classes){
+  const tr=document.createElement('tr');
+  values.forEach((value,i)=>cell(tr,value,classes&&classes[i]));
+  tbody.append(tr);
+}
+function renderObservable(batch){
+  const fields=[['sent','Sent'],['repliesReceived','Replies'],['confirmsReceived','Confirms'],['contestsReceived','Contests'],['awardsMade','Awards made'],['awardsBeforeReply','Before reply'],['awardsStanding','Standing'],['reversals','Reversals'],['pending','Pending'],['contestedStanding','Contests with no standing award'],['addressSeasons','Address-seasons'],['awardDelaySeasons','Award-delay seasons'],['lateRepliesIgnored','Late replies ignored']];
+  $('observable').replaceChildren();
+  for(const mode of M.MODES){
+    const a=batch.modes[mode];
+    const values=[M.LABELS[mode]].concat(fields.map(f=>a[f[0]]));
+    const classes=values.map((value,index)=>index===values.length-1?'bad':null);
+    row($('observable'),values,classes);
+  }
+}
+function renderHidden(batch){
+  const fields=['falseAwardsMade','falseAwardsStanding','unheardAwards','reportsDelivered','reportSuppressed','suppressedContests'];
+  $('hidden').replaceChildren();
+  for(const mode of M.MODES){const a=batch.modes[mode];row($('hidden'),[M.LABELS[mode]].concat(fields.map(k=>a[k])),[null,'bad','bad',null,null,null,null]);}
+}
+function renderCauses(batch){
+  const fields=['noReply','noReplyNotSent','noReplyStale','noReplyLoss','noReplySilent','noReplyHorizon','noReplySuppressed'];
+  $('causes').replaceChildren();
+  for(const mode of M.MODES){const a=batch.modes[mode];row($('causes'),[M.LABELS[mode]].concat(fields.map(k=>a[k])));}
+}
+function renderTrace(){
+  const mode=$('traceMode').value;
+  const result=M.runAll(config,true);
+  const a=result[mode];
+  $('traceSummary').textContent=M.LABELS[mode]+': '+fmt(a.repliesReceived)+' replies, '+fmt(a.awardsMade)+' awards made, '+fmt(a.awardsStanding)+' standing, '+fmt(a.pending)+' pending. Seed '+config.seed+', '+config.people+' people, '+config.seasons+' seasons.';
+  $('trace').replaceChildren();
+  for(const s of a.states){
+    row($('trace'),[s.id,s.position,s.replyMode,s.reportArrival,s.reportDelivered?'yes':'no',s.replySend,s.replyArrival,s.replyReceived?'yes':'no',s.noReplyCause||'',s.awardSeason,s.standingAward?'yes':'no',s.pending?'yes':'no',s.dropSeason,s.lateReplyIgnored?'yes':'no'],[null,'hidden','hidden','hidden','hidden',null,null,null,'hidden',null,null,null,null,null]);
+  }
+}
+function render(){
+  config=read();
+  const count=Number($('stories').value);
+  const batch=M.runBatch(config,count);
+  const total=batch.modes.nothing.totalPeople;
+  $('composition').textContent=fmt(count)+' stories from first seed '+fmt(config.seed)+'; '+fmt(total)+' people; '+config.seasons+' seasons per story. Each following seed wraps modulo 4,294,967,296.';
+  $('common').textContent='Separate owed channel: '+fmt(batch.modes.nothing.owedDelivered)+' restorations under every policy. Under Source decides, every hidden contest position counts as a false award because the report always says confirmation.';
+  renderObservable(batch);renderHidden(batch);renderCauses(batch);renderTrace();
+}
+$('controls').addEventListener('submit',event=>{event.preventDefault();render();});
+$('traceMode').addEventListener('change',renderTrace);
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{
+  fill(M.PRESETS[button.dataset.preset],1000);render();
+}));
+fill(M.DEFAULT_CONFIG,1000);render();
+}());
+</script>
+</body></html>
