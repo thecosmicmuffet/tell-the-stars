@@ -93,3 +93,4 @@ jobs:
           WARNING_ROBUST=1 node bench/warning/test.js
           REASON_ROBUST=1 node bench/reason/test.js
           TWO_ROBUST=1 node bench/two/test.js
+          ROOM_ROBUST=1 node bench/room/test.js
