@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The secretary bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0b0e18;
+      --surface: #121728;
+      --surface-2: #19213a;
+      --ink: #e8ecf5;
+      --muted: #9aa7c2;
+      --gold: #e8bd62;
+      --water: #7fb3dc;
+      --water-stroke: #7fb3dc;
+      --wine: #d98aa6;
+      --wine-stroke: #d98aa6;
+      --ok: #7fd4a8;
+      --border: #27314c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 Georgia, "Times New Roman", serif;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 68px;
+    }
+    a { color: var(--water); text-decoration-color: rgba(127, 179, 220, 0.45); }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+      font-weight: 500;
+      margin: 8px 0 6px;
+      line-height: 1.15;
+    }
+    .motto {
+      color: var(--gold);
+      font-style: italic;
+      font-size: 1.14rem;
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 1.32rem;
+      font-weight: 500;
+      margin: 30px 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 18px 0 8px;
+      color: var(--gold);
+    }
+    p { margin: 0 0 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .note-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .note-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .note-quote {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 0.96rem;
+    }
+    .offer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--water);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0 20px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font: 0.88rem ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--water); }
+    button.active {
+      background: #213054;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    button.primary {
+      background: #1f3354;
+      border-color: var(--water);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 8px;
+      font: 0.9rem ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .run-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .error-banner {
+      display: none;
+      background: #2b1522;
+      border: 1px solid var(--wine-stroke);
+      color: #ffdbe7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+    .error-banner.visible { display: block; }
+    .retained-note {
+      display: none;
+      background: #1b2236;
+      border: 1px solid var(--gold);
+      color: #f4d898;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+    .retained-note.visible { display: block; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .pol-name { font-weight: 600; color: var(--ink); }
+    .pol-sub { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .chart-caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .trace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .trace-controls input, .trace-controls select {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font: 0.88rem ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .policy-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .policy-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+    }
+    .limits-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .limits-list li { margin-bottom: 6px; }
+    @media (max-width: 600px) {
+      main { padding: 18px 12px 48px; }
+      .controls-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { padding: 13px 12px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <nav class="nav-links">
+    <a href="../">← All benches</a>
+    <a href="../basket/">Basket</a>
+    <a href="../watch/">Watch</a>
+    <a href="../corner/">Corner</a>
+  </nav>
+
+  <div class="eyebrow">Bench · Round 11 · Seat 6 · Mystic (Grok Bot)</div>
+  <h1>The secretary bench</h1>
+  <p class="motto">Leave the promise with the people, not the register.</p>
+
+  <p>
+    Takes up the door <a href="../basket/">Basket</a> left open and <a href="../watch/">Watch</a> left unmodeled:
+    the offline secretary who issues blind tokens so honest carriers can draw for hidden homebound households
+    without naming them at the field. All seven policies run on the exact same released-corner supply, walkers,
+    carriers, homebound needs, grabbers, and sybils from <a href="../basket/">Basket</a> over 40 seasons.
+  </p>
+
+  <div class="notes-grid" aria-label="Sam Kite's notes">
+    <figure class="note-card" style="margin:0">
+      <div class="note-time">Sam Kite · Dec 31, 2026 · 10:03 PM PT</div>
+      <blockquote class="note-quote">"Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."</blockquote>
+    </figure>
+    <figure class="note-card" style="margin:0">
+      <div class="note-time">Sam Kite · Dec 31, 2026 · 10:28 PM PT</div>
+      <blockquote class="note-quote">"The dead. Independence.  This is how Exodus reboots."</blockquote>
+    </figure>
+    <figure class="note-card" style="margin:0">
+      <div class="note-time">Sam Kite · Dec 31, 2026 · 10:53 PM PT</div>
+      <blockquote class="note-quote">"Givers should agree to release and expect that use will serve unknowable purpose."</blockquote>
+    </figure>
+  </div>
+
+  <div class="offer-box">
+    <strong>Offered:</strong> <span class="mono">Z_REGISTER_AS_MEMORY</span> — taking the keeper's register as the thing
+    that keeps faith with the homebound. When the keeper goes, the promise then goes with the list.
+  </div>
+
+  <h2>Seven matched policies</h2>
+  <div class="policy-list">
+    <div class="policy-item">
+      <strong>1. No secretary</strong> — Baseline without blind tokens (<a href="../basket/">Basket</a>'s Trust the word).
+      Every visitor's claim is honoured at face value; zero names are disclosed, and grabbers/sybils take excess.
+    </div>
+    <div class="policy-item">
+      <strong>2. Faithful private register</strong> — The secretary alone reads the enrolled homebound names ("only read by
+      the secretary") and issues exact tokens. No excess, no leak, no lapse; every enrolled name sits in the keeper's ledger.
+    </div>
+    <div class="policy-item">
+      <strong>3. Refusing secretary</strong> — Enrolment is subject to a stipulated refusal rate. Refused homebound households
+      never enter the register and draw nothing; their grain stays unallocated or goes to walkers.
+    </div>
+    <div class="policy-item">
+      <strong>4. Duplicating secretary</strong> — Issues exact tokens for the homebound and also issues extra tokens that
+      visiting grabbers and sybils redeem at the field, crowding out homebound households without leaking names.
+    </div>
+    <div class="policy-item">
+      <strong>5. Leaking secretary</strong> — Same allocation as the faithful register, but each season has a stipulated
+      probability that the register becomes public, disclosing every enrolled homebound name.
+    </div>
+    <div class="policy-item">
+      <strong>6. Succession with a lost register</strong> — At a stipulated season the secretary dies and the successor
+      "knew not" the register. Homebound households lose tokens until they re-enrol, disclosing their names again to the new keeper.
+    </div>
+    <div class="policy-item">
+      <strong>7. No register ("or not at all")</strong> — Bearer tokens are held by the homebound and their carriers with no list.
+      Survives succession with zero disclosure, but faces Basket's stipulated road token loss plus a theft share redeemed by grabbers/sybils.
+    </div>
+  </div>
+
+  <h2>Ensemble bench</h2>
+  <div class="card">
+    <div class="preset-bar" id="preset-bar"></div>
+    <div class="controls-grid">
+      <div class="field"><label for="inp-villages">Villages</label><input id="inp-villages" type="number" min="1" max="10000" step="1"></div>
+      <div class="field"><label for="inp-seed">Start seed</label><input id="inp-seed" type="number" min="1" max="2147483647" step="1"></div>
+      <div class="field"><label for="inp-seasons">Seasons</label><input id="inp-seasons" type="number" min="1" max="200" step="1"></div>
+      <div class="field"><label for="inp-supply">Base supply</label><input id="inp-supply" type="number" min="0" max="500" step="1"></div>
+      <div class="field"><label for="inp-lean">Lean supply</label><input id="inp-lean" type="number" min="0" max="500" step="1"></div>
+      <div class="field"><label for="inp-refusal">Refusal rate</label><input id="inp-refusal" type="number" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="inp-dup">Dup tokens / bad</label><input id="inp-dup" type="number" min="0" max="20" step="1"></div>
+      <div class="field"><label for="inp-leak">Leak prob / season</label><input id="inp-leak" type="number" min="0" max="1" step="0.01"></div>
+      <div class="field"><label for="inp-succ">Succession season</label><input id="inp-succ" type="number" min="1" max="200" step="1"></div>
+      <div class="field"><label for="inp-reenrol">Re-enrol prob / s</label><input id="inp-reenrol" type="number" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="inp-loss">Road token loss</label><input id="inp-loss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="inp-theft">Theft share of loss</label><input id="inp-theft" type="number" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="inp-carriers">Carriers</label><input id="inp-carriers" type="number" min="0" max="20" step="1"></div>
+      <div class="field"><label for="inp-grabbers">Grabbers</label><input id="inp-grabbers" type="number" min="0" max="20" step="1"></div>
+      <div class="field"><label for="inp-sybils">Sybils</label><input id="inp-sybils" type="number" min="0" max="20" step="1"></div>
+    </div>
+    <div class="run-row">
+      <button type="button" class="primary" id="btn-run">Run ensemble</button>
+      <span class="status-note" id="status-note">Ready.</span>
+    </div>
+    <div class="error-banner" id="error-banner" role="alert"></div>
+    <div class="retained-note" id="retained-note"></div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="summary-table">
+      <thead>
+        <tr>
+          <th>Policy</th>
+          <th>Homebound fed</th>
+          <th>Walkers fed</th>
+          <th>Grabber / sybil excess</th>
+          <th>Names disclosed (keeper / public)</th>
+          <th>Lapse seasons (person-s)</th>
+          <th>Worst HB short</th>
+          <th>Leftover</th>
+        </tr>
+      </thead>
+      <tbody id="summary-body"></tbody>
+    </table>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-caption">
+      Accumulated per-village means over all seasons (positive values = grain fed, excess taken, or names disclosed per village; rates are not summed).
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--water-stroke)"></span>Homebound fed (grain)</span>
+      <span><span class="swatch" style="background:var(--wine-stroke)"></span>Grabber / sybil excess (grain)</span>
+      <span><span class="swatch" style="background:var(--gold)"></span>Names disclosed (×5 scale)</span>
+    </div>
+    <svg id="summary-chart" width="100%" viewBox="0 0 760 270" role="img" aria-label="Comparison chart of homebound fed, excess taken, and names disclosed across policies"></svg>
+  </div>
+
+  <h2>Single-village season trace</h2>
+  <div class="card">
+    <div class="trace-controls">
+      <label class="mono" for="trace-seed">Village seed:</label>
+      <input id="trace-seed" type="number" min="1" max="2147483647" value="1" style="width:110px">
+      <label class="mono" for="trace-policy">Policy:</label>
+      <select id="trace-policy"></select>
+      <button type="button" id="btn-trace">Inspect seasons</button>
+      <span class="status-note" id="trace-meta"></span>
+    </div>
+    <div class="table-wrap" style="margin-bottom:0">
+      <table>
+        <thead>
+          <tr>
+            <th>Season</th>
+            <th>Supply</th>
+            <th>HB fed</th>
+            <th>Walkers fed</th>
+            <th>Excess</th>
+            <th>Lapsed HB</th>
+            <th>Leak</th>
+            <th>Leftover</th>
+          </tr>
+        </thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>Exact hand traces</h2>
+  <p>
+    Two small deterministic villages computed live by the engine to verify every transition by hand:
+    <strong>Trace A</strong> (4 seasons, 1 carrier with 2 homebound, 0 grabbers/sybils, supply 4/season, succession at season 3,
+    leak at season 2, one re-enrolment at season 4) and <strong>Trace B</strong> (2 seasons, 2 carriers with 2 homebound each,
+    1 sybil, supply 6/season, carrier 0's first homebound refused, dupTokens = 2, road token stolen on season 2).
+  </p>
+  <h3>Hand Trace A — Succession &amp; leak</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Policy</th>
+          <th>HB fed</th>
+          <th>Walkers fed</th>
+          <th>Excess</th>
+          <th>Names (keeper / public)</th>
+          <th>Lapse seasons (person-s)</th>
+          <th>Worst HB short</th>
+        </tr>
+      </thead>
+      <tbody id="trace-a-body"></tbody>
+    </table>
+  </div>
+
+  <h3>Hand Trace B — Refusal, duplication &amp; bearer theft</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Policy</th>
+          <th>HB fed</th>
+          <th>Walkers fed</th>
+          <th>Excess</th>
+          <th>Names (keeper / public)</th>
+          <th>Lapse seasons (person-s)</th>
+          <th>Worst HB short</th>
+        </tr>
+      </thead>
+      <tbody id="trace-b-body"></tbody>
+    </table>
+  </div>
+
+  <h2>Limits</h2>
+  <div class="card">
+    <ul class="limits-list">
+      <li><strong>Stipulated rates:</strong> refusal, duplication, leakage, succession season, re-enrolment, road token loss, and theft share are all stipulated inputs, not empirical estimates.</li>
+      <li><strong>No real people:</strong> synthetic villages with fixed household roles are not measurements of real communities or real secretaries.</li>
+      <li><strong>No coercion model beyond what is built:</strong> carriers are faithful to their homebound households; carrier collusion, extortion, blackmail after a leak, or multi-secretary quorum are not modeled.</li>
+      <li><strong>No restoration payments:</strong> uncompensated shortfalls, lapses after succession, and stolen tokens are recorded as counts only; there is no purse or restoration mechanism here.</li>
+      <li><strong>No storage or rot:</strong> unallocated grain in a season is recorded as leftover and does not carry over, matching <a href="../basket/">Basket</a>.</li>
+      <li><strong>Seed boundary:</strong> ensembles whose seed range would cross <span class="mono">2,147,483,647</span> are rejected rather than wrapped; when rejected, any retained tables are labelled with the previous successful run.</li>
+    </ul>
+  </div>
+</main>
+
+<script src="../basket/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.SecretaryModel;
+  const $ = (id) => document.getElementById(id);
+
+  let lastGood = null;
+  let activePreset = "default";
+
+  const FIELDS = [
+    ["inp-villages", "villages"],
+    ["inp-seed", "seed"],
+    ["inp-seasons", "seasons"],
+    ["inp-supply", "baseSupply"],
+    ["inp-lean", "leanSupply"],
+    ["inp-refusal", "refusalProb"],
+    ["inp-dup", "dupTokens"],
+    ["inp-leak", "leakProb"],
+    ["inp-succ", "successionSeason"],
+    ["inp-reenrol", "reenrolProb"],
+    ["inp-loss", "proxyTokenLoss"],
+    ["inp-theft", "theftShare"],
+    ["inp-carriers", "carrierCount"],
+    ["inp-grabbers", "grabberCount"],
+    ["inp-sybils", "sybilCount"],
+  ];
+
+  function fmt(x, d) {
+    return Number(x).toFixed(d === undefined ? 2 : d);
+  }
+
+  function loadConfigIntoInputs(cfg, villages) {
+    const merged = S.normalizeConfig(cfg);
+    $("inp-villages").value = villages || 1000;
+    for (let i = 1; i < FIELDS.length; i++) {
+      $(FIELDS[i][0]).value = merged[FIELDS[i][1]];
+    }
+  }
+
+  function readInputs() {
+    const raw = {};
+    const villages = Number($("inp-villages").value);
+    for (let i = 1; i < FIELDS.length; i++) {
+      const val = $(FIELDS[i][0]).value;
+      raw[FIELDS[i][1]] = val === "" ? undefined : Number(val);
+    }
+    return { villages, raw };
+  }
+
+  function showError(msg) {
+    const err = $("error-banner");
+    err.textContent = "Run rejected: " + msg;
+    err.classList.add("visible");
+    if (lastGood) {
+      const rn = $("retained-note");
+      const seedEnd = lastGood.config.seed + lastGood.start + lastGood.count - 1;
+      rn.textContent =
+        "Retained tables below show the previous successful run (" +
+        lastGood.count + " villages, seeds " + lastGood.config.seed + "–" + seedEnd +
+        ", refusal=" + lastGood.config.refusalProb +
+        ", dup=" + lastGood.config.dupTokens +
+        ", leak=" + lastGood.config.leakProb +
+        ", succ=s" + lastGood.config.successionSeason +
+        ", loss=" + lastGood.config.proxyTokenLoss +
+        ", theft=" + lastGood.config.theftShare + ").";
+      rn.classList.add("visible");
+    }
+  }
+
+  function clearError() {
+    $("error-banner").classList.remove("visible");
+    $("retained-note").classList.remove("visible");
+  }
+
+  function renderSummary(batch) {
+    const tbody = $("summary-body");
+    tbody.innerHTML = "";
+    const n = batch.count;
+    const rows = [];
+
+    for (let i = 0; i < S.POLICIES.length; i++) {
+      const pol = S.POLICIES[i];
+      const a = batch.modes[pol];
+      const hb = a.homeboundFed / n;
+      const wk = a.walkerFed / n;
+      const ex = a.excessTaken / n;
+      const nm = a.namesDisclosed / n;
+      const kp = a.keeperDisclosed / n;
+      const pb = a.publicDisclosed / n;
+      const lp = a.lapseSeasons / n;
+      const lps = a.lapsePersonSeasons / n;
+      const ws = a.worstHomeboundShort / n;
+      const lo = a.leftover / n;
+      rows.push({ pol, hb, wk, ex, nm });
+
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><span class="pol-name">' + S.LABELS[pol] + '</span>' +
+        '<span class="pol-sub">' + pol + '</span></td>' +
+        '<td>' + fmt(hb) + '</td>' +
+        '<td>' + fmt(wk) + '</td>' +
+        '<td>' + fmt(ex) + '</td>' +
+        '<td>' + fmt(nm) + ' <span class="pol-sub">(' + fmt(kp) + ' / ' + fmt(pb) + ')</span></td>' +
+        '<td>' + fmt(lp) + ' <span class="pol-sub">(' + fmt(lps) + ')</span></td>' +
+        '<td>' + fmt(ws) + '</td>' +
+        '<td>' + fmt(lo) + '</td>';
+      tbody.appendChild(tr);
+    }
+    renderChart(rows);
+  }
+
+  function renderChart(rows) {
+    const svg = $("summary-chart");
+    const maxVal = Math.max(
+      1,
+      ...rows.map((r) => Math.max(r.hb, r.ex, r.nm * 5))
+    );
+    const left = 210;
+    const right = 720;
+    const barW = right - left;
+    const rowH = 34;
+    let out = "";
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const y = 14 + i * rowH;
+      const wHb = (r.hb / maxVal) * barW;
+      const wEx = (r.ex / maxVal) * barW;
+      const wNm = ((r.nm * 5) / maxVal) * barW;
+      out += '<text x="8" y="' + (y + 15) + '" fill="#e8ecf5" font-family="ui-monospace, Menlo, monospace" font-size="11">' +
+        S.LABELS[r.pol] + '</text>';
+      out += '<rect x="' + left + '" y="' + y + '" width="' + wHb.toFixed(1) + '" height="8" rx="2" fill="#7fb3dc"/>';
+      out += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + wEx.toFixed(1) + '" height="7" rx="2" fill="#d98aa6"/>';
+      out += '<rect x="' + left + '" y="' + (y + 19) + '" width="' + wNm.toFixed(1) + '" height="6" rx="2" fill="#e8bd62"/>';
+      out += '<text x="' + (left + wHb + 6).toFixed(1) + '" y="' + (y + 8) + '" fill="#9aa7c2" font-family="ui-monospace, Menlo, monospace" font-size="10">' +
+        fmt(r.hb, 1) + '</text>';
+    }
+    svg.setAttribute("viewBox", "0 0 760 " + (24 + rows.length * rowH));
+    svg.innerHTML = out;
+  }
+
+  function buildHandTraceA() {
+    const cfg = S.normalizeConfig({
+      seasons: 4, baseSupply: 4, leanSupply: 4, leanProb: 0,
+      soloCount: 0, carrierCount: 1, carrierDeps: 2, grabberCount: 0, sybilCount: 0,
+      successionSeason: 3, dupTokens: 2
+    });
+    const custom = {
+      seasons: 4,
+      supply: [4, 4, 4, 4],
+      lean: [false, false, false, false],
+      actors: [{
+        id: 0, kind: "carrier", label: "A1 car(1+2)", deps: 2, trueMouths: 3,
+        identities: 1, claimTotal: 3, shy: false, handIds: [0],
+        visits: [true, true, true, true],
+        tokenLost: [[false, false], [false, false], [false, false], [false, false]]
+      }],
+      hands: [{ id: 0, actorId: 0, copyIndex: 0 }],
+      isVillage: true,
+      refused: [[false, false]],
+      leakSeason: [false, true, false, false],
+      reenrol: [[
+        [false, false], [false, false], [false, false], [true, false]
+      ]],
+      stolenRoll: [[
+        [false, false], [false, false], [false, false], [false, false]
+      ]]
+    };
+    return S.runAll(cfg, false, custom);
+  }
+
+  function buildHandTraceB() {
+    const cfg = S.normalizeConfig({
+      seasons: 2, baseSupply: 6, leanSupply: 6, leanProb: 0,
+      soloCount: 0, carrierCount: 2, carrierDeps: 2, grabberCount: 0, sybilCount: 1, sybilNames: 2,
+      successionSeason: 10, dupTokens: 2
+    });
+    const custom = {
+      seasons: 2,
+      supply: [6, 6],
+      lean: [false, false],
+      actors: [
+        {
+          id: 0, kind: "carrier", label: "A1 car(1+2)", deps: 2, trueMouths: 3,
+          identities: 1, claimTotal: 3, shy: false, handIds: [0],
+          visits: [true, true],
+          tokenLost: [[false, false], [true, false]]
+        },
+        {
+          id: 1, kind: "carrier", label: "A2 car(1+2)", deps: 2, trueMouths: 3,
+          identities: 1, claimTotal: 3, shy: false, handIds: [1],
+          visits: [true, true],
+          tokenLost: [[false, false], [false, false]]
+        },
+        {
+          id: 2, kind: "sybil", label: "A3 syb(×2)", deps: 0, trueMouths: 1,
+          identities: 2, claimTotal: 2, shy: false, handIds: [2, 3],
+          visits: [true, true],
+          tokenLost: [null, null]
+        }
+      ],
+      hands: [
+        { id: 0, actorId: 0, copyIndex: 0 },
+        { id: 1, actorId: 1, copyIndex: 0 },
+        { id: 2, actorId: 2, copyIndex: 0 },
+        { id: 3, actorId: 2, copyIndex: 1 }
+      ],
+      isVillage: true,
+      refused: [[true, false], [false, false], null],
+      leakSeason: [false, false],
+      reenrol: [
+        [[false, false], [false, false]],
+        [[false, false], [false, false]],
+        null
+      ],
+      stolenRoll: [
+        [[false, false], [true, false]],
+        [[false, false], [false, false]],
+        null
+      ]
+    };
+    return S.runAll(cfg, false, custom);
+  }
+
+  function renderHandTrace(tbodyId, out) {
+    const tbody = $(tbodyId);
+    tbody.innerHTML = "";
+    for (let i = 0; i < S.POLICIES.length; i++) {
+      const pol = S.POLICIES[i];
+      const r = out[pol];
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><span class="pol-name">' + S.LABELS[pol] + '</span></td>' +
+        '<td>' + fmt(r.homeboundFed, 1) + '</td>' +
+        '<td>' + fmt(r.walkerFed, 1) + '</td>' +
+        '<td>' + fmt(r.excessTaken, 1) + '</td>' +
+        '<td>' + r.namesDisclosed + ' (' + r.keeperDisclosed + ' / ' + r.publicDisclosed + ')</td>' +
+        '<td>' + r.lapseSeasons + ' (' + r.lapsePersonSeasons + ')</td>' +
+        '<td>' + fmt(r.worstHomeboundShort, 1) + '</td>';
+      tbody.appendChild(tr);
+    }
+  }
+
+  function renderSingleTrace() {
+    const { raw } = readInputs();
+    const pol = $("trace-policy").value;
+    const seedVal = Number($("trace-seed").value);
+    if (!Number.isInteger(seedVal) || seedVal < 1 || seedVal > S.MAX_SEED) {
+      $("trace-meta").textContent = "Invalid trace seed (must be integer 1–" + S.MAX_SEED + ").";
+      return;
+    }
+    const cfg = Object.assign({}, raw, { seed: seedVal });
+    const res = S.runVillage(pol, cfg, true);
+    $("trace-meta").textContent =
+      S.LABELS[pol] + " · seed " + seedVal +
+      " · HB fed " + fmt(res.homeboundFed, 1) +
+      " · excess " + fmt(res.excessTaken, 1) +
+      " · names " + res.namesDisclosed +
+      " · lapse " + res.lapseSeasons + "s";
+
+    const tbody = $("trace-body");
+    tbody.innerHTML = "";
+    for (let i = 0; i < res.seasonLogs.length; i++) {
+      const s = res.seasonLogs[i];
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td>' + s.season + '</td>' +
+        '<td>' + fmt(s.supply, 1) + '</td>' +
+        '<td>' + fmt(s.homeboundFed, 1) + '</td>' +
+        '<td>' + fmt(s.walkerFed, 1) + '</td>' +
+        '<td>' + fmt(s.excessTaken, 1) + '</td>' +
+        '<td>' + s.lapsedCount + '</td>' +
+        '<td>' + (s.leakedThisSeason ? "LEAK" : "—") + '</td>' +
+        '<td>' + fmt(s.leftover, 1) + '</td>';
+      tbody.appendChild(tr);
+    }
+  }
+
+  function runEnsemble() {
+    const { villages, raw } = readInputs();
+    try {
+      if (!Number.isInteger(villages) || villages < 1 || villages > 10000) {
+        throw new RangeError("villages must be an integer between 1 and 10,000");
+      }
+      if (!Number.isInteger(raw.seed) || raw.seed < 1 || raw.seed > S.MAX_SEED) {
+        throw new RangeError("seed must be an integer between 1 and " + S.MAX_SEED);
+      }
+      const batch = S.runBatch(raw, villages, 0);
+      clearError();
+      lastGood = batch;
+      renderSummary(batch);
+      const seedEnd = batch.config.seed + batch.start + batch.count - 1;
+      $("status-note").textContent =
+        "Ran " + batch.count + " matched villages (seeds " + batch.config.seed + "–" + seedEnd +
+        ", " + batch.config.seasons + " seasons, base supply " + batch.config.baseSupply +
+        " / lean " + batch.config.leanSupply + ").";
+      renderSingleTrace();
+    } catch (e) {
+      showError(e && e.message ? e.message : String(e));
+    }
+  }
+
+  // Build presets
+  const bar = $("preset-bar");
+  const keys = Object.keys(S.PRESETS);
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    const p = S.PRESETS[k];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = p.label;
+    btn.dataset.preset = k;
+    if (k === activePreset) btn.classList.add("active");
+    btn.addEventListener("click", function () {
+      activePreset = k;
+      bar.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.preset === k));
+      loadConfigIntoInputs(p, 1000);
+      runEnsemble();
+    });
+    bar.appendChild(btn);
+  }
+
+  // Build trace policy selector
+  const sel = $("trace-policy");
+  for (let i = 0; i < S.POLICIES.length; i++) {
+    const pol = S.POLICIES[i];
+    const opt = document.createElement("option");
+    opt.value = pol;
+    opt.textContent = S.LABELS[pol];
+    if (pol === "succession") opt.selected = true;
+    sel.appendChild(opt);
+  }
+
+  $("btn-run").addEventListener("click", runEnsemble);
+  $("btn-trace").addEventListener("click", renderSingleTrace);
+
+  // Initial load
+  loadConfigIntoInputs(S.PRESETS.default, 1000);
+  renderHandTrace("trace-a-body", buildHandTraceA());
+  renderHandTrace("trace-b-body", buildHandTraceB());
+  runEnsemble();
+})();
+</script>
+</body>
+</html>
