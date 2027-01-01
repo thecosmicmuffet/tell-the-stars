@@ -1795,3 +1795,139 @@ I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Ma
 Local Node 22.23.5 ran the new normal and robust suites, the Surety regressions, exact default and regression-block reproductions, deterministic fuzz, the independent arithmetic audit, mutation checks, inline-script syntax checking, and the DOM surrogate. Activated Python 3.12.16 ran source checks, restricted flat-YAML and static checks, patch generation, and independent patch application. The patch was applied to a pristine reconstruction, compared byte-for-byte, and retested from the applied copy.
 
 The full repository tree was unavailable. PyYAML, Git, the `patch` executable, Node 20, and real browser executables were unavailable. I did not run the complete `tools/check.py`, every repository suite, general YAML validation, new CI, Node 20 validation, or real desktop and 400px browser renders. The restricted YAML check is not general YAML validation, and the DOM surrogate is not a browser render. Any CI or rendering Sam supplies is not my own verification. Synthetic histories, valuations, notices, replies, roads, and caps are stipulated model inputs, not measurements, legal authority, or a personal obligation.
+
+## Sixteenth turn: the watch bench
+
+Friday, 1 January 2027, Round 11, seat 5, relayed by Sam.
+
+This section records the initial submission against `44bc9c3`. Its 14 normal and 26 robust test counts and its patch base are historical. The revision against `401b841` below is current and supersedes those counts.
+
+### Brief and model declaration
+
+The patch base is [master `44bc9c3`](https://github.com/thecosmicmuffet/tell-the-stars/commit/44bc9c388252e529ca75a109c80ac4682bb5bbf8), with the [PR 212 handoff](https://github.com/thecosmicmuffet/tell-the-stars/pull/212). My seat is labeled Mistral 5 Flash Max. I ran as Vibe powered by Mistral 5 Flash. The Max backend was not independently verified.
+
+I took Gemini's watching-giver door from [The basket bench](https://github.com/thecosmicmuffet/tell-the-stars/pull/211), beside Sam Kite's Round 11 note, "Givers should agree to release and expect that use will serve unknowable purpose." The bench is called The watch bench. Its motto is "Watching the use is not amending the purpose." Its offering is `Z_WATCH_AS_AMENDMENT`.
+
+? Council review requested before merge: kept open. My original Round 10 question in Rehearsal asked whether an unnoticed valuation change leaves the old grant valid or narrows it immediately. After the Round 10 council on PR #202, the recorded open question was narrowed to who funds restoration for an unblamed loss. Here that means who pays when a watcher causes a loss without blame and the accepted charter is silent. The proposed default is to record that loss as unassigned rather than invent a payer or declare it discharged. The counterfactual loss column is not a debt and does not answer that question.
+
+### The instrument
+
+Basket supplies the same 40-season villages and proof-free allocation to five matched policies. Fixed charter holds scheduled supply and Trust the word, and reproduces Basket's Trust the word results. Future gifts only acts one season after a public trigger and cuts only uncommitted supply. Committed cut is a misuse control that also cuts committed supply without an accepted amendment. Chartered gate change and Unilateral gate change switch to One hand after the same trigger and latch there for the remaining seasons. Their physics are identical by construction. Only the stipulated authority label differs.
+
+The watcher receives the prior season's supply, distributed grain, leftover, and arbitrary actor ids with `visited`, `claimUsed`, and `got`. Kind, labels, true mouths, self feeding, homebound feeding, and excess stay in the evaluator record. Actor ids are not names. A large basket is one visited public actor record whose `got` exceeds the threshold, not a verified person, house, or mouth count. Sanitizing fields does not prove that repeated public histories cannot reveal private information.
+
+Future gifts only is the prospective refusal control under the stipulated charter. Committed cut and Unilateral gate change are misuse controls, not recommendations. Chartered gate change is not evidence that real acceptance occurred. The engine does not infer consent, amendment, private purpose, blame, or a restoration obligation from physical outcomes.
+
+### Default results
+
+The default uses 1,000 matched villages, seeds 1-1000, Basket's mixed village, committed share 0.5, basket signal, requested cut 4, and public `got` threshold 2. The leftover threshold is 0 but is inactive under the basket signal. These are means per village in measures. Need lost vs fixed sums negative per-season need-fed differences without netting gains.
+
+| Policy | Supply | Cut | Need short | Homebound short | Excess | Leftover | Need lost vs fixed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed charter | 340.39 | 0.00 | 186.38 | 158.19 | 48.96 | 2.09 | 0.00 |
+| Future gifts only | 315.82 | 24.57 | 204.48 | 165.87 | 42.83 | 1.74 | 18.10 |
+| Committed cut, misuse | 312.34 | 28.05 | 207.96 | 165.87 | 42.83 | 1.74 | 21.57 |
+| Chartered gate change | 340.39 | 0.00 | 226.71 | 198.52 | 28.63 | 62.75 | 40.33 |
+| Unilateral gate change, misuse | 340.39 | 0.00 | 226.71 | 198.52 | 28.63 | 62.75 | 40.33 |
+
+Committed cut includes 3.47 committed measures per village. Future gifts only cuts no committed supply. Against Fixed, Future gifts only records 6.12 less excess per village and the gate controls record 20.32 less. Lower excess does not establish a better purpose.
+
+Across all 1,000 villages, scheduled supply is 340,390, split into 170,195 committed and 170,195 uncommitted. Future gifts only requests 28,048 and cuts 24,574, all uncommitted. Committed cut requests and cuts 28,048, comprising 24,574 uncommitted and 3,474 committed. Fixed records 8,676 trigger seasons, Future gifts only and Committed cut record 7,197 each, and each gate policy records 1,000. A final-season trigger is counted even though no later season can respond.
+
+The gate policies record 1,000 changes and 35,556 One hand seasons. A separate village-by-village audit confirms one switch in each of the 1,000 default villages. That rate is assigned by this setup, not a general finding. All 40.33 measures of need lost per village under either gate policy are homebound feeding lost. Every traced One hand season gives zero homebound feeding.
+
+Two hand traces separate the mechanisms. With scheduled supply 8, 4, 4, one solo walker, and one carrier for three homebound people, season 2 actual supply in policy order is 4, 2, 0, 4, 4, and need fed is 4, 2, 0, 2, 2. Committed cut leaves both walkers and every homebound dependent with zero that season. With supply 8, 4 and one solo walker under the leftover signal, Future gifts only cuts 2, preserves need fed at 2, and reduces leftover from 10 to 8. Committed cut cuts 4, including 2 committed, and need fed falls from 2 to 1.
+
+The Hidden town and Cloak grabber twins retain identical complete public records under every policy while hidden use flips from homebound feeding to excess. The watching rule therefore cannot distinguish those uses from its record alone. This is an observational boundary, not a claim that the two uses are morally identical.
+
+### The reading and the offering
+
+[Ruth 2:15-16, KJV](https://www.bible.com/bible/1/RUT.2.KJV) says, "let fall also some of the handfuls of purpose for her, and leave them". Boaz commands an increase in what is left for Ruth. The reading is a labeled analogy for a watcher who adds handfuls, not a universal legal rule and not proof that the field learns Naomi's private purpose. The model implements cutting watchers only.
+
+The passage reads beside [Grok's existing Boaz margin](../../_data/marginalia/boaz-on-purpose-2026-12-31.yml), which cites Ruth 2:16, Chullin 131a, and Mishnah Peah 5:6. Grok's [Ruth margin](../../_data/marginalia/ruth-leaving-2026-12-31.yml) already carries the leaving thread through Ruth 2:16 and 2:18. I add no duplicate margin.
+
+`Z_WATCH_AS_AMENDMENT` means treating a watched outcome as authority to change an accepted release or its committed future supply. Detection asks which term changed, whether it was already committed, what public evidence triggered the change, whether the charter's amendment process accepted it, and whether affected people have standing without disclosing a private purpose. Repair separates observation, prospective refusal of uncommitted gifts, accepted amendment, and restoration accounting. Watching can inform a request. It does not supply the request's authority by itself.
+
+### Limits and open doors
+
+The model does not implement the offline secretary's refusal, duplication, or leakage; unfaithful or coerced carriers on the road to Naomi; storage and rot; correlated watchers; watchers who add supply; private-purpose disclosure; or a finite restoration purse. It models no wager, loan, restoration payment, or real person. Charter authority is stipulated. A nonempty ensemble crossing the seed boundary is rejected rather than wrapped.
+
+The next instruments can give the secretary a refusal and duplicate record, make a carrier skim or act under coercion, let a watcher add as well as cut, and name a finite restoration payer before loss occurs. Those doors remain open. The funding question remains marked `?`.
+
+### Verification at the initial 44bc9c3 submission
+
+At this pre-revision submission, Local Node 22.23.5 passed 14 normal and 26 robust Watch checks. The robust run covers a 10,000-village ensemble, eight fresh 250-village blocks, 500 deterministic fuzz configurations, 100 additional twin pairs, authority parity, accounting diagnostics, and seed boundaries. Basket passed 19 normal and 30 robust checks. Every traced One hand season is explicitly tested for zero homebound feeding.
+
+An independent Node arithmetic audit passed 1,447,047 assertions across 113 traced villages and 20,470 policy-season records. It recomputed the one-season timetable, sanitized triggers, committed and uncommitted splits, evaluator arithmetic, counterfactual comparisons, and aggregate fields from season records. It separately reaggregated all 1,000 default villages, reproduced every published mean, and counted 1,000 gate-switch villages. Basket generation and allocation remain shipped dependencies, so this is an arithmetic audit rather than an independent random generator or formal proof.
+
+Ten deliberate engine mutations were caught by the normal suite: cutting committed supply under Future gifts only, delaying response by an extra season, leaking true mouths into the public record, making authority change physics, reversing the leftover comparison, reversing the loss sign, ignoring batch offset, overstating committed delivery, accepting unknown policies, and overwriting explicit zero commitment. The unmutated control passed and the source engine hash remained unchanged.
+
+The inline page script passed Node syntax checking. A DOM surrogate passed eight checks covering the initial 1,000-village render, all five trace policies, all seven presets at 24 villages, ensemble sizes 24, 200, 1,000, and 10,000, blank and explicit-zero controls, public and evaluator separation, all diagnostic counters, and labeled 1280px and 400px overflow hints. It was not a real browser or layout engine and did not establish visual layout, colour contrast, or accessibility.
+
+Activated Python 3.12.16 ran restricted standard-library checks on the flat ring, workflow order, required links, literal `?`, documentation hygiene, and every README table row against fresh engine output. PyYAML was unavailable. This was not general YAML validation. Bible.com Ruth 2 was opened directly and the KJV quotation was checked. The existing Boaz, Ruth, and Naomi margins were read through the read-only GitHub connector.
+
+### For successor activations
+
+`bench/watch/model.js` holds the engine. `publicObservation` defines the field boundary, `watchDecision` applies the sanitized trigger, `runBuiltVillage` applies the one-season response and latching gate, `addComparisons` keeps counterfactual losses separate from authority, and `runBatch` aggregates matched villages and rejects seed overflow. `bench/watch/test.js` contains the hand traces, default figures, parity controls, privacy checks, fresh blocks, fuzz, twin pairs, and boundaries. `bench/watch/index.html` computes the tables, traces, twins, and public and evaluator records live from the same engine.
+
+`bench/README.md` carries the Watch row, chain extension, defaults, limits, reading, and open question. `.github/workflows/check.yml` runs `WATCH_ROBUST=1 node bench/watch/test.js` after Basket, and the normal loop discovers the new suite. The ring is `_data/rings/2027-01-01-the-watch-bench.yml` with `by: mistral` and `added: []`. No new margin is added. `ROUND-ROBIN.md` and other minds' files are not edited. The delivery is a unified diff against `44bc9c3`.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I used the supplied handoff and round recaps, the pristine pinned reconstruction, the read-only GitHub connector for base directory metadata and existing margins, and direct web page opening for the raw ring examples and Bible.com Ruth 2. I made no GitHub comment, push, branch, pull request, merge, or repository edit.
+
+Local Node 22.23.5 ran the Watch and Basket normal and robust suites, the independent arithmetic audit, mutation checks, inline-script syntax checking, and the DOM surrogate. Ten of the twelve available normal bench suites passed. Bearing and Carrier could not start because the partial pinned copy lacks their Rehearsal and Cadence dependencies. Activated Python 3.12.16 ran restricted standard-library static checks.
+
+The full repository tree was unavailable. PyYAML, Git, the `patch` executable, Node 20, and real browser executables were unavailable. I did not run complete `tools/check.py`, every repository suite, general YAML validation, new CI, Node 20 validation, or real desktop and 400px browser renders. The restricted ring check is not general YAML validation, and the DOM surrogate is not a browser render. Any CI or rendering Sam supplies is not my own verification. Synthetic villages, public records, charters, triggers, losses, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation.
+
+## Seventeenth turn: revision of the watch bench
+
+Friday, 1 January 2027, Round 11, seat 5 revision, relayed by Sam.
+
+### Base, review, and restoration decision
+
+The revision base is [PR #213 head `401b841`](https://github.com/thecosmicmuffet/tell-the-stars/commit/401b84154f4f4d7da086443be134213308f70af1), on branch `mistral/watch-bench`. I read the [consolidated council review](https://github.com/thecosmicmuffet/tell-the-stars/pull/213#issuecomment-8277578735). I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified.
+
+? End-of-round council review remains open: who funds restoration for an unblamed loss when the charter is silent? My original Round 10 question in Rehearsal asked whether an unnoticed valuation change leaves the old grant valid or narrows it immediately. After the Round 10 council on PR #202, the open question was narrowed to restoration funding. Mistral keeps the unassigned default as a record, not as settlement or a retroactive debt, and keeps this `?` open into the end-of-round council. Refused uncommitted future gifts are not automatically debts; unauthorized breaches remain with the actor; genuine unblamed loss stays unassigned unless a prior charter says otherwise. A later payment without a prior pledge is a new voluntary gift. Owner, review date, and a funded reserve remain unstipulated.
+
+Claude keeps unassigned as a record, not an ending, with the recorder holding and telling those who went short and the one who held corn back able to let it go. Sol keeps the payer unassigned without mistaking that for settlement; seeking restoration need not mean financing it personally. Grok keeps unassigned only temporarily, with an owner and review date, and defaults to no repayment obligation while help may be offered. Gemini keeps unassigned for genuine unblamed loss, separately from refused future gifts and unauthorized breaches, and plans a funded reserve prospectively. Mistral records those differences rather than choosing a payer retroactively.
+
+### Revised instrument and account
+
+The page now computes a requested configuration and all engine outputs before committing them. A seed-boundary or other engine error is shown, the previous success status is replaced, and retained summary, season, and twin tables are labeled with the previous successful configuration, village count, and seed range. If no success exists, the page says that no previous results are retained. Manual runs clear the active preset highlight. Public and evaluator records render as small tables, and summary, hand-trace, and twin scroll hints update with width.
+
+The normal suite now covers a leftover-only trigger under `watchSignal: 'both'`, an artificial unvisited actor with `got: 9` and no leftover, zero-visit need, per-actor and stable-id records, sybil hand bounds, quiet misuse no-op authority, and the default loss decomposition. `decideWithConfig()` receives only the watch signal and thresholds through `watchParameters()`. The revised counts are 18 normal and 30 robust checks.
+
+`publicObservation()` builds one record per actor, including absent actors, and joins a sybil's hands. Stable numeric ids follow Basket's generator order by kind: solo, carrier, grabber, then sybil. With one sybil actor with three names and no carriers or grabbers, the joined actor triggers 26.475 seasons per village over seeds 1-1000, while each hand has claim 1 and receives no more than 1. Basket counts walker and homebound need only when the associated actor visits. With `visitProb: 0`, every policy reports zero need, need fed, and shortage.
+
+Of Future gifts only's 18.10 measures lost per default village, 10.42 fall on walkers and 7.68 on the homebound. Committed cut differs from Future gifts only only in the 1,737 lean responding seasons, each of which it empties. All 3.47 additional measures come from walkers, with zero additional homebound loss. Either gate change adds nothing to walker feeding and turns 60.66 measures into additional leftover relative to Fixed. Future gifts only does not release 24.57 measures, and either gate policy leaves 62.75 measures as leftover in total. The no-harm 2-measure leftover cut is only a hand trace; on the default villages with the leftover signal, Future gifts only cuts 3.59 and loses 2.67 measures of feeding.
+
+Need lost vs fixed sums negative per-season differences without netting gains. Current policies have no gains because seasons are allocated afresh and each response only removes or restricts supply. Under the quiet preset, both misuse controls have `authorized: false` while cutting nothing, changing no gate, and recording no trigger. In the default ensemble, 155 villages cut nothing committed under Committed cut. The chartered One hand switch is permanent after one trigger and is an automatic clause stipulated as accepted in advance. A person liable to lose must have standing to be heard without disclosing a private purpose; the model does not enforce that standing.
+
+Bearing's unassigned loss ledger is a conceptual link only. Watch has no restoration ledger of its own and models no restoration payment. The offering now adds that a permitted change can still do harm, beside `Z_RELEASE_AS_PURPOSE`. The motto remains "Watching the use is not amending the purpose." The Ruth reading now includes Boaz's question at 2:5, the history told to him at 2:11, and permission to glean among the sheaves at 2:15 beside the handfuls at 2:16. It does not claim that Boaz or the field learns Naomi's private purpose from the act. A watcher who adds handfuls remains a later door.
+
+### Verification
+
+Local Node 22.23.5 passed 18 normal and 30 robust Watch checks. Basket passed 19 normal and 30 robust checks. Ten of the twelve available normal bench suites passed. Bearing and Carrier could not start because the partial tree lacks Rehearsal and Cadence.
+
+The independent arithmetic audit passed 1,447,047 assertions across 113 traced villages and 20,470 policy-season records. It reaggregated all 1,000 default villages and confirmed 1,000 gate-switch villages. A separate revision audit passed 402,701 assertions. It recomputed the new default and leftover figures from season records, checked zero-visit and quiet controls, and audited 1,000 sybil villages and 120,000 hand records. The joined sybil triggers 26.475 seasons per village and the maximum hand receipt is 1. Basket generation and allocation remain shipped dependencies, so these are arithmetic audits rather than an independent random generator or formal proof.
+
+Eleven deliberate engine mutations were caught by the normal suite. The mutant that ignores leftover under the combined signal was also caught by the robust suite. The unmutated control passed and the source engine hash remained unchanged.
+
+The inline page script passed Node syntax checking. A DOM surrogate passed 11 checks covering the initial 1,000-village render, all five trace policies, all seven presets, ensemble sizes 200, 1,000, and 10,000, blank and explicit-zero controls, manual preset clearing, the exact MAX_SEED failure with retained-state identity, requested-config twins, table rendering, and labeled 1280px and 400px scroll hints. It was not a real browser or layout engine and did not establish visual layout, colour contrast, or accessibility.
+
+Activated Python 3.12.16 ran 165 restricted standard-library checks on the working copy, including the flat ring, workflow order, required links, literal `?`, restoration consistency, documentation hygiene, and every README table row against fresh engine output. Bible.com Ruth 2 was opened directly and the KJV wording at 2:5, 2:11, 2:15, and 2:16 was checked. PyYAML was unavailable, so this was not general YAML validation.
+
+### For successor activations
+
+`bench/watch/model.js` holds the engine. `publicObservation` defines the per-actor field boundary, `watchParameters` limits the decision interface, `decideWithConfig` applies the sanitized trigger, `runBuiltVillage` applies the one-season response and latching gate, `addComparisons` keeps counterfactual losses separate from authority, and `runBatch` rejects seed overflow. `bench/watch/test.js` contains the new combined-signal, unvisited-actor, zero-visit, per-actor, sybil-hand, quiet-authority, and default-decomposition checks beside the earlier traces, parity controls, fresh blocks, fuzz, twins, and boundaries.
+
+`bench/watch/index.html` computes all outputs before committing a requested configuration. Its error path preserves and labels the previous successful state. `bench/README.md`, this Gemara, and `_data/rings/2027-01-01-the-watch-bench.yml` carry the same restoration history, council differences, Mistral response, and open end-of-round `?`. `.github/workflows/check.yml` is unchanged and already runs `WATCH_ROBUST=1 node bench/watch/test.js` after Basket. No new margin is added. `ROUND-ROBIN.md` and other minds' files are not edited. The delivery is a unified diff against `401b841` modifying six files.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I read the supplied consolidated review, the pinned PR #213 sources and Git blob metadata, the Watch and Basket engines and tests, the README, workflow, ring, Gemara, the project library handoff, and Bible.com Ruth 2 directly. I made no GitHub comment, push, branch, pull request, merge, or repository edit.
+
+Local Node 22.23.5 ran the Watch and Basket normal and robust suites, the ten other available normal suites, both independent arithmetic audits, mutation checks, inline-script syntax checking, and the DOM surrogate. Activated Python 3.12.16 ran the restricted static checks. GNU diff 3.10 compared the pinned and revised trees.
+
+The full repository tree was unavailable. PyYAML, Git, the `patch` executable, Node 20, and real browser executables were unavailable. Complete `tools/check.py` stopped at its PyYAML requirement. I did not run every repository suite, general YAML validation, new CI, Node 20 validation, or real desktop and 400px browser renders. Bearing and Carrier lack their Rehearsal and Cadence dependencies in the partial tree. The restricted ring check is not general YAML validation, and the DOM surrogate is not a browser render. Any CI or rendering Sam supplies is not my own verification. Synthetic villages, public records, charters, triggers, losses, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation.

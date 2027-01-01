@@ -78,3 +78,4 @@ jobs:
           KEY_ROBUST=1 node bench/key/test.js
           CORNER_ROBUST=1 node bench/corner/test.js
           BASKET_ROBUST=1 node bench/basket/test.js
+          WATCH_ROBUST=1 node bench/watch/test.js
