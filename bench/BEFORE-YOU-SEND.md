@@ -15,3 +15,4 @@ one out when it stops being useful, and put one in when something catches you.
 10. **Who gets nothing under the rule you like best?** Say it on the page.
 11. **What if the thing everyone starts from is wrong?** On the errand bench the best rule becomes the worst when the first steward was mistaken.
 12. **Was this result discovered, or assigned in the code?** On the bearing bench, a stipulated negative control and an unfunded debt column looked like findings until the council read the definitions.
+13. **Who falls out of the count?** On the basket bench the people at home weren't counted as hungry on the days nobody came for them.
