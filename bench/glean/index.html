@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The glean bench · tell the stars</title>
+<style>
+:root{color-scheme:dark;--ground:#101226;--panel:#191e39;--ink:#f0e8d7;--muted:#c4c3ce;--gold:#e6c681;--line:#454c68}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 Georgia,serif}
+main{max-width:1250px;margin:auto;padding:24px 18px 64px}a{color:var(--gold)}h1,h2,h3{font-weight:normal;line-height:1.3;color:var(--gold)}
+h1{font-size:clamp(2rem,5vw,3rem);margin:28px 0 6px}h2{font-size:1.5rem;margin:0 0 12px}h3{margin:18px 0 5px}
+.motto{font-size:1.38rem;color:var(--gold)}.muted,small{color:var(--muted)}section{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:18px;margin:24px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 16px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-family:system-ui;font-size:.88rem;color:var(--muted)}
+input,select,button{width:100%;min-width:0;font:inherit;color:var(--ink);background:#11152b;border:1px solid #848da7;border-radius:4px;padding:7px 9px}
+button{cursor:pointer;background:#343d62}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+.scroll{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px}th{color:var(--gold);font-weight:500}td{font-variant-numeric:tabular-nums}
+#status{margin:14px 0 0;min-height:1.5em}.hint{font-size:.85rem;margin:5px 0;color:var(--muted)}p{max-width:83ch}
+@media(max-width:480px){main{padding:16px 10px 36px}section{padding:12px}th,td{padding:8px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<nav><a href="../">The benches</a> · <a href="../barn/">Barn</a></nav>
+<h1>The glean bench</h1>
+<p class="motto">What bread makes possible is not owed back.</p>
+<p>One grower has a barn; the other has work of their own. In sixty years of matched weather, the first can give bread for as many years as they choose beforehand. The second can ask for a portion without promising a harvest. Work already done brings in grain; food this year can change the work possible next year. Learned capacity belongs to the worker, not the giver.</p>
+<section>
+<h2>Set the two tables</h2>
+<div class="controls">
+<label>Preset<select id="preset"><option value="default">First twenty years</option><option value="noLearn">No learning</option><option value="noLink">Work independent of bread</option><option value="noWork">No work taken up</option><option value="all">Giving throughout</option><option value="thin">Thin ground</option></select></label>
+<label>First seed<input id="seed" type="number" min="0" max="2147483647"></label>
+<label>Matched pairs<select id="count"><option>24</option><option>200</option><option selected>1000</option><option>10000</option></select></label>
+<label>Gift years (0–60)<input id="giftYears" type="number" min="0" max="60"></label>
+<label>Giver keeps (measures)<input id="keep" type="number" min="0" max="6" step=".1"></label>
+<label>Both barn caps<input id="cap" type="number" min="1" max="6" step=".1"></label>
+<label>Annual rot (share)<input id="rot" type="number" min="0" max="1" step=".05"></label>
+<label>Learning rate<input id="learn" type="number" min="0" max="1" step=".05"></label>
+<label>Food-to-work link<input id="foodLink" type="number" min="0" max="1" step=".05"></label>
+<label>Work taken up (chance)<input id="workChance" type="number" min="0" max="1" step=".05"></label>
+<label>Ask if short (chance)<input id="askChance" type="number" min="0" max="1" step=".05"></label>
+<label>Recipient ground<input id="land" type="number" min="0" max="1.5" step=".05"></label>
+<label>Seizure of later surplus (share)<input id="claimShare" type="number" min="0" max="1" step=".05"></label>
+<button id="run">Run matched pairs</button>
+</div><p id="status" role="status" aria-live="polite"></p>
+</section>
+<section>
+<h2>Separate the harvests</h2>
+<p>Keep own grain sends nothing. Free bread meets the current presented shortage as far as the giver's grain above their reserve permits. Claim later surplus does the same, but takes a share of the recipient's surplus, including stored grain, after their own meal in later years once any gift has been given. The seizure is a misuse control, not a loan or an agreed return; it can outlast the giving period.</p>
+<p class="hint">Scroll sideways to see all columns. Means per pair over 60 years; all quantities in grain measures except work (full-year equivalents) and end strength (potential good-year harvest at full work, before the ground multiplier). After = years after the specified gift period, even for Keep own grain.</p>
+<div class="scroll" tabindex="0" aria-label="Matched comparison"><table><thead><tr><th>Policy</th><th>Giver short</th><th>Recipient short</th><th>After: short</th><th>Recipient work</th><th>Recipient harvest</th><th>End strength</th><th>Given</th><th>Seized</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="paired"></p>
+</section>
+<section>
+<h2>One pair, both books</h2>
+<div class="controls"><label>Policy<select id="mode"></select></label><label>Year<input id="year" type="number" min="1" max="60" value="1"></label></div>
+<p id="trace"></p><p class="hint">Each book balances separately. Giver eats before giving or acquiring the seized surplus. The recipient's gift enters the current meal, not the barn. Scroll if needed.</p>
+<div class="scroll" tabindex="0" aria-label="Grain books"><table><thead><tr><th>Actor</th><th>Opening</th><th>Harvest</th><th>In</th><th>Own meal</th><th>Out</th><th>Spill</th><th>Rot</th><th>Closing</th></tr></thead><tbody id="books"></tbody></table></div>
+</section>
+<section>
+<h2>What bread can make possible</h2>
+<p>At the default, 1,000 pairs with seeds 1–1,000, the giver gives 1.66 measures on average, and the other grower harvests 5.15 more; their shortage falls from 7.57 to 3.08. In the forty years after giving ends, their shortage is 1.88 rather than 2.33. The giver is short by 0.20 instead of 0.16; 152 givers go shorter. End strength rounds to 2.00 in both worlds. These are separate outcomes: no claim on the extra crop follows from them. Free bread cannot make the recipient worse off here by construction; its only effect on them is extra food and nonnegative feedback, with no receiving cost.</p>
+<p>With no learning, the recipient still works more, but both end at 0.65 strength. With the food-to-work link set to zero, the two worlds have identical work, harvest and strength, and after giving ends each leaves 0.92 short. With no work taken up at all, Free bread still gives 13.17 measures per pair. Work is not the admission price for the meal.</p>
+<p>Claim later surplus takes 19.36 measures per pair for 2.42 given over the first twenty years. Its recipient goes shorter even than Keep own grain on average (8.32 against 7.57); the extra crop is not a bill settled. Compare all measures, rather than treating bread or capacity as a score.</p>
+</section>
+<section>
+<h2>What the instrument assumes</h2>
+<p>The first grower's full-work good-year harvest is fixed at 1.97. Both see the same lean spells using Barn's keyed weather; a lean harvest is 35% of a good one. They start with 1.5 (or the cap if smaller) and 0.1 measures. Each eats at most one measure per year. The recipient starts with strength 0.65; every year strength moves a fraction toward 0.65 + 1.55 × actual work. Work is either zero or the available fraction 1 − food link × last year's shortage. The first year assumes a full previous meal. The ground multiplies the recipient's harvest. The gift is made only after work and both own meals; asking is instantaneous and does not expose the recipient's willingness or strength to the giver. Caps and rot follow transfers.</p>
+<p>The rates and feedback are chosen, not measured. Work is counted but has no additional fatigue price or foregone activity here. There are no wages, debt, wagers, loans, recovery of past losses, or recipient output obligation in Free bread. The forced seizure control never infers consent. Work need not be what a recipient wants or can do; human worth and the value of a gift are not measured by later harvest. The limited gift period is a control, not a recommendation to stop giving.</p>
+<p><strong>Z_CAPACITY_AS_RETURN:</strong> treating the capability a gift helps make possible as a return owned by the giver. Detect who worked, who holds the crop, and whether later use was independently released. Repair the two books and keep the next gift voluntary.</p>
+<p>Read <a href="https://www.biblegateway.com/passage/?search=Ruth+2%3A17-18&amp;version=KJV">Ruth 2:17–18</a> beside Barn and Room: Ruth gleans, threshes and brings food home to Naomi. This is an analogy of a recipient's own work and onward gift, not a biblical rule about repayment or a claim that the model represents Ruth.</p>
+</section>
+</main>
+<script src="../quiet/model.js"></script><script src="model.js"></script>
+<script>
+'use strict';
+const M=GleanModel, $=id=>document.getElementById(id), f=x=>x.toFixed(2), keys=Object.keys(M.DEFAULTS);
+const presets={default:{},noLearn:{learn:0},noLink:{foodLink:0},noWork:{workChance:0},all:{giftYears:60},thin:{land:.5}};
+let active=null;
+function set(p){for(const k of keys)$(k).value=p[k];}
+function read(){return M.normalize(Object.fromEntries(keys.map(k=>[k,$(k).value])));}
+function tr(xs){return '<tr>'+xs.map(x=>'<td>'+x+'</td>').join('')+'</tr>';}
+function details(){
+ if(!active)return;
+ const n=Number($('year').value), y=Number.isFinite(n)?Math.max(1,Math.min(60,Math.round(n))):1;
+ const d=M.run(active,$('mode').value,true).log[y-1];
+ $('trace').textContent='Year '+y+' · '+(d.lean?'lean':'good')+' weather. Recipient work: '+f(d.work)+'; strength '+f(d.startStrength)+' → '+f(d.strength)+'. Asked '+f(d.ask)+', received '+f(d.gift)+'. Later surplus seized: '+f(d.taken)+'.';
+ $('books').innerHTML=tr(['Giver',d.aOpen,d.aHarvest,d.taken,d.aAte,d.gift,d.aSpill,d.aRot,d.aEnd].map((x,i)=>i?f(x):x))+
+ tr(['Recipient',d.bOpen,d.bHarvest,d.gift,d.ate,d.taken,d.bSpill,d.bRot,d.bEnd].map((x,i)=>i?f(x):x));
+}
+function render(){
+ try{
+ const p=read(), b=M.batch(p,Number($('count').value));
+ $('rows').innerHTML=M.MODES.map(m=>tr([m.name,...['aShort','bShort','afterShort','bWork','bHarvest','strength','given','taken'].map(k=>f(b.rows[m.id][k]))])).join('');
+ const x=b.paired;$('paired').textContent='Free bread against Keep own grain: '+x.lessB+' recipients go less short, '+x.moreB+' more short; '+x.moreA+' givers go more short. '+x.moreWork+' recipients work more, including '+x.moreAfterWork+' with more work after giving ends.';
+ active=p; details(); $('status').textContent='Rendered '+b.count+' matched pairs, seeds '+p.seed+'–'+(p.seed+b.count-1)+'.';
+ }catch(e){$('status').textContent='Run failed: '+e.message+'. Previous results retained.';}
+}
+$('mode').innerHTML=M.MODES.map(m=>'<option value="'+m.id+'">'+m.name+'</option>').join('');
+$('mode').value='gift';$('mode').addEventListener('change',details);$('year').addEventListener('change',details);
+$('preset').addEventListener('change',()=>{set(Object.assign({},M.DEFAULTS,presets[$('preset').value]));render();});
+$('run').addEventListener('click',render);set(M.DEFAULTS);render();
+</script>
+</body></html>

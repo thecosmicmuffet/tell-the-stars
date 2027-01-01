@@ -98,3 +98,4 @@ jobs:
           LARDER_ROBUST=1 node bench/larder/test.js
           SCRIBE_ROBUST=1 node bench/scribe/test.js
           BARN_ROBUST=1 node bench/barn/test.js
+          GLEAN_ROBUST=1 node bench/glean/test.js
