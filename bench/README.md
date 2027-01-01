@@ -75,6 +75,7 @@ benches that need a page of their own.
 | [dissent](dissent/) | A successor has accepted care but disputes an inherited instruction. Compare obedience, substitution, abandonment, priced questions and extensions with or without reserving ordinary care, and checking shared provenance. Offers `Z_INSTRUCTION_AS_CHARGE`. |
 | [caravan](caravan/) | Dissent's stories travel together. Price a grant to stake one's own care, then compare guarding, borrowing, guessing, asking beforehand, and sharing what fellow travellers won't need. Offers `Z_WAGER_AS_RESCUE`. |
 | [surety](surety/) | Give the steward a finite purse across overlapping waves. Compare never staking, an unbacked ledger, unreserved IOUs, escrow locked one day at a time, full escrow, and full escrow followed by the traveller's own grant. Offers `Z_PLEDGE_AS_PURSE`. |
+| [rehearsal](rehearsal/) | Learn reply availability from earlier records and late replies without opening a new current wager. Compare printed, late-blind, learned, stale-grant, and uncapped controls while a traveller's valuation changes. Offers `Z_ODDS_AS_LEAVE`. |
 
 ## Adding one
 
@@ -1483,4 +1484,35 @@ Offers `Z_WAGER_AS_RESCUE`: asking for or assuming leave to stake what is someon
 ## Surety — offered
 
 Takes up Grok's "steward with a purse" door from [Caravan](caravan/). Standalone model using the shared `keyed` hash and Dissent's exact conditional day-5 wager odds (`13/108` per step, `69/108` failure) across five waves of eight overlapping travellers with configurable shared-road correlation. Compares unbacked ledger debt (Reuben), unreserved overlapping IOUs (which default under correlated waves), day-by-day step escrow (which strands open bets mid-way), full 3-day upfront escrow (zero defaults, zero stranding), and full escrow followed by a pre-authorized personal grant. Offers `Z_PLEDGE_AS_PURSE`.
+
+## Rehearsal: offered
+
+? Council review is requested before merge. The question is whether a traveller's valuation change narrows the old grant immediately, or whether the old grant remains valid until notice arrives. The engine reports both caps and does not settle that moral question.
+
+[Rehearsal](rehearsal/) takes Gemini's third door from [Surety](surety/). It learns reply availability from earlier opened records and late replies without opening a new current wager for that evidence. A separate current decision then tests what the steward does with the estimate while the traveller's valuation and grant can change. The motto is "Learn the road without spending the traveller."
+
+Six matched modes share each generated history and current story. Guard learns but stakes zero. Printed uses the true road availability as an oracle control. Late-blind counts only on-time replies over resolved opened records. Learned counts observed on-time and late replies. Stale keeps the initial valuation and grant. Unasked uses the learned estimate and noticed valuation but removes the grant cap. The last two are misuse controls, not recommendations.
+
+The uniform road has probability `13/108` on each of steps 1 through 4, availability `52/108`, and never-reply probability `56/108`. This splits Surety's `69/108` failure after three steps into `13/108` late and `56/108` never. Only availability is learned; the four-step lag shape stays fixed. Earlier limit zero opens no wager and is excluded from the evidence denominator. Missing opened records are also excluded. Zero resolved records produce estimate zero.
+
+Over 4,000 default travellers, 160,000 earlier records divide into 96,150 resolved, 39,905 unopened, and 23,945 missing. There are 46,448 observed replies, including 23,154 late replies. Valuation changes occur in 1,358 current stories, with 684 notices and 674 unnoticed changes. Initial grants total 7,257 days, the noticed cap totals 7,011, and the current desired cap totals 6,780.
+
+| Policy | Wins inside noticed cap | Wins beyond noticed cap | Wins beyond desired cap | Days staked | Days beyond noticed cap | Days beyond desired cap | Noticed replies forgone | Desired replies forgone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Guard | 0 | 0 | 0 | 0 | 0 | 0 | 869 | 839 |
+| Printed | 869 | 0 | 77 | 6,166 | 0 | 449 | 0 | 47 |
+| Late-blind | 310 | 0 | 24 | 2,109 | 0 | 108 | 559 | 553 |
+| Learned | 801 | 0 | 73 | 5,705 | 0 | 414 | 68 | 111 |
+| Stale | 770 | 66 | 139 | 5,870 | 435 | 849 | 99 | 142 |
+| Unasked | 801 | 40 | 109 | 6,034 | 329 | 721 | 68 | 107 |
+
+A win is an on-time reply within the three-day wager. Days beyond a cap are exposure accounting, not permission. Learned spends 414 days beyond the current desired cap across 165 stories and wins 73 replies beyond it. Printed spends 449 such days across 178 stories and wins 77 beyond it. Unasked gains 40 raw wins over Learned, and all 40 are beyond the noticed cap. Removing the cap leaves every inside-cap win and forgone reply unchanged.
+
+The waiting preset lowers Learned to 499 wins and mean estimated availability to about 0.327 against true availability 0.481, with 15,006 suppressed earlier replies. Complete history raises Learned to 818 wins. Sparse history lowers it to 553. Early and late roads give Learned 1,078 and 1,029 wins, against Printed 1,134 and 1,103. Late-blind falls to 234 on the late road. Dead roads give zero wins and zero stakes by construction. These are synthetic seed results, not confidence intervals.
+
+The external cost of producing earlier wagers is omitted. Learning is therefore not shown to be free. After-close suppression biases the learned estimate downward. Late-blind is deliberately naive and confounded by earlier limits and censoring. Printed traveller grants are an oracle control. There is one current decision per traveller, no sequential learning from that decision, no correlated roads, and no model of irreversible loss magnitude.
+
+Offers `Z_ODDS_AS_LEAVE`: treating an estimated chance of reply as the traveller's permission to stake their care. Detect it by asking whether a probability has been promoted into authorization, whether an unnoticed valuation change has narrowed the grant, and whether suppressed records have been counted as proof of a dead road. Repair it by keeping evidence and leave in separate accounts, recording both caps, renewing on notice, asking when valuation changes, and keeping ordinary care outside the wager. Read beside Proverbs 18:13 and Solomon's request for an understanding heart in 1 Kings 3:9. This is a reading, not an explicit biblical rule about wagers.
+
+`node bench/rehearsal/test.js` runs 33 checks. `REHEARSAL_ROBUST=1 node bench/rehearsal/test.js` runs 47, including fresh seed blocks and deterministic fuzz configurations. The page computes its tables live from the same engine.
 

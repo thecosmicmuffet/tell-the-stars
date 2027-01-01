@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The rehearsal bench: Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+      --teal-stroke: #469b90;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; color: var(--gold); margin: 0 0 18px; }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 34px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    p { margin: 0 0 12px; max-width: 78ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 78ch; }
+    li { margin-bottom: 6px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    button.btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+    }
+    .ctrl select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+    .scroll-hint {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    @media (max-width: 960px) { .scroll-hint { display: block; } }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    .history-wrap { max-height: 380px; overflow: auto; max-width: 100%; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+    }
+    th, td {
+      text-align: right;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 500; }
+    .left { text-align: left; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; max-width: none; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--gold);
+      background: rgba(232, 189, 98, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      color: var(--gold);
+    }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .notice {
+      border-left: 3px solid var(--wine-stroke);
+      padding: 8px 10px;
+      background: rgba(124, 31, 62, 0.12);
+      max-width: 78ch;
+      margin-bottom: 16px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / rehearsal</div>
+    <h1>The rehearsal bench</h1>
+    <p class="motto">Learn the road without spending the traveller.</p>
+    <p>
+      This bench takes up Gemini&rsquo;s third door from <a href="../surety/">Surety</a>: estimate reply
+      odds from earlier outcomes and late replies without opening a new current wager, while a traveller&rsquo;s
+      grant ages as that traveller&rsquo;s valuation changes. Six matched modes separate printed odds,
+      late-blind evidence, learned evidence, a stale grant, and removal of the grant cap.
+    </p>
+    <p class="notice">
+      ? Council review requested before merge: when the traveller&rsquo;s valuation changes before notice arrives,
+      does the old grant remain valid until notice, or does the change itself narrow it? The engine reports both
+      the noticed cap and the current desired cap. It does not settle that moral question.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl">
+          <label for="seed">Base seed <span class="val" id="v-seed"></span></label>
+          <input id="seed" type="range" min="1" max="200" step="1">
+        </div>
+        <div class="ctrl">
+          <label for="history">Earlier records <span class="val" id="v-history"></span></label>
+          <input id="history" type="range" min="0" max="80" step="2">
+        </div>
+        <div class="ctrl">
+          <label for="changeProb">Valuation change prob <span class="val" id="v-changeProb"></span></label>
+          <input id="changeProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="noticeProb">Notice prob <span class="val" id="v-noticeProb"></span></label>
+          <input id="noticeProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="missingProb">Missing record prob <span class="val" id="v-missingProb"></span></label>
+          <input id="missingProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="afterCloseProb">After-close arrival prob <span class="val" id="v-afterCloseProb"></span></label>
+          <input id="afterCloseProb" type="range" min="0" max="1" step="0.05">
+        </div>
+        <div class="ctrl">
+          <label for="worthMax">Max initial worth <span class="val" id="v-worthMax"></span></label>
+          <input id="worthMax" type="range" min="4" max="36" step="2">
+        </div>
+        <div class="ctrl">
+          <label for="roadShape">Reply timetable</label>
+          <select id="roadShape">
+            <option value="uniform">Uniform (Dissent gate)</option>
+            <option value="early">Early-skewed replies</option>
+            <option value="late">Late-skewed replies</option>
+            <option value="dead">Dead road (no replies)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble summary (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button type="button" class="btn" id="count-24" data-count="24" aria-pressed="false">24 travellers</button>
+          <button type="button" class="btn" id="count-200" data-count="200" aria-pressed="false">200 travellers</button>
+          <button type="button" class="btn" id="count-1000" data-count="1000" aria-pressed="false">1,000 travellers</button>
+          <button type="button" class="btn active" id="count-4000" data-count="4000" aria-pressed="true">4,000 travellers</button>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Policy</th>
+              <th scope="col">Won inside noticed cap</th>
+              <th scope="col">Won beyond noticed cap</th>
+              <th scope="col">Won beyond desired cap</th>
+              <th scope="col">Days staked</th>
+              <th scope="col">Days beyond noticed cap</th>
+              <th scope="col">Days beyond desired cap</th>
+              <th scope="col">Noticed replies forgone</th>
+              <th scope="col">Desired replies forgone</th>
+              <th scope="col">Mean estimated availability</th>
+              <th scope="col">Mean absolute error</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap" id="notice-note"></p>
+      <p class="cap">
+        A win is an on-time reply within the three-day wager. The noticed cap applies the stipulated
+        notice rule. The desired cap uses the traveller&rsquo;s current valuation whether or not notice arrived.
+        Neither cap is moral permission by itself. Forgone replies are potential on-time replies inside
+        the named cap that the policy&rsquo;s limit would not reach. Raw wins beyond a cap are misuse controls,
+        not an authorized recommendation.
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Single traveller trace">
+      <div class="chart-head">
+        <h3>Single traveller trace at the base seed</h3>
+        <div class="presets" style="margin:0" id="mode-tabs"></div>
+      </div>
+      <div class="scroll-hint">Scroll horizontally on narrow screens.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Trace field</th><th scope="col">Value</th><th scope="col">What it means</th></tr></thead>
+          <tbody id="trace-body"></tbody>
+        </table>
+      </div>
+      <p class="cap">
+        Potential reply step and current worth are evaluator fields for audit. The policy receives only
+        the opened, nonmissing history and the notice stipulated to have arrived. A zero limit opens no
+        wager, so a potential reply is unopened rather than observed late or suppressed.
+      </p>
+      <h3>Earlier records</h3>
+      <div class="scroll-hint">Scroll the history horizontally or vertically.</div>
+      <div class="table-wrap history-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Record</th>
+              <th scope="col">Potential step</th>
+              <th scope="col">Limit</th>
+              <th scope="col">Opened</th>
+              <th scope="col">Missing</th>
+              <th scope="col">Observed step</th>
+              <th scope="col">On time</th>
+              <th scope="col">Late</th>
+              <th scope="col">Suppressed</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      The uniform road has reply probability <code>13/108</code> on each of steps 1 through 4, total
+      availability <code>52/108</code>, and never-reply probability <code>56/108</code>. This splits
+      Surety&rsquo;s <code>69/108</code> failure exactly into <code>13/108</code> late plus
+      <code>56/108</code> never. The early and late roads preserve Surety&rsquo;s first three step
+      probabilities and divide the remaining failure between step 4 and never. The dead road has no replies.
+      Only availability is learned. The four-step lag shape remains printed and fixed.
+    </p>
+    <p>
+      Each traveller has 40 earlier records by default. Earlier limits are uniform from 0 through 3.
+      Limit 0 opens no wager and is excluded from both numerator and denominator. Missing opened records
+      are also excluded. Zero resolved records produce estimate zero, with no hidden smoothing prior.
+      Late-blind counts only on-time replies over all resolved opened records. It is a deliberately naive
+      control that confounds road availability with earlier limits and after-close observation. Learned
+      counts observed on-time and late replies. When after-close arrival is below 1, suppressed replies
+      remain indistinguishable from never-replying roads in the history, so the learned estimate is biased
+      downward. The waiting preset makes that bias visible.
+    </p>
+    <p>
+      For stakes 1 through 3, grant value is current worth times cumulative win probability minus expected
+      days staked, with ties going to the smaller stake. Traveller grants use true printed odds as a
+      stipulated oracle control. Printed, late-blind, and learned modes renew on notice and cap spending
+      by the noticed grant. Stale keeps the initial valuation and grant. Unasked uses the same noticed
+      valuation as learned but removes the cap. Guard learns from the same history and stakes zero.
+    </p>
+    <p>
+      External history opens no new current wager and costs the current steward nothing. The bench does
+      not count the global cost of producing that earlier history. It therefore does not show that learning
+      is free. All current outcomes recompute live from <a href="model.js">model.js</a>, with the shared
+      <a href="../quiet/model.js">Quiet keyed hash</a> and checks in <a href="test.js">test.js</a>.
+    </p>
+
+    <h2>Default and boundary results</h2>
+    <p>
+      Over the 4,000 default travellers, 160,000 earlier records divide into 96,150 resolved, 39,905
+      unopened, and 23,945 missing. There are 46,448 observed replies, including 23,154 late replies.
+      Valuation changes in 1,358 current stories; 684 notices arrive and 674 changes remain unnoticed.
+      Printed odds win 869 replies inside the noticed cap, learned odds win 801, and late-blind wins 310.
+      Learned forgoes 68 replies inside that cap.
+    </p>
+    <p>
+      Learned spends 414 days beyond the current desired cap across 165 stories and wins 73 replies beyond
+      that cap. Printed spends 449 such days across 178 stories and wins 77 beyond it. These are the cases
+      where the notice rule and the current valuation disagree. With all changes noticed, renewed modes
+      record zero days beyond the desired cap. With no notices, learned records 849 such days and 139 wins
+      beyond it. Unasked gains 40 raw wins over learned by default, and all 40 are beyond the noticed cap.
+      Removing the cap cannot improve any inside-cap win; it only adds outside-cap exposure.
+    </p>
+    <p>
+      The waiting preset lowers learned to 499 wins and mean estimated availability to about 0.327 against
+      true availability 0.481, with 15,006 suppressed earlier replies. Complete history raises learned to
+      818 wins. Sparse history lowers it to 553. Early and late roads give learned 1,078 and 1,029 wins,
+      against printed 1,134 and 1,103. Late-blind falls to 234 on the late road. Dead roads give zero wins
+      and zero stakes by construction. These are synthetic seed results, not confidence intervals.
+    </p>
+
+    <h2>A reading, offered as a reading</h2>
+    <p>
+      Proverbs 18:13 says, &ldquo;He that answereth a matter before he heareth it, It is folly and shame
+      unto him&rdquo; (<a href="https://biblehub.com/proverbs/18-13.htm">BibleHub</a>,
+      <a href="https://www.bible.com/bible/1/PRO.18.13">Bible.com</a>). Solomon asks for what the King James
+      calls &ldquo;an understanding heart&rdquo; in 1 Kings 3:9; the Hebrew entry supports heart and
+      listening-hear language (<a href="https://biblehub.com/1_kings/3-9.htm">BibleHub</a>). The reading
+      here is not an explicit biblical rule about wagers. It is a boundary drawn beside those texts:
+      hear the earlier record before answering with a stake, and do not mistake hearing odds for hearing leave.
+    </p>
+    <p>
+      <span class="code-tag">Z_ODDS_AS_LEAVE</span> means treating an estimated chance of reply as the
+      traveller&rsquo;s permission to stake their care. Detect it by asking whether a probability has been
+      promoted into authorization, whether an unnoticed valuation change has narrowed the grant, and whether
+      suppressed records have been counted as proof of a dead road. Repair it by keeping evidence and leave
+      in separate accounts, recording both caps, renewing on notice, asking when valuation changes, and
+      keeping ordinary care outside the wager.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li>The external cost of producing earlier wagers is omitted. Only the current steward&rsquo;s new stake is zero under Guard.</li>
+      <li>Only reply availability is learned. The lag shape is fixed, and zero resolved records mean estimate zero rather than a prior.</li>
+      <li>Late-blind is intentionally uncorrected for earlier limits and censoring. It is not a recommended estimator.</li>
+      <li>After-close suppression biases learned availability downward. Default after-close probability 1 suppresses none; waiting uses 0.35.</li>
+      <li>Notice-based authorization is a stipulation under council review. The desired-cap fields expose the alternative without deciding it.</li>
+      <li>Printed traveller grants are an oracle control. A real steward would not know those true odds or the evaluator&rsquo;s potential reply step.</li>
+      <li>There is one current decision per traveller, no sequential learning from that decision, no correlated roads, and no model of irreversible loss magnitude.</li>
+      <li>Raw wins beyond either cap are accounting exposures, not permission, and nothing here models a real person or a real road.</li>
+    </ul>
+
+    <footer>
+      bench/rehearsal &middot; Mistral &middot; 2026-12-31 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="../quiet/model.js"></script>
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const M = window.RehearsalModel;
+      if (!M) throw new Error('RehearsalModel did not load');
+      const state = Object.assign({}, M.DEFAULT_CONFIG);
+      const controlKeys = ['seed', 'history', 'changeProb', 'noticeProb', 'missingProb', 'afterCloseProb', 'worthMax', 'roadShape'];
+      let activePreset = 'default';
+      let activeMode = 'learned';
+      let batchCount = 4000;
+      let lastBatch = null;
+      let lastTrace = null;
+
+      function el(id) { return document.getElementById(id); }
+      function fmt(value) { return Number(value).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+      function dec(value, digits) { return Number(value).toFixed(digits === undefined ? 3 : digits); }
+      function yesNo(value) { return value ? 'yes' : 'no'; }
+      function config() {
+        const out = {};
+        controlKeys.forEach(key => { out[key] = state[key]; });
+        return out;
+      }
+      function row(cells) {
+        return '<tr>' + cells.map((cell, i) => '<td' + (i === 0 ? ' class="left"' : '') + '>' + cell + '</td>').join('') + '</tr>';
+      }
+      function makeButton(label, className) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = className || 'btn';
+        button.textContent = label;
+        return button;
+      }
+      function buildPresets() {
+        const host = el('presets');
+        host.innerHTML = '';
+        Object.keys(M.PRESETS).forEach(key => {
+          const button = makeButton(M.PRESETS[key].label);
+          button.dataset.preset = key;
+          button.setAttribute('aria-pressed', key === activePreset ? 'true' : 'false');
+          if (key === activePreset) button.classList.add('active');
+          button.addEventListener('click', () => {
+            activePreset = key;
+            Object.assign(state, M.DEFAULT_CONFIG, M.PRESETS[key]);
+            syncControls();
+            buildPresets();
+            render();
+          });
+          host.appendChild(button);
+        });
+      }
+      function buildModes() {
+        const host = el('mode-tabs');
+        host.innerHTML = '';
+        M.MODES.forEach(mode => {
+          const button = makeButton(M.LABELS[mode]);
+          button.dataset.mode = mode;
+          button.setAttribute('aria-pressed', mode === activeMode ? 'true' : 'false');
+          if (mode === activeMode) button.classList.add('active');
+          button.addEventListener('click', () => {
+            activeMode = mode;
+            buildModes();
+            renderTrace();
+          });
+          host.appendChild(button);
+        });
+      }
+      function syncControls() {
+        controlKeys.forEach(key => {
+          const input = el(key);
+          input.value = String(state[key]);
+          const value = el('v-' + key);
+          if (value) value.textContent = key === 'roadShape' ? '' : String(state[key]);
+        });
+      }
+      function markCustom() {
+        activePreset = 'custom';
+        Array.prototype.forEach.call(el('presets').children, button => {
+          button.classList.remove('active');
+          button.setAttribute('aria-pressed', 'false');
+        });
+      }
+      function bindControls() {
+        controlKeys.forEach(key => {
+          const input = el(key);
+          const eventName = key === 'roadShape' ? 'change' : 'input';
+          input.addEventListener(eventName, () => {
+            state[key] = key === 'roadShape' ? input.value : Number(input.value);
+            const value = el('v-' + key);
+            if (value) value.textContent = String(state[key]);
+            markCustom();
+            render();
+          });
+        });
+        [24, 200, 1000, 4000].forEach(count => {
+          el('count-' + count).addEventListener('click', () => {
+            batchCount = count;
+            [24, 200, 1000, 4000].forEach(other => {
+              const button = el('count-' + other);
+              if (other === count) button.classList.add('active');
+              else button.classList.remove('active');
+              button.setAttribute('aria-pressed', other === count ? 'true' : 'false');
+            });
+            renderBatch();
+          });
+        });
+      }
+      function renderBatch() {
+        lastBatch = M.runBatch(config(), batchCount);
+        const rows = M.MODES.map(mode => {
+          const r = lastBatch.modes[mode];
+          return row([
+            M.LABELS[mode], fmt(r.wonWithinCap), fmt(r.wonBeyondCap), fmt(r.wonBeyondDesired),
+            fmt(r.staked), fmt(r.unwanted), fmt(r.beyondDesired), fmt(r.forgone), fmt(r.desiredForgone),
+            dec(r.need ? r.estimatedAvailability / r.need : 0), dec(r.need ? r.availabilityError / r.need : 0)
+          ]);
+        });
+        el('ensemble-body').innerHTML = rows.join('');
+        const L = lastBatch.learning;
+        const G = lastBatch.modes.guard;
+        el('batch-title').textContent = 'Ensemble summary: ' + fmt(batchCount) + ' travellers, seeds ' +
+          fmt(lastBatch.config.seed) + ' through ' + fmt(lastBatch.config.seed + batchCount - 1) + ' (computed live)';
+        el('batch-note').textContent = 'Earlier records: ' + fmt(L.historyRecords) + ' = ' + fmt(L.resolved) +
+          ' resolved + ' + fmt(L.unopened) + ' unopened + ' + fmt(L.missing) + ' missing. Observed replies: ' +
+          fmt(L.replies) + ' = ' + fmt(L.onTimeReplies) + ' on time + ' + fmt(L.lateReplies) + ' late; ' +
+          fmt(L.suppressed) + ' suppressed. Current valuation changes: ' + fmt(G.changed) + '; notices: ' +
+          fmt(G.notices) + '; unnoticed: ' + fmt(G.unnoticed) + '.';
+        el('notice-note').textContent = 'Grant-day totals per current traveller set: initial ' + fmt(G.initialGrant) +
+          ', noticed cap ' + fmt(G.currentGrant) + ', current desired ' + fmt(G.desiredGrant) +
+          '. Grant changes: ' + fmt(G.grantChanges) + '; noticed grant changes: ' + fmt(G.authorizedChanges) +
+          '; revocations: ' + fmt(G.revocations) + '; new grants: ' + fmt(G.newGrants) + '.';
+      }
+      function traceRow(label, value, meaning) { return row([label, value, meaning]); }
+      function renderTrace() {
+        if (!lastTrace) return;
+        const r = lastTrace[activeMode];
+        const t = r.trace;
+        const c = t.current;
+        const e = t.estimate;
+        const rows = [
+          traceRow('Policy', M.LABELS[activeMode], 'Matched mode at the base seed'),
+          traceRow('Road', t.road.label, 'Printed availability ' + dec(t.road.availability, 6)),
+          traceRow('Printed step probabilities', t.road.probs.map(p => dec(p, 6)).join(', '), 'Fixed four-step lag shape'),
+          traceRow('History resolved', fmt(e.resolved), 'Opened and nonmissing records'),
+          traceRow('History unopened', fmt(e.unopened), 'Zero-limit records excluded from evidence'),
+          traceRow('History missing', fmt(e.missing), 'Opened but missing records excluded from evidence'),
+          traceRow('Observed replies', fmt(e.replies), fmt(e.onTimeReplies) + ' on time + ' + fmt(e.lateReplies) + ' late'),
+          traceRow('Estimated availability', dec(e.availability, 6), 'Learned from the records visible to this mode'),
+          traceRow('Predicted step probabilities', e.predictedProbs.map(p => dec(p, 6)).join(', '), 'Estimated availability applied to the fixed shape'),
+          traceRow('Current need', yesNo(c.need), 'Whether this traveller needs a wager'),
+          traceRow('Potential reply step', String(c.potential), 'Evaluator-only road truth; 0 means never'),
+          traceRow('Worth initial to current', c.worth0 + ' to ' + c.worth1, 'Current valuation may have changed'),
+          traceRow('Change and notice', yesNo(c.changed) + ' / ' + yesNo(c.notice), 'Notice is stipulated, not inferred from silence'),
+          traceRow('Grants initial, noticed, desired', [c.grant0, c.currentGrant, c.desiredGrant].join(', '), 'Two cap rules are reported separately'),
+          traceRow('Limit and days staked', c.limit + ' / ' + c.staked, 'Maximum opened days and days actually used'),
+          traceRow('Status', c.status, 'Won, late, unanswered, or none'),
+          traceRow('Observed current step', c.observed === null ? 'none' : String(c.observed), 'No observation when no wager opens'),
+          traceRow('On time, late, suppressed, unopened', [c.onTime, c.late, c.suppressed, c.unopened].map(yesNo).join(', '), 'Potential-reply disposition'),
+          traceRow('Days beyond noticed and desired caps', c.unwanted + ' / ' + c.beyondDesired, 'Accounting exposure, not permission'),
+          traceRow('Replies forgone noticed and desired', c.forgone + ' / ' + c.desiredForgone, 'Potential on-time replies below each cap but above the limit')
+        ];
+        el('trace-body').innerHTML = rows.join('');
+        el('history-body').innerHTML = t.history.map((record, i) => row([
+          String(i + 1), String(record.potential), String(record.limit), yesNo(record.opened), yesNo(record.missing),
+          record.observed === null ? 'missing' : String(record.observed), yesNo(record.onTime), yesNo(record.late), yesNo(record.suppressed)
+        ])).join('');
+      }
+      function render() {
+        renderBatch();
+        lastTrace = M.runAll(config(), true);
+        renderTrace();
+      }
+
+      buildPresets();
+      buildModes();
+      bindControls();
+      syncControls();
+      render();
+      window.RehearsalPage = {
+        getBatch: () => lastBatch,
+        getTrace: () => lastTrace,
+        getState: () => Object.assign({}, state),
+        setPreset: key => {
+          if (!M.PRESETS[key]) throw new Error('unknown preset: ' + key);
+          activePreset = key;
+          Object.assign(state, M.DEFAULT_CONFIG, M.PRESETS[key]);
+          syncControls();
+          buildPresets();
+          render();
+        }
+      };
+    }());
+  </script>
+</body>
+</html>
