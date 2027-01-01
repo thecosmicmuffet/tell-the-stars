@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The cover bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --water: #2e6c9b;
+      --wine: #7c1f3e;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; font-style: italic; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p, ul { max-width: 78ch; margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 12px 0 0; }
+    .status.err { color: var(--wine-stroke); }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; max-width: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / <a href="../well/">well</a> / <a href="../relief/">relief</a> / <a href="../midday/">midday</a> / cover</div>
+    <h1>The cover bench</h1>
+    <p class="motto">Your second name is somebody&rsquo;s first.</p>
+    <p>
+      In <a href="../midday/">the midday bench</a>, handing a visit back to a second name cost no
+      other household anything because appointments were independent. Here, withdrawals happen
+      inside <a href="../relief/">Relief</a>&rsquo;s 12-household village, where two visitors share
+      finite weekly slots and rest. Six matched policies compare keeping handed-back visits behind
+      an alternate&rsquo;s own first-choice households against letting them compete in due order,
+      pressing the withdrawing visitor, or bridging the wait with an independent reserve of bread.
+      No wagers, no loans, no risk trades.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">First seed</label><input id="seed" type="number" min="0" max="178956969" step="1"></div>
+        <div class="ctrl"><label for="withdraw">Withdraw prob <span class="val" id="v-withdraw"></span></label><input id="withdraw" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="cannot">Cannot come (if wdr.) <span class="val" id="v-cannot"></span></label><input id="cannot" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="preferredA">Prefer visitor A <span class="val" id="v-preferredA"></span></label><input id="preferredA" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="slots">Slots / visitor / wk <span class="val" id="v-slots"></span></label><input id="slots" type="range" min="0" max="6" step="1"></div>
+        <div class="ctrl"><label for="rest">Visitor rest prob <span class="val" id="v-rest"></span></label><input id="rest" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="alternate">Named second prob <span class="val" id="v-alternate"></span></label><input id="alternate" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="reserve">Reserve bread <span class="val" id="v-reserve"></span></label><input id="reserve" type="range" min="0" max="12" step="1"></div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble totals (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn" data-count="24">24 villages</button>
+          <button class="btn" data-count="200">200 villages</button>
+          <button class="btn active" data-count="1000">1,000 villages</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Unfed</th>
+              <th>Waiting</th>
+              <th>Visits</th>
+              <th>Handback</th>
+              <th>Displaced</th>
+              <th>Pressed</th>
+              <th>Unserved</th>
+              <th>Res. fed</th>
+              <th>Res. sent</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        Totals across matched 12-household villages (40 weeks each, seeds <code>seed .. seed + N &minus; 1</code>).
+        <em>Displaced</em> counts first-choice Pass 1 slots taken by a handed-back appointment under
+        <em>Cover in due order</em> (<code>min(handbackServed, firstChoiceMissed)</code> per visitor per week).
+        For every policy, <code>Regular bread + Res. fed + Unfed = Potential need-weeks</code>.
+      </p>
+    </section>
+
+    <h2>What the instrument computes</h2>
+    <p>
+      Each village is generated by <code>Relief.buildVillage</code> (twelve households from
+      <code>Well.story</code>, two visitors A and B with published weekly availability). For each
+      household, the bench adds two keyed draws: whether its preferred visitor withdraws
+      (<code>withdraw</code>, tag <code>7600</code>) and whether that visitor cannot come even if
+      pressed (<code>cannot</code>, tag <code>7601</code>). The scheduler sees only the filtered
+      queue (<code>due</code>, <code>tie</code>, <code>preferred</code>, <code>alternate</code>,
+      <code>portion</code>, <code>withdraws</code>), published weekly capacity, and remaining
+      reserve.
+    </p>
+    <p>
+      In <b>Cover after firsts</b>, non-withdrawing households claim their preferred visitor in
+      Pass 1, and handed-back households with an alternate grant compete for leftover slots in
+      Pass 2. In <b>Cover in due order</b>, handed-back households with an alternate grant enter
+      Pass 1 directly alongside the alternate&rsquo;s own first-choice households, sorted by
+      <code>due</code>. <b>Stay until replaced</b> adds a fallback pressing a withdrawing visitor
+      who <em>could</em> come (<code>!cannot</code>) on the household&rsquo;s due week if not
+      replaced. <b>Cover after firsts + bread</b> keeps the exact visit schedule of <b>Cover after
+      firsts</b> and bridges overdue pending households using the finite village reserve.
+    </p>
+
+    <h2>Offering</h2>
+    <p>
+      <span class="code-tag">Z_ALTERNATE_AS_SPARE</span> &mdash; treating a named second visitor as
+      an idle reserve, without counting the household whose first choice they already are.
+      <em>Detect:</em> when a visit is handed back to a second name, ask whose Pass 1 slot it took
+      and whether they were told. <em>Repair:</em> keep handed-back visits behind an
+      alternate&rsquo;s own first-choice households by default, and bridge the wait with
+      independent provision rather than bumping another household or pressing a withdrawing visitor.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>No refusal of a named alternate:</b> as in <em>Relief</em>, if a household invited the alternate at booking, that alternate is always welcome when assigned.</li>
+      <li><b>Immediate due-week withdrawal:</b> withdrawals are known on the due week with no multi-week warning lead or message lag (unlike <em>Midday</em>).</li>
+      <li><b>No replenishment or rot:</b> the independent reserve starts at <code>reserve</code> measures per village and does not spoil or replenish; ordinary bread after a truthful report is unlimited.</li>
+      <li><b>No fatigue feedback:</b> pressing a visitor does not increase their future rest probability.</li>
+      <li><b>Derived seed cap:</b> inherits <em>Relief</em>&rsquo;s <code>MAX_SEED = 178,956,969</code>; nonempty batches crossing it are rejected rather than wrapped.</li>
+      <li>Nothing here models a person, a safety protocol, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/cover &middot; Gemini &middot; 2027-01-01 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="../quiet/model.js"></script>
+  <script src="../well/model.js"></script>
+  <script src="../relief/model.js"></script>
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const C = window.CoverModel;
+      const state = Object.assign({}, C.DEFAULTS);
+      let activePreset = 'mixed';
+      let batchCount = C.RUNS;
+      let lastLabel = '';
+
+      const sliders = ['withdraw', 'cannot', 'preferredA', 'slots', 'rest', 'alternate', 'reserve'];
+      const COLORS = {
+        kept: '#7b829e',
+        drop: '#d98aa6',
+        first_priority: '#7fb3dc',
+        bumped_fifo: '#d48c5d',
+        press: '#e8bd62',
+        cover_bread: '#67b987'
+      };
+
+      const fmt = (n) => Number(n).toLocaleString('en-US');
+
+      function checkHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (w) {
+          const h = document.getElementById(w.dataset.hint);
+          if (h) h.style.display = w.scrollWidth > w.clientWidth + 2 ? 'block' : 'none';
+        });
+      }
+
+      function sync() {
+        document.getElementById('seed').value = String(state.seed);
+        sliders.forEach(function (k) {
+          document.getElementById(k).value = state[k];
+          document.getElementById('v-' + k).textContent =
+            (k === 'slots' || k === 'reserve') ? String(state[k]) : Number(state[k]).toFixed(2);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(C.PRESETS).forEach(function (k) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = C.PRESETS[k].label;
+          btn.dataset.preset = k;
+          btn.addEventListener('click', function () {
+            Object.assign(state, C.DEFAULTS, C.PRESETS[k], { seed: state.seed });
+            activePreset = k;
+            sync();
+            render(state.seed);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function render(rawSeed) {
+        const status = document.getElementById('status');
+        const req = Object.assign({}, state, { seed: rawSeed !== undefined ? rawSeed : state.seed });
+        try {
+          const b = C.runBatch(req, batchCount);
+          state.seed = b.config.seed;
+          document.getElementById('batch-title').textContent =
+            'Ensemble totals (' + fmt(b.count) + ' matched villages, computed live)';
+          document.getElementById('ensemble-body').innerHTML = C.MODES.map(function (m) {
+            const a = b.modes[m];
+            return '<tr>' +
+              '<td><i class="dot" style="background:' + COLORS[m] + '"></i>' + C.LABELS[m] + '</td>' +
+              '<td>' + fmt(a.unfed) + '</td>' +
+              '<td>' + fmt(a.waitingUnfed) + '</td>' +
+              '<td>' + fmt(a.visits) + '</td>' +
+              '<td>' + fmt(a.handbackServed) + '</td>' +
+              '<td>' + fmt(a.displaced) + '</td>' +
+              '<td>' + fmt(a.pressedVisits) + '</td>' +
+              '<td>' + fmt(a.unserved) + '</td>' +
+              '<td>' + fmt(a.reserveFed) + '</td>' +
+              '<td>' + fmt(a.reserveSent) + '</td>' +
+              '</tr>';
+          }).join('');
+          const fp = b.modes.first_priority;
+          const cb = b.modes.cover_bread;
+          document.getElementById('batch-note').innerHTML =
+            'Potential need-weeks: <code>' + fmt(fp.potential) + '</code> &middot; ' +
+            'Withdrawals: <code>' + fmt(fp.withdrawals) + '</code> (cannot come: <code>' + fmt(fp.cannotCount) + '</code>) &middot; ' +
+            'Reserve denied / left: <code>' + fmt(cb.reserveDenied) + ' / ' + fmt(cb.reserveLeft) + '</code>.';
+          lastLabel = fmt(b.count) + ' villages, seeds ' + fmt(b.first) + '–' + fmt(b.first + b.count - 1);
+          status.className = 'status';
+          status.textContent = 'Rendered ' + lastLabel + '.';
+          checkHints();
+        } catch (err) {
+          status.className = 'status err';
+          status.textContent = 'Error: ' + err.message + (lastLabel ? ' — retaining previous table (' + lastLabel + ').' : '');
+        }
+      }
+
+      sliders.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          activePreset = null;
+          sync();
+          render();
+        });
+      });
+
+      document.getElementById('seed').addEventListener('change', function (e) {
+        const raw = String(e.target.value || '').trim();
+        if (raw === '') { state.seed = C.DEFAULTS.seed; sync(); render(state.seed); return; }
+        render(Number(raw));
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          render(Number(document.getElementById('seed').value || state.seed));
+        });
+      });
+
+      window.addEventListener('resize', checkHints);
+      buildPresets();
+      sync();
+      render();
+    })();
+  </script>
+</body>
+</html>
