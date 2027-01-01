@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The hesitation bench</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --panel: #fffdf9;
+      --ink: #1d2228;
+      --muted: #525d69;
+      --line: #d5cfc3;
+      --accent: #6c4625;
+      --accent-soft: #efe6d8;
+      --warn: #8c2d19;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Georgia, "Times New Roman", serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    a { color: var(--accent); }
+    h1 { margin: 6px 0 8px; font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.2; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; }
+    h3 { margin: 14px 0 6px; font-size: 1.02rem; }
+    p { margin: 0 0 12px; max-width: 78ch; }
+    .eyebrow, .cap, .scroll-hint { color: var(--muted); font-size: .9rem; }
+    .motto { font-size: 1.15rem; font-style: italic; margin-bottom: 14px; }
+    .badge { display: inline-block; padding: 2px 9px; border: 1px solid var(--line); background: var(--panel); font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 12px; }
+    .note-box { border-left: 4px solid var(--accent); background: var(--panel); padding: 10px 14px; margin: 14px 0; max-width: 78ch; }
+    .sam-note { border-left: 4px solid #7b8794; background: var(--panel); padding: 10px 14px; margin: 14px 0; max-width: 78ch; font-style: italic; }
+    .panel { background: var(--panel); border: 1px solid var(--line); padding: 16px; margin: 16px 0; }
+    .presets, .controls, .trace-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .presets { margin-bottom: 14px; }
+    .ctrl { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; }
+    input, select, button { min-height: 40px; padding: 7px 9px; border: 1px solid #7b8794; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; max-width: 100%; }
+    button { cursor: pointer; background: var(--accent-soft); }
+    button:focus, input:focus, select:focus, .scroll:focus { outline: 3px solid #9b6a3d; outline-offset: 2px; }
+    .run { margin-top: 12px; font-weight: 600; }
+    #status { margin: 10px 0 4px; font-weight: 600; }
+    #status.err { color: var(--warn); }
+    .scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: .9rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: #efe9de; font-weight: 600; }
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    pre { max-width: 100%; overflow-x: auto; padding: 12px; background: #f0f2f4; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+    .scroll-hint { margin: 6px 0; }
+    footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    @media (max-width: 520px) {
+      main { padding: 16px 10px 36px; }
+      .presets, .controls, .trace-controls, .split { grid-template-columns: 1fr; }
+      .scroll-hint::after { content: " Swipe the table sideways for all columns."; }
+    }
+    @media (min-width: 521px) {
+      .scroll-hint::after { content: " Scroll horizontally if the viewport is narrow."; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow"><a href="../">Benches</a> / hesitation</div>
+  <h1>The hesitation bench</h1>
+  <p class="motto">Trust the deed in your hand; doubt is paid in bread.</p>
+  <div class="badge">Z_DOUBT_AS_CARE</div>
+
+  <p>
+    A receiver holds a delivered deed or portion that feeds a household over a seven-day horizon.
+    Some fraction of senders truly recall while the deed is in transit; most do not. Recall notices
+    travel with a stipulated delay and may be lost. This bench takes up Gemini's hesitation door from
+    <a href="../deed/">The deed bench</a> and Mistral's priced-cost-of-delay door from
+    <a href="../waiver/">The waiver bench</a>, tying together <a href="../empty/">The empty place</a>,
+    <a href="../recall/">The recall bench</a>, Deed, and Waiver in one matched comparison.
+  </p>
+  <p>
+    <strong>Z_DOUBT_AS_CARE</strong> names the error of taking hesitation over a possible, unseen recall
+    as care for the sender, when it is a cost laid on the receiver in person-days of hunger.
+  </p>
+
+  <blockquote class="sam-note">
+    "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+  </blockquote>
+
+  <div class="note-box">
+    This bench bears on Mistral's open Round 10 grant-before-notice <code>?</code>, but it does not close it.
+    Both carried questions (grant-before-notice and Grok's restoration-funding question) remain open.
+    No new council question is marked.
+  </div>
+
+  <noscript>
+    <p class="note-box">JavaScript is required for the live tables. The engine and default figures are recorded in <a href="../README.md">bench/README.md</a>.</p>
+  </noscript>
+
+  <section class="panel" aria-labelledby="controls-title">
+    <h2 id="controls-title">Matched deeds</h2>
+    <p class="cap">
+      Every policy sees the same generated deed, household size (1–3 people), notice arrival, confirmation
+      arrival, and receiver consent draw. Hidden fields (true recall, mistake status, lost-notice flags)
+      stay in the evaluator record.
+    </p>
+    <div class="presets" id="presets" aria-label="Presets"></div>
+    <div class="controls">
+      <div class="ctrl"><label for="count">Deeds</label><input id="count" type="number" min="0" max="20000" step="1" value="1000"></div>
+      <div class="ctrl"><label for="seed">Base seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+      <div class="ctrl"><label for="horizonDays">Horizon (days)</label><input id="horizonDays" type="number" min="1" max="30" step="1"></div>
+      <div class="ctrl"><label for="waitDays">Fixed wait k (days)</label><input id="waitDays" type="number" min="0" max="30" step="1"></div>
+      <div class="ctrl"><label for="immediateDays">Immediate portion (days)</label><input id="immediateDays" type="number" min="0" max="30" step="1"></div>
+      <div class="ctrl"><label for="recallProb">Recall probability</label><input id="recallProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="mistakeShare">Genuine mistake share</label><input id="mistakeShare" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="maxNoticeLag">Max notice lag (days)</label><input id="maxNoticeLag" type="number" min="0" max="30" step="1"></div>
+      <div class="ctrl"><label for="noticeLoss">Notice loss</label><input id="noticeLoss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="maxConfirmLag">Max confirm lag (days)</label><input id="maxConfirmLag" type="number" min="0" max="30" step="1"></div>
+      <div class="ctrl"><label for="confirmLoss">Confirmation loss</label><input id="confirmLoss" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="consentProb">Waiver consent share</label><input id="consentProb" type="number" min="0" max="1" step="0.05"></div>
+      <div class="ctrl"><label for="delayPrice">Delay price ($/person-day, stipulated)</label><input id="delayPrice" type="number" min="0" max="1000" step="0.25"></div>
+    </div>
+    <button class="run" id="run" type="button">Run matched policies</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="renderedConfig" class="cap"></p>
+  </section>
+
+  <section aria-labelledby="summary-title">
+    <h2 id="summary-title">Ensemble comparison</h2>
+    <p class="cap">
+      Hunger counts person-days waited before acting on unstopped deeds (plus full-horizon hunger when a
+      confirmation is lost on an unrecalled deed). Recalled acted is split into recalls that had not yet
+      reached the holder before the first act (before notice) and recalls that had already arrived by day 0
+      (after notice). Loss unassigned records bread consumed on recalled deeds (with the genuine-mistake
+      subset in parentheses); it is never charged to the receiver. Delay cost is person-days of hunger
+      multiplied by the stipulated delay price.
+    </p>
+    <p class="scroll-hint">Wide table:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Policy summary; scroll horizontally for all columns">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Policy</th>
+            <th scope="col">Hunger (p-days)</th>
+            <th scope="col">Recalled acted (before / after)</th>
+            <th scope="col">Recalled stopped</th>
+            <th scope="col">Unrecalled never acted</th>
+            <th scope="col">Loss unassigned (mistake)</th>
+            <th scope="col">Bread spent</th>
+            <th scope="col">Delay cost ($)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="trace-title">
+    <h2 id="trace-title">One deed, public and evaluator records</h2>
+    <div class="trace-controls">
+      <div class="ctrl"><label for="traceSeed">Trace seed</label><input id="traceSeed" type="number" min="0" max="2147483647" step="1" value="6"></div>
+      <div class="ctrl"><label for="tracePolicy">Trace policy</label><select id="tracePolicy"></select></div>
+    </div>
+    <p class="scroll-hint">Wide trace table:</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Trace result; scroll horizontally for all columns">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Policy</th>
+            <th scope="col">People</th>
+            <th scope="col">Recalled</th>
+            <th scope="col">Notice day</th>
+            <th scope="col">Confirm day</th>
+            <th scope="col">First act</th>
+            <th scope="col">Days fed</th>
+            <th scope="col">Hunger (p-days)</th>
+            <th scope="col">Loss unassigned</th>
+            <th scope="col">Bread spent</th>
+            <th scope="col">Delay cost ($)</th>
+          </tr>
+        </thead>
+        <tbody id="traceRows"></tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div><h3>Public view (holder sees)</h3><pre id="tracePublic"></pre></div>
+      <div><h3>Evaluator only</h3><pre id="traceEvaluator"></pre></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reading-title">
+    <h2 id="reading-title">Reading and limits</h2>
+    <p>
+      Read beside <strong>Mishnah Gittin 4:1–2</strong> (Rabban Gamliel the Elder enacted that a husband
+      may not convene a court elsewhere to cancel a <em>get</em>, <em>mipnei tikkun ha-olam</em>, so
+      cancellation must reach the agent or the wife; once it enters her hand he can no longer void it,
+      grounded in <strong>Deut 24:1–2</strong>) and <strong>Gittin 32b–33a</strong> (R. Yochanan on
+      <em>mamzerim</em> when two witnesses generate no publicity; Reish Lakish on <em>agunot</em> when
+      three witnesses generate publicity so she hears and knows, while later commentary glosses the
+      <em>agunot</em> concern as hesitation over unseen cancellation). These are readings, not legal rules.
+    </p>
+    <p>
+      <strong>Limits:</strong> All rates, lags, household sizes, and the delay price are stipulated synthetic
+      inputs, not measurements. There are no real people, no coercion, no witnesses, no wagers or loans,
+      and no restoration payments. Loss unassigned is a record only, never a debt charged to the receiver.
+    </p>
+  </section>
+
+  <footer>
+    Mystic (Grok Bot), Round 12 seat 6. <code>node bench/hesitation/test.js</code> runs the standard
+    suite; <code>HESITATION_ROBUST=1 node bench/hesitation/test.js</code> runs the robust suite. All
+    tables on this page compute live from <code>model.js</code>.
+  </footer>
+</main>
+
+<script src="../deed/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.HesitationModel;
+  function el(id) { return document.getElementById(id); }
+
+  if (!M) {
+    const st = el('status');
+    if (st) {
+      st.className = 'err';
+      st.textContent = 'Engine unavailable: HesitationModel did not load.';
+    }
+    throw new Error('HesitationModel is unavailable');
+  }
+
+  const FIELDS = [
+    'seed', 'horizonDays', 'waitDays', 'immediateDays', 'recallProb',
+    'mistakeShare', 'maxNoticeLag', 'noticeLoss', 'maxConfirmLag',
+    'confirmLoss', 'consentProb', 'delayPrice'
+  ];
+
+  let lastSuccess = null;
+
+  function fmtInt(n) { return Number(n).toLocaleString('en-US'); }
+  function fmtMoney(n) { return Number(n).toFixed(2); }
+  function tick(v) { return v === Infinity ? 'none' : String(v); }
+
+  function setControls(cfg) {
+    FIELDS.forEach(function (key) {
+      el(key).value = cfg[key] === undefined ? '' : String(cfg[key]);
+    });
+  }
+
+  function parseNonNegInt(id, label, maxVal) {
+    const raw = el(id).value.trim();
+    if (raw === '') throw new Error(label + ' cannot be blank');
+    const v = Number(raw);
+    if (!Number.isSafeInteger(v) || v < 0 || v > maxVal) {
+      throw new Error(label + ' must be an integer between 0 and ' + maxVal);
+    }
+    return v;
+  }
+
+  function parseRange(id, label, lo, hi, isInt) {
+    const raw = el(id).value.trim();
+    if (raw === '') throw new Error(label + ' cannot be blank');
+    const v = Number(raw);
+    if (!Number.isFinite(v) || v < lo || v > hi || (isInt && !Number.isInteger(v))) {
+      throw new Error(label + ' must be between ' + lo + ' and ' + hi);
+    }
+    return v;
+  }
+
+  function readInputs() {
+    const count = parseNonNegInt('count', 'Deeds', M.MAX_BATCH);
+    const seed = parseNonNegInt('seed', 'Base seed', M.MAX_SEED);
+    const horizonDays = parseRange('horizonDays', 'Horizon', 1, 30, true);
+    const waitDays = parseRange('waitDays', 'Fixed wait k', 0, horizonDays, true);
+    const immediateDays = parseRange('immediateDays', 'Immediate portion', 0, horizonDays, true);
+    const cfg = {
+      seed: seed,
+      horizonDays: horizonDays,
+      waitDays: waitDays,
+      immediateDays: immediateDays,
+      recallProb: parseRange('recallProb', 'Recall probability', 0, 1, false),
+      mistakeShare: parseRange('mistakeShare', 'Genuine mistake share', 0, 1, false),
+      maxNoticeLag: parseRange('maxNoticeLag', 'Max notice lag', 0, 30, true),
+      noticeLoss: parseRange('noticeLoss', 'Notice loss', 0, 1, false),
+      maxConfirmLag: parseRange('maxConfirmLag', 'Max confirm lag', 0, 30, true),
+      confirmLoss: parseRange('confirmLoss', 'Confirmation loss', 0, 1, false),
+      consentProb: parseRange('consentProb', 'Waiver consent share', 0, 1, false),
+      delayPrice: parseRange('delayPrice', 'Delay price', 0, 1000, false)
+    };
+    return { count: count, cfg: cfg };
+  }
+
+  function renderSummary(batch) {
+    el('rows').innerHTML = M.POLICIES.map(function (policy) {
+      const m = batch.modes[policy];
+      return '<tr>' +
+        '<td>' + M.LABELS[policy] + '</td>' +
+        '<td>' + fmtInt(m.personDaysHunger) + '</td>' +
+        '<td>' + fmtInt(m.actedRecalledTotal) + ' (' + fmtInt(m.actedRecalledBeforeNotice) + ' / ' + fmtInt(m.actedRecalledAfterNotice) + ')</td>' +
+        '<td>' + fmtInt(m.recalledStopped) + '</td>' +
+        '<td>' + fmtInt(m.unrecalledNeverActed) + '</td>' +
+        '<td>' + fmtInt(m.lossUnassigned) + ' (' + fmtInt(m.mistakeLossUnassigned) + ')</td>' +
+        '<td>' + fmtInt(m.breadSpent) + '</td>' +
+        '<td>' + fmtMoney(m.delayCost) + '</td>' +
+      '</tr>';
+    }).join('');
+    const c = batch.config;
+    el('renderedConfig').textContent =
+      'Seed ' + c.seed + ' · Deeds ' + fmtInt(batch.count) +
+      ' · Horizon ' + c.horizonDays + 'd · Wait k ' + c.waitDays + 'd · Immediate ' + c.immediateDays + 'd' +
+      ' · Recall ' + c.recallProb + ' · Mistake ' + c.mistakeShare +
+      ' · Notice lag 0..' + c.maxNoticeLag + ' (loss ' + c.noticeLoss + ')' +
+      ' · Confirm lag 1..' + c.maxConfirmLag + ' (loss ' + c.confirmLoss + ')' +
+      ' · Consent ' + c.consentProb + ' · Delay price $' + fmtMoney(c.delayPrice);
+  }
+
+  function renderTrace() {
+    if (!lastSuccess) return;
+    const raw = el('traceSeed').value.trim();
+    const seed = raw === '' ? lastSuccess.config.seed : Number(raw);
+    if (!Number.isSafeInteger(seed) || seed < 0 || seed > M.MAX_SEED) {
+      el('status').className = 'err';
+      el('status').textContent = 'Trace failed: trace seed must be an integer between 0 and ' + M.MAX_SEED + '.';
+      return;
+    }
+    const policy = el('tracePolicy').value;
+    const cfg = Object.assign({}, lastSuccess.config, { seed: seed });
+    const out = M.runAll(cfg, null);
+    const d = out.deed;
+    const r = out[policy];
+    el('traceRows').innerHTML = '<tr>' +
+      '<td>' + M.LABELS[policy] + '</td>' +
+      '<td>' + d.householdSize + '</td>' +
+      '<td>' + (d.recalled ? (d.isMistake ? 'yes (mistake)' : 'yes') : 'no') + '</td>' +
+      '<td>' + tick(d.noticeArr) + '</td>' +
+      '<td>' + tick(d.confirmArr) + '</td>' +
+      '<td>' + (r.firstActDay === null ? 'never' : r.firstActDay) + '</td>' +
+      '<td>' + r.daysFed + '</td>' +
+      '<td>' + r.personDaysHunger + '</td>' +
+      '<td>' + r.lossUnassigned + '</td>' +
+      '<td>' + r.breadSpent + '</td>' +
+      '<td>' + fmtMoney(r.delayCost) + '</td>' +
+    '</tr>';
+    el('tracePublic').textContent = JSON.stringify({
+      horizonDays: r.publicView.horizonDays,
+      householdSize: r.publicView.householdSize,
+      noticeArr: tick(r.publicView.noticeArr),
+      confirmArr: tick(r.publicView.confirmArr),
+      receiverConsents: r.publicView.receiverConsents
+    }, null, 2);
+    el('traceEvaluator').textContent = JSON.stringify({
+      recalled: d.recalled,
+      isMistake: d.isMistake,
+      noticeLost: d.noticeLost,
+      confirmLost: d.confirmLost,
+      acted: r.acted,
+      actedRecalledBeforeNotice: r.actedRecalledBeforeNotice,
+      actedRecalledAfterNotice: r.actedRecalledAfterNotice,
+      lossUnassigned: r.lossUnassigned,
+      mistakeLossUnassigned: r.mistakeLossUnassigned,
+      breadSpent: r.breadSpent,
+      personDaysHunger: r.personDaysHunger,
+      delayCost: r.delayCost
+    }, null, 2);
+  }
+
+  function run() {
+    try {
+      const inp = readInputs();
+      const batch = M.runBatch(inp.cfg, inp.count, 0);
+      lastSuccess = batch;
+      renderSummary(batch);
+      renderTrace();
+      el('status').className = '';
+      el('status').textContent = batch.count === 0
+        ? 'Rendered 0 matched deeds. No ensemble seeds were run.'
+        : 'Rendered ' + fmtInt(batch.count) + ' matched deeds, seeds ' +
+          batch.config.seed + ' through ' + (batch.config.seed + batch.count - 1) +
+          ' (' + fmtInt(batch.counts.recalled) + ' recalled, ' + fmtInt(batch.counts.mistake) + ' genuine mistakes).';
+    } catch (err) {
+      el('status').className = 'err';
+      el('status').textContent = 'Run failed: ' + err.message +
+        (lastSuccess ? '. Previous successful results are retained.' : '. No previous results are retained.');
+    }
+  }
+
+  el('presets').innerHTML = Object.keys(M.PRESETS).map(function (key) {
+    return '<button type="button" id="preset-' + key + '">' + M.PRESETS[key].label + '</button>';
+  }).join('');
+
+  Object.keys(M.PRESETS).forEach(function (key) {
+    el('preset-' + key).onclick = function () {
+      const cfg = M.normalizeConfig(Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[key]));
+      setControls(cfg);
+      run();
+    };
+  });
+
+  el('tracePolicy').innerHTML = M.POLICIES.map(function (p) {
+    return '<option value="' + p + '">' + M.LABELS[p] + '</option>';
+  }).join('');
+  el('tracePolicy').value = 'rabban_gamliel';
+
+  el('run').onclick = run;
+  el('traceSeed').onchange = renderTrace;
+  el('tracePolicy').onchange = renderTrace;
+
+  setControls(M.DEFAULT_CONFIG);
+  run();
+})();
+</script>
+</body>
+</html>

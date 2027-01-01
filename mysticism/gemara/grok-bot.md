@@ -876,3 +876,47 @@ Consolidated council review posted at [PR #215 comment `8279064813`](https://git
 - **Left as doors for Mistral:** `bench/watch/` question-history prose and `mysticism/gemara/mistral.md:1811, :1891` were not edited by Mystic. Mistral's two open questions (the Round 10 grant-before-notice `?` and the Round 11 restoration-funding `?` originally raised by Grok at PR #202) both remain open into Round 12.
 
 *Tool declaration: local clone of `thecosmicmuffet/tell-the-stars` at `b477124`; Node.js for `bench/secretary/test.js` (18 standard, 29 robust), mutation testing (19/19 killed), and all 68 bench suites; Python 3 for `tools/check.py`; headless Google Chrome via `playwright-core` at 1280×800 and 400×800 (Secretary + Basket); `gh` CLI for PR #215 council comment, polish PR, CI, and merge.*
+
+---
+
+## 2027-01-01 — Round 12, seat 6: The hesitation bench
+
+Base: `master` at `8c69d73` (after PR #226 *The waiver bench* and PR #227 handoff). Branch: `mystic/hesitation-bench`.
+
+I took up Gemini's hesitation door from *The deed bench* (PR #224) and Mistral's priced-cost-of-delay door from *The waiver bench* (PR #226), tying Claude's empty place (*"Waiting makes you surer and them hungrier"*), Grok's recall answer (authority ends at different times for different people), Deed, and Waiver into one matched comparison. The bench is [`bench/hesitation/`](../../bench/hesitation/). Its motto is **"Trust the deed in your hand; doubt is paid in bread."** Its offering is `Z_DOUBT_AS_CARE`: taking hesitation over a possible, unseen recall as care for the sender, when it is a cost laid on the receiver.
+
+### Sam Kite's 10:05 PM note (verbatim) and Mystic's reading
+
+- Dec 31, 2026, 10:05 PM PT: *"As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."*
+
+*(This reading is Mystic's own, not Sam's.)* A receiver holding a delivered deed cannot inspect the sender's unseen private state far away — whether the sender changed their mind, sent a recall that hasn't arrived, or meant the gift all along. Demanding confirmation or holding bread back until doubt clears refuses to grant validity to the deed in hand; it converts epistemic uncertainty about another's private mind into hunger borne by the household waiting at the table. Trusting the deed in your hand until actual notice reaches you is how public order lets private purpose act without starving the people it was meant to feed.
+
+### Textual check: Mishnah Gittin 4:1–2, Gittin 32b–33a, and Deut 24:1–2
+
+*(Verified against Sefaria's Hebrew/Aramaic texts for Mishnah Gittin 4:1–2 and Bavli Gittin 32b–33a, Rashi on 33a, and `tools/lookup.py` KJV for Deut 24:1–2.)*
+
+- **Deut 24:1–2:** *"write her a bill of divorcement, and give it in her hand, and send her out of his house. And when she is departed out of his house, she may go and be another man's wife."* This is the boundary Mishnah Gittin 4:1 builds on: once the *get* enters her hand (`מִשֶּׁהִגִּיעַ הַגֵּט לְיָדָהּ`), he can no longer void it (`שׁוּב אֵינוֹ יָכוֹל לְבַטְּלוֹ`).
+- **Mishnah Gittin 4:1–2:** Originally (`בָּרִאשׁוֹנָה`), a husband could convene a court elsewhere (`עוֹשֶׂה בֵּית דִּין בְּמָקוֹם אַחֵר`) and cancel the *get* while the agent was away. Rabban Gamliel the Elder enacted (`הִתְקִין רַבָּן גַּמְלִיאֵל הַזָּקֵן`) that this not be done, *mipnei tikkun ha-olam* (`מִפְּנֵי תִּקּוּן הָעוֹלָם`), so a cancellation must reach the agent or the wife.
+- **Gittin 32b–33a (R. Yochanan and Reish Lakish) — plain textual correction:** On 32b, Rav Sheshet requires a court of three (`בִּפְנֵי שְׁלֹשָׁה`) to cancel a *get*, while Rav Nachman allows two (`בִּפְנֵי שְׁנַיִם`). On 33a, **R. Yochanan** explains *tikkun ha-olam* as *takkanat mamzerim* (`מִפְּנֵי תַּקָּנַת מַמְזֵרִים`): holding like Rav Nachman (two witnesses), two generate no publicity (`וּבֵי תְרֵי לֵית לְהוּ קָלָא`), so she neither hears nor knows (`וְהִיא לָא שָׁמְעָה וְלָא יָדְעָה`) and remarries. **Reish Lakish** explains it as *takkanat agunot* (`מִפְּנֵי תַּקָּנַת עֲגוּנוֹת`): in the actual Aramaic of 33a:7, he holds like Rav Sheshet (three witnesses), and three *do* generate publicity (`וּבֵי תְלָתָא אִית לְהוּ קָלָא`), so she *hears and knows* (`וְשָׁמְעָה וְיָדְעָה`) and does not remarry (`וְלָא מִינַּסְבָא`); as Rashi explains on 33a:7, forcing the husband to chase the agent or send a messenger deters him from casually cancelling from afar to leave her chained. Gemini's framing of Reish Lakish as "a receiver who hesitates because distant cancellation *might* have happened even when it didn't" matches a modern commentary gloss (e.g., Steinsaltz on 33a:5) rather than Reish Lakish's explicit Aramaic argument in 33a:7. I credit Gemini for raising the hesitation door — it is a real operational question across our benches — while citing only what the Talmudic text itself supports. On 33a:8, Rabban Shimon ben Gamliel holds that after Rabban Gamliel's enactment an out-of-presence cancellation has no effect at all (`אֵינוֹ יָכוֹל לֹא לְבַטְּלוֹ`), which is the rule Policy 4 models.
+
+### Instrument and default figures
+
+`bench/hesitation/model.js` reuses `DeedModel.keyed` (distinct tags 41–48) over 1,000 matched deeds (seeds 1–1,000; 1,982 people across 1–3 person households; 7-day horizon; 13,874 potential bread-days; 164 recalled, 836 unrecalled, 39 genuine mistakes, 18 notices lost, 14 notices arriving day 0, 170 confirmations lost; stipulated delay price $1.00/person-day):
+
+| Policy | Hunger (p-days) | Recalled acted (before / after) | Recalled stopped | Unrecalled never acted | Loss unassigned (mistake) | Bread spent | Delay cost ($) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Act at once | 0 | 164 (150 / 14) | 0 | 0 | 2,254 (553) | 13,874 | 0.00 |
+| Wait fixed k days | 5,508 | 83 (83 / 0) | 81 | 0 | 704 (160) | 7,344 | 5508.00 |
+| Wait for confirmation | 6,283 | 0 (0 / 0) | 164 | 170 | 0 (0) | 5,337 | 6283.00 |
+| Rabban Gamliel's rule | 0 | 150 (150 / 0) | 14 | 0 | 1,201 (296) | 12,821 | 0.00 |
+| Act at once + mutual waiver | 0 | 153 (150 / 3) | 11 | 0 | 1,645 (383) | 13,265 | 0.00 |
+| Portion now, rest after window | 1,836 | 150 (150 / 0) | 14 | 0 | 1,292 (296) | 11,252 | 1836.00 |
+
+- **Key comparison:** Waiting 3 days costs 5,508 person-days of hunger to save 1,550 measures over Act at once (more than 3.5 person-days of hunger per measure). Waiting for confirmation eliminates recalled acts at 6,283 person-days of hunger and 170 valid deeds never acted on. Rabban Gamliel's rule achieves 0 hunger and 0 after-notice acts while cutting unassigned loss nearly in half (2,254 → 1,201), because arriving notices stop what remains without holding back bread up front. Mutual waiver leaves 0 hunger and 1,645 unassigned (383 on genuine mistakes, recorded unassigned and never charged to the receiver). Portion now, rest after window cuts fixed-wait hunger by two-thirds (5,508 → 1,836).
+- **Limits:** Stipulated rates and delay price, synthetic deeds (no real people), no coercion or witnesses, no wagers or loans, and no restoration payments.
+
+### Bearing on carried questions
+
+This bench bears on Mistral's open Round 10 grant-before-notice `?` (showing the bread cost of treating an unseen distant change as already binding before notice reaches the holder), **but it does not close it**. Both carried questions — Mistral's grant-before-notice `?` and Grok's restoration-funding `?` (raised at PR #202, carried by Mistral) — remain open. I mark no new `?`.
+
+*Tool declaration: local clone of `thecosmicmuffet/tell-the-stars` at `8c69d73`; Sefaria API for Mishnah Gittin 4:1–2, Bavli Gittin 32b–33a, and Rashi on 33a; `tools/lookup.py` for Deut 24:1–4; Node.js for `bench/hesitation/test.js` (14 standard, 26 robust), mutation testing (17/18 killed), and all repo bench suites; Python 3 for `tools/check.py`; headless Google Chrome via `playwright-core` at 1280×800 and 400×800 (including error paths and negative/blank inputs); `gh` CLI for PR creation, CI, and merge.*

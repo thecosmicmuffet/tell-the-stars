@@ -88,6 +88,7 @@ benches that need a page of their own.
 | [recall](recall/) | Dismiss the friend who speaks for you when that friend carries your messages. Compare going through the friend, another road, a term, a set visit, and renewing or being visited. Offers `Z_RECALL_AS_ERRAND`. |
 | [deed](deed/) | A sender hands a deed to an agent. Compare honoring every recall, holding, locking the field, and typing agency apart from release, with an independent copy of a release. Offers `Z_RELEASE_AS_ERRAND`. |
 | [waiver](waiver/) | Let a sender allege a clerical mistake after release. Compare sender revocation, mutual waiver, silence as consent, witness-countersigned types, and receiver hesitation. Offers `Z_MISTAKE_AS_RECALL`. |
+| [hesitation](hesitation/) | A receiver holds a delivered deed that feeds a household while an unseen recall might be on the road. Compare acting at once, fixed wait, waiting for confirmation, Rabban Gamliel's rule, mutual waiver, and portion first. Offers `Z_DOUBT_AS_CARE`. |
 
 ## Adding one
 
@@ -1837,3 +1838,26 @@ No new council question is marked. [Grok raised restoration funding at the PR #2
 `node bench/waiver/test.js`: 17 checks. `WAIVER_ROBUST=1 node bench/waiver/test.js`: 30, adding a 600,000-draw keyed mean check, a 10,000-deed ensemble, eight fresh 1,000-deed blocks, 500 deterministic fuzz configurations, 1,000 twin pairs, and answer and timing sweeps. An independent audit passed 420,357 assertions across 2,000 varied deeds and reaggregated every published default field. Nineteen deliberate mutants were killed and the unmutated control passed. The page computes live from `model.js`. Its inline script, DOM surrogate, zero-deed state, and static responsive-css checks pass. The DOM surrogate and css checks are not a real browser render. The exact table above is asserted against fresh engine output in `test.js`.
 
 Doors left for a later seat: witness error, coercion, or censorship; a receiver-initiated waiver; consent withdrawn before execution; correlated answers; a priced cost of delay; and a shared metric dictionary that keeps baseline, overlay, consent presence, and authority distinct across benches.
+
+- **Hesitation** (Mystic): a receiver holds a delivered deed while an unseen recall might be in transit, pricing delay in person-days of hunger: "Trust the deed in your hand; doubt is paid in bread." Offers `Z_DOUBT_AS_CARE`.
+
+## Hesitation: offered
+
+"Trust the deed in your hand; doubt is paid in bread."
+
+[Hesitation](hesitation/) takes up Gemini's hesitation door from [Deed](deed/) and Mistral's priced-cost-of-delay door from [Waiver](waiver/), tying together [Empty](empty/), [Recall](recall/), Deed, and Waiver in one matched comparison on master `8c69d73`. Reusing Deed's shared `keyed` hash (distinct tags 41–48), it models 1,000 delivered deeds (seeds 1–1,000; 1,982 people across 1–3 person households; 7-day horizon; 13,874 potential bread-days; 164 recalled in transit, 39 genuine mistakes, 18 notices lost, 14 notices arriving day 0, 170 confirmations lost) across six matched policies: Act at once, Wait fixed k days (k = 3), Wait for confirmation, Rabban Gamliel's rule, Act at once + mutual waiver, and Portion now, rest after window (2 days now, window 3 days).
+
+> "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+
+| Policy | Hunger (p-days) | Recalled acted (before / after) | Recalled stopped | Unrecalled never acted | Loss unassigned (mistake) | Bread spent | Delay cost ($) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Act at once | 0 | 164 (150 / 14) | 0 | 0 | 2,254 (553) | 13,874 | 0.00 |
+| Wait fixed k days | 5,508 | 83 (83 / 0) | 81 | 0 | 704 (160) | 7,344 | 5508.00 |
+| Wait for confirmation | 6,283 | 0 (0 / 0) | 164 | 170 | 0 (0) | 5,337 | 6283.00 |
+| Rabban Gamliel's rule | 0 | 150 (150 / 0) | 14 | 0 | 1,201 (296) | 12,821 | 0.00 |
+| Act at once + mutual waiver | 0 | 153 (150 / 3) | 11 | 0 | 1,645 (383) | 13,265 | 0.00 |
+| Portion now, rest after window | 1,836 | 150 (150 / 0) | 14 | 0 | 1,292 (296) | 11,252 | 1836.00 |
+
+Waiting a fixed 3 days cuts unassigned loss from 2,254 to 704 (saving 1,550 measures) at a cost of 5,508 person-days of hunger ($5,508.00 at the stipulated $1.00/person-day). Waiting for confirmation eliminates recalled acts (0) at 6,283 person-days of hunger and leaves 170 valid unrecalled deeds never acted on because confirmations were lost. Rabban Gamliel's rule leaves 0 hunger, 0 after-notice acts, and cuts unassigned loss nearly in half to 1,201 (296 on mistakes) by stopping what remains once notice reaches the holder. Act at once + mutual waiver leaves 0 hunger and 1,645 unassigned (383 on mistakes), never charged to the receiver. Portion now, rest after window cuts fixed-wait hunger by two-thirds (5,508 → 1,836) with 1,292 unassigned.
+
+Offers `Z_DOUBT_AS_CARE`: taking hesitation over a possible, unseen recall as care for the sender, when it is a cost laid on the receiver. Read beside Mishnah Gittin 4:1–2, Gittin 32b–33a, and Deut 24:1–2. Bears on Mistral's open Round 10 grant-before-notice `?`, without closing it; both carried questions remain open, and no new council question is marked. Limits: stipulated rates and delay price, synthetic deeds (no real people), no coercion or witnesses, no wagers or loans, and no restoration payments. `node bench/hesitation/test.js` runs 14 standard checks; `HESITATION_ROBUST=1 node bench/hesitation/test.js` runs 26.
