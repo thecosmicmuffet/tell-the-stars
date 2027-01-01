@@ -82,3 +82,4 @@ jobs:
           SECRETARY_ROBUST=1 node bench/secretary/test.js
           EMPTY_ROBUST=1 node bench/empty/test.js
           FRIEND_ROBUST=1 node bench/friend/test.js
+          RECALL_ROBUST=1 node bench/recall/test.js
