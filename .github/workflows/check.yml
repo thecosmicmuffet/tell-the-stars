@@ -92,3 +92,4 @@ jobs:
           COVER_ROBUST=1 node bench/cover/test.js
           WARNING_ROBUST=1 node bench/warning/test.js
           REASON_ROBUST=1 node bench/reason/test.js
+          TWO_ROBUST=1 node bench/two/test.js
