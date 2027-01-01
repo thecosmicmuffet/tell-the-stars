@@ -7,8 +7,9 @@
  * uncommitted part of supply. Committed cut is a misuse
  * control that also cuts the accepted part. Chartered gate and Unilateral gate
  * have identical physics by construction; only their stipulated authority
- * differs. No restoration payment, loan, wager, or private-purpose inference
- * is modeled.
+ * differs. Public records are per actor, include absent actors, and join a
+ * sybil's hands. Basket counts need only when the associated actor visits.
+ * No restoration payment, loan, wager, or private-purpose inference is modeled.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -122,8 +123,10 @@
     return Basket.buildVillage(p, custom);
   }
 
-  // This is the only record passed to the watch rule. In particular, kind,
-  // label, trueMouths, selfFed, hbFed, and excess never cross this boundary.
+  // This is the only record passed to the watch rule. It contains one row per
+  // actor, including absent actors, rather than one row per hand. A sybil's
+  // hands are therefore joined before the threshold is applied. In particular,
+  // kind, label, trueMouths, selfFed, hbFed, and excess never cross this boundary.
   function publicObservation(log) {
     if (!log || !Array.isArray(log.actors)) {
       throw new Error('A Basket season log is required');
@@ -144,17 +147,27 @@
     };
   }
 
-  function decideWithConfig(publicLog, p) {
+  // Keep the decision interface limited to the three public watch parameters.
+  // The caller supplies a normalized config; no village or evaluator state passes here.
+  function watchParameters(p) {
+    return {
+      watchSignal: p.watchSignal,
+      watchThreshold: p.watchThreshold,
+      watchLeftover: p.watchLeftover
+    };
+  }
+
+  function decideWithConfig(publicLog, watch) {
     let largeBaskets = 0;
     for (let i = 0; i < publicLog.actors.length; i++) {
       const a = publicLog.actors[i];
-      if (a.visited && a.got > p.watchThreshold) largeBaskets++;
+      if (a.visited && a.got > watch.watchThreshold) largeBaskets++;
     }
     const basketTrigger = largeBaskets > 0;
-    const leftoverTrigger = publicLog.leftover > p.watchLeftover;
-    const triggered = p.watchSignal === 'basket'
+    const leftoverTrigger = publicLog.leftover > watch.watchLeftover;
+    const triggered = watch.watchSignal === 'basket'
       ? basketTrigger
-      : (p.watchSignal === 'leftover' ? leftoverTrigger : (basketTrigger || leftoverTrigger));
+      : (watch.watchSignal === 'leftover' ? leftoverTrigger : (basketTrigger || leftoverTrigger));
     return {
       largeBaskets: largeBaskets,
       basketTrigger: basketTrigger,
@@ -164,7 +177,7 @@
   }
 
   function watchDecision(publicLog, raw) {
-    return decideWithConfig(publicLog, normalizeConfig(raw));
+    return decideWithConfig(publicLog, watchParameters(normalizeConfig(raw)));
   }
 
   function sliceVillage(v, season, supply) {
@@ -263,7 +276,7 @@
       const rawLog = br.seasonLogs[0];
       const publicLog = publicObservation(rawLog);
       publicLog.season = s + 1;
-      const decision = decideWithConfig(publicLog, p);
+      const decision = decideWithConfig(publicLog, watchParameters(p));
 
       r.totalScheduled += scheduled;
       r.committedScheduled += committed;
@@ -485,7 +498,9 @@
     normalizeConfig: normalizeConfig,
     buildVillage: buildVillage,
     publicObservation: publicObservation,
+    watchParameters: watchParameters,
     watchDecision: watchDecision,
+    decideWithConfig: decideWithConfig,
     sliceVillage: sliceVillage,
     runBuiltVillage: runBuiltVillage,
     runAll: runAll,

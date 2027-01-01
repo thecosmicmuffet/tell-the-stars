@@ -159,14 +159,55 @@ check('public observation strips evaluator fields and the watch rule cannot read
   assert.strictEqual(W.watchDecision(mutated, Object.assign({}, cfg, { watchSignal: 'both' })).triggered, true);
 
   const source = fs.readFileSync(__dirname + '/model.js', 'utf8');
-  const match = source.match(/function decideWithConfig\(publicLog, p\) \{[\s\S]*?\n  \}/);
+  const match = source.match(/function decideWithConfig\(publicLog, watch\) \{[\s\S]*?\n  \}/);
   assert.ok(match, 'decision function found');
   ['trueMouths', 'hbFed', 'homeboundFed', 'excessTaken', 'bigActorGot', 'actor.kind', 'actor.label'].forEach(field => {
     assert.strictEqual(match[0].includes(field), false, 'decision must not read ' + field);
   });
+  assert.deepStrictEqual(W.watchParameters(W.normalizeConfig({ seed: 99, soloCount: 17 })), {
+    watchSignal: 'basket', watchThreshold: 2, watchLeftover: 0
+  });
 });
 
-// 3. Exact three-season supply and gate trace.
+// 3. The combined signal must retain the leftover branch when baskets are quiet.
+check('combined signal triggers on leftover alone', () => {
+  const publicLog = {
+    season: 1,
+    supply: 8,
+    distributed: 5,
+    leftover: 3,
+    actors: [{ id: 8, visited: true, claimUsed: 1, got: 1 }]
+  };
+  const both = W.watchDecision(publicLog, {
+    watchSignal: 'both', watchThreshold: 2, watchLeftover: 2
+  });
+  assert.strictEqual(both.basketTrigger, false);
+  assert.strictEqual(both.leftoverTrigger, true);
+  assert.strictEqual(both.triggered, true);
+  assert.strictEqual(W.watchDecision(Object.assign({}, publicLog, { leftover: 2 }), {
+    watchSignal: 'both', watchThreshold: 2, watchLeftover: 2
+  }).triggered, false);
+});
+
+// 4. An artificial absent actor cannot trigger through grain alone.
+check('unvisited actor with grain and no leftover does not trigger', () => {
+  const absent = {
+    season: 2,
+    supply: 8,
+    distributed: 0,
+    leftover: 0,
+    actors: [{ id: 9, visited: false, claimUsed: 0, got: 9 }]
+  };
+  const absentDecision = W.watchDecision(absent, {
+    watchSignal: 'both', watchThreshold: 2, watchLeftover: 0
+  });
+  assert.strictEqual(absentDecision.largeBaskets, 0);
+  assert.strictEqual(absentDecision.basketTrigger, false);
+  assert.strictEqual(absentDecision.leftoverTrigger, false);
+  assert.strictEqual(absentDecision.triggered, false);
+});
+
+// 5. Exact three-season supply and gate trace.
 check('hand trace A separates uncommitted refusal, committed cuts, and gate authority', () => {
   const out = W.runAll({}, true, handCustom());
   const expected = {
@@ -244,7 +285,7 @@ check('hand trace A separates uncommitted refusal, committed cuts, and gate auth
   assertSamePhysics(out.chartered_gate, out.unilateral_gate, 'gate authority control');
 });
 
-// 4. Leftover watching can save leftover without reducing fed need in a sparse trace.
+// 6. Leftover watching can save leftover without reducing fed need in a sparse trace.
 check('hand trace B isolates the leftover signal and a no-harm supply cut', () => {
   const custom = { supply: [8, 4], actors: [{ kind: 'solo' }] };
   const out = W.runAll({ watchSignal: 'leftover' }, true, custom);
@@ -295,7 +336,67 @@ check('hand trace B isolates the leftover signal and a no-harm supply cut', () =
   assertSamePhysics(out.chartered_gate, out.unilateral_gate, 'sparse gate authority');
 });
 
-// 5. Fixed is exactly Basket Trust the word, season by season in aggregate.
+// 7. Need is counted only for actors who visit.
+check('zero visit probability reports zero visitor-counted need and shortage', () => {
+  const out = W.runAll({ visitProb: 0 }, true, null);
+  W.POLICIES.forEach(policy => {
+    const r = out[policy];
+    near(r.walkerNeed, 0, 1e-8, policy + ': walker need');
+    near(r.homeboundNeed, 0, 1e-8, policy + ': homebound need');
+    near(r.totalNeed, 0, 1e-8, policy + ': total need');
+    near(r.needFed, 0, 1e-8, policy + ': need fed');
+    near(r.needUnfed, 0, 1e-8, policy + ': need short');
+    near(r.homeboundUnfed, 0, 1e-8, policy + ': homebound short');
+    assertConservation(r);
+  });
+});
+
+// 8. Public records join hands into one stable actor row, including absences.
+check('public observation is per actor and joins sybil hands without dropping absent actors', () => {
+  const cfg = configWith('default', {
+    seed: 1, carrierCount: 0, grabberCount: 0, sybilCount: 1, sybilNames: 3
+  });
+  const v = W.buildVillage(cfg, null);
+  const raw = Basket.runVillage('trust_word', cfg, true, v);
+  assert.deepStrictEqual(v.actors.map(a => a.id), [0, 1, 2, 3, 4]);
+  assert.deepStrictEqual(v.actors.map(a => a.kind), ['solo', 'solo', 'solo', 'solo', 'sybil']);
+  assert.deepStrictEqual(v.actors[4].handIds, [4, 5, 6]);
+
+  const first = W.publicObservation(raw.seasonLogs[0]);
+  assert.strictEqual(first.actors.length, v.actors.length);
+  assert.deepStrictEqual(first.actors.map(a => a.id), [0, 1, 2, 3, 4]);
+  assert.strictEqual(first.actors[3].visited, false);
+  assert.strictEqual(first.actors[4].visited, false);
+
+  const second = W.publicObservation(raw.seasonLogs[1]);
+  assert.strictEqual(second.actors.length, v.actors.length);
+  assert.strictEqual(second.actors[4].got, 3);
+  assert.strictEqual(second.actors[4].claimUsed, 3);
+  assert.strictEqual(W.watchDecision(second, {
+    watchSignal: 'basket', watchThreshold: 2, watchLeftover: 0
+  }).basketTrigger, true);
+
+  // Recompute Trust the word's hand allocation independently of the actor log.
+  for (let s = 0; s < v.seasons; s++) {
+    const wants = new Array(v.hands.length).fill(0);
+    v.actors.forEach(actor => {
+      if (!actor.visits[s]) return;
+      actor.handIds.forEach(hid => { wants[hid] = v.hands[hid].claim; });
+    });
+    const give = Basket.levelWithBase(new Array(v.hands.length).fill(0), wants, v.supply[s]);
+    v.actors[4].handIds.forEach(hid => {
+      assert.ok(give[hid] <= 1 + 1e-8, 'sybil hand exceeds one at season ' + (s + 1));
+    });
+  }
+
+  const ordered = W.buildVillage(W.normalizeConfig({ seed: 1 }), null);
+  assert.deepStrictEqual(ordered.actors.map(a => a.kind), [
+    'solo', 'solo', 'solo', 'solo', 'carrier', 'carrier', 'grabber', 'sybil'
+  ]);
+  assert.deepStrictEqual(ordered.actors.map(a => a.id), [0, 1, 2, 3, 4, 5, 6, 7]);
+});
+
+// 9. Fixed is exactly Basket Trust the word, season by season in aggregate.
 check('fixed charter reproduces Basket Trust the word on every preset', () => {
   const fields = [
     'totalSupply', 'walkerNeed', 'soloNeed', 'homeboundNeed', 'totalNeed',
@@ -318,7 +419,7 @@ check('fixed charter reproduces Basket Trust the word on every preset', () => {
   });
 });
 
-// 6. Zero response and no-trigger controls collapse to the fixed world.
+// 10. Zero response and no-trigger controls collapse to the fixed world.
 check('zero watch cut and no-trigger controls collapse to fixed supply physics', () => {
   for (let seed = 1; seed <= 24; seed++) {
     const zero = W.runAll({ seed: seed, watchCut: 0 }, false, null);
@@ -329,11 +430,16 @@ check('zero watch cut and no-trigger controls collapse to fixed supply physics',
     W.POLICIES.forEach(policy => {
       assertSamePhysics(quiet.fixed, quiet[policy], 'quiet ' + policy);
       assert.strictEqual(quiet[policy].triggerSeasons, 0);
+      assert.strictEqual(quiet[policy].supplyCut, 0);
+      assert.strictEqual(quiet[policy].committedCut, 0);
+      assert.strictEqual(quiet[policy].gateChanges, 0);
+      assert.strictEqual(quiet[policy].authorized,
+        policy !== 'committed_cut' && policy !== 'unilateral_gate');
     });
   }
 });
 
-// 7. Commitment endpoints isolate who can be cut.
+// 11. Commitment endpoints isolate who can be cut.
 check('commitment endpoints isolate prospective refusal from committed supply', () => {
   for (let seed = 1; seed <= 24; seed++) {
     const none = W.runAll({ seed: seed, committedShare: 0 }, false, null);
@@ -350,7 +456,7 @@ check('commitment endpoints isolate prospective refusal from committed supply', 
   }
 });
 
-// 8. Authority is not inferred from physical outcomes.
+// 12. Authority is not inferred from physical outcomes.
 check('chartered and unilateral gate controls are physically identical on matched villages', () => {
   Object.keys(W.PRESETS).forEach(preset => {
     for (let seed = 1; seed <= 12; seed++) {
@@ -363,7 +469,7 @@ check('chartered and unilateral gate controls are physically identical on matche
   });
 });
 
-// 9. Hidden-town and grabber twins remain identical to every watching rule.
+// 13. Hidden-town and grabber twins remain identical to every watching rule.
 check('watching twins have identical public records while hidden use flips', () => {
   for (let seed = 1; seed <= 24; seed++) {
     const extra = { seed: seed, visitProb: 0.75 };
@@ -397,7 +503,7 @@ check('watching twins have identical public records while hidden use flips', () 
   }
 });
 
-// 10. Conservation, determinism, and policy bounds across all presets.
+// 14. Conservation, determinism, and policy bounds across all presets.
 check('all presets conserve supply and remain deterministic over 24 villages', () => {
   Object.keys(W.PRESETS).forEach(preset => {
     for (let seed = 1; seed <= 24; seed++) {
@@ -421,7 +527,7 @@ check('all presets conserve supply and remain deterministic over 24 villages', (
   });
 });
 
-// 11. Public API validation and batch boundaries.
+// 15. Public API validation and batch boundaries.
 check('public API rejects unknown policies, invalid villages, and seed overflow', () => {
   assert.throws(() => W.runVillage('unknown', {}, false, null), /Unknown watch policy/);
   assert.throws(() => W.runBuiltVillage('fixed', {}, null, false), /built Basket village/);
@@ -439,7 +545,7 @@ check('public API rejects unknown policies, invalid villages, and seed overflow'
   W.POLICIES.forEach(policy => W.METRICS.forEach(field => assert.strictEqual(empty.modes[policy][field], 0)));
 });
 
-// 12. Batch offsets are exact and internal diagnostics stay at zero.
+// 16. Batch offsets are exact and internal diagnostics stay at zero.
 check('batch offsets reproduce exactly and diagnostics remain zero', () => {
   const a = W.runBatch({ seed: 41 }, 10, 0);
   const b = W.runBatch({ seed: 1 }, 10, 40);
@@ -454,7 +560,7 @@ check('batch offsets reproduce exactly and diagnostics remain zero', () => {
   assert.deepStrictEqual(b.diagnostics, a.diagnostics);
 });
 
-// 13. Exact default ensemble and every rounded figure used in the prose.
+// 17. Exact default ensemble and every rounded figure used in the prose.
 check('default 1,000 villages reproduce the published accounting and rounded figures', () => {
   const b = W.runBatch({}, 1000, 0);
   assert.strictEqual(b.count, 1000);
@@ -486,6 +592,9 @@ check('default 1,000 villages reproduce the published accounting and rounded fig
   near(m.future_only.needFedLostVsFixed, 18100.33333333334, 1e-6);
   near(m.future_only.excessTakenDeltaVsFixed, -6123.666666666671, 1e-6);
   near(m.future_only.triggerSeasons, 7197, 1e-7);
+  near(m.fixed.walkerFed - m.future_only.walkerFed, 10418.166666666705, 1e-6);
+  near(m.future_only.homeboundFedLostVsFixed, 7682.166666666661, 1e-6);
+  near(m.future_only.needFedGainedVsFixed, 0, 1e-7);
 
   near(m.committed_cut.totalSupply, 312342, 1e-7);
   near(m.committed_cut.requestedCut, 28048, 1e-7);
@@ -496,6 +605,9 @@ check('default 1,000 villages reproduce the published accounting and rounded fig
   near(m.committed_cut.needFedLostVsFixed, 21574.333333333365, 1e-6);
   near(m.committed_cut.triggerSeasons, 7197, 1e-7);
   near(m.committed_cut.supplyCut, m.future_only.supplyCut + m.committed_cut.committedCut, 1e-7);
+  near(m.future_only.walkerFed - m.committed_cut.walkerFed, 3474, 1e-6);
+  near(m.future_only.homeboundFed - m.committed_cut.homeboundFed, 0, 1e-7);
+  near(m.committed_cut.needFedGainedVsFixed, 0, 1e-7);
 
   ['chartered_gate', 'unilateral_gate'].forEach(policy => {
     near(m[policy].totalSupply, 340390, 1e-7);
@@ -509,6 +621,9 @@ check('default 1,000 villages reproduce the published accounting and rounded fig
     near(m[policy].triggerSeasons, 1000, 1e-7);
     near(m[policy].gateChanges, 1000, 1e-7);
     near(m[policy].oneHandSeasons, 35556, 1e-7);
+    near(m[policy].walkerFed - m.fixed.walkerFed, 0, 1e-7);
+    near(m[policy].leftover - m.fixed.leftover, 60657, 1e-6);
+    near(m[policy].needFedGainedVsFixed, 0, 1e-7);
   });
   assertSamePhysics(m.chartered_gate, m.unilateral_gate, 'default authority');
 
@@ -537,9 +652,39 @@ check('default 1,000 villages reproduce the published accounting and rounded fig
   assert.strictEqual(rounded(m.chartered_gate.gateChanges / 1000, 2), 1.00);
   assert.strictEqual(rounded(m.future_only.excessTakenDeltaVsFixed / 1000, 2), -6.12);
   assert.strictEqual(rounded(m.chartered_gate.excessTakenDeltaVsFixed / 1000, 2), -20.32);
+
+  let extraSeasons = 0;
+  let leanExtraSeasons = 0;
+  let emptyExtraSeasons = 0;
+  let noCommittedCutVillages = 0;
+  for (let seed = 1; seed <= 1000; seed++) {
+    const out = W.runAll({ seed: seed }, true, null);
+    if (out.committed_cut.committedCut <= W.EPS) noCommittedCutVillages++;
+    for (let s = 0; s < out.fixed.seasonLogs.length; s++) {
+      const future = out.future_only.seasonLogs[s];
+      const committed = out.committed_cut.seasonLogs[s];
+      if (committed.actualSupply >= future.actualSupply - W.EPS) continue;
+      extraSeasons++;
+      if (out.village.lean[s]) leanExtraSeasons++;
+      if (Math.abs(committed.actualSupply) <= W.EPS) emptyExtraSeasons++;
+      near(committed.committedCut - future.committedCut,
+        future.evaluator.walkerFed - committed.evaluator.walkerFed, 1e-7,
+        'additional committed cut is walker loss');
+      near(future.evaluator.homeboundFed - committed.evaluator.homeboundFed, 0, 1e-7,
+        'additional committed cut leaves homebound feeding unchanged');
+    }
+  }
+  assert.strictEqual(extraSeasons, 1737);
+  assert.strictEqual(leanExtraSeasons, 1737);
+  assert.strictEqual(emptyExtraSeasons, 1737);
+  assert.strictEqual(noCommittedCutVillages, 155);
+
+  const leftover = W.runBatch({ watchSignal: 'leftover' }, 1000, 0);
+  near(leftover.modes.future_only.supplyCut, 3594, 1e-7);
+  near(leftover.modes.future_only.needFedLostVsFixed, 2668.776190476193, 1e-6);
 });
 
-// 14. Fresh normal blocks preserve direction without calling them confidence intervals.
+// 18. Fresh normal blocks preserve direction without calling them confidence intervals.
 check('fresh normal blocks preserve the default direction', () => {
   [1001, 5001].forEach(start => {
     const b = W.runBatch({}, 200, start - 1);
