@@ -162,8 +162,10 @@ test('the figures on the page', () => {
   says(f(w.tell.roadless.unaware) + ' instead of ' + f(w.quiet.roadless.unaware));
   const all = C({ road: 1 }).ways; says(f(all.tell.unmet) + ' weeks, against ' + f(all.ask.unmet));
 
-  for (const k of M.WAYS.slice(1)) assert.ok(w.hold.unmet <= w[k].unmet);
-  says('here, ' + f(w.hold.unmet)); says('saving of ' + f(w.ask.unmet - w.hold.unmet) + ' weeks comes from ' + w.hold.pressed);
+  // 'kept' is the comparison row and is left out of the ranking, as the page says.
+  assert.ok(w.kept.unmet < w.hold.unmet);
+  for (const k of M.WAYS) if (k !== 'kept' && k !== 'hold') assert.ok(w.hold.unmet < w[k].unmet, k);
+  says('Leaving aside the comparison row, where nobody withdraws and ' + f(w.kept.unmet) + ' weeks go unmet, staying until replaced leaves the fewest unmet weeks at these settings, ' + f(w.hold.unmet)); says('saving of ' + f(w.ask.unmet - w.hold.unmet) + ' weeks comes from ' + w.hold.pressed);
   says('The other ' + (1000 - c.cannot - w.hold.pressed));
   assert.equal(w.hold.cannot.unmet, w.ask.cannot.unmet); says('Their ' + f(w.hold.cannot.unmet));
   const h0 = C({ cannot: 0 }).ways.hold; says(f(h0.unmet) + ' weeks and presses ' + h0.pressed);
