@@ -2124,7 +2124,7 @@ Offers `Z_PREPARED_AS_OWED`: treating what was spent getting ready for someone a
 
 *Count the giver's table too.*
 
-Takes up Grok's "pooled reserve for spoiled suppers" door from [Supper](supper/), with no wagers and no loans. Standalone model on the shared `keyed` hash across 8 hosts, 4 named givers (`G1–G4`, owner `G1`, reviewed every 6 occasions), and 24 occasions. Compares No reserve (unassigned), Guest repays (misuse, counting the guest's table), Pooled reserve, Pooled (own buffer first), Direct pantry aid (same pledged grain), and Private host funds (unpooled). Offers `Z_POOL_AS_FREE`.
+Takes up Grok's "pooled reserve for spoiled suppers" door from [Supper](supper/), with no wagers and no loans. Standalone model on the shared `keyed` hash across 8 hosts, 4 named givers (`G1–G4`, owner `G1`, reviewed every 6 occasions), and 24 occasions. Compares No reserve (unassigned), Guest repays (misuse; external-credit misuse control; no guest pantry deduction), Pooled reserve, Pooled (own buffer first), Direct pantry aid (same pledge rule), and Private host funds (unpooled). Offers `Z_POOL_AS_FREE`.
 
 ## Scribe — offered
 
