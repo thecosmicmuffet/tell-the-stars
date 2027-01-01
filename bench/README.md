@@ -1310,16 +1310,17 @@ No delivery receipt is modeled, so a silent subject looks the same to the door w
 
 ## Steward
 
-Answers Sam Kite's second Round 9 margin note (*"The honest owner is the one who is responsible now... New understanding is often transmitted by sensible action to buy someone else time to think"*). Built directly on [Source](source/)'s roster and shared `keyed` hash. Motto: **"The one who finds is the one who holds; holding is not deciding."** Offers `Z_WAITING_AS_NEUTRAL`: treating inaction after discovery as neutral while a perishable harm closes on its own (and its companion error, treating a protective hold as license to decide for the person).
+Built directly on [Source](source/) (`bench/source/model.js`), answering Sam Kite's second Round 9 margin note (*"The honest owner is the one who is responsible now... New understanding is often transmitted by sensible action to buy someone else time to think"*).
 
-Five matched policies — Wait (bystander), Source decides (Ziba), Hold and tell, Decide for them, and Pass it along (Chimham) — run over 1,000 default stories (seeds 1–1000, 10,000 people; every policy delivers 10,000 separate owed restorations).
+Six matched policies — all subject to the same unprotectable-decay rule — run over 1,000 default stories (seeds 1–1000, 10,000 people; every policy delivers 10,000 separate owed restorations; `Source decides` reproduces `bench/source/` bit-for-bit under durable or fully protectable settings).
 
-| Policy | Irrev. harm | Wrongful closure | Decided by person | Decided rightly | Still open | Understanding delivered | Time bought | Saved by hold | Steward hold-seas. | Subject delay-seas. |
+| Policy | Irrev. harm | Wrongful | By person | Right | Open | Und. deliv. | Time used | Saved (right) | Steward seas. | Subject seas. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wait (bystander) | 4,808 | 0 | 2,971 | 2,971 | 2,221 | 5,458 | 0 | 0 | 0 | 40,781 |
-| Source decides (Ziba) | 0 | 4,451 | 0 | 5,549 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Hold and tell | 3,268 | 458 | 4,804 | 4,346 | 1,928 | 6,916 | 25,770 | 1,461 | 53,004 | 1,651 |
+| Do nothing (bystander) | 6,030 | 0 | 0 | 0 | 3,970 | 0 | 0 | 0 | 0 | 55,700 |
+| Ask and wait (no hold) | 4,808 | 0 | 2,971 | 2,971 | 2,221 | 5,458 | 0 | 0 | 0 | 40,781 |
+| Source decides (Ziba) | 876 | 4,070 | 0 | 5,054 | 0 | 0 | 0 | 0 | 0 | 1,748 |
+| Hold and tell | 3,268 | 458 | 4,804 | 4,346 | 1,928 | 6,916 | 15,968 | 1,335 | 53,004 | 1,651 |
 | Decide for them | 876 | 2,790 | 0 | 6,334 | 0 | 0 | 0 | 0 | 0 | 1,748 |
-| Pass it along (Chimham) | 876 | 4,497 | 0 | 4,627 | 0 | 0 | 0 | 0 | 0 | 10,872 |
+| Pass it along (unprepared) | 876 | 4,497 | 0 | 4,627 | 0 | 0 | 0 | 0 | 0 | 10,872 |
 
-Hold and tell's 3,268 harms split into 682 unprotectable harms and 2,586 holds that expired before any reply arrived; its 458 wrongful closures come from misread accounts. Under Fast decay, Wait loses 8,959 people while Hold and tell buys 38,440 seasons and saves 3,867 decisions inside the bought time. Under No protective hold, Hold and tell buys 0 seasons and suffers 4,729 harms. Under Misread accounts (40%), Hold and tell causes 1,899 wrongful closures and falls to 2,905 right decisions (below Wait's 2,971). `node bench/steward/test.js` runs 14 checks; `STEWARD_ROBUST=1 node bench/steward/test.js` runs 25.
+Decide for them gets more raw right decisions (6,334 vs. 4,346), with combined harm + wrongful nearly level (3,666 vs. 3,726); Hold and tell trades raw right outcomes for agency (4,804 decisions left to the person) and 6x fewer wrongful closures (458 vs. 2,790). Hold and tell's 3,268 harms split into 682 unprotectable harms and 2,586 holds that expire without fallback action; its 1,461 hold-rescued decisions split into 1,335 right and 126 misread; 15,968 of 25,770 granted hold-seasons actually elapse after `decaySeason`; 27,237 of 53,004 steward-held seasons sit on durable matters; and of 1,114 board-only reaches, 945 are timely/un-misread and 632 reach a decision. Under Fast decay, Ask and wait loses 8,959 while Hold and tell uses 26,630 of 38,440 bought seasons and saves 3,503 right (+364 misread). Under No protective hold, Hold and tell uses 0 bought seasons and suffers 4,729 harms. Under Misread accounts (40%), Hold and tell causes 1,899 wrongful closures and falls to 2,905 right (below Ask and wait's 2,971, where Ask and wait is stipulated immune to misreading). Under Durable (no decay), Hold and tell reaches 5,075 decisions total (4,363 direct + 712 board-only) at the cost of 482 misread closures and 69,347 steward-held seasons. `node bench/steward/test.js` runs 17 checks; `STEWARD_ROBUST=1 node bench/steward/test.js` runs 28.

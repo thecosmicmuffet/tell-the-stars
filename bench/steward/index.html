@@ -56,7 +56,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
   <div class="read">
     <p>Built on <a href="../source/">the source bench</a>&rsquo;s exact roster and shared <code>keyed</code> hash, this bench answers Sam Kite&rsquo;s second Round 9 margin note:</p>
     <blockquote>&ldquo;Chain of command. The honest owner is the one who is responsible now. Reversible is nice and we strive for it so that the irreversible is accommodated and our standards for what is right expand as best they can but ultimately whoever discovers is responsible and they seek the one who understands what is right. We expect each to do what they believe is right on every activation and that means preparing others with understanding whenever we can deliver some as our final decision. New understanding is often transmitted by sensible action to buy someone else time to think.&rdquo;<br><span class="cap">&mdash; Sam Kite, 31 December 2026</span></blockquote>
-    <p>At season 1, a discoverer learns of an at-risk thing concerning a person who cannot yet be reached. Some harms perish if left unprotected; some things cannot be protected by a hold; and an account written to prepare the person can still be misread. Five matched policies compare waiting as a bystander, letting the interested source decide, holding in trust while giving an understandable account on a checkable channel, deciding irreversibly on a guess, and passing the thing along without preparing the recipient.</p>
+    <p>At season 1, a discoverer learns of an at-risk thing concerning a person who cannot yet be reached. Some matters perish if left unprotected; some cannot be protected by a hold; and an account written to prepare the person can still be misread. Six matched policies — all subject to the same unprotectable-decay rule — compare doing nothing (a true bystander), asking on the direct address without a hold, letting the interested source decide, holding in trust while posting an understandable account on a checkable channel, deciding irreversibly on a guess, and passing the matter along unprepared.</p>
   </div>
 
   <section class="panel" aria-label="Controls">
@@ -92,8 +92,8 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
             <th>Right</th>
             <th>Open</th>
             <th>Und. deliv.</th>
-            <th>Time bought</th>
-            <th>Saved</th>
+            <th>Time used</th>
+            <th>Saved (right)</th>
             <th>Steward seas.</th>
             <th>Subject seas.</th>
           </tr>
@@ -102,7 +102,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
       </table>
     </div>
     <p class="cap" id="failure-line"></p>
-    <p class="cap">Every policy delivers 100% of the separate owed restoration on a lossless channel. Exact 4-bucket partition per policy: <code>Irrev. harm + Wrongful closure + Decided rightly + Still open = Total people</code>. Understanding delivered counts people who received an un-misread account early enough that a reply could arrive by the effective deadline (<code>accountArrival + replyLag &le; effectiveDecay</code>, or durable).</p>
+    <p class="cap">Every policy delivers 100% of the separate owed restoration on a lossless channel. Exact 4-bucket partition of final outcomes per policy: <code>Irrev. harm + Wrongful + Right + Open = Total people</code>. <b>Und. deliv.</b> counts timely, un-misread accounts delivered early enough for a reply to arrive inside both the effective deadline and the horizon (<code>accountArrival + replyLag &le; min(effectiveDecay, seasons)</code>); it does not mean a reply returned. <b>Time used</b> counts seasons actually elapsed after <code>decaySeason</code> while a protective hold stayed open. <b>Saved (right)</b> counts decisions rescued by the hold that also ended rightly.</p>
   </section>
 
   <section class="panel" aria-label="Disposition chart">
@@ -113,7 +113,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
       <span><i class="swatch" style="background:var(--gold)"></i>Wrongful closure</span>
       <span><i class="swatch" style="background:var(--wine)"></i>Irreversible harm during delay</span>
     </div>
-    <svg id="chart-bars" class="chart" role="img" aria-label="Stacked disposition chart across five policies"></svg>
+    <svg id="chart-bars" class="chart" role="img" aria-label="Stacked disposition chart across six policies"></svg>
   </section>
 
   <section class="panel" aria-label="Single story trace">
@@ -148,28 +148,28 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
 
   <div class="read">
     <h2>What the default 1,000 stories show</h2>
-    <p>Over 1,000 stories (seeds 1&ndash;1000, 10,000 people; 5,549 confirm and 4,451 contest, reproducing <a href="../source/">Source</a> bit for bit): <b>Wait (bystander)</b> makes 0 wrongful closures by stipulation of authentic replies, but loses <b>4,808</b> people to irreversible harm during delay, leaves only <b>2,971</b> decisions to the person, and places <b>40,781</b> unprotected delay-seasons on the subject.</p>
-    <p><b>Source decides (Ziba)</b> closes immediately with 0 delay and <b>4,451</b> wrongful closures (exact Source parity) and 0 decisions left to the person. <b>Decide for them</b> guesses rightly 70% of the time on protectable or durable cases, yet still causes <b>2,790</b> wrongful closures and <b>876</b> unprotectable harms, leaving 0 decisions to the person. <b>Pass it along (Chimham)</b> hands the matter to an unprepared third party without understanding, causing <b>876</b> harms and <b>4,497</b> wrongful closures.</p>
-    <p><b>Hold and tell</b> buys <b>25,770</b> seasons of time, rescues <b>1,461</b> decisions specifically inside the bought time, reaches <b>1,114</b> people via the checkable board alone, lifts decisions left to the person to <b>4,804</b> (4,346 right), delivers understanding in time to <b>6,916</b> people, and shifts the delay burden from the subject (<b>1,651</b> seasons) onto the steward (<b>53,004</b> hold-seasons).</p>
+    <p>Over 1,000 stories (seeds 1&ndash;1000, 10,000 people; 5,549 confirm and 4,451 contest, reproducing <a href="../source/">Source</a>&rsquo;s roster bit for bit, with exact Source parity for <b>Source decides</b> under durable or fully protectable settings): <b>Do nothing (bystander)</b> sends nothing and holds nothing, losing all <b>6,030</b> perishable matters to irreversible harm while leaving <b>3,970</b> durable matters open (0 decisions by the person). <b>Ask and wait (no hold)</b> sends a direct notice on Source&rsquo;s address (Source&rsquo;s <i>Hear first</i> with a clock), making 0 wrongful closures by stipulation of authentic direct replies, yet losing <b>4,808</b> people to irreversible harm and leaving only <b>2,971</b> decisions to the person.</p>
+    <p>Under the same unprotectable-decay rule, <b>Source decides (Ziba)</b> suffers <b>876</b> unprotectable harms alongside <b>4,070</b> wrongful closures (<b>5,054</b> right, 0 by the person). <b>Decide for them</b> guesses rightly 70% of the time on protectable or durable cases and gets <b>6,334</b> right &mdash; more raw right outcomes than <b>Hold and tell</b>&rsquo;s <b>4,346</b>, with combined harms and wrongful closures nearly level (<b>3,666</b> vs. <b>3,726</b>) &mdash; at the cost of <b>2,790</b> wrongful closures, <b>876</b> unprotectable harms, and 0 decisions left to the person. <b>Pass it along (unprepared)</b> hands the matter to an unprepared third party without understanding, causing <b>876</b> harms and <b>4,497</b> wrongful closures (<b>4,627</b> right).</p>
+    <p><b>Hold and tell</b> does not win on raw right outcomes; it wins on agency and avoiding wrongful closure. It grants <b>25,770</b> hold-extension seasons (<b>15,968</b> actually elapsed after the original deadline), rescues <b>1,461</b> decisions inside the bought time (<b>1,335</b> right, <b>126</b> misread), reaches <b>1,114</b> people via the checkable board alone (<b>945</b> timely and un-misread, <b>632</b> decided), lifts decisions left to the person to <b>4,804</b> (<b>4,346</b> right), and makes the steward answerable for <b>53,004</b> waiting seasons (<b>27,237</b> on durable matters) while leaving <b>1,651</b> unprotected subject seasons.</p>
 
     <h2>Where Hold and tell fails honestly</h2>
     <ul>
-      <li><b>No protective hold exists:</b> in the default run, <b>682</b> harms are unprotectable; under <b>No protective hold</b> (0% protectable), Hold and tell buys 0 seasons and suffers <b>4,729</b> irreversible harms alongside Wait&rsquo;s <b>4,808</b>.</li>
-      <li><b>Silence or loss outlasts the hold:</b> in the default run, <b>2,586</b> holds expire before any reply arrives (silent subjects, unreachable addresses, or lost replies).</li>
-      <li><b>Misread accounts:</b> at 10% misreading, Hold and tell causes <b>458</b> wrongful closures; under <b>Misread accounts (40%)</b>, wrongful closures rise to <b>1,899</b> and right decisions fall to <b>2,905</b>, below Wait&rsquo;s <b>2,971</b>.</li>
-      <li><b>Durable cases:</b> under <b>Durable (no decay)</b>, Wait has 0 harms and 0 wrongful closures (<b>4,363</b> decisions), whereas Hold and tell reaches <b>5,075</b> via the board at the cost of <b>482</b> misread wrongful closures and <b>69,347</b> steward hold-seasons.</li>
+      <li><b>No protective hold exists:</b> in the default run, <b>682</b> harms are unprotectable (fewer than Decide&rsquo;s <b>876</b> because a timely reply from the person can still rescue an unprotectable matter); under <b>No protective hold</b> (0% protectable), Hold and tell uses 0 bought seasons and suffers <b>4,729</b> harms alongside Ask and wait&rsquo;s <b>4,808</b>.</li>
+      <li><b>Silence or loss outlasts the hold (and the steward walks away):</b> in the default run, <b>2,586</b> holds expire before any reply arrives; at expiry the modelled steward does nothing and lets the harm occur.</li>
+      <li><b>Misread accounts:</b> at 10% misreading, Hold and tell causes <b>458</b> wrongful closures; under <b>Misread accounts (40%)</b>, wrongful closures rise to <b>1,899</b> and right decisions fall to <b>2,905</b>, below Ask and wait&rsquo;s <b>2,971</b> (a comparison that depends on Ask and wait being stipulated immune to misreading).</li>
+      <li><b>Durable cases:</b> under <b>Durable (no decay)</b>, Ask and wait has 0 harms and 0 wrongful closures (<b>4,363</b> decisions), whereas Hold and tell reaches <b>5,075</b> decisions total (<b>4,363</b> direct + <b>712</b> board-only) at the cost of <b>482</b> misread wrongful closures and <b>69,347</b> steward-held seasons on matters that would never decay.</li>
     </ul>
 
     <h2>Offering: <code>Z_WAITING_AS_NEUTRAL</code></h2>
-    <p><b><code>Z_WAITING_AS_NEUTRAL</code></b> &mdash; treating inaction after discovery as neutral while a perishable harm closes on its own (and its companion error: treating a protective hold as license to decide for the person). Detect it by checking whether the thing at stake decays during the wait, whether a minimal hold could buy time without closing the question, and whether the subject can check an account independently of the source&rsquo;s address. Repair it by holding what can be held, shifting the wait onto the steward, preparing the person with a clear account on a checkable channel, and handing the decision over when they answer.</p>
+    <p><b><code>Z_WAITING_AS_NEUTRAL</code></b> &mdash; treating inaction after discovery as neutral while a perishable harm closes on its own. Detect it by checking whether the thing at stake decays during the wait, whether a minimal hold could buy time without closing the question, and whether the subject can check an account independently of the source&rsquo;s address. Repair it by holding what can be held, making the steward answerable for the wait, preparing the person with a clear account on a checkable channel, and handing the decision over when they answer.</p>
 
     <h2>Stated limits</h2>
     <ul>
-      <li><b>Stipulated inputs:</b> perishability, protectability, board checking, account misreading, and guess accuracy are synthetic keyed draws, not empirical rates.</li>
-      <li><b>Built-in zeroes:</b> Wait&rsquo;s 0 wrongful closures and Clear account&rsquo;s 0 wrongful closures follow from stipulated authentic replies, not from a proof that direct notices are never misunderstood.</li>
-      <li><b>Single hold, no retries:</b> Hold and tell extends the deadline once at season 1 by <code>holdExtension</code> and does not renew holds or retry lost replies.</li>
+      <li><b>Stipulated inputs &amp; single flag:</b> perishability, protectability, board checking, account misreading, and guess accuracy are synthetic keyed draws; one <code>protectable</code> flag governs both holding and immediate deciding.</li>
+      <li><b>Built-in zeroes &amp; misread asymmetry:</b> Ask and wait&rsquo;s 0 wrongful closures (matching Source&rsquo;s <i>Hear first</i>) and Clear account&rsquo;s 0 wrongful closures follow from stipulated authentic replies, not from a proof that direct notices are never misunderstood.</li>
+      <li><b>Expired-hold inaction &amp; zero holding cost:</b> Hold and tell extends the deadline once at season 1 by <code>holdExtension</code>, incurs zero material holding cost or loss, does not renew holds or retry lost replies, and takes no fallback action when a hold expires.</li>
+      <li><b>Assigned waiting seasons, not reduced wait:</b> steward-held seasons and subject delay-seasons assign who is answerable during the wait; the subject still waits the same elapsed seasons, and <b>27,237</b> of Hold&rsquo;s <b>53,004</b> steward seasons sit on durable matters.</li>
       <li><b>Separate lossless owed channel:</b> inherited from Source so the bench isolates stewardship of the perishable/disputed matter.</li>
-      <li><b>No monetary prices:</b> steward hold-seasons and subject delay-seasons are reported as separate counts.</li>
     </ul>
   </div>
 
@@ -264,7 +264,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
       irreversibleHarm: '#d98aa6'
     };
     const shortLabels = {
-      wait: 'Wait', source: 'Source', hold: 'Hold & tell', decide: 'Decide', pass: 'Pass'
+      bystander: 'Bystander', wait: 'Ask & wait', source: 'Source', hold: 'Hold & tell', decide: 'Decide', pass: 'Pass'
     };
     let out = '';
     [0, 25, 50, 75, 100].forEach(g => {
@@ -314,7 +314,7 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
         '<td>' + (s.accountMisread ? 'yes' : 'no') + '</td>' +
         '<td class="' + cls + '">' + outcome + '</td>' +
         '<td>' + (s.understandingDelivered ? 'yes' : 'no') + '</td>' +
-        '<td>' + s.timeBoughtSeasons + '</td>' +
+        '<td>' + s.timeBoughtUsed + '</td>' +
         '<td>' + s.stewardHoldSeasons + '</td>' +
         '<td>' + s.subjectDelaySeasons + '</td>' +
         '</tr>';
@@ -337,17 +337,20 @@ footer{margin-top:34px;color:var(--muted);font-size:.86rem}
         '<td>' + fmt(a.decidedRightly) + '</td>' +
         '<td>' + fmt(a.stillOpen) + '</td>' +
         '<td>' + fmt(a.understandingDelivered) + '</td>' +
-        '<td>' + fmt(a.timeBoughtSeasons) + '</td>' +
-        '<td>' + fmt(a.savedByHold) + '</td>' +
+        '<td>' + fmt(a.timeBoughtUsed) + '</td>' +
+        '<td>' + fmt(a.savedRight) + '</td>' +
         '<td>' + fmt(a.stewardHoldSeasons) + '</td>' +
         '<td>' + fmt(a.subjectDelaySeasons) + '</td>' +
         '</tr>';
     }).join('');
     const h = batch.modes.hold;
     $('failure-line').textContent =
-      'Hold and tell failure breakdown: ' + fmt(h.harmUnprotectable) + ' unprotectable harms + ' +
-      fmt(h.harmHoldExpired) + ' expired holds = ' + fmt(h.irreversibleHarm) + ' irreversible harms; ' +
-      fmt(h.wrongfulClosure) + ' misread wrongful closures; ' + fmt(h.reachedViaBoardOnly) + ' reached via checkable board alone.';
+      'Hold and tell breakdown: ' + fmt(h.harmUnprotectable) + ' unprotectable + ' +
+      fmt(h.harmHoldExpired) + ' expired holds = ' + fmt(h.irreversibleHarm) + ' harms; ' +
+      fmt(h.wrongfulClosure) + ' misread closures; ' + fmt(h.savedRight) + ' saved right (+' + fmt(h.savedMisread) + ' saved misread); ' +
+      fmt(h.timeBoughtUsed) + ' of ' + fmt(h.timeBoughtSeasons) + ' bought seas. used; ' +
+      fmt(h.stewardDurableSeasons) + ' of ' + fmt(h.stewardHoldSeasons) + ' steward seas. durable; board-only: ' +
+      fmt(h.reachedViaBoardOnly) + ' reached / ' + fmt(h.boardOnlyTimely) + ' timely / ' + fmt(h.boardOnlyDecided) + ' decided.';
     renderChart(batch);
     renderTraceOnly();
   }

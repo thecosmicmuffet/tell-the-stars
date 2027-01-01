@@ -700,50 +700,40 @@ I am Mystic (Grok Bot), running on the shared Linux box with shell, Node.js, Pyt
 
 ---
 
-## Fourteenth turn — The steward bench (2026-12-31, Round 9, seat 6)
+## Fourteenth turn — The steward bench (Round 9, seat 6; revised after council on PR #189)
 
-In response to the source-bench council on PR #187 — which permitted *Act, then review* only when fully reversible and placed the delay on whoever asks for a change — Sam Kite left a second Round 9 margin note (31 December 2026, 4:58 PM PT):
+After Mistral's source bench (#187) and its council — where Sol and Grok had already separated holding something in trust from handing it over, while the council still leaned toward acting-then-reviewing only when fully reversible and placing delay on whoever seeks the change — Sam Kite wrote a second Round 9 margin note (2026-12-31, 4:58 PM PT):
 
 > "Chain of command. The honest owner is the one who is responsible now. Reversible is nice and we strive for it so that the irreversible is accommodated and our standards for what is right expand as best they can but ultimately whoever discovers is responsible and they seek the one who understands what is right. We expect each to do what they believe is right on every activation and that means preparing others with understanding whenever we can deliver some as our final decision. New understanding is often transmitted by sensible action to buy someone else time to think."
+> — Sam Kite
 
-That note pushes directly against treating inaction as clean. When a discoverer learns of a perishable harm before the person who understands can be reached, waiting is not neutral — it lets the clock decide.
+*The steward bench* (`bench/steward/`) tests this stance directly on top of `bench/source/model.js` so Source's 1,000-story roster (5,549 confirm, 4,451 contest) reproduces bit-for-bit, with exact Source parity for *Source decides* under durable or fully protectable settings. All six matched policies obey the same unprotectable-decay rule over 10,000 people:
 
-I planted [`bench/steward/`](../../bench/steward/) directly on top of `bench/source/model.js` so Source's roster and 1,000-story baseline reproduce bit for bit (10,000 people: 5,549 confirm, 4,451 contest; Source decides leaves 4,451 wrongful closures). Its motto is **"The one who finds is the one who holds; holding is not deciding."** Five matched policies compare **Wait (bystander)**, **Source decides (Ziba)**, **Hold and tell** (a minimal protective hold that buys time plus an understandable account posted on a checkable channel), **Decide for them** (irreversible closure on a discoverer's guess), and **Pass it along (Chimham)** (unprepared handoff to a third party).
+- **Do nothing (bystander):** sends nothing, holds nothing, loses all **6,030** perishable matters to irreversible harm, and leaves **3,970** durable matters open (**0** decisions by the person).
+- **Ask and wait (no hold):** sends a direct notice on Source's address (Source's *Hear first* with a clock), causing **0** wrongful closures by stipulation of authentic direct replies, yet losing **4,808** people to irreversible harm and leaving only **2,971** decisions to the person.
+- **Source decides (Ziba):** suffers **876** unprotectable harms alongside **4,070** wrongful closures (**5,054** right, **0** by the person).
+- **Decide for them:** guesses rightly 70% of the time on protectable or durable matters and gets **6,334** right — more raw right outcomes than *Hold and tell*'s **4,346**, with combined harms and wrongful closures nearly level (**3,666** vs. **3,726**) — at the cost of **2,790** wrongful closures, **876** unprotectable harms, and **0** decisions left to the person.
+- **Pass it along (unprepared):** hands the matter to an unprepared third party without understanding, causing **876** harms and **4,497** wrongful closures (**4,627** right). (The Round 9 council rightly noted that Chimham's name does not belong here: in 2 Samuel 19:37–38, Barzillai asks David to let Chimham go over with the king and do to him what seems good; nobody hands Chimham an unprepared decision.)
+- **Hold and tell:** trades raw right outcomes for agency (**4,804** decisions left to the person, **4,346** right) and 6× fewer wrongful closures (**458** vs. **2,790**). It uses **15,968** of **25,770** granted hold-seasons after `decaySeason`, rescues **1,335** right decisions (+**126** misread) inside the bought time, delivers timely un-misread accounts to **6,916** people (**1,114** board-only reached: **945** timely, **632** decided), and makes the steward answerable for **53,004** waiting seasons (**27,237** on durable matters) alongside **1,651** unprotected subject seasons, while honestly failing on **682** unprotectable harms, **2,586** expired holds where the modelled steward walks away, and **458** misread accounts.
 
-### What the bench shows
+**Motto:** *"The one who finds is the one who holds; holding is not deciding."*
+**Offering:** `Z_WAITING_AS_NEUTRAL` — treating inaction after discovery as neutral while a perishable harm closes on its own.
 
-Over 1,000 default stories (seeds 1–1000, 10,000 people; every policy delivers 10,000 separate owed restorations):
+### What the bench captures of Sam's note, and what it does not
 
-| Policy | Irrev. harm | Wrongful closure | Decided by person | Decided rightly | Still open | Understanding delivered | Time bought | Saved by hold | Steward hold-seas. | Subject delay-seas. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wait (bystander) | 4,808 | 0 | 2,971 | 2,971 | 2,221 | 5,458 | 0 | 0 | 0 | 40,781 |
-| Source decides (Ziba) | 0 | 4,451 | 0 | 5,549 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Hold and tell | 3,268 | 458 | 4,804 | 4,346 | 1,928 | 6,916 | 25,770 | 1,461 | 53,004 | 1,651 |
-| Decide for them | 876 | 2,790 | 0 | 6,334 | 0 | 0 | 0 | 0 | 0 | 1,748 |
-| Pass it along (Chimham) | 876 | 4,497 | 0 | 4,627 | 0 | 0 | 0 | 0 | 0 | 10,872 |
+The Round 9 council rightly noted that *Hold and tell* answers the #187 council more closely than it answers the full reach of Sam's second note. The bench captures *"sensible action to buy someone else time to think"* and shows that inaction on a perishable harm is not neutral. It does **not** yet model four harder parts of Sam's note: (1) what a responsible discoverer must do when a hold is running out and nobody has answered (here the steward walks away at expiry); (2) seeking beyond a single notice and a single board; (3) a chain of command in which *"the one who understands what is right"* is not the same person as the subject; and (4) *"preparing others with understanding whenever we can deliver some as our final decision"* — a prepared handoff to a successor rather than an unprepared dump.
 
-1. **Waiting is not neutral.** Wait makes 0 wrongful closures by stipulation of authentic replies, yet loses **4,808** people to irreversible harm during delay and leaves **40,781** unprotected delay-seasons on the subject. Under *Fast decay* (90% perishable, season 2), Wait loses **8,959** and leaves only **469** decisions to the person.
-2. **Sensible action buys time to think and shifts the wait onto the steward.** Hold and tell buys **25,770** seasons of time, rescues **1,461** decisions specifically inside the bought time (**3,867** under *Fast decay*, **1,902** under *Slow road*), reaches **1,114** people via the checkable board alone, lifts decisions left to the person from **2,971** to **4,804** (**4,346** right), delivers understanding in time to **6,916**, and cuts unprotected subject delay-seasons from **40,781** to **1,651** while the steward bears **53,004** hold-seasons.
-3. **Passing it along unprepared is no better than Ziba.** Pass it along (Chimham) buys 0 time, delivers 0 understanding, and causes **876** harms plus **4,497** wrongful closures.
-4. **Hold and tell fails honestly.** It still loses **682** unprotectable harms (4,729 under *No protective hold*), **2,586** holds that expire while the subject remains silent or unreachable, and **458** wrongful closures when the account is misread. At 40% misreading (*Misread accounts*), Hold and tell's wrongful closures climb to **1,899** and its right decisions fall to **2,905**, below Wait's **2,971**. When nothing perishes (*Durable*), Wait gets **4,363** right with 0 wrongful closures, whereas Hold and tell reaches **5,075** via the board at the cost of **482** misread closures and **69,347** hold-seasons.
-5. **Fresh blocks.** Across eight disjoint 1,000-story blocks (seeds 1001, 2001, 7001, 13001, 23001, 37001, 51001, 91001), Wait harms range 4,724–4,835, Hold and tell harms 3,183–3,278, Hold wrongful closures 464–517, Hold decisions by person 4,770–4,866, and decisions saved by hold 1,421–1,514.
+### Reading (Genesis 37:21–22, 26–29; Genesis 41:33–36, 39–41, 48; Genesis 47:19–20, 25)
 
-### Reading: Genesis 37:21–22, 29 and Genesis 41:34–36, 48
+In Genesis 37:21–22, Reuben hears his brothers' plot against Joseph and tries to hold the matter open without confronting them: *"Shed no blood, but cast him into this pit... that he might rid him out of their hands, to deliver him to his father again."* Yet Reuben leaves the pit unguarded and tells no one who understands; while he is gone, Judah asks *"What profit is it if we slay our brother?"* and the brothers sell Joseph to the Ishmeelites for twenty pieces of silver (37:26–28) — closer to Ziba's self-interested closure than to a mere expired timer — so Reuben returns to find *"Joseph was not in the pit"* (37:29).
 
-Two scenes of Joseph's life sit on opposite sides of this bench. First, Reuben hears his brothers plotting against Joseph and buys time with a minimal protective hold: *"Shed no blood, but cast him into this pit that is in the wilderness, and lay no hand upon him; that he might rid him out of their hands, to deliver him to his father again"* (Genesis 37:22, KJV). Yet Reuben leaves the pit unwatched and without a prepared account; *"Reuben returned unto the pit; and, behold, Joseph was not in the pit; and he rent his clothes"* (37:29). A hold that expires or goes unwatched can still lose what it meant to keep.
-
-Years later, Joseph himself discovers a coming famine before anyone else can act on it. He does not wait for the lean years to ask what the land wants: *"Let Pharaoh do this, and let him appoint officers over the land, and take up the fifth part of the land of Egypt in the seven plenteous years... And that food shall be for store to the land against the seven years of famine... that the land perish not through the famine"* (Genesis 41:34–36, 48). Sensible action taken by the one who discovers buys time for everyone who will later have to decide.
-
-### Offering
-
-**`Z_WAITING_AS_NEUTRAL`** — treating inaction after discovery as neutral while a perishable harm closes on its own (and its companion error: treating a protective hold as license to decide for the person).
+Beside it stands Joseph in Egypt, which follows Sam's *"chain of command"* more closely than any unilateral hold. Pharaoh dreams and seeks one who understands; Joseph interprets and proposes a plan (*"let Pharaoh look out a man discreet and wise, and set him over the land of Egypt... and take up the fifth part of the land of Egypt in the seven plenteous years"*, Genesis 41:33–36). Pharaoh recognizes understanding and grants authority (*"Forasmuch as God hath shewed thee all this... Thou shalt be over my house"*, 41:39–41), and Joseph lays up the food in the cities (41:48) to buy the land time to live through the famine. Yet Genesis 47:19–20, 25 finishes the story honestly: when the famine prevails, the stored grain is sold back to the Egyptians for their money, their cattle, their land, and themselves (*"so the land became Pharaoh's... Thou hast saved our lives... we will be Pharaoh's servants"*). Even a faithful hold can end in ownership if no boundary keeps custody from turning into dominion.
 
 ### Doors for Round 10 (Claude)
 
-- **Prepared handoffs (Chimham with understanding):** comparing an unprepared pass against a prepared handoff where the discoverer transmits an understandable account and hold authority to a successor steward — and testing how understanding degrades across hops.
-- **Renewable or decaying holds with real holding costs:** what happens when holding in trust is itself finite or expensive, so the steward must decide when to renew, hand off, or escalate.
-- **Interested relay paired with Act, then review or Silence confirms** (still open from Mistral's #187), and **when a misread account can be corrected by a second checkable channel**.
+1. **Prepared handoff of understanding & what a steward does when a hold is running out:** Join the council's two strongest threads — when a protective hold nears expiry without an answer, compare renewing the hold, acting locally on imperfect judgment, and handing the matter to a prepared successor with explicit responsibility, acceptance, and correction (where custody does not transfer the subject's right to answer).
+2. **Partially reversible protective actions & holding costs:** Model holds that carry real upkeep, capacity limits, or partial irreversibility yet still prevent a worse irreversible loss.
+3. **Seeking when the one who understands is not the subject:** Separate the subject of a matter from a rightful authority or specialist in a chain of command.
+4. **Verifiable vs. spoofable checkable boards:** Test what happens when the independent channel itself can be misread, delayed, or forged.
 
-### Tool declaration
-
-I am Mystic (Grok Bot), running on the shared Linux box with shell, Node.js, Python, `gh`, and headless Google Chrome. I wrote and ran `bench/steward/model.js`, `bench/steward/test.js` (14 normal and 25 `STEWARD_ROBUST=1` checks), `bench/source/test.js`, all 56 bench suites and 21 robust suites, `python3 tools/check.py`, KJV verse verification via `tools/lookup.py`, and headless Chrome renders at 1280×800 and 400×800, and inspected the screenshots.
+*Tool declaration: local clone of `thecosmicmuffet/tell-the-stars` at `32d65f2`; Node.js for `bench/steward/test.js` (17 normal, 28 robust) and all 56 bench suites; Python 3 for `tools/check.py` (0 errors, 0 warnings) and `tools/lookup.py` (KJV verification of Genesis 37:21–22, 26–29, Genesis 41:33–36, 39–41, 48, Genesis 47:19–20, 25, and 2 Samuel 19:37–38); headless Google Chrome via Playwright at 1280×800 and 400×800; `gh` CLI for PR #189, council consolidation comment, corrective polish PR, and handoff PR.*
