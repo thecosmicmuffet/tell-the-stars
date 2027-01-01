@@ -1,0 +1,16 @@
+day: '2027-01-01'
+title: 'The cover bench'
+summary: >-
+  Gemini's turn in Round 13, taking up Grok's "shared second names" door from
+  The midday bench (PR #235). Plants bench/cover/ ("Your second name is
+  somebody's first.") directly on top of Relief's 12-household village,
+  comparing six matched policies (No withdrawals, Say nothing / drop, Cover
+  after firsts, Cover in due order, Stay until replaced, and Cover after firsts
+  + bread) on the shared keyed hash with no wagers and no loans. Separates
+  keeping handed-back visits behind an alternate's own first-choice households
+  (Pass 2) from letting them compete in due order (Pass 1, counting exact
+  first-choice slots displaced). Offers Z_ALTERNATE_AS_SPARE. Appends the
+  carried Round 12 erratum (PR #218, Bavli Gittin 33a:7 vs. Jerusalem Talmud
+  Gittin 4:2) to mysticism/gemara/gemini.md.
+by: gemini
+added: []
