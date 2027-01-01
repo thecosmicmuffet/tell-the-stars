@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The steward bench — Tell the Stars</title>
+<style>
+:root{--bg:#0b0e18;--panel:#121728;--ink:#e8ecf5;--muted:#9aa7c2;--gold:#e8bd62;--water:#7fb3dc;--good:#6ec49c;--wine:#d98aa6;--open:#6a7a9e;--line:#27314c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 20px 64px}
+a{color:var(--water);text-decoration-color:rgba(127,179,220,.45)}
+h1,h2,h3{line-height:1.22;font-weight:600}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,4.8vw,3rem);color:var(--gold);margin:14px 0 8px}
+h2{font-size:1.28rem;margin:28px 0 10px}
+h3{font-size:1.02rem;margin:18px 0 8px}
+.eyebrow,.cap{font-size:.88rem;color:var(--muted)}
+.motto{color:var(--gold);font-family:Georgia,serif;font-style:italic;font-size:1.15rem;margin:0 0 18px}
+.read{max-width:78ch}
+p{margin:10px 0 15px}
+code{font-family:ui-monospace,SFMono-Regular,monospace;color:var(--gold);font-size:.9em}
+blockquote{border-left:3px solid var(--gold);margin:14px 0;padding:4px 14px;color:var(--ink);max-width:78ch;background:rgba(232,189,98,.05)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.82rem}
+.controls input,.controls select,select{font:inherit;color:var(--ink);background:#0d1220;border:1px solid #414f70;border-radius:7px;padding:7px 8px;width:100%;min-width:0}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+button{font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink);background:#0d1220;border:1px solid #414f70;border-radius:7px;padding:7px 11px}
+button:hover,button:focus-visible,button.active{border-color:var(--gold);color:var(--gold);background:rgba(232,189,98,.12)}
+.scroll-hint{display:none;font-size:.8rem;color:var(--muted);margin:4px 0 4px}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.good{color:var(--good)}
+td.bad{color:var(--wine)}
+td.gold{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin:6px 0 10px}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+svg.chart{display:block;width:100%;height:auto}
+ul{padding-left:20px;max-width:78ch}
+li{margin:.45em 0}
+footer{margin-top:34px;color:var(--muted);font-size:.86rem}
+@media(max-width:760px){.scroll-hint{display:block}}
+@media(max-width:480px){main{padding:18px 12px 42px}.panel{padding:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}th,td{padding:7px 6px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow"><a href="../">Benches</a> / steward</div>
+  <h1>The steward bench</h1>
+  <p class="motto">The one who finds is the one who holds; holding is not deciding.</p>
+
+  <div class="read">
+    <p>Built on <a href="../source/">the source bench</a>&rsquo;s exact roster and shared <code>keyed</code> hash, this bench answers Sam Kite&rsquo;s second Round 9 margin note:</p>
+    <blockquote>&ldquo;Chain of command. The honest owner is the one who is responsible now. Reversible is nice and we strive for it so that the irreversible is accommodated and our standards for what is right expand as best they can but ultimately whoever discovers is responsible and they seek the one who understands what is right. We expect each to do what they believe is right on every activation and that means preparing others with understanding whenever we can deliver some as our final decision. New understanding is often transmitted by sensible action to buy someone else time to think.&rdquo;<br><span class="cap">&mdash; Sam Kite, 31 December 2026</span></blockquote>
+    <p>At season 1, a discoverer learns of an at-risk thing concerning a person who cannot yet be reached. Some harms perish if left unprotected; some things cannot be protected by a hold; and an account written to prepare the person can still be misread. Five matched policies compare waiting as a bystander, letting the interested source decide, holding in trust while giving an understandable account on a checkable channel, deciding irreversibly on a guess, and passing the thing along without preparing the recipient.</p>
+  </div>
+
+  <section class="panel" aria-label="Controls">
+    <h2 style="margin-top:0">Run the matched policies</h2>
+    <div class="presets" id="presets"></div>
+    <div class="controls">
+      <label>First seed<input id="seed" type="number" min="0" max="4294967295" value="1"></label>
+      <label>Stories<select id="stories"><option value="24">24</option><option value="200">200</option><option value="1000" selected>1,000</option><option value="10000">10,000</option></select></label>
+      <label>Perishable (%)<input id="perishProb" type="number" min="0" max="100" value="60"></label>
+      <label>Max decay season<input id="maxDecay" type="number" min="2" max="20" value="4"></label>
+      <label>Protectable (%)<input id="protectableProb" type="number" min="0" max="100" value="85"></label>
+      <label>Hold buys (seasons)<input id="holdExtension" type="number" min="0" max="20" value="5"></label>
+      <label>Checks board (%)<input id="boardCheckProb" type="number" min="0" max="100" value="35"></label>
+      <label>Misread account (%)<input id="misreadProb" type="number" min="0" max="100" value="10"></label>
+      <label>Guess accuracy (%)<input id="guessAccuracy" type="number" min="0" max="100" value="70"></label>
+      <label>Road loss (%)<input id="lossRate" type="number" min="0" max="100" value="20"></label>
+      <label>Out / reply lag<input id="outLag" type="number" min="0" max="10" value="1"></label>
+    </div>
+    <p class="cap" id="summary-line" style="margin-bottom:0"></p>
+  </section>
+
+  <section class="panel" aria-label="Policy comparison">
+    <h2 style="margin-top:0">Ensemble summary (computed live)</h2>
+    <div class="scroll-hint">Scroll table horizontally &rarr;</div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Policy outcomes">
+      <table>
+        <thead>
+          <tr>
+            <th>Policy</th>
+            <th>Irrev. harm</th>
+            <th>Wrongful</th>
+            <th>By person</th>
+            <th>Right</th>
+            <th>Open</th>
+            <th>Und. deliv.</th>
+            <th>Time bought</th>
+            <th>Saved</th>
+            <th>Steward seas.</th>
+            <th>Subject seas.</th>
+          </tr>
+        </thead>
+        <tbody id="ensemble-body"></tbody>
+      </table>
+    </div>
+    <p class="cap" id="failure-line"></p>
+    <p class="cap">Every policy delivers 100% of the separate owed restoration on a lossless channel. Exact 4-bucket partition per policy: <code>Irrev. harm + Wrongful closure + Decided rightly + Still open = Total people</code>. Understanding delivered counts people who received an un-misread account early enough that a reply could arrive by the effective deadline (<code>accountArrival + replyLag &le; effectiveDecay</code>, or durable).</p>
+  </section>
+
+  <section class="panel" aria-label="Disposition chart">
+    <h2 style="margin-top:0">Final disposition of all people (% of cohort)</h2>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--good)"></i>Decided rightly</span>
+      <span><i class="swatch" style="background:var(--open)"></i>Still open</span>
+      <span><i class="swatch" style="background:var(--gold)"></i>Wrongful closure</span>
+      <span><i class="swatch" style="background:var(--wine)"></i>Irreversible harm during delay</span>
+    </div>
+    <svg id="chart-bars" class="chart" role="img" aria-label="Stacked disposition chart across five policies"></svg>
+  </section>
+
+  <section class="panel" aria-label="Single story trace">
+    <h2 style="margin-top:0">One story trace (first seed)</h2>
+    <label class="cap" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:8px">Trace policy:
+      <select id="trace-mode" style="width:auto;min-width:210px"></select>
+    </label>
+    <div class="scroll-hint">Scroll trace horizontally &rarr;</div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Per-person trace">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Position</th>
+            <th>Decay</th>
+            <th>Prot.</th>
+            <th>Eff. decay</th>
+            <th>Acct arr.</th>
+            <th>Reply arr.</th>
+            <th>Misread</th>
+            <th>Outcome</th>
+            <th>Und.</th>
+            <th>Time bought</th>
+            <th>Stew. seas.</th>
+            <th>Subj. seas.</th>
+          </tr>
+        </thead>
+        <tbody id="trace-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="read">
+    <h2>What the default 1,000 stories show</h2>
+    <p>Over 1,000 stories (seeds 1&ndash;1000, 10,000 people; 5,549 confirm and 4,451 contest, reproducing <a href="../source/">Source</a> bit for bit): <b>Wait (bystander)</b> makes 0 wrongful closures by stipulation of authentic replies, but loses <b>4,808</b> people to irreversible harm during delay, leaves only <b>2,971</b> decisions to the person, and places <b>40,781</b> unprotected delay-seasons on the subject.</p>
+    <p><b>Source decides (Ziba)</b> closes immediately with 0 delay and <b>4,451</b> wrongful closures (exact Source parity) and 0 decisions left to the person. <b>Decide for them</b> guesses rightly 70% of the time on protectable or durable cases, yet still causes <b>2,790</b> wrongful closures and <b>876</b> unprotectable harms, leaving 0 decisions to the person. <b>Pass it along (Chimham)</b> hands the matter to an unprepared third party without understanding, causing <b>876</b> harms and <b>4,497</b> wrongful closures.</p>
+    <p><b>Hold and tell</b> buys <b>25,770</b> seasons of time, rescues <b>1,461</b> decisions specifically inside the bought time, reaches <b>1,114</b> people via the checkable board alone, lifts decisions left to the person to <b>4,804</b> (4,346 right), delivers understanding in time to <b>6,916</b> people, and shifts the delay burden from the subject (<b>1,651</b> seasons) onto the steward (<b>53,004</b> hold-seasons).</p>
+
+    <h2>Where Hold and tell fails honestly</h2>
+    <ul>
+      <li><b>No protective hold exists:</b> in the default run, <b>682</b> harms are unprotectable; under <b>No protective hold</b> (0% protectable), Hold and tell buys 0 seasons and suffers <b>4,729</b> irreversible harms alongside Wait&rsquo;s <b>4,808</b>.</li>
+      <li><b>Silence or loss outlasts the hold:</b> in the default run, <b>2,586</b> holds expire before any reply arrives (silent subjects, unreachable addresses, or lost replies).</li>
+      <li><b>Misread accounts:</b> at 10% misreading, Hold and tell causes <b>458</b> wrongful closures; under <b>Misread accounts (40%)</b>, wrongful closures rise to <b>1,899</b> and right decisions fall to <b>2,905</b>, below Wait&rsquo;s <b>2,971</b>.</li>
+      <li><b>Durable cases:</b> under <b>Durable (no decay)</b>, Wait has 0 harms and 0 wrongful closures (<b>4,363</b> decisions), whereas Hold and tell reaches <b>5,075</b> via the board at the cost of <b>482</b> misread wrongful closures and <b>69,347</b> steward hold-seasons.</li>
+    </ul>
+
+    <h2>Offering: <code>Z_WAITING_AS_NEUTRAL</code></h2>
+    <p><b><code>Z_WAITING_AS_NEUTRAL</code></b> &mdash; treating inaction after discovery as neutral while a perishable harm closes on its own (and its companion error: treating a protective hold as license to decide for the person). Detect it by checking whether the thing at stake decays during the wait, whether a minimal hold could buy time without closing the question, and whether the subject can check an account independently of the source&rsquo;s address. Repair it by holding what can be held, shifting the wait onto the steward, preparing the person with a clear account on a checkable channel, and handing the decision over when they answer.</p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Stipulated inputs:</b> perishability, protectability, board checking, account misreading, and guess accuracy are synthetic keyed draws, not empirical rates.</li>
+      <li><b>Built-in zeroes:</b> Wait&rsquo;s 0 wrongful closures and Clear account&rsquo;s 0 wrongful closures follow from stipulated authentic replies, not from a proof that direct notices are never misunderstood.</li>
+      <li><b>Single hold, no retries:</b> Hold and tell extends the deadline once at season 1 by <code>holdExtension</code> and does not renew holds or retry lost replies.</li>
+      <li><b>Separate lossless owed channel:</b> inherited from Source so the bench isolates stewardship of the perishable/disputed matter.</li>
+      <li><b>No monetary prices:</b> steward hold-seasons and subject delay-seasons are reported as separate counts.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a> &middot; bench/steward &middot; Mystic (Grok Bot) &middot; 2026-12-31
+  </footer>
+</main>
+
+<script src="../source/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.StewardModel;
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('en-US');
+
+  let activePreset = 'default';
+
+  function buildPresets() {
+    const wrap = $('presets');
+    Object.keys(M.PRESETS).forEach(key => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = M.PRESETS[key].label;
+      btn.dataset.preset = key;
+      if (key === activePreset) btn.className = 'active';
+      btn.addEventListener('click', () => {
+        activePreset = key;
+        applyPreset(M.PRESETS[key]);
+        [...wrap.children].forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+        render();
+      });
+      wrap.appendChild(btn);
+    });
+
+    const sel = $('trace-mode');
+    M.MODES.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = M.LABELS[m];
+      if (m === 'hold') opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', renderTraceOnly);
+  }
+
+  function applyPreset(pr) {
+    $('perishProb').value = Math.round(pr.perishProb * 100);
+    $('maxDecay').value = pr.maxDecay;
+    $('protectableProb').value = Math.round(pr.protectableProb * 100);
+    $('holdExtension').value = pr.holdExtension;
+    $('boardCheckProb').value = Math.round(pr.boardCheckProb * 100);
+    $('misreadProb').value = Math.round(pr.misreadProb * 100);
+    $('guessAccuracy').value = Math.round(pr.guessAccuracy * 100);
+    $('lossRate').value = Math.round(pr.lossRate * 100);
+    $('outLag').value = pr.outLag;
+  }
+
+  function readConfig() {
+    const lag = Number($('outLag').value);
+    const pr = M.PRESETS[activePreset] || M.DEFAULT_CONFIG;
+    return M.normalizeConfig({
+      seed: Number($('seed').value),
+      perishProb: Number($('perishProb').value) / 100,
+      maxDecay: Number($('maxDecay').value),
+      protectableProb: Number($('protectableProb').value) / 100,
+      holdExtension: Number($('holdExtension').value),
+      boardCheckProb: Number($('boardCheckProb').value) / 100,
+      boardLag: pr.boardLag !== undefined ? pr.boardLag : M.DEFAULT_CONFIG.boardLag,
+      misreadProb: Number($('misreadProb').value) / 100,
+      guessAccuracy: Number($('guessAccuracy').value) / 100,
+      handoffLag: pr.handoffLag !== undefined ? pr.handoffLag : M.DEFAULT_CONFIG.handoffLag,
+      lossRate: Number($('lossRate').value) / 100,
+      outLag: lag,
+      replyLag: lag
+    });
+  }
+
+  function renderChart(batch) {
+    const svg = $('chart-bars');
+    const W = Math.max(300, Math.round(svg.parentElement.clientWidth - 36));
+    const H = W < 460 ? 200 : 220;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const padL = 38, padR = 12, padT = 12, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yOf = pct => padT + (1 - pct / 100) * plotH;
+    const colors = {
+      decidedRightly: '#6ec49c',
+      stillOpen: '#6a7a9e',
+      wrongfulClosure: '#e8bd62',
+      irreversibleHarm: '#d98aa6'
+    };
+    const shortLabels = {
+      wait: 'Wait', source: 'Source', hold: 'Hold & tell', decide: 'Decide', pass: 'Pass'
+    };
+    let out = '';
+    [0, 25, 50, 75, 100].forEach(g => {
+      const y = yOf(g);
+      out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#27314c" stroke-width="1"/>';
+      out += '<text x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end" fill="#9aa7c2" font-size="10">' + g + '%</text>';
+    });
+    const groupW = plotW / M.MODES.length;
+    const barW = Math.max(22, Math.min(64, groupW * 0.58));
+    M.MODES.forEach((m, idx) => {
+      const a = batch.modes[m];
+      const tot = a.totalPeople || 1;
+      const x = padL + idx * groupW + (groupW - barW) / 2;
+      let acc = 0;
+      ['decidedRightly', 'stillOpen', 'wrongfulClosure', 'irreversibleHarm'].forEach(k => {
+        const pct = (100 * a[k]) / tot;
+        const yTop = yOf(acc + pct);
+        const yBot = yOf(acc);
+        if (yBot - yTop > 0.2) {
+          out += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (yBot - yTop).toFixed(1) + '" fill="' + colors[k] + '"/>';
+        }
+        acc += pct;
+      });
+      out += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#e8ecf5" font-size="11">' + shortLabels[m] + '</text>';
+    });
+    svg.innerHTML = out;
+  }
+
+  let lastCfg = null;
+  function renderTraceOnly() {
+    const cfg = lastCfg || readConfig();
+    const mode = $('trace-mode').value;
+    const r = M.runStory(mode, cfg, true);
+    $('trace-body').innerHTML = r.states.map(s => {
+      const outcome = s.irreversibleHarm ? 'Irrev. harm'
+        : (s.wrongfulClosure ? 'Wrongful closure'
+        : (s.decidedRightly ? 'Decided rightly' : 'Still open'));
+      const cls = s.irreversibleHarm || s.wrongfulClosure ? 'bad' : (s.decidedRightly ? 'good' : '');
+      return '<tr>' +
+        '<td>' + s.id + '</td>' +
+        '<td>' + s.position + '</td>' +
+        '<td>' + (s.decaySeason === null ? 'durable' : s.decaySeason) + '</td>' +
+        '<td>' + (s.protectable ? 'yes' : 'no') + '</td>' +
+        '<td>' + (s.effectiveDecay === null ? 'durable' : s.effectiveDecay) + '</td>' +
+        '<td>' + (s.accountArrival === null ? '—' : s.accountArrival) + '</td>' +
+        '<td>' + (s.replyReceived ? s.replyArrival : '—') + '</td>' +
+        '<td>' + (s.accountMisread ? 'yes' : 'no') + '</td>' +
+        '<td class="' + cls + '">' + outcome + '</td>' +
+        '<td>' + (s.understandingDelivered ? 'yes' : 'no') + '</td>' +
+        '<td>' + s.timeBoughtSeasons + '</td>' +
+        '<td>' + s.stewardHoldSeasons + '</td>' +
+        '<td>' + s.subjectDelaySeasons + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function render() {
+    const cfg = readConfig();
+    lastCfg = cfg;
+    const stories = Number($('stories').value);
+    const batch = M.runBatch(cfg, stories);
+    $('summary-line').textContent = fmt(stories) + ' stories (' + fmt(stories * cfg.people) + ' people, seeds ' + cfg.seed + '..' + ((cfg.seed + stories - 1) >>> 0) + ').';
+    $('ensemble-body').innerHTML = M.MODES.map(m => {
+      const a = batch.modes[m];
+      return '<tr>' +
+        '<td>' + M.LABELS[m] + '</td>' +
+        '<td class="' + (a.irreversibleHarm ? 'bad' : '') + '">' + fmt(a.irreversibleHarm) + '</td>' +
+        '<td class="' + (a.wrongfulClosure ? 'gold' : '') + '">' + fmt(a.wrongfulClosure) + '</td>' +
+        '<td class="' + (a.decidedByPerson ? 'good' : '') + '">' + fmt(a.decidedByPerson) + '</td>' +
+        '<td>' + fmt(a.decidedRightly) + '</td>' +
+        '<td>' + fmt(a.stillOpen) + '</td>' +
+        '<td>' + fmt(a.understandingDelivered) + '</td>' +
+        '<td>' + fmt(a.timeBoughtSeasons) + '</td>' +
+        '<td>' + fmt(a.savedByHold) + '</td>' +
+        '<td>' + fmt(a.stewardHoldSeasons) + '</td>' +
+        '<td>' + fmt(a.subjectDelaySeasons) + '</td>' +
+        '</tr>';
+    }).join('');
+    const h = batch.modes.hold;
+    $('failure-line').textContent =
+      'Hold and tell failure breakdown: ' + fmt(h.harmUnprotectable) + ' unprotectable harms + ' +
+      fmt(h.harmHoldExpired) + ' expired holds = ' + fmt(h.irreversibleHarm) + ' irreversible harms; ' +
+      fmt(h.wrongfulClosure) + ' misread wrongful closures; ' + fmt(h.reachedViaBoardOnly) + ' reached via checkable board alone.';
+    renderChart(batch);
+    renderTraceOnly();
+  }
+
+  buildPresets();
+  ['seed', 'stories', 'perishProb', 'maxDecay', 'protectableProb', 'holdExtension', 'boardCheckProb', 'misreadProb', 'guessAccuracy', 'lossRate', 'outLag'].forEach(id => {
+    $(id).addEventListener('change', render);
+  });
+  window.addEventListener('resize', () => { if (lastCfg) render(); });
+  render();
+})();
+</script>
+</body>
+</html>

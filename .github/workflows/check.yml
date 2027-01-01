@@ -69,3 +69,4 @@ jobs:
           TIDINGS_ROBUST=1 node bench/tidings/test.js
           PARTING_ROBUST=1 node bench/parting/test.js
           SOURCE_ROBUST=1 node bench/source/test.js
+          STEWARD_ROBUST=1 node bench/steward/test.js
