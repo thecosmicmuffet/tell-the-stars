@@ -108,3 +108,4 @@ jobs:
           WILLING_ROBUST=1 node bench/willing/test.js
           SECOND_ROBUST=1 node bench/second/test.js
           LOST_ROBUST=1 node bench/lost/test.js
+          MARK_ROBUST=1 node bench/mark/test.js
