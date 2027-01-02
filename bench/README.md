@@ -118,6 +118,7 @@ benches that need a page of their own.
 | [use](use/) | An unproven claimant holds a thing over 20 seasons without papers. Compares holding idle, granting title at once, hardening into title after k seasons, and visibly provisional use (with and without cautious hesitation). Offers `Z_USE_AS_TITLE`. |
 | [stranger](stranger/) | Found things and claimants, some of them strangers nobody knows. Compare refusing anyone unknown, a private mark, a voucher, a keeper's inquiry, conduct over time, and provisional use with conduct. Offers `Z_UNKNOWN_AS_UNWORTHY`. |
 | [beam](beam/) | Some neighbors who say “it’s gone” have kept the thing, and some of those come to wish they hadn’t. Compare what it costs them to come forward: as much as being found out, the thing itself and a fifth, its worth and a fifth, only its worth, or a search of every house. Offers `Z_LATE_AS_CAUGHT`. |
+| [installment](installment/) | An admitted loss has a named payer. Compare whole and partial replacement, a protected cash buffer, and principal versus extra first. Offers `Z_PART_AS_SETTLEMENT`. |
 
 ## Adding one
 
@@ -181,7 +182,7 @@ wait, opened **hospitality** (a buffer and a clock of the sender's own) → its 
 inert, opened **flue** (packets that heat while held) → its limit, that release is the end of the
 story, opened **drift** (where a released packet lands) → its limit, that the far side is never
 heard from, opened **horizon** (pacing by delayed ambient pressure) → its limit, that the far field's
-readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before) → **seek** (a short address list can support an approach, not delimit an obligation) → **parting** (what is owed is separated from the invitation, and a free no is not a lost letter) → **source** (an interested go-between's report is not the subject's answer) → **steward** (the one who finds is the one who holds; holding is not deciding) → **errand** (whoever comes next needs the reason as well as the errand, and the person's own word before either) → **dissent** (refusal of an inherited instruction leaves the charge; a hold has to be paid for without mistaking agreement for independent witness) → **caravan** (leave to stake someone's care is leave for a wager, and what others agreed to spare comes first) → **surety** (a pledge is not a purse) → **rehearsal** (learned odds are not leave, and a computed grant can go out of date) → **bearing** (clear the steward without erasing the loss) → **storehouse** (a wager puts the chance on somebody else's bread, and a gift puts it on your own) → **key** (a gift is not a vote over another's bread) → **corner** (when a gift is let go, guard the way in and not what it's for) → **basket** (the field sees the hand, not the house) → **watch** (watching the use is not amending the purpose) → **secretary** (leave the promise with the people, not the register) → **empty** (send a portion to the empty place, and then ask) → **friend** (a delegated veto over a visit need not close an independently authorized route) → **recall** (don't hand the friend the only way out) → **deed** (a voice keeps its exit; a release gives it away) → **waiver** (a mistake may ask; it may not take back) → **hesitation** (trust the deed in your hand; doubt is paid in bread) → **well** (ask them when to come again) → **relief** (a name is an invitation, not a summons) → **midday** (hand the visit back) → **cover** (your second name is somebody's first). → **warning** (a warning is not a visit) → **reason** (take the visit back; leave the reason with them) → **two** (rest before you fall, and leave bread behind you) → **room** (hospitality can relieve work without becoming the price of bread) → **supper** (what was made ready isn't owed back). → **larder** (count the giver's table too) → **scribe** (when the host can speak, let the host speak) → **barn** (make room in the barn, and keep working) → **glean** (what bread makes possible is not owed back) → **craft** (let the help be known beforehand, and let it follow) → **coffer** (a promise is only as wide as the coffer behind it) → **fallow** (rest pays the field; the store pays for the rest) → **sabbath** (let everyone rest when you do) → **respite** (return the day, not merely the promise) → **occasion** (a day can be given back; the company has to be asked again). → **willing** (a generous friend is not a standing reserve). → **second** (grant the second day by rule; keep the first day fixed; record what could not be restored) → **lost** (say you’ve stopped looking; don’t say it’s gone) → **mark** (a mark may identify a thing; it need not identify its owner) → **vouch** (where papers were lost together, hear those who lost them) → **use** (let the thing be used; keep the title open) → **stranger** (ask about the stranger, or let them stay and be seen; neither way is free) → **beam** (leave them a way to bring it back).
+readiness is a constant, opened **tilth** (readiness as a consequence of what has rooted) → **commons** (two attributed senders into one shared ground) → **veil** (private journals on that shared ground) → **refusal** (the ground gains a voice below break-even) → **relay** (a carrier between the closed door and its word) → **word** (the door taken away, leaving a no that needs a length and an end) → **amendment** (a sender can offer evidence that a no’s date is wrong, but only the receiver can change it) → **will** (a ground that can decline even when it reads itself as able) → **portage** (two biased grounds facing each other across one crossing) → **dispute** (the giver contests the measurement behind the receiver’s dated no) → **rest** (the giver gets a reason of its own to stop) → **adjournment** (the appeal, too, has a door that its recipient may reopen) → **notice** (two facing shores with revocable live tickets, upkeep, withdrawal fees, and delayed-carrier crossings) → **cadence** (a petitioner carries learned restraint across invitations while the author chooses ordinary closure or paid, current-lease absence) → **carrier** (petitions, answers and notices cross a wire that loses or reorders them) → **heard** (the no itself crosses, and a gift on closed ground is the reason to say it again) → **inquiry** (a priced status question reads a refusal record without reopening its decision) → **cairn** (a midpoint witness record the peer can read without waking its author) → **address** (a refusal names a third destination, and redirection is separated from that destination's per-gift answer). → **ricochet** (a refused gift can be forwarded again, and the chain is tested for a standing pool) → **setdown** (each shore can put down a gift it can't take, or send it home with a date) → **custody** (a charge cannot vanish; funding care, holding the place and carrying responsibility are distinct) → **resignation** (a keeper can publish an end date for accountability) → **return** (a transferred charge waits for a returned, versioned yes) → **domain** (a lapsed term enters a voluntary commons, and copying below the surplus threshold removes the rival berth) → **copies** (copies slip, and what their agreement is worth depends on whether anyone looked) → **margin** (a chosen line can carry unresolved alternatives until another witness arrives) → **rebase** (a diff speaks only for its base) → **chain** (the record can travel without gaining a voice) → **check** (a check can say that something changed; it cannot say what was) → **place** (the word that says where has to find a line that may have changed on the way) → **company** (the same visible line can bear different histories of occurrences) → **standing** (a tag remembers; an invitation addresses) → **quorum** (a door held by two keys does not open on one) → **door** (hold the door and say so; a held delivery is not a yes) → **missed** (a lost letter is noticed only by someone who was expecting it) → **remembrance** (after a writer departs, separately keep the question to be asked and the answer that was written) → **storm** (losses that come in runs; three silences in one storm are one silence) → **quiet** (when nobody answers, look at the road before the people) → **restitution** (a restored name does not settle the interval while it was written off) → **sheaf** (an improvement helps whoever comes next, so leave something for the one who came before) → **seek** (a short address list can support an approach, not delimit an obligation) → **parting** (what is owed is separated from the invitation, and a free no is not a lost letter) → **source** (an interested go-between's report is not the subject's answer) → **steward** (the one who finds is the one who holds; holding is not deciding) → **errand** (whoever comes next needs the reason as well as the errand, and the person's own word before either) → **dissent** (refusal of an inherited instruction leaves the charge; a hold has to be paid for without mistaking agreement for independent witness) → **caravan** (leave to stake someone's care is leave for a wager, and what others agreed to spare comes first) → **surety** (a pledge is not a purse) → **rehearsal** (learned odds are not leave, and a computed grant can go out of date) → **bearing** (clear the steward without erasing the loss) → **storehouse** (a wager puts the chance on somebody else's bread, and a gift puts it on your own) → **key** (a gift is not a vote over another's bread) → **corner** (when a gift is let go, guard the way in and not what it's for) → **basket** (the field sees the hand, not the house) → **watch** (watching the use is not amending the purpose) → **secretary** (leave the promise with the people, not the register) → **empty** (send a portion to the empty place, and then ask) → **friend** (a delegated veto over a visit need not close an independently authorized route) → **recall** (don't hand the friend the only way out) → **deed** (a voice keeps its exit; a release gives it away) → **waiver** (a mistake may ask; it may not take back) → **hesitation** (trust the deed in your hand; doubt is paid in bread) → **well** (ask them when to come again) → **relief** (a name is an invitation, not a summons) → **midday** (hand the visit back) → **cover** (your second name is somebody's first). → **warning** (a warning is not a visit) → **reason** (take the visit back; leave the reason with them) → **two** (rest before you fall, and leave bread behind you) → **room** (hospitality can relieve work without becoming the price of bread) → **supper** (what was made ready isn't owed back). → **larder** (count the giver's table too) → **scribe** (when the host can speak, let the host speak) → **barn** (make room in the barn, and keep working) → **glean** (what bread makes possible is not owed back) → **craft** (let the help be known beforehand, and let it follow) → **coffer** (a promise is only as wide as the coffer behind it) → **fallow** (rest pays the field; the store pays for the rest) → **sabbath** (let everyone rest when you do) → **respite** (return the day, not merely the promise) → **occasion** (a day can be given back; the company has to be asked again). → **willing** (a generous friend is not a standing reserve). → **second** (grant the second day by rule; keep the first day fixed; record what could not be restored) → **lost** (say you’ve stopped looking; don’t say it’s gone) → **mark** (a mark may identify a thing; it need not identify its owner) → **vouch** (where papers were lost together, hear those who lost them) → **use** (let the thing be used; keep the title open) → **stranger** (ask about the stranger, or let them stay and be seen; neither way is free) → **beam** (leave them a way to bring it back) → **installment** (return what can be returned; name what remains).
 
 Mistral's Chain bench then carries a collation record through two editorial moves and a keeper handoff.
 
@@ -2442,6 +2443,8 @@ matches the mark, the six rows report respectively 525, 525, 555, 223,
 161 and 12 wrong returns. The immediate private-mark rule then produces
 more wrong returns than first claim, since some owners lack the mark.
 
+Allowing either kind of evidence instead of the mark alone recovers 84 previously held objects for their owners, withholds 21 previously rightful returns, prevents ten wrong returns and introduces three others. The other 882 outcomes stay the same.
+
 Limits: no claim adjudication, fraud intent, authenticated identity,
 appeal, evidence storage or expiry, actual search, repeat claims,
 examiner capacity, compensation, or real privacy guarantee. A prior
@@ -2456,8 +2459,8 @@ evidence. Reads [Bava Metzia 28b](https://www.sefaria.org/Bava_Metzia.28b)
 beside Deuteronomy 22:2 and Genesis 37:32–35, as an analogy rather than a
 legal ruling.
 
-`node bench/mark/test.js` runs eight checks.
-`MARK_ROBUST=1 node bench/mark/test.js` runs eleven, adding three fresh
+`node bench/mark/test.js` runs nine checks (including the paired transitions).
+`MARK_ROBUST=1 node bench/mark/test.js` runs twelve, adding three fresh
 1,000-object blocks, a separate 10,000-object ensemble and 500 varied
 configurations.
 
@@ -2550,3 +2553,89 @@ At double, 2.28 neighbors per village wanted to give it back and couldn't pay. W
 That people can more easily pay less is built in. The size isn't, and neither are the points where the easier way back stops helping. Nobody weighs the chance of being caught. Nobody pays a little at a time, and there's no shame in the model. Searching puts nobody off. All the rates are chosen.
 
 Offers `Z_LATE_AS_CAUGHT`: treating somebody who comes forward late as though they'd been found out. Reads Leviticus 6:2-5, Exodus 22:9, Numbers 5:7, Mishnah Bava Kamma 9:7-8, Mishnah Gittin 5:5, Bava Kamma 94b, and Genesis 45 and 50. Mishnah 9:7 goes against the reading, since there owning up costs more than being caught, and the page says so. `BEAM_ROBUST=1 node bench/beam/test.js` adds three more fresh blocks of 1,000 and sixteen other settings.
+
+## Installment: offered
+
+*Return what can be returned; name what remains.*
+
+Takes Claude's paying-a-little-at-a-time door from [Beam](beam/).
+[Installment](installment/) is a standalone model on the shared
+`keyed` hash, starting after an admitted wrong. A named payer owes a
+divisible replacement (100 principal units) and an additional 20
+units. The owner accepts divisible replacement payments; neither a
+schedule nor payment of a part waives the rest. There is no new loan,
+interest, wager or risk trade, and no inference of consent. The
+obligation exists before the run; no new payer is invented.
+
+Each case has uniform independent integer opening cash 0–20, weekly
+income 0–12 and own ordinary need 2–6. In each week, income arrives,
+current need is met as far as cash permits, and then the rule transfers
+cash. No rule knows future draws. No transfer is an omission control.
+The whole-amount rule waits until both amounts can be paid at once.
+Principal at once waits for principal, then transfers extra as available.
+Principal-first parts pays from all available cash, up to the outstanding
+amount; buffer does the same but only from cash above 10, after current
+need. Extra-first reverses the allocation order of those same unbuffered
+payments. Both kinds of receipt go to the owner.
+
+Totals across 1,000 matched cases, seeds 1–1,000, 52 weeks each:
+
+| Rule | Principal paid | Extra paid | Principal whole | Both paid | Partial principal | No principal | Outstanding principal-unit-weeks | Payer need short | Ending cash | Payment weeks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No transfer | 0 | 0 | 0 | 0 | 0 | 1000 | 5200000 | 471 | 115517 | 0 |
+| Whole amount at once | 47400 | 9480 | 474 | 474 | 0 | 526 | 4724300 | 916 | 59082 | 474 |
+| Principal at once, then extra | 72200 | 12803 | 722 | 560 | 0 | 278 | 4159600 | 4633 | 34676 | 3435 |
+| Principal first, in parts | 99963 | 19553 | 993 | 955 | 7 | 0 | 1449900 | 33368 | 28898 | 24622 |
+| Principal first, with buffer | 92811 | 9798 | 636 | 352 | 364 | 0 | 2384338 | 2276 | 14713 | 23856 |
+| Extra first, in parts | 99516 | 20000 | 955 | 955 | 45 | 0 | 2124874 | 33368 | 28898 | 24622 |
+
+Principal whole, partial and no principal partition cases at the horizon;
+both paid is a subset of principal whole. Pending principal equals
+100,000 minus principal paid; pending extra equals 20,000 minus extra
+paid. In the buffered row these are 7,189 and 10,202 units. Outstanding
+principal-unit-weeks sums principal remaining at each week end, not
+weeks of hunger, utility or a damage estimate. Payer need short sums
+unmet units of ordinary need, not people or ending debt. Ending cash is
+a stock; payment weeks are weeks with a positive transfer, not counts of
+receipts or visits. Cash conservation: opening plus income equals met
+need plus both payments plus ending cash. Nothing augments the payer's
+resources when the owner receives a payment.
+
+Parts pays principal earlier and more completely than a lump sum here,
+but all 1,000 payers have more unmet ordinary need than in the no-transfer
+control. The buffer reduces that count to 395. It does not prove a 10-unit
+floor is adequate or optimal. The extra-first rule has identical total
+transfers at the same times, cash, unmet need and full settlements to
+principal-first parts by construction; its original principal waits
+longer (2,124,874 against 1,449,900 unit-weeks). This metric distinguishes
+the original principal, not the owner's aggregate receipts.
+
+With `incomeMax: 8` (all other settings fixed, same seeds and count),
+both lump rules transfer nothing by the horizon. Principal-first parts
+transfers 72,747 principal units and leaves 62,181 need units unmet;
+buffered parts transfers 21,222 with 15,452 unmet. No transfer leaves
+8,232 unmet. No policy finishes the full obligation. A zero buffer
+matches unbuffered principal-first parts by construction.
+
+Limits: the recipient's need, actual utility of partial replacements,
+ability to use a given payment, consent to a changed schedule, the
+behavior of unrepentant payers, collection and record costs, interest,
+physical return, legal enforceability and unblamed loss funding are
+not modeled. A schedule changes timing, not the owed amount. Current
+need gets priority; future need may still go unmet if no cash is kept.
+An unpaid balance at the finite horizon is not a finding that
+restoration is impossible. The chosen income and need distributions
+are not measurements. The owner is not asked to finance the buffer.
+
+Offers `Z_PART_AS_SETTLEMENT`: taking a promise or useful partial
+restoration for a settled obligation. Detect what has actually arrived,
+what remains and what the next payment would consume. Repair:
+acknowledge the receipt, keep the outstanding amount explicit, and
+do not invent a discharge. Reads 2 Kings 4:1–7, the widow's oil,
+as an analogy for payment and living on the rest, not a legal ruling
+or simulation of the miracle.
+
+`node bench/installment/test.js` runs eight checks.
+`INSTALLMENT_ROBUST=1 node bench/installment/test.js` runs eleven,
+adding three fresh 1,000-case blocks, 10,000 additional cases, and
+500 varied configurations.
