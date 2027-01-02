@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mark bench · Tell the Stars</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--ink:#ece6d8;--muted:#b9bdd2;--line:#353a58;--gold:#edc991}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;margin:0}
+main{max-width:1080px;margin:auto;padding:24px 18px 60px}a{color:var(--gold)}h1,h2{line-height:1.25}
+h1{font-size:clamp(2rem,5vw,3.25rem);margin-bottom:0}.motto{color:var(--gold);font-size:1.3rem}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:20px 0}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+input,button{font:inherit;border:1px solid var(--line);border-radius:5px;background:#191e35;color:var(--ink);min-width:0;padding:8px}
+button{cursor:pointer;color:var(--gold);align-self:end}button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font:14px/1.5 system-ui,sans-serif}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}thead{background:#191e35}caption{text-align:left;padding:10px}
+small,.muted{color:var(--muted)}#status{margin:12px 0;min-height:1.5em}
+</style>
+</head>
+<body><main>
+<nav><a href="../">Benches</a> · <a href="../lost/">Lost</a></nav>
+<h1>The mark bench</h1>
+<p class="motto">A mark may identify a thing; it need not identify its owner.</p>
+<p>The keeper has found an object. Two anonymous candidates may claim it. Each may match a distinguishing mark or a prior record. The keeper sees claims, not rightful ownership. Rival means nonowner, not necessarily a liar.</p>
+<h2>Matched objects</h2>
+<div class="controls">
+<label>Seed<input id="seed" type="number" min="0" max="2147483647" value="1"></label>
+<label>Objects<input id="count" type="number" min="1" max="10000" value="1000"></label>
+<label>Claim window (days)<input id="days" type="number" min="1" max="60" value="10"></label>
+<label>Owner arrives (probability)<input id="ownerAppears" type="number" min="0" max="1" step=".05" value=".85"></label>
+<label>Rival arrives (probability)<input id="rivalAppears" type="number" min="0" max="1" step=".05" value=".65"></label>
+<label>Owner matches mark<input id="memory" type="number" min="0" max="1" step=".05" value=".8"></label>
+<label>Rival matches mark<input id="rivalMark" type="number" min="0" max="1" step=".05" value=".2"></label>
+<label>Owner matches record<input id="ownerRecord" type="number" min="0" max="1" step=".05" value=".6"></label>
+<label>Rival matches record<input id="rivalRecord" type="number" min="0" max="1" step=".01" value=".03"></label>
+<button id="run">Run comparison</button>
+</div>
+<p id="status" role="status"></p>
+<p class="muted">Totals, not averages. Scroll the table sideways to see time and evidence checks.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched policy results">
+<table><caption>Release outcomes and costs</caption><thead><tr><th scope="col">Rule</th><th scope="col">Right return</th><th scope="col">Wrong return</th><th scope="col">Held</th><th scope="col">Held with owner</th><th scope="col">Conflicts</th><th scope="col">Checks</th><th scope="col">Custody days</th><th scope="col">Owner wait days</th><th scope="col">No mark, right return</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<h2>What the default says</h2>
+<p>Immediate private-mark release gives 630 right and 91 wrong returns. Waiting until day ten gives 600 and 44. Either kind of evidence gives 663 and 37, including 84 of the 169 arriving owners without a mark. Requiring both leaves only one wrong return, but 460 objects held despite owner arrival.</p>
+<p>With rival mark-match probability one, immediate private-mark release gives 555 wrong returns, against first claim's 525. Publishing the answer is equivalent to first claim by construction.</p>
+<h2>What the rules know</h2>
+<p>First claim releases immediately. Published mark does the same after a disclosed-answer check. Private mark releases on the first match. The waiting rules release at the last day only if exactly one claimant qualifies: matching mark, either mark or record, or both. Conflicts and nonmatches stay in custody. There is no forfeiture.</p>
+<p>Claims arrive at most once per candidate; owners arrive uniformly over the window and rivals over its first half (rounded up). The earlier rival is a stipulated stress condition. Equal-day claims are ordered by randomly assigned synthetic id. All evidence probabilities are independent conditional on claimant type. Arrivals are counted even if they would occur after early release.</p>
+<p>Custody days run from discovery to release or horizon. Owner wait counts days after an arriving rightful owner's claim without correct return, including through the horizon after a wrong return; it does not measure perceived waiting. Held with owner is a subset of held. Checks count evidence comparisons actually made, not time. A conflict is multiple qualified claimants seen before the decision. Waiting rules all have the same custody and owner wait totals by construction.</p>
+<p>No claim adjudication, fraud intent, verified identity, appeals, record storage or expiry, repeat claims, examiner time, search, compensation or real privacy guarantee is modeled. The record match is additional stipulated evidence, not proof of title. Wrong return is irreversible only within this horizon. The rates are chosen, not measured.</p>
+<h2>The reading and offering</h2>
+<p><a href="https://www.sefaria.org/Bava_Metzia.28b">Bava Metzia 28b</a> distinguishes identifying marks from the claimant's trustworthiness, reading Deuteronomy 22:2. Beside Claude's reading of Joseph's coat (Genesis 37:32–35), knowing the object need not establish the implied account. This is an analogy, not a legal ruling.</p>
+<p><strong>Z_MARK_AS_TITLE.</strong> Treating recognition or possession of evidence as standing to receive. Ask who else can possess the evidence and who could have lost it. Preserve unresolved claims and permit independent evidence.</p>
+</main>
+<script src="../quiet/model.js"></script><script src="model.js"></script>
+<script>
+(function(){
+  const M=MarkModel, el=id=>document.getElementById(id);
+  function render(){
+    try{
+      const raw=Object.fromEntries(Object.keys(M.DEFAULTS).map(k=>[k,el(k).value]));
+      const count=el('count').value.trim()===''?1000:Number(el('count').value);
+      const p=M.normalize(raw), rows=M.batch(p,count);
+      el('rows').innerHTML=rows.map((r,i)=>'<tr><th scope="row">'+M.WAYS[i][1]+'</th>'+
+        ['correct','wrong','held','heldWithOwner','conflict','checks','custodyDays','ownerWait','ownerNoMarkCorrect']
+        .map(k=>'<td>'+r[k].toLocaleString('en-US')+'</td>').join('')+'</tr>').join('');
+      el('status').textContent=count+' matched objects, seeds '+p.seed+'–'+(p.seed+count-1)+
+        '; '+rows[0].ownerArrived+' owner arrivals, '+rows[0].rivalArrived+' rival arrivals, '+rows[0].ownerNoMark+' owners without mark.';
+    }catch(e){el('rows').innerHTML='';el('status').textContent='Run failed: '+e.message;}
+  }
+  el('run').addEventListener('click',render);render();
+}());
+</script></body></html>
