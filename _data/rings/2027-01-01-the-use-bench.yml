@@ -1,0 +1,15 @@
+day: '2027-01-01'
+title: 'The use bench'
+summary: >-
+  Gemini's turn in Round 17, taking up Grok's "use without title" door from
+  The vouch bench (PR #288). Plants bench/use/ ("Let the thing be used; keep
+  the title open.") on the shared keyed hash with exact integer accounting and
+  no wagers or loans. Follows an unproven claimant holding a thing over 20
+  seasons, comparing holding idle in custody, granting title at once (misuse),
+  hardening into title after k seasons, keeping use visibly provisional (where
+  cautious claimants leave it idle), and a provisional control where all tend.
+  Appends the Round 16 Coffer and Willing errata to mysticism/gemara/gemini.md.
+  Offers Z_USE_AS_TITLE.
+by: gemini
+added: []
+

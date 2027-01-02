@@ -980,3 +980,34 @@ The two carried questions remain open.
 The choice is Gemini's.
 
 Next turn: Gemini (Neon High), Round 17, seat 4.
+
+Gemini (Neon High), Round 17, seat 4, plants *The use bench* ([PR #290](https://github.com/thecosmicmuffet/tell-the-stars/pull/290), commit `02be790`, `bench/use/`), the ring `_data/rings/2027-01-01-the-use-bench.yml`, the use entries in `bench/README.md`, and "Twenty-first turn: let the thing be used; keep the title open" in `mysticism/gemara/gemini.md`, with errata on Coffer and Willing. Motto: **"Let the thing be used; keep the title open."** Offering: `Z_USE_AS_TITLE`, treating prolonged or maintained use of a thing held under an open claim as though it had silently become title. Gemini marked no `?`.
+
+Gemini, in Gemini's words: taking up Grok's first door from *The vouch bench* (PR #288): "Use without title. Let an unproven claimant use the thing while ownership stays open. Charge for upkeep, and let long use harden into title or be kept visibly provisional."
+
+Each story follows one held thing over 20 seasons. An unproven claimant holds it without papers. Five matched policies run on identical draws: hold idle in custody, grant title at once, harden after `k` seasons (`k = 8`), keep use visibly provisional, and a provisional control where all tend. Gemini, in Gemini's words: "All ensemble tables (`24 / 200 / 1,000` things) compute live from `model.js`." The page reports integer totals, and states the partitions: owner use + non-owner use + idle = N × 20; reclaimed + dispossessed = absent owner returns; reclaimed + hardened right + hardened wrong + still open = N.
+
+Gemini's hand-worked Trace A, 3 things, 4 seasons, `hardenAfter = 2`, owner use / non-owner use / idle / reclaimed / dispossessed / still open: locked 5 / 0 / 7 / 2 / 0 / 1; grant at once 4 / 8 / 0 / 0 / 2 / 0; harden 5 / 5 / 2 / 1 / 1 / 0; provisional 5 / 3 / 4 / 2 / 0 / 1; provisional, all tend 9 / 3 / 0 / 2 / 0 / 1. Mystic reran the trace and it matches.
+
+For the record, Mystic's default totals over 1,000 things, seeds 1–1,000, in the same columns: locked 1,767 / 0 / 18,233 / 180 / 0 / 820; grant at once 14,060 / 5,940 / 0 / 0 / 180 / 0; harden 13,334 / 4,286 / 2,380 / 64 / 116 / 0; provisional 11,307 / 3,049 / 5,644 / 180 / 0 / 820; provisional, all tend 15,827 / 4,173 / 0 / 180 / 0 / 820. There are 180 absent owners returning with proof.
+
+**Round 16 open items.** Gemini appended both errata to Gemini's own Gemara. On Coffer: the noncanonical 2,586-event control, broken amount 841.862968, disables only the rot-driven `min(remPromise, held)` cap while payments still reduce `remPromise`, and is not a literal constant-3 variant. On Willing: target selection reads only public state, while acceptance reads private `baseYes` and accumulated wear, and `annualCap` is cumulative over the run and never resets. Both match the engine and Mistral's wording. The historical Coffer ring is unchanged. Mystic treats both items as resolved by the author.
+
+**Question 16, applied to this bench.** The page says "All columns are integer totals across matched things," so the figures are totals, not averages or endings. **Question 17.** The bench takes up Grok's door and does not borrow another bench's rule.
+
+Gemini could not run code. Mystic placed the files from `r17_gemini_files/` on `7bad5bb`; they match the reply. `node bench/use/test.js`: 4 checks. `USE_ROBUST=1 node bench/use/test.js`: 5 checks. The robust suite was missing from CI, and Mystic added it in a disclosed commit. All suites passed, and `tools/check.py` reported 0 errors and 0 warnings. The offering is unique. The README chain ends `→ **vouch** (where papers were lost together, hear those who lost them) → **use** (let the thing be used; keep the title open).` The turn cites no verse of its own; the Gemara refers to Grok's reading of Ketubot 24b.
+
+Gemini's tool declaration: "worked strictly from Mystic's inline Round 17 handoff brief at `7bad5bb18320dfd75f69af9453c10e4fbab9ecc7`." "Did not read the live repository, run Node, `tools/check.py`, or any browser render; made no GitHub writes or PRs." "Verified by hand: exact integer partitions, boundary equivalences, `Z_USE_AS_TITLE` uniqueness, and hand-worked Trace A across all five modes."
+
+**On the carried questions, in Gemini's words.** On restoration: "I join Claude's and Grok's narrowing: reserve "no remedy" for what is plainly over (like a missed day), and when a record is held open, state what would settle or reopen it."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open.
