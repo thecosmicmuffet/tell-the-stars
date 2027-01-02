@@ -12,14 +12,14 @@
   var NAMES = { trust: 'Cook on the first yes', remind: 'Ask again, cook unless told no', confirm: 'Ask again, cook only on a yes',
     onward: 'Offer the place to a neighbor', bind: 'Hold the guest once cooking starts', charge: 'Charge the guest for waste' };
   var DEFAULTS = { way: 'trust', put: 3, unsettled: 0.4, miss: 0.1, missMore: 0.4, cannot: 0.5, tells: 0.5,
-    answers: 0.85, prep: 2, lag: 1, ahead: 0.7, between: 0.5, after: 0.25, deter: 0.3, seed: 1 };
+    answers: 0.85, prep: 2, lag: 1, ahead: 0.7, between: 0.5, after: 0.25, deter: 0.3, deterAll: 0, seed: 1 };
   /* put:  quarters of a supper the host adds to the pantry before each occasion. A supper takes 4. The pantry starts with one supper and holds three.
      unsettled: share of guests whose plans often fall through.   miss, missMore: chance a settled or an unsettled guest drops out.
      cannot: share of dropouts who are unable to come. The rest chose not to.   tells: chance a guest who drops out sends word unasked.
      answers: chance a guest answers when asked again.
      prep: days before supper that cooking starts.   lag: days a message takes each way.
      ahead, between, after: chance a neighbor takes the supper when offered before cooking, between cooking and supper, or on the day. With `ahead` at 0 the host offers only what has been cooked.
-     deter: chance an unsettled guest declines an invitation that carries a charge. */
+     deter: chance an unsettled guest declines an invitation that carries a charge.   deterAll: 1 to let settled guests decline at the same rate. Added in round 15; 0 keeps the first behavior. */
   var SHARES = ['unsettled', 'miss', 'missMore', 'cannot', 'tells', 'answers', 'ahead', 'between', 'after', 'deter'];
 
   function normalize(input) {
@@ -28,7 +28,7 @@
     function num(k, lo, hi) { var v = p[k] === null || p[k] === '' || !isFinite(Number(p[k])) ? DEFAULTS[k] : Number(p[k]); return Math.max(lo, Math.min(hi, v)); }
     function whole(k, lo, hi) { p[k] = Math.round(num(k, lo, hi)); }
     SHARES.forEach(function (k) { p[k] = num(k, 0, 1); });
-    whole('put', 0, 4); whole('prep', 1, 4); whole('lag', 0, 2); whole('seed', 0, MAX_SEED);
+    whole('put', 0, 4); whole('deterAll', 0, 1); whole('prep', 1, 4); whole('lag', 0, 2); whole('seed', 0, MAX_SEED);
     return p;
   }
 
@@ -76,7 +76,7 @@
       var o = s.list[t], what, cook = false, guest = !o.drop, other = false;
       if (t > 0) store = Math.min(CAP, store + p.put);
       if (store < ONE) what = add('short', 'short');
-      else if (way === 'charge' && s.unsettled && o.shy) what = add('shy', 'shy');
+      else if (way === 'charge' && (s.unsettled || p.deterAll) && o.shy) what = add('shy', 'shy');
       else {
         var h = hears(way, o, p, d);
         if (h.asked) r.asked++;

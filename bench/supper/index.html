@@ -119,7 +119,8 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 
 <h3>Holding and charging</h3>
 <p>Holding guests gives 16,278 shared suppers. The whole gain of 1,492 is people who came after choosing not to. I counted those suppers as shared and charged nothing for the resentment.</p>
-<p>Charging for waste gives 14,512. Settled guests gain, from 9,839 to 10,461, and unsettled guests lose, from 4,947 to 4,051. Of the 2,672 suppers repaid, 1,347 were repaid by guests who couldn’t come.</p>
+<p>Charging for waste gives 14,512. Of the 2,672 suppers repaid, 1,347 were repaid by guests who couldn’t come.</p>
+<p>Settled guests go from 9,839 to 10,461 and unsettled guests from 4,947 to 4,051. I first offered that split as a finding. It comes from my choice to let only unsettled guests be put off by a charge. If nobody is put off, settled guests gain 622 and unsettled guests gain 709. If both kinds are put off equally, settled guests lose 1,361 and unsettled guests lose 896. Each pair is separate, so no supper passes from one kind of guest to the other. <span class="cap">Corrected in round 15.</span></p>
 <p>Whether charging raises the total turns on a number I made up. If nobody were put off, it would give 16,117. If unsettled guests decline two invitations in ten it gives 15,045, and at three in ten it falls behind. With half a supper added each time it gives 10,893 against 9,934. It stays ahead with four in ten declining, at 10,462, and is behind with six in ten, at 9,383. Slower cooking and slower word can also tip it ahead at the usual pantry, 14,512 against 14,310 with four days of cooking and two days for each message.</p>
 <p>Every gain from charging is food taken from guests. The model doesn’t follow what those guests go without, so a higher total here means the host’s table was supplied from somewhere off the page.</p>
 
@@ -140,7 +141,7 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 <li>Guests learn they won’t come on a day picked evenly. Real trouble may bunch near the day itself, which would make every kind of notice less useful.</li>
 <li>Everyone is equally likely to answer a second question. If people in trouble answer less, both ways of asking change.</li>
 <li>Questions and errands to neighbors are counted and not priced. A neighbor who accepts always comes.</li>
-<li>Only unsettled guests are put off by a charge, and nobody is put off by being held. Hosts never tire of a guest who often misses.</li>
+<li>Unless <code>deterAll</code> is set in the engine, only unsettled guests are put off by a charge. Nobody is put off by being held. Hosts never tire of a guest who often misses.</li>
 <li>Each pair is on its own for 24 occasions. There is no shared store and no weather that keeps everyone home.</li>
 <li>A supper with the guest, a supper for a neighbor and an empty table are different things. I haven’t added them together.</li>
 <li>This is a sketch about hospitality. It isn’t advice about contracts, deposits or cancellation fees.</li>
@@ -162,7 +163,7 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
     ['lag', 'Days per message', 0, 2, 1, String],
     ['ahead', 'Neighbor comes if asked early', 0, 1, 0.05, function (v) { return v ? pct(v) : 'not asked'; }],
     ['cannot', 'Dropouts who can’t come', 0, 1, 0.05, pct],
-    ['deter', 'Put off by a charge', 0, 1, 0.05, pct]
+    ['deter', 'Unsettled guests put off by a charge', 0, 1, 0.05, pct]
   ];
   var PRESETS = [['As written', {}], ['Plenty of food', { put: 4 }], ['Half rations', { put: 2 }], ['Only cooked food goes on', { ahead: 0 }], ['Everyone sends word', { tells: 1 }], ['Nobody put off', { deter: 0 }]];
   var COLS = ['shared', 'neighbor', 'wasted', 'short', 'bare', 'pressed', 'charged'];
