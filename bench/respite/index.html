@@ -1,0 +1,89 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The respite bench — tell the stars</title>
+<style>
+:root{color-scheme:light;--ink:#25362d;--muted:#526457;--line:#c9d5c8;--paper:#f8f6ee;--green:#376747;--gold:#8a5c29}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif;line-height:1.55}
+main{max-width:1150px;padding:clamp(14px,3vw,42px);margin:auto}a{color:#285b42}h1,h2,h3{line-height:1.16}h1{font-size:clamp(2.2rem,6vw,4.15rem);margin:.35em 0 .15em;font-weight:normal}h2{font-weight:normal;font-size:1.7rem;margin-top:1.8em}p{max-width:82ch}.motto{font-size:clamp(1.15rem,3vw,1.6rem);color:var(--green);font-style:italic;margin:0 0 1.4em}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;padding:16px;border:1px solid var(--line);background:#fffdf6;border-radius:8px;align-items:end}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-family:system-ui,sans-serif;color:var(--muted)}
+input,select,button{font:inherit;min-width:0;max-width:100%;padding:8px;border:1px solid #819784;border-radius:5px;background:#fff;color:var(--ink);width:100%}
+button{cursor:pointer;color:#fff;background:var(--green);border-color:var(--green);font-family:system-ui,sans-serif;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ba8b3c;outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:white;max-width:100%;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;min-width:870px;font-family:system-ui,sans-serif;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid #dce4dc;text-align:right;white-space:nowrap}th{background:#e6eee3;vertical-align:bottom;color:#314f38}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}
+.trace{min-width:670px}.hint,.small{font-family:system-ui,sans-serif;color:var(--muted);font-size:.85rem}.error{color:#9b3629;font-weight:bold}.note{border-left:4px solid var(--gold);padding:4px 14px;background:#f4eddd}
+.legend{display:flex;flex-wrap:wrap;gap:9px;font-family:system-ui,sans-serif;font-size:.83rem}.act{display:inline-block;border:1px solid #8b9b8e;border-radius:4px;padding:2px 5px;min-width:64px;text-align:center}.care{background:#f3dfbc}.rest{background:#d9ebd6}.unable{background:#eed4d0}.ordinary{background:#eeeeeb}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body><main>
+<nav><a href="../">Bench</a> · <a href="../sabbath/">Sabbath</a> · <a href="../two/">Two</a></nav>
+<h1>The respite bench</h1><p class="motto">Return the day, not merely the promise.</p>
+<p>Three people have one day off in seven and share a finite pantry. Some days up to two other people need a visit that cannot wait. The same day's shift can be used for making bread, for one visit, or for rest; illness is a fourth state, not a holiday. A person who is unable or has not agreed to urgent care that day is never sent.</p>
+<p>Five rules take the same calls on the same days. Keeping the common day sends nobody who planned to rest. Fixed cover puts the same person first on that day. Rotation changes the order. Return the day also sets aside the next available ordinary day for the oldest missed rest; if that day is interrupted, it remains outstanding. Stagger and return schedules each person's day separately in the last three days of the week.</p>
+<h2>Try a roster</h2>
+<div class="controls">
+<label>Preset<select id="preset"><option value="default">Default</option><option value="heavy">Heavy calls</option><option value="none">No calls</option><option value="refuse">Nobody agrees to care</option><option value="thin">Thin pantry</option></select></label>
+<label>First seed<input id="seed" type="number" min="0" max="2147483647" step="1" value="1"></label>
+<label>Matched rosters<select id="count"><option>24</option><option>200</option><option selected>1000</option></select></label>
+<label>Chance per call slot<input id="callRate" type="number" min="0" max="1" step=".01" value=".28"></label>
+<label>Chance of being unable<input id="unavailable" type="number" min="0" max="1" step=".01" value=".05"></label>
+<label>Chance of agreeing to urgent care<input id="willing" type="number" min="0" max="1" step=".01" value=".8"></label>
+<label>Pantry capacity<input id="cap" type="number" min="0" max="100" step=".5" value="12"></label>
+<label>Opening bread<input id="opening" type="number" min="0" max="100" step=".5" value="6"></label>
+<button type="button" id="run">Run matched rosters</button>
+</div>
+<p id="status" class="small" role="status" aria-live="polite"></p>
+<p class="hint">Tables scroll horizontally on narrow screens. All values are means per roster over 20 weeks. Care is counted in calls; rest in person-days; shortfall in daily measures of bread for the three, combined.</p>
+<div class="scroll" tabindex="0" aria-label="Matched policy results"><table><thead><tr><th scope="col">Rule</th><th scope="col">Calls<br>missed</th><th scope="col">Rest days<br>interrupted</th><th scope="col">Days<br>returned</th><th scope="col">Days<br>still owed</th><th scope="col">Actual<br>rest days</th><th scope="col">All three<br>resting days</th><th scope="col">Interruption<br>spread</th><th scope="col">Bread<br>short</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">At the default settings rotation reduces the spread of interrupted days from 6.62 to 2.66, without returning a day. Returning days gives back 10.26 of 10.80 interrupted days; bread short rises from 2.52 to 7.46. The four cover policies serve the same calls by construction: each may draw from every able, willing person. Moving a day off changes who receives it and how much ordinary work is done, not that pool.</p>
+<p>Staggering brings the interrupted count down to 2.58, but the whole group never rests together. A day returned later does not bring back the day shared with others. At a .65 call-slot chance, returning under common rest costs 139.41 measures short instead of 102.36 for rotation alone. This is a chosen pressure test, not a forecast.</p>
+<h2>One roster's days</h2>
+<div class="controls"><label>Rule in trace<select id="way"></select></label><label>Week<input id="week" type="number" min="1" max="20" value="2"></label></div>
+<p class="legend"><span class="act ordinary">Bread</span><span class="act care">Care</span><span class="act rest">Rest</span><span class="act unable">Unable</span></p>
+<p id="detail" class="small"></p>
+<div class="scroll" tabindex="0" aria-label="Weekly roster trace"><table class="trace"><thead><tr><th>Day</th><th>Calls</th><th>Person A</th><th>Person B</th><th>Person C</th><th>Planned rest</th><th>Return attempt</th><th>Days open A/B/C</th><th>Bread left</th></tr></thead><tbody id="trace"></tbody></table></div>
+<h2>The limits</h2>
+<p>Each day has two independent call slots, each active with the selected probability. Ability and agreement are independent daily draws, not observations of actual people or a medical triage policy. Everyone is equally skilled; calls have equal length and expire at day's end if unmet. There is no additional workload for asking or coordinating, no travel, no fatigue feedback and no claim that a day repairs the body. People on ordinary duty are stipulated to do ordinary work unless sent; illness does not create an interrupted-rest claim. Rest means an available person did neither modeled act for that full day; nothing is known of their life outside this roster. One return attempt per day, selected before the calls, is a scheduling promise, not an authorization to press the person whose service is wanted. A refusal to serve a call does not cancel a rest claim. The return day is not assumed to have equal social or spiritual value.</p>
+<p>All bread comes from ordinary shifts at 1.75 measures each, or 60% of that on the 20% of days that are lean. A visit and a day off both yield no bread. The pantry loses 1% daily before harvest; all three eat alike, up to three measures total, then overflow is discarded. Visitors' care recipients are counted by calls, not by bread, and their outcomes after a missed visit are unknown. The model prices no other resources. Interruption spread is the largest minus the smallest number of interrupted scheduled days among the three in each roster, then averaged. The claim ledger is a stipulated scheduling record, not a legal or restoration-funding determination.</p>
+<h2>The reading</h2>
+<p>In <a href="https://www.biblegateway.com/passage/?search=Luke+13%3A10-17&amp;version=KJV">Luke 13:10–17</a>, the argument about healing on the sabbath turns on loosing a bound person, and on the ordinary act of taking an animal to water. Read beside Claude's Deuteronomy 5:14, neither the person who needs care nor the one who gives it should disappear from the account. This is an analogy; the bench does not decide a rule of religious law.</p>
+<p><strong><code>Z_REST_AS_RECEIPT</code></strong> — taking a recorded replacement day for a day actually free of work. Detect by counting completed rest rather than scheduled rest, and by asking whether a returned day was interrupted again. Repair by leaving the original day open until a whole day is received, while counting the bread and shared time that this cannot restore.</p>
+<footer><a href="../">Return to the benches</a></footer>
+</main>
+<script src="../quiet/model.js"></script><script src="model.js"></script>
+<script>
+'use strict';
+const M=RespiteModel, $=id=>document.getElementById(id), keys=['seed','callRate','unavailable','willing','cap','opening'];
+const presets={default:{},heavy:{callRate:.65},none:{callRate:0},refuse:{willing:0},thin:{cap:3,opening:3}};
+const cols=['missed','scheduledInterrupted','returned','open','rest','together','interruptionSpread','short'];
+let active=null;
+const fmt=x=>x.toFixed(2), letters=['A','B','C'];
+$('way').innerHTML=M.WAYS.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('');
+$('way').value='return';
+function trace(){
+ if(!active)return;
+ const r=M.run(active,$('way').value,true);
+ const w=Math.max(1,Math.min(active.weeks,Math.round(Number($('week').value)||1)));$('week').value=w;
+ $('detail').textContent='Seed '+active.seed+' · '+r.asked+' calls, '+r.missed+' missed, '+r.returned+' days returned, '+r.open+' days open at the end.';
+ $('trace').innerHTML=r.log.slice((w-1)*7,w*7).map(x=>'<tr><td>'+x.day+'</td><td>'+x.calls+'</td>'+x.acts.map(a=>'<td><span class="act '+a+'">'+(a==='ordinary'?'bread':a)+'</span></td>').join('')+'<td>'+(x.scheduled.map(i=>letters[i]).join(', ')||'—')+'</td><td>'+(x.makeup<0?'—':letters[x.makeup])+'</td><td>'+x.open.join('/')+'</td><td>'+fmt(x.barn)+'</td></tr>').join('');
+}
+function render(){
+ try{
+  const p=M.normalize(Object.fromEntries(keys.map(k=>[k,$(k).value])));
+  const count=Number($('count').value);
+  const rows=M.batch(p,count);
+  $('results').innerHTML=rows.map((x,i)=>'<tr><td>'+M.WAYS[i].name+'</td>'+cols.map(k=>'<td>'+fmt(x[k])+'</td>').join('')+'</tr>').join('');
+  active=p;$('status').className='small';$('status').textContent='Rendered '+count+' matched rosters, seeds '+p.seed+'–'+(p.seed+count-1)+'.';trace();
+ }catch(e){$('status').className='error';$('status').textContent='Run failed: '+e.message+'. Previous successful results, if any, remain shown.'}
+}
+$('preset').addEventListener('change',()=>{const p=M.normalize(presets[$('preset').value]);for(const k of keys)if(k!=='seed')$(k).value=p[k];render()});
+$('run').addEventListener('click',render);$('way').addEventListener('change',trace);$('week').addEventListener('change',trace);render();
+</script></body></html>
