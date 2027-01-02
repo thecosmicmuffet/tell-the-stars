@@ -100,10 +100,12 @@
             <th>Rest-yr shortfall</th>
             <th>Neighbours’ lack</th>
             <th>Given (barn)</th>
-            <th>Poor gleaned</th>
+            <th>Volunteer growth, poor glean</th>
+            <th>Of it, met neighbours’ asks</th>
+            <th>Of it, left for other poor</th>
             <th>Spoiled</th>
             <th>Unkept</th>
-            <th>Grown</th>
+            <th>Grown (cropped years)</th>
             <th>Mean fert.</th>
             <th>End fert.</th>
           </tr>
@@ -116,12 +118,12 @@
 
   <div class="charts">
     <div class="panel">
-      <h3>Shortfall, spoilage, and poor gleaned</h3>
-      <svg id="bar-svg" viewBox="0 0 500 250" role="img" aria-label="Bar chart of grower shortfall, spoilage, and poor gleaned"></svg>
+      <h3>Shortfall, spoilage, and volunteer growth in the poor-glean years</h3>
+      <svg id="bar-svg" viewBox="0 0 500 250" role="img" aria-label="Bar chart of grower shortfall, spoilage, and volunteer growth in the poor-glean years"></svg>
       <div class="legend">
         <span><i style="background:var(--wine)"></i>Grower shortfall</span>
         <span><i style="background:var(--amber)"></i>Spoiled in store</span>
-        <span><i style="background:var(--sage)"></i>Poor gleaned</span>
+        <span><i style="background:var(--sage)"></i>Volunteer growth (poor glean)</span>
       </div>
     </div>
     <div class="panel">
@@ -136,21 +138,23 @@
   </div>
 
   <h2>What the numbers show</h2>
-  <p>At the default settings (1,000 growers, seeds 1–1,000, 60 years, 10% annual barn spoilage, no extra sixth-year harvest), resting every seventh year with a stored reserve cuts the grower’s shortfall from <strong>10.69</strong> measures (never resting) to <strong>1.05</strong>, and grows <strong>62.93</strong> measures in 52 cropped years against <strong>50.96</strong> in 60 cropped years. It beats never resting, resting without a store (<strong>8.25</strong> shortfall), and resting with the poor gleaning (<strong>2.59</strong> shortfall) in <strong>1,000 of 1,000</strong> runs.</p>
+  <p>At the default settings (1,000 growers, seeds 1–1,000, 60 years, 10% annual barn spoilage, no extra sixth-year harvest), resting every seventh year with a stored reserve cuts the grower’s shortfall from <strong>10.69</strong> measures (never resting) to <strong>1.05</strong>, and grows <strong>62.93</strong> measures in 52 cropped years against <strong>50.96</strong> in 60 cropped years. On the grower’s shortfall it is lower than never resting, resting without a store (<strong>8.25</strong> shortfall), and resting with the poor gleaning (<strong>2.59</strong> shortfall) in <strong>1,000 of 1,000</strong> runs. That count is grower shortfall only. On neighbours’ lack, the reserve leaves <strong>11.31</strong> against <strong>7.82</strong> under nothing stored, and it spoils <strong>4.40</strong> against <strong>1.16</strong> under never resting.</p>
+  <p>Most of that drop comes from keeping an ordinary barn, not from the extra sixth-year buffer. With the sixth-year buffer set back to the ordinary one measure (<code>restKeep = 1.0</code>), seventh-year reserve still leaves <strong>1.09</strong> shortfall, against <strong>1.05</strong> with the extra buffer of 1.8. The extra buffer raises neighbours’ lack in sixth years from <strong>1.39</strong> to <strong>1.68</strong>, and their lack over all 60 years from <strong>11.13</strong> to <strong>11.31</strong>. Set against nothing stored, which keeps no barn at all, the ordinary store takes the grower’s shortfall from <strong>8.25</strong> to <strong>1.09</strong>, and raises neighbours’ lack from <strong>7.82</strong> to <strong>11.13</strong>. The extra withholding changes the grower’s shortfall by 0.04.</p>
+  <p>The size of the gap depends on how far worn soil falls. The default floor is <strong>0.80</strong>, below a year’s bread. If the floor is <strong>1.0</strong>, never resting leaves <strong>2.96</strong> short and the reserve <strong>0.38</strong>, and the reserve is lower in 999 of 1,000 runs. At <strong>1.2</strong> the gap nearly closes, <strong>0.21</strong> against <strong>0.14</strong>, and the reserve is lower in 377 of 1,000 runs. At <strong>1.3</strong> it reverses: <strong>0.06</strong> against <strong>0.09</strong>, and the reserve is lower in 78 of 1,000 runs.</p>
   <p>Soil fertility ends year 60 at <strong>0.80</strong> (mean <strong>0.93</strong>) under never resting, <strong>1.23</strong> (mean <strong>1.31</strong>) under all three seventh-year policies, and <strong>1.33</strong> (mean <strong>1.30</strong>) under resting when exhausted. Both mean and end fertility are reported separately so a run mean is not mistaken for an end state.</p>
 
   <h2>Who pays for the rest year, and when</h2>
   <ul>
-    <li><strong>Seventh year, with reserve:</strong> the store pays in spoilage across years 1–6 (<strong>4.40</strong> measures rotted against <strong>1.16</strong> under never resting), and the grower pays <strong>0.72</strong> of their <strong>1.05</strong> shortfall during the 8 rest years when lean years emptied the barn beforehand. Holding back a year-6 buffer raises neighbours’ year-6 lack slightly (<strong>1.68</strong> vs. <strong>1.61</strong>), though over all 60 years neighbours lack less (<strong>11.31</strong> vs. <strong>12.13</strong>).</li>
+    <li><strong>Seventh year, with reserve:</strong> the store pays in spoilage (<strong>4.40</strong> measures rotted against <strong>1.16</strong> under never resting, of which <strong>0.18</strong> rots during the rest years themselves), and the grower pays <strong>0.72</strong> of their <strong>1.05</strong> shortfall during the 8 rest years when lean years emptied the barn beforehand. The extra sixth-year buffer raises neighbours’ year-6 lack (<strong>1.68</strong>, against <strong>1.39</strong> with only the ordinary buffer and <strong>1.61</strong> under never resting). Over all 60 years neighbours lack less than under never resting (<strong>11.31</strong> vs. <strong>12.13</strong>).</li>
     <li><strong>Seventh year, nothing stored:</strong> the field recovers identically (<strong>1.23</strong> end fertility, <strong>62.93</strong> grown), yet the grower pays <strong>8.25</strong> in shortfall—<strong>5.46</strong> of it in the 8 rest years—while <strong>8.91</strong> measures of good-year surplus go unkept (and neighbours receive <strong>4.81</strong> directly, cutting their lack to <strong>7.82</strong>).</li>
-    <li><strong>Seventh year, poor glean (Exodus 23:11):</strong> the grower pays <strong>1.54</strong> measures of additional shortfall (<strong>2.59</strong> vs. <strong>1.05</strong>, with <strong>2.09</strong> falling in rest years) and gives <strong>0.43</strong> less from the barn (<strong>0.89</strong> vs. <strong>1.32</strong>), so the poor glean <strong>2.54</strong> measures of volunteer aftergrowth directly from the resting field and neighbours’ lack falls to <strong>10.86</strong>.</li>
+    <li><strong>Seventh year, poor glean (Exodus 23:11):</strong> the grower pays <strong>1.54</strong> measures of additional shortfall (<strong>2.59</strong> vs. <strong>1.05</strong>, with <strong>2.09</strong> falling in rest years) and gives <strong>0.43</strong> less from the barn (<strong>0.89</strong> vs. <strong>1.32</strong>), so <strong>2.54</strong> measures of volunteer aftergrowth are credited to the poor. Of that, <strong>0.88</strong> meets neighbours’ current asks, and <strong>1.66</strong> is left for other poor people whose needs are not modelled, so it is grain credited to them rather than hunger shown to be relieved. Neighbours’ lack falls to <strong>10.86</strong>.</li>
     <li><strong>Rest when exhausted:</strong> tracks the field instead of the calendar. At default it rests <strong>8.00</strong> years and nearly ties seventh-year reserve (<strong>1.18</strong> shortfall, <strong>11.21</strong> neighbours’ lack, <strong>4.18</strong> rotted).</li>
   </ul>
 
   <h2>When rest is a loss</h2>
   <div class="note-box">
-    <p><strong>No soil exhaustion (<code>decay = 0</code>):</strong> if continuous cropping does not wear down the land, resting every seventh year is a net loss. Never resting grows <strong>87.40</strong> measures with <strong>0.03</strong> shortfall and <strong>1.30</strong> neighbours’ lack, whereas seventh-year reserve grows <strong>79.47</strong> (<strong>0.04</strong> shortfall, <strong>2.82</strong> neighbours’ lack) and seventh-year without a store suffers <strong>5.12</strong> shortfall.</p>
-    <p><strong>Slow recovery (<code>recover = 0.15</code>):</strong> seventh-year reserve barely outgrows never resting (<strong>51.33</strong> vs. <strong>50.96</strong>), and resting when exhausted gets trapped resting <strong>17.00</strong> years and grows less (<strong>48.22</strong>, shortfall <strong>8.69</strong>).</p>
+    <p><strong>No soil exhaustion (<code>decay = 0</code>):</strong> if continuous cropping does not wear down the land, resting every seventh year is a net loss of grain on these ledgers. Labour, leisure, weariness, and any value of rest are not modelled, so this is not a net loss of welfare. Never resting grows <strong>87.40</strong> measures with <strong>0.03</strong> shortfall and <strong>1.30</strong> neighbours’ lack, whereas seventh-year reserve grows <strong>79.47</strong> (<strong>0.04</strong> shortfall, <strong>2.82</strong> neighbours’ lack) and seventh-year without a store suffers <strong>5.12</strong> shortfall.</p>
+    <p><strong>Slow recovery (<code>recover = 0.15</code>):</strong> seventh-year reserve barely outgrows never resting in cropped years (<strong>51.33</strong> vs. <strong>50.96</strong>), and resting when exhausted gets trapped resting <strong>17.00</strong> years and grows less in cropped years (<strong>48.22</strong>, shortfall <strong>8.69</strong>). Counting volunteer growth in rest years, resting when exhausted brings in <strong>53.51</strong> (48.22 + 5.30), against <strong>50.96</strong> under never resting.</p>
     <p><strong>Fast soil decay (<code>decay = 0.18</code>):</strong> a fixed seven-year calendar is too slow; resting when exhausted rests <strong>13.00</strong> years and beats seventh-year reserve on shortfall (<strong>2.99</strong> vs. <strong>4.29</strong>) and end fertility (<strong>1.43</strong> vs. <strong>1.06</strong>).</p>
     <p><strong>High spoilage (<code>rot = 0.30</code>) and sixth-year surplus (<code>+50%</code>):</strong> at 30% rot, spoilage under seventh-year reserve climbs to <strong>8.42</strong> measures and seventh-year poor-glean shortfall rises to <strong>5.93</strong>. With a shared +50% year-6 bumper harvest, seventh-year reserve shortfall falls to <strong>0.24</strong> and poor-glean shortfall to <strong>0.73</strong>, while barn spoilage climbs to <strong>6.05</strong> and <strong>5.26</strong>.</p>
   </div>
@@ -282,6 +286,8 @@
         '<td>' + e.lacked.toFixed(2) + '</td>' +
         '<td>' + e.given.toFixed(2) + '</td>' +
         '<td>' + e.gleaned.toFixed(2) + '</td>' +
+        '<td>' + e.gleanedAsks.toFixed(2) + '</td>' +
+        '<td>' + e.gleanedOther.toFixed(2) + '</td>' +
         '<td>' + e.rotted.toFixed(2) + '</td>' +
         '<td>' + e.spilt.toFixed(2) + '</td>' +
         '<td>' + e.grown.toFixed(2) + '</td>' +
@@ -289,7 +295,7 @@
         '<td>' + e.endFertility.toFixed(2) + '</td></tr>';
     }).join('');
     document.getElementById('table-cap').textContent =
-      'Averages over ' + runs + ' growers (seeds ' + seed + '–' + (seed + runs - 1) + '), 60 years, in measures of grain (1 measure = 1 year’s bread). Mean fertility is the average of start-of-year soil fertility; end fertility is soil fertility after year 60.';
+      'Averages over ' + runs + ' growers (seeds ' + seed + '–' + (seed + runs - 1) + '), 60 years, in measures of grain (1 measure = 1 year’s bread). Mean fertility is the average of start-of-year soil fertility; end fertility is soil fertility after year 60. Grown counts the cropped-year harvest only; volunteer aftergrowth in rest years is not included (2.54 under the three seventh-year policies at the default). Volunteer growth, poor glean is all volunteer growth in rest years under seventh-year poor glean: the part that meets neighbours’ current asks, and the part left for other poor people, whose needs are not modelled.';
     renderBars(res);
     renderTrace(Object.assign({}, p, { seed: seed }));
   }

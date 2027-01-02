@@ -45,7 +45,7 @@
 
   var FIELDS = [
     'grown', 'volunteer', 'eaten', 'shortfall', 'restShortfall', 'bareYears',
-    'asked', 'given', 'gleaned', 'lacked', 'rotted', 'spilt',
+    'asked', 'given', 'gleaned', 'gleanedAsks', 'gleanedOther', 'lacked', 'rotted', 'spilt',
     'restYears', 'meanFertility', 'endFertility', 'opening', 'closing',
   ];
 
@@ -109,6 +109,8 @@
       asked: 0,
       given: 0,
       gleaned: 0,
+      gleanedAsks: 0,
+      gleanedOther: 0,
       lacked: 0,
       rotted: 0,
       spilt: 0,
@@ -147,6 +149,8 @@
           gleaned = vol;
           r.gleaned += gleaned;
           var metByGlean = Math.min(ask, gleaned);
+          r.gleanedAsks += metByGlean;
+          r.gleanedOther += gleaned - metByGlean;
           ate = Math.min(1, barn);
           barn -= ate;
           var stillAsk = ask - metByGlean;

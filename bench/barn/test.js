@@ -44,15 +44,20 @@ test('by hand: three good years, and a neighbor short by half in the second', ()
 });
 
 test('stopping when it is full, and working on', () => {
-  const s = W('stop'), w = W('spill'); assert.deepEqual([at(s, 'hungry'), at(s, 'strength'), at(s, 'lacked'), at(s, 'given')], ['0.28', '1.77', '13.76', '0.00']); says('You go short by 0.28 of a measure in sixty years. Your strength settles at 1.77, and the neighbors lack the whole 13.76');
-  assert.deepEqual([(+gap(w, s, 'grown')).toFixed(1), (+at(w, 'spilt')).toFixed(1), at(w, 'strength'), at(w, 'hungry')], ['25.7', '24.8', '1.97', '0.16']); says('you bring in 25.7 measures more, and 24.8 of them are lost'); says('What stays with you is strength, 1.97, and you go short by 0.16 and not 0.28');
+  const s = W('stop'), w = W('spill'); assert.deepEqual([at(s, 'hungry'), at(s, 'strength'), at(s, 'lacked'), at(s, 'given')], ['0.28', '1.77', '13.76', '0.00']); says('You go short by 0.28 of a measure in sixty years. Your strength averages 1.77 over the sixty years, and the neighbors lack the whole 13.76');
+  assert.deepEqual([(+gap(w, s, 'grown')).toFixed(1), (+at(w, 'spilt')).toFixed(1), at(w, 'strength'), at(w, 'hungry')], ['25.7', '24.8', '1.97', '0.16']); says('you bring in 25.7 measures more, and 24.8 of them are lost'); says('It averages 1.97, and it has reached 2.00 by the end, against 1.77 for someone who stops. You go short by 0.16 and not 0.28');
   const f = { low: 1.77, high: 1.77 }; assert.deepEqual([at(W('spill', f), 'hungry'), at(W('stop', f), 'hungry')], ['0.34', '0.38']); says('0.34 against 0.38'); assert.equal(((w.work - s.work) / 1000).toFixed(1), '9.4'); says('It’s 9.4 more years of work in sixty, for an eighth of a measure'); assert.ok(Math.abs((s.hungry - w.hungry) / 1000 - 0.125) < 0.01);
+});
+
+test('the strength reported is an average over the years, and the strength at the end is not the same', () => {
+  const p = M.DEFAULTS, end = (way) => { let e = 0, m = 0; for (let seed = 1; seed <= 1000; seed++) { const r = M.run({ way, seed }, true), d = r.log[M.YEARS - 1]; e += d.strength + p.learn * (p.low + (p.high - p.low) * d.work - d.strength); m += r.strength; near(r.strength, sum(r.log.map((x) => x.strength)) / M.YEARS); } assert.equal(two(m / 1000), at(W(way), 'strength')); return two(e / 1000); };
+  assert.deepEqual(ways.map(end), ['1.77', '1.84', '2.00', '2.00', '2.00']); const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'); assert.ok(readme.includes('After year 60 it stands at 1.77, 1.84, and 2.00 for the three ways that work on'));
 });
 
 test('where a gift comes from', () => {
   const g = W('stopgive'), s = W('stop'); assert.deepEqual(['given', 'grown', 'rotted', 'hungry', 'left', 'spilt'].map((k) => gap(g, s, k)), ['10.42', '7.80', '-2.08', '0.22', '-0.32', '0.00']); says('You give 10.42 measures'); says('7.80 of what you gave is grain you’d never have grown. Another 2.08 would have rotted. Only 0.22 comes off your own table');
   for (const [a, b] of [['stopgive', 'stop'], ['over', 'spill'], ['ongive', 'spill']]) { const d = (k) => W(a)[k] - W(b)[k]; assert.ok(Math.abs(d('given') - (d('grown') - d('spilt') - d('rotted') - d('left') + d('hungry'))) < 1e-6); }
-  assert.deepEqual([at(g, 'hungry'), (g.bare / 1000).toFixed(1), (s.bare / 1000).toFixed(1), at(g, 'strength')], ['0.50', '2.0', '1.0', '1.83']); says('You go short by 0.50 and not 0.28, and it happens in 2.0 years of the sixty and not 1.0'); says('1.83 against 1.77');
+  assert.deepEqual([at(g, 'hungry'), (g.bare / 1000).toFixed(1), (s.bare / 1000).toFixed(1), at(g, 'strength')], ['0.50', '2.0', '1.0', '1.83']); says('You go short by 0.50 and not 0.28, and it happens in 2.0 years of the sixty and not 1.0'); says('1.83 against 1.77 on average');
   const o = W('ongive'), v = W('over'); assert.deepEqual([at(o, 'hungry'), at(o, 'lacked'), at(v, 'lacked')], ['0.33', '2.73', '7.68']); says('you go short by 0.33'); says('falls from 13.76 to 2.73'); says('leaves them 7.68'); assert.equal(v.hungry, W('spill').hungry);
 });
 

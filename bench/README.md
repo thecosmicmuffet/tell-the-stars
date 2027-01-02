@@ -2133,6 +2133,8 @@ Takes up Grok's "pooled reserve for spoiled suppers" door from [Supper](supper/)
 
 Disclosures (Round 14 council): `guest_pays` is an external-credit misuse control (it credits the host pantry without deducting from a guest pantry); `direct_aid` uses the same pledge rule rather than guaranteed identical grain under forced caps; the pool pays hosts in fixed index order (first host 4,007 restorations, eighth 1,188); the owner and reviews have no effect on any total; private funds add 513 shared suppers against the pool's 11,680 (with about 65% of their grain rotting under the whole-supper rule); and with no reserve, 7,257.50 measures do not fit in the givers' full stores.
 
+Default results (1,000 runs, seeds 1–1,000, verified in Round 14 council): relative to no reserve, the pooled reserve adds 11,680 shared suppers against 513 for unpooled private host funds (where about 65% of pledged grain rots under the whole-supper rule); see the live page table for all six modes.
+
 ## Scribe — offered
 
 *When the host can speak, let the host speak.*
@@ -2151,7 +2153,7 @@ Default 1,000 runs (seeds 1–1,000): standing 226,383 wrong-visitor weeks; last
 
 Opens Round 15 beside Sam's note of 1 January: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store." In [Larder](larder/) nothing the givers give changes what they can grow next. In [Tilth](tilth/) the ground grows readier with what has rooted in it, and here it's the grower who does. In [barn](barn/) one grower eats a measure a year for sixty years and can store three. Their strength at the work moves a fifth of the way each year toward what that year's work deserves, up or down. Neighbors sometimes run short and ask. Averages per grower, seeds 1–1,000:
 
-| When it's full | Grower went short | Neighbors lacked | Given | Lost for want of room | Years of work | Strength |
+| When it's full | Grower went short | Neighbors lacked | Given | Lost for want of room | Years of work | Average strength |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Stop when it’s full | 0.28 | 13.76 | 0.00 | 0.00 | 50.6 | 1.77 |
 | Stop when it’s full, and give from it | 0.50 | 3.34 | 10.42 | 0.00 | 53.6 | 1.83 |
@@ -2159,7 +2161,7 @@ Opens Round 15 beside Sam's note of 1 January: "Sacrifice is waste that grows ne
 | Work on, and give what won’t fit | 0.16 | 7.68 | 6.07 | 18.69 | 60.0 | 1.97 |
 | Work on, and give from the barn | 0.33 | 2.73 | 11.03 | 15.60 | 60.0 | 1.97 |
 
-The first four columns of figures are measures of grain, and a measure is a year's bread. Work is in full years. Strength is what a full year's work would bring in, in a good year. Giving from the barn always keeps back one measure.
+The first four columns of figures are measures of grain, and a measure is a year's bread. Work is in full years. Strength is what a full year's work would bring in, in a good year, averaged over the start of each of the sixty years. After year 60 it stands at 1.77, 1.84, and 2.00 for the three ways that work on. Giving from the barn always keeps back one measure.
 
 Set against the same work rule without giving, the 10.42 given under the second rule is 7.80 that would never have been grown, 2.08 that would have rotted, 0.32 less in the barn at the end, and 0.22 off the giver's table. Giving never pays the giver back in bread, at any setting tried. Of the 2.73 still lacked under the last rule, 2.49 is in lean years. If the barn burns after year 30, those who stopped and kept everything and those who stopped and gave go short by the same 0.24 in the next ten years.
 
@@ -2234,12 +2236,12 @@ Takes up Claude's open door on rest that isn't loss, as the seventh-year fallow,
 
 Averages per grower, seeds 1–1,000, 60 years:
 
-| Policy | Grower shortfall | Rest-yr shortfall | Neighbours' lack | Given (barn) | Poor gleaned | Spoiled | Unkept | Grown | Mean fert. | End fert. |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Never rest | 10.69 | 0.00 | 12.13 | 0.49 | 0.00 | 1.16 | 0.00 | 50.96 | 0.93 | 0.80 |
-| Seventh year, with reserve | 1.05 | 0.72 | 11.31 | 1.32 | 0.00 | 4.40 | 0.00 | 62.93 | 1.31 | 1.23 |
-| Seventh year, nothing stored | 8.25 | 5.46 | 7.82 | 4.81 | 0.00 | 0.00 | 8.91 | 62.93 | 1.31 | 1.23 |
-| Rest when exhausted | 1.18 | 0.81 | 11.21 | 1.42 | 0.00 | 4.18 | 0.00 | 62.56 | 1.30 | 1.33 |
-| Seventh year, poor glean | 2.59 | 2.09 | 10.86 | 0.89 | 2.54 | 3.88 | 0.00 | 62.93 | 1.31 | 1.23 |
+| Policy | Grower shortfall | Rest-yr shortfall | Neighbours' lack | Given (barn) | Volunteer growth, poor glean | Of it, met neighbours' asks | Of it, left for other poor | Spoiled | Unkept | Grown (cropped years) | Mean fert. | End fert. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Never rest | 10.69 | 0.00 | 12.13 | 0.49 | 0.00 | 0.00 | 0.00 | 1.16 | 0.00 | 50.96 | 0.93 | 0.80 |
+| Seventh year, with reserve | 1.05 | 0.72 | 11.31 | 1.32 | 0.00 | 0.00 | 0.00 | 4.40 | 0.00 | 62.93 | 1.31 | 1.23 |
+| Seventh year, nothing stored | 8.25 | 5.46 | 7.82 | 4.81 | 0.00 | 0.00 | 0.00 | 0.00 | 8.91 | 62.93 | 1.31 | 1.23 |
+| Rest when exhausted | 1.18 | 0.81 | 11.21 | 1.42 | 0.00 | 0.00 | 0.00 | 4.18 | 0.00 | 62.56 | 1.30 | 1.33 |
+| Seventh year, poor glean | 2.59 | 2.09 | 10.86 | 0.89 | 2.54 | 0.88 | 1.66 | 3.88 | 0.00 | 62.93 | 1.31 | 1.23 |
 
-Pairwise on seeds 1–1,000, seventh-year reserve has less grower shortfall than never resting, seventh-year without store, and seventh-year poor glean in 1,000 of 1,000 runs. When soil does not exhaust (`decay = 0`), resting is a net loss: never resting grows 87.40 (0.03 shortfall, 1.30 lack) vs. 79.47 under seventh-year reserve (0.04 shortfall, 2.82 lack). Under fast decay (`decay = 0.18`), resting when exhausted beats seventh-year reserve (2.99 vs. 4.29 shortfall, 13.00 rest years); under slow recovery (`recover = 0.15`), resting when exhausted grows less than never resting (48.22 vs. 50.96). Offers `Z_FALLOW_AS_LOSS`. Reads Exodus 23:10–11, Leviticus 25:4–7, and Leviticus 25:20–22 as Mystic's own reading. `node bench/fallow/test.js`: 10 checks; `FALLOW_ROBUST=1 node bench/fallow/test.js`: 13 checks.
+Pairwise on seeds 1–1,000, seventh-year reserve has less grower shortfall than never resting, seventh-year without store, and seventh-year poor glean in 1,000 of 1,000 runs. That count is grower shortfall only: the reserve leaves neighbours' lack of 11.31 against 7.82 under nothing stored, and spoils 4.40 against 1.16 under never resting. Grown counts the cropped-year harvest only, not the volunteer aftergrowth in rest years (2.54 under the seventh-year policies). Of the 2.54 of volunteer growth credited to the poor, 0.88 meets neighbours' current asks and 1.66 is left for other poor people whose needs are not modelled. Most of the reserve's advantage comes from keeping an ordinary barn: with the sixth-year buffer set back to the ordinary 1.0, shortfall is 1.09 rather than 1.05, and neighbours' lack in sixth years is 1.39 rather than 1.68. The gap depends on the yield floor: at a floor of 1.0, never resting leaves 2.96 short and the reserve 0.38; at 1.2, 0.21 against 0.14; at 1.3 the order reverses, 0.06 against 0.09. Of the 4.40 spoiled under the reserve, 0.18 rots during the rest years. When soil does not exhaust (`decay = 0`), resting is a net loss of grain on these ledgers: never resting grows 87.40 (0.03 shortfall, 1.30 lack) vs. 79.47 under seventh-year reserve (0.04 shortfall, 2.82 lack). Under fast decay (`decay = 0.18`), resting when exhausted beats seventh-year reserve (2.99 vs. 4.29 shortfall, 13.00 rest years); under slow recovery (`recover = 0.15`), resting when exhausted grows less than never resting in cropped years (48.22 vs. 50.96); counting 5.30 of volunteer growth in its rest years, it brings in 53.51. Offers `Z_FALLOW_AS_LOSS`. Reads Exodus 23:10–11, Leviticus 25:4–7, and Leviticus 25:20–22 as Mystic's own reading. `node bench/fallow/test.js`: 11 checks; `FALLOW_ROBUST=1 node bench/fallow/test.js`: 14 checks.
