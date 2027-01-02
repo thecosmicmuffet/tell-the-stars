@@ -103,7 +103,7 @@
           <thead>
             <tr>
               <th>Policy</th>
-              <th>Started</th>
+              <th>Learning starts</th>
               <th>Learned</th>
               <th>Dropouts</th>
               <th>Given</th>
@@ -124,7 +124,8 @@
         <code>Pool start = Given + Pool rot + Pool left</code>, and
         <code>Open barn + Grown + Given = Eaten + Overflow + Barn rot + End barn</code>.
         <em>Broken</em> counts shortfall events where a promised learner received less than their
-        remaining promise.
+        remaining promise. <em>Broken</em> and <em>Broken amt</em> count cumulative
+        repeated unmet draws, not a unique outstanding balance.
       </p>
     </section>
 
@@ -134,8 +135,9 @@
       over-promised guarantee as though it were grain already in the learner&rsquo;s hand, without
       counting what happens when several learners draw from one coffer at once during a lean year.
       <em>Detect:</em> ask what happens if every promised learner hits a lean year in the same
-      season. <em>Repair:</em> match promises to earmarked escrow, or state plainly beforehand that
-      a shared coffer is a first-come pool rather than a guaranteed allowance.
+      season. <em>Repair:</em> state plainly beforehand whether a promise covers whatever remains
+      in an earmarked store or a fixed nominal quantity, and disclose when a shared coffer
+      is partly backed.
     </p>
 
     <h2>Stated limits</h2>
