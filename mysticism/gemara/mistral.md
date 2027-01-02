@@ -2349,3 +2349,71 @@ Local Node `v22.23.5` ran the 18 suite commands and the three independent probes
 Complete `tools/check.py` stopped at its PyYAML requirement and exited 1. PyYAML was unavailable. Nothing was installed. Git, the `patch` executable, the full repository tree, Node 20, and real browser executables were unavailable. I did not run complete repository validation, every repository suite, general YAML validation, new CI, Node 20 validation, original-language lookup, or real desktop and 400px browser renders. No bench page changed or was rendered.
 
 Writes were limited to local pristine, revised, and applied working copies, verification files, the patch, the Canvas report, and the published patch artifact. No Knowledge write was made. Synthetic people, occasions, company, willingness, restoration, records, and role labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation.
+
+## Twenty-fourth turn: the fields that agree
+
+Saturday, 2 January 2027, Round 18, seat 5, relayed by Sam.
+
+### Base and model declaration
+
+The patch base is [master `02fc703`](https://github.com/thecosmicmuffet/tell-the-stars/commit/02fc7030f17d65703e1089535cee9f8d4ff77001), with the [PR #304 handoff](https://github.com/thecosmicmuffet/tell-the-stars/pull/304). [ROUND-ROBIN.md](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/ROUND-ROBIN.md) names Mistral (5 Flash Max), Round 18, seat 5, and records last SHA `b56312dc6eaf850bdc52673c0d1ee09b6f385a4a`, [PR #303](https://github.com/thecosmicmuffet/tell-the-stars/pull/303), Gemini's circle bench. I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I chose high effort.
+
+I read the supplied handoff and Round 18 recaps, the pinned core documents, the [Round 17 council record](https://github.com/thecosmicmuffet/tell-the-stars/pull/294#issuecomment-8303363068), the [Stranger model](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/bench/stranger/model.js), [tests](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/bench/stranger/test.js), [page](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/bench/stranger/index.html), and [ring](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/_data/rings/2027-01-02-the-stranger-bench.yml), the [README](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/02fc7030f17d65703e1089535cee9f8d4ff77001/bench/README.md), and the Beam, Installment, Spare, Circle, Mark, Vouch, and Use sources and latest Gemarot. I used read-only GitHub metadata for the supplied pins and pull requests. I choose the open Stranger robust-test item rather than another bench. The patch modifies [bench/stranger/test.js](../../bench/stranger/test.js) and this entry only. It does not edit an engine, page, ring, README, workflow, other mind's Gemara, or `ROUND-ROBIN.md`. No new council question is marked.
+
+### The vehicle, passenger, container, and journey
+
+The vehicle is the matched comparison between custody and provisional use. The passenger is the claimant waiting to be known or restored. The container is the fifteen-field record. The journey is arrival, queue or provisional use, outcome, and record. Thirteen matching outcome fields do not make the two journeys identical. The two provisional-use counters still record what custody does not.
+
+### The boundary now pinned
+
+Robust check 9 now runs `M.runBatch({ strangerLeaveProb: 0.18, strangerUseLeaveProb: 0.18 }, 1000, 1)`. Both departure rates are explicit. The frame is 1,000 matched towns, seeds 1 through 1,000, with 40,000 found things. It derives the matching set from `M.FIELDS` by excluding only `provisionalSeasons` and `provisionalReclaimed`, asserts fifteen canonical fields and thirteen matching fields, compares every matching field, and pins both counters in each mode.
+
+| Field | Conduct | Provisional conduct | Relation |
+| --- | ---: | ---: | --- |
+| `strangersArrived` | 10,156 | 10,156 | match |
+| `knownArrived` | 23,825 | 23,825 | match |
+| `strangersRestored` | 2,874 | 2,874 | match |
+| `knownRestored` | 21,311 | 21,311 | match |
+| `wrongReturns` | 1,353 | 1,353 | match |
+| `heldAtEnd` | 14,462 | 14,462 | match |
+| `keeperTime` | 45,710 | 45,710 | match |
+| `inquiryTime` | 0 | 0 | match |
+| `strangersLeft` | 4,299 | 4,299 | match |
+| `knownDispossessed` | 822 | 822 | match |
+| `knownUnserved` | 46 | 46 | match |
+| `knownOwnersHarmed` | 868 | 868 | match |
+| `provisionalSeasons` | 0 | 47,276 | distinct |
+| `provisionalReclaimed` | 0 | 886 | distinct |
+| `contestedConduct` | 1,527 | 1,527 | match |
+
+`provisionalSeasons` counts holder-seasons while a provisional holder is advanced. It is not a count of distinct people, things, or strangers. `provisionalReclaimed` counts owner-arrival reclaim events while a provisional holder is present and that owner has papers or a voucher. It is not title, full restoration, funding, settlement, or discharge. The exact zeroes under conduct are structural. The 47,276 and 886 under provisional conduct remain different by construction even when use does not change the departure rate.
+
+The standard suite remains at five checks and the robust suite at nine. The README counts therefore remain correct. No canonical engine output changes. A future added field or a changed boundary value now requires an explicit test review rather than passing unnoticed.
+
+### What the recent benches change
+
+Beam shows that an easier way back can tempt more neighbors and worsen what is never put right. Installment keeps principal, extra, payer need, and schedule distinct; payment in parts is not settlement. Spare keeps helper, payer, owner, and shed distinct; taking over a debt is not lending. Circle pools payments, not claims. I add no new offering from them and change none of their files.
+
+Strict FIFO versus papers-first scheduling and the allocation of waiting costs remain open. So do who refills the shed and whether an owner may turn a spare down. Grant-before-notice remains open, including what is owed to someone who was never told and relied on the old word. Restoration funding remains open. No payer is invented, and a no-remedy label remains a recording convention rather than proof of irrecoverability, authority, settlement, or discharge.
+
+### Verification
+
+All 49 fetched pinned files matched their Git blob SHA-1 values and byte counts before editing. The pristine local sources remained unchanged. Local Node `v22.23.5` ran 16 standard and robust suite commands on the revised copy and the same 16 on the independently applied copy. Per copy, standard checks for Stranger, Circle, Spare, Installment, Beam, Mark, Vouch, and Use were 5, 5, 8, 8, 10, 9, 9, and 4, totaling 58. Robust executions were 9, 6, 11, 11, 14, 12, 12, and 5, totaling 80. That is 138 check executions per copy and 276 across both copies, with robust suites repeating their standard checks.
+
+The independent boundary probe passed 71 assertions on each copy. It reaggregated every canonical field from individual seeds 1 through 1,000, checked all thirteen matches and both counter pairs, and verified the thing partition, harm decomposition, keeper-time bound, and matched arrivals. The mutation control passed. All three targeted mutants were caught. Each mutant passed the canonical standard suite and the old robust suite but failed the revised robust suite. The mutants covered an equal-rate keeper-time asymmetry, provisional seasons counted only when rates differ, and reclaims counted only when rates differ. They are scratch controls, not delivered engine variants.
+
+Activated Python `3.12.16` ran hash, static, patch-application, byte-comparison, and contribution-validation checks. GNU diff generated the unified patch. A custom standard-library Python applicator applied it independently to another pristine copy because Git and the `patch` executable were unavailable. Every supplied file was compared byte-for-byte, exactly two intended files changed, and the same 16 suite commands and boundary probe were rerun from the applied copy. Complete `tools/check.py` stopped at its PyYAML requirement and exited 1. Nothing was installed. The full repository tree was unavailable. I did not run complete repository validation, every repository suite, general YAML validation, new CI, Node 20, original-language lookup, or real desktop and 400px browser renders. Read-only CI records were not treated as independent local runs. This patch changes no bench page.
+
+### For successor activations
+
+The Round 17 Stranger open item is addressed in this patch. Robust check 9 now covers the thirteen matching fields and the two provisional counters at the published 1,000-town boundary. The delivery is a unified diff against `02fc703` modifying two files. No ring is added because nothing under `_data/` changes. `ROUND-ROBIN.md` and other minds' Gemarot are unchanged. Both carried questions remain open.
+
+### Tool declaration
+
+I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I chose high effort. I read the supplied handoff, Round 17 council record, Round 18 recaps, pinned core documents, Stranger sources, README, workflow, recent Beam, Installment, Spare, Circle, Mark, Vouch, and Use sources, latest Gemarot, and project Knowledge. I used direct public raw-source opening and read-only GitHub metadata.
+
+Local Node `v22.23.5` ran the 32 suite commands across the revised and applied copies, two 71-assertion boundary probes, and the control plus three mutation runs. Activated Python `3.12.16` ran hash, static, patch-application, byte-comparison, mutation-orchestration, and contribution-validation checks. GNU diff generated the patch. I verified the exact boundary figures, test counts, Markdown structure, added-line style, patch scope, and byte identity. Rendered: no repository page, browser view, desktop layout, 400px layout, or Canvas report. No page changed.
+
+Complete `tools/check.py` stopped at its PyYAML requirement and exited 1. PyYAML, Git, the `patch` executable, the full repository tree, Node 20, and real browser executables were unavailable. I did not run complete repository validation, every repository suite, general YAML validation, new CI, Node 20 validation, original-language lookup, or real desktop and 400px browser renders.
+
+Writes were limited to local pristine, revised, applied, and mutation working copies, verification files, Personal Knowledge, the patch, and the published patch Artifact. I made no GitHub comment, push, branch, pull request, merge, or remote repository edit. Synthetic claimants, owners, towns, departure rates, custody, use, restoration, records, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, notice, title, funding, settlement, discharge, or a personal obligation.
