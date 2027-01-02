@@ -96,6 +96,9 @@ test('hunger stops a learner, and can end a craft', () => {
   const c = S({ start: 2, learn: 2, craft: 0.5 }, 10);
   const b = R('none', c, { back: 2 }); assert.equal(path_(b), 'llccccffff'); assert.deepEqual([b.returned, b.stayed], [1, 0]);
   const k = R('none', c, { back: 0 }); assert.deepEqual([k.returned, k.stayed], [0, 1]);
+  const g = S({ start: 2, learn: 2, field: 0.4, craft: 0.5 }, 10); // the craft pays better, so they stay
+  assert.deepEqual([R('none', g, { back: 2 }).returned, R('none', g, { back: 2, anyBack: 1 }).returned], [0, 1]);
+  assert.equal(R('promise', w, { purse: 2.5, bear: 0.2 }).learned, 0); assert.equal(R('promise', Object.assign({}, w, { learn: 4 }), { purse: 2.5, bear: 0.2 }).learned, 1);
 });
 
 test('grain is kept, capped and rots the same in both places', () => {
@@ -154,6 +157,14 @@ function figures() {
     if (b.short > a.short + 1e-9 && s.craft < s.field) low++;
     const g = s.learn <= 4 ? quick : s.learn === 6 ? slow : null; if (g) { g[0]++; g[1] += b.learned; }
   }
+  let each = 0, last = 0, extra = 0, hurt = 0;
+  for (let seed = 1; seed <= 1000; seed++) {
+    const s = M.story({ seed }), b = M.run({ way: 'promise' }, true, s);
+    each += M.run({ way: 'ahead', purse: b.given }, false, s).learned;
+    const l = b.log.filter((x) => x.work === 'learn'); if (b.learned && l[l.length - 1].lack > 0.25 + 1e-9) last++;
+    if (!b.returned) { const o = M.run({ way: 'promise', anyBack: 1 }, false, s); if (o.returned) { extra++; if (o.short > b.short + 1e-9) hurt++; } }
+  }
+  F.each = each; F.last = last; F.extra = extra; F.hurt = hurt; F.old = C({ anyBack: 1 }).promise.returned;
   assert.equal(quick[0], quick[1]);
   F.low = low; F.quick = quick[0]; F.slow = slow[0]; F.slowL = slow[1];
   return F;
@@ -162,7 +173,7 @@ function row(w, e) {
   return '<tr><th scope="row">' + M.NAMES[w] + '</th>' + [e.learned, e.stayed, avg(e, 'chosen', 1), avg(e, 'given'), avg(e, 'short'), e.worse].map((x) => '<td>' + x + '</td>').join('') + '</tr>';
 }
 
-const CLAIMS = [["", "wished", " of them"], ["The other ", "content", " are content"], ["nothing given, ", "noneL", " of the"], ["of the ", "wished", " who want"], ["shortage from ", "noneH", " measures to"], ["measures to ", "unsaidH", " and leaves"], ["learn at ", "unsaidL", ". A promise"], ["work and ", "promiseL", " learn the"], ["it spend ", "promiseC", " years in"], ["up from ", "noneC", ". The grain,"], ["start gets ", "aheadL", ". The promise"], ["paying out ", "promiseG", " measures a"], ["1.18 each, ", "matched", " learn. A"], ["years lets ", "brief", " learn. One"], ["the same ", "allL", " learn and"], ["short, for ", "allG", " measures each."], ["missing. Then ", "mP", " learn under"], ["promise and ", "mA", " with grain"], ["hunger overall, ", "aheadH", " against "], [" against ", "promiseH", ". For those"], ["promise pays ", "stayG", " measures and"], ["shortage from ", "stayH0", " to "], [" to ", "stayH1", ". Grain in"], ["it to ", "stayH2", "."], ["the promise ", "promiseB", " people go"], ["given, and ", "promiseW", " go more"], ["short. For ", "low", " of those"], ["of those ", "promiseW", ", the craft"], ["field did. ", "returned", " of the"], ["of the ", "promiseL", " who learned"], ["less, only ", "heedW", " go hungrier"], ["falls to ", "heedH", ". If every"], ["and 2, ", "goodW", " go hungrier."], ["rises to ", "poorH", ", above the"], ["above the ", "poorN", " with nothing"], ["and only ", "poorS", " are still"], ["settings is ", "never", "."], ["All ", "quick", " whose craft"], ["Of the ", "slow", " who need"], ["six years, ", "slowL", " do. Six"], ["total to ", "four", "."], ["most learners, ", "tiedL", ". "], [". ", "pressed", " of those"], ["fall from ", "aheadC", " to "], [" to ", "tiedC", ", and "], [", and ", "tiedNone", " people receive"]];
+const CLAIMS = [["in advance, ", "each", " learn"], ["That gave ", "old", " returns"], ["and ", "hurt", " of the"], ["of the ", "extra", " extra"], ["Under the promise, ", "last", " of the"], ["of the ", "promiseL", " finish"], ["", "wished", " of them"], ["The other ", "content", " are content"], ["nothing given, ", "noneL", " of the"], ["of the ", "wished", " who want"], ["shortage from ", "noneH", " measures to"], ["measures to ", "unsaidH", " and leaves"], ["learn at ", "unsaidL", ". A promise"], ["work and ", "promiseL", " learn the"], ["it spend ", "promiseC", " years in"], ["up from ", "noneC", ". The grain,"], ["start gets ", "aheadL", ". The promise"], ["paying out ", "promiseG", " measures a"], ["1.18 each, ", "matched", " learn."], ["years lets ", "brief", " learn. One"], ["the same ", "allL", " learn and"], ["short, for ", "allG", " measures each."], ["missing. Then ", "mP", " learn under"], ["promise and ", "mA", " with grain"], ["hunger overall, ", "aheadH", " against "], [" against ", "promiseH", ". For those"], ["promise pays ", "stayG", " measures and"], ["shortage from ", "stayH0", " to "], [" to ", "stayH1", ". Grain in"], ["it to ", "stayH2", "."], ["the promise ", "promiseB", " people go"], ["given, and ", "promiseW", " go more"], ["short. For ", "low", " of those"], ["of those ", "promiseW", ", the craft"], ["field did. ", "returned", " of the"], ["of the ", "promiseL", " who learned"], ["less, only ", "heedW", " go hungrier"], ["falls to ", "heedH", ". If every"], ["and 2, ", "goodW", " go hungrier."], ["rises to ", "poorH", ", above the"], ["above the ", "poorN", " with nothing"], ["and only ", "poorS", " are still"], ["settings is ", "never", "."], ["All ", "quick", " whose craft"], ["Of the ", "slow", " who need"], ["six years, ", "slowL", " do. Six"], ["total to ", "four", "."], ["most learners, ", "tiedL", ". "], [". ", "pressed", " of those"], ["fall from ", "aheadC", " to "], [" to ", "tiedC", ", and "], [", and ", "tiedNone", " people receive"]];
 
 test('every figure on the page comes from the engine', () => {
   const d = M.DEFAULTS;

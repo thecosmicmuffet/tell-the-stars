@@ -104,3 +104,4 @@ jobs:
           FALLOW_ROBUST=1 node bench/fallow/test.js
           SABBATH_ROBUST=1 node bench/sabbath/test.js
           RESPITE_ROBUST=1 node bench/respite/test.js
+          OCCASION_ROBUST=1 node bench/occasion/test.js

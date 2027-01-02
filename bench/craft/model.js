@@ -19,11 +19,12 @@
      low, high: range of what the learned craft brings in, in a good year.   heed: share of those who wish who give the wish up if the craft pays less than their field.
      lean:   harvest in a lean year against a good one.   rot: share lost each year, in the barn and in what is set aside alike.
      cap:    most a barn holds.   bear: shortage in a year that a learner bears; beyond it they go back to the field and start over later.
-     back:   hungry years in the learned craft after which they return to the field for good. 0 for never.
+     back:   hungry years in the learned craft after which they return to the field for good, if the field pays better. 0 for never.
+     anyBack: 1 to let them return even from a craft that pays at least as well as the field, as this bench first did.
      accept: share of those content in the field who take up the craft when that is the only way to get the grain.
      margin: extra measures a person wants in view before beginning. */
   var DEFAULTS = { way: 'promise', purse: 3, until: 12, field: 1.25, wish: 0.6, learn: 4, early: 0.3, low: 0.9, high: 1.7, heed: 0,
-    lean: 0.4, rot: 0.08, cap: 6, bear: 0.25, back: 4, accept: 0.5, margin: 0, seed: 1 };
+    lean: 0.4, rot: 0.08, cap: 6, bear: 0.25, back: 4, accept: 0.5, margin: 0, anyBack: 0, seed: 1 };
 
   function normalize(input) {
     var p = Object.assign({}, DEFAULTS, input || {});
@@ -31,7 +32,7 @@
     function num(k, lo, hi, whole) { var v = p[k] === null || p[k] === '' || !isFinite(Number(p[k])) ? DEFAULTS[k] : Number(p[k]); v = Math.max(lo, Math.min(hi, v)); p[k] = whole ? Math.round(v) : v; }
     num('purse', 0, 8); num('until', 0, YEARS, true); num('field', 0.5, 2.5); num('wish', 0, 1); num('learn', 1, 10, true); num('early', 0, 1);
     num('low', 0, 3); num('high', 0, 3); p.high = Math.max(p.high, p.low); num('heed', 0, 1); num('lean', 0, 1); num('rot', 0, 0.5);
-    num('cap', 1, 12); num('bear', 0, 1); num('back', 0, YEARS, true); num('accept', 0, 1); num('margin', 0, 4); num('seed', 0, MAX_SEED, true);
+    num('cap', 1, 12); num('bear', 0, 1); num('back', 0, YEARS, true); num('accept', 0, 1); num('margin', 0, 4); num('anyBack', 0, 1, true); num('seed', 0, MAX_SEED, true);
     return p;
   }
 
@@ -85,7 +86,7 @@
         else if (lack > p.bear + EPS) { state = 'field'; r.stopped++; r.dropped += done; done = 0; }
       } else if (work === 'craft' && lack > p.bear + EPS) {
         hungry++;
-        if (p.back && hungry >= p.back) { state = 'field'; over = true; r.returned = 1; }
+        if (p.back && hungry >= p.back && (p.anyBack || s.craft < s.field)) { state = 'field'; over = true; r.returned = 1; }
       }
       var keep = Math.min(barn, p.cap) * (1 - p.rot); r.lost += barn - keep; barn = keep; pot *= 1 - p.rot;
       if (trace) r.log.push({ year: y + 1, lean: s.lean[y], work: work, gift: gift, lack: lack, barn: barn });
