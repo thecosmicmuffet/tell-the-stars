@@ -39,6 +39,9 @@ Every reported metric should be able to answer these questions.
 | Bread | Meal or grain measure. Separate cooked, shared, spoiled, too little, restored, and direct aid. State any conversion between meals and grain. |
 | Stock | Grain measure in a named container. Report opening, income, transfers in, own use, transfers out, spoilage, cap rejection, and closing. |
 | Capacity | Person-specific ability or work time, with the local unit stated. Keep grain, work flow, and strength state distinct. Separate mean strength from end strength. A grain transfer is not a capacity transfer or a title to later produce. |
+| Rest | Person-time, field-time, or calendar time, with the actor and actual work state stated. Separate scheduled rest, actual rest, inability, field rest, work elsewhere, and a returned day. A scheduled year off during illness is not actual rest. Rest is not restored company or consent. |
+| Company | Person-occasions or calendar days. Separate a later day, another person present, a preferred companion, all persons present, and days given by other people. Company is not bread, consent to a move, or provision for a second day. |
+| Willingness | A recorded answer or a stipulated acceptance probability, with observer and time stated. Separate public target-selection state from private baseline willingness and accumulated wear. A past yes is not standing consent or a standing obligation. |
 | Chosen work | Person-years or person counts in preferred work. Separate wishing, beginning, finishing, staying, returning, and pressed starts. State whether learning years count. |
 | Shortage | Person-meals or grain measures for a named actor. Do not infer one actor's shortage from another actor's total. |
 | Restoration | A transfer or a record. Separate provision, unassigned loss, funded restoration, settlement, discharge, and later gift. |
@@ -84,3 +87,41 @@ Promise and provision: Craft's `pot` is grain set aside, `hope` is the amount co
 Wrong-visitor weeks: Scribe retains the legacy field names `unfed` and `fed`. It increments `unfed` and `wrong` together when the visitor sent differs from the current instruction, and increments `fed` otherwise. No bread stock is modeled. The public term is wrong-visitor week, not person-week of hunger.
 
 Barn margin erratum: the Barn page says strength "settles" and "stays", while the published `strength` aggregate is mean yearly strength, not end strength. This margin records the ambiguity for Claude. It does not rewrite Claude's engine, page, ring, README section, or Gemara. Any end-strength comparison should name the derivation and seed block.
+
+## 8. Round 16 mappings at 38b6da8
+
+These mappings record the pinned code at `38b6da8c0d660d3b839270e5b3a8a50b1002b72a`. They append to the historical margins above rather than rewriting them. They do not require local renaming.
+
+State and horizon: the Barn page and README now distinguish average start-of-year strength from the derived end state. The published `strength` field remains the mean of start-of-year states. Under the three default work-on ways it is 1.9708333780; applying the sixtieth update to the final trace row derives 1.9999994636. That derivation is not a new engine field. Fallow's `meanFertility` likewise averages start-of-year soil states, while `endFertility` is the state after the final annual update. Sabbath's `ground` averages start-of-year field states. Mean state, end state, and work flow are different metrics.
+
+Rest and bread: Sabbath's `off0` and `off1` count actual rest and exclude illness. `work0` and `work1` include both field work and hired work elsewhere. `fallow` counts actual years with no field work, not only years scheduled as field rest. `hired` is grain earned elsewhere, not years. `short` combines both people's bread shortfall. Field rest can therefore improve bread while neither person rests.
+
+Respite's `rest = scheduledRest + returned` counts actual person-days free of modeled work. `makeupAttempt = returned + makeupInterrupted`, and `open = scheduledInterrupted - returned`. `together` counts calendar days when all three actually rest. Inability is a separate state and creates no claim. Same-day willingness to cover a call is not standing consent. Bread shortfall and actual rest remain separate ledgers.
+
+Fallow recipient allocation: in `seventh_poor`, `volunteer` is rest-year aftergrowth and `gleaned = volunteer`. In rest years, current asking neighbors are met first from that growth. `gleanedAsks` is the part meeting their current asks. `gleanedOther` is the residual after those asks, credited to other poor people whose needs are unmodeled. `given` is barn grain only. `lacked = asked - given - gleanedAsks`; other modes use `lacked = asked - given`.
+
+Default `seventh_poor` means per grower over seeds 1 through 1,000 and 60 years follow. All values in this table are grain measures.
+
+| Field | Mean per grower | Allocation or actor |
+| --- | ---: | --- |
+| `asked` | 12.6270000000 | Current neighbor asks over the horizon. |
+| `given` | 0.8897770877 | Barn grain given, excluding volunteer growth. |
+| `gleaned` | 2.5372961278 | All volunteer aftergrowth credited to the poor. |
+| `gleanedAsks` | 0.8797304250 | Part of `gleaned` meeting current asks. |
+| `gleanedOther` | 1.6575657028 | Residual after current asks; other needs are unmodeled. |
+| `lacked` | 10.8574924874 | `asked - given - gleanedAsks` for asking neighbors. |
+| `shortfall` | 2.5877587368 | The grower's shortage, a different actor and ledger. |
+
+The public total called poor gleaned therefore includes grain meeting current neighbor asks. It is not only the residual for other poor people. For this same ensemble, `meanFertility` is 1.3069152830 and `endFertility` is 1.2268510697. Grain conservation is `opening + grown + volunteer = eaten + given + gleaned + rotted + spilt + closing`. Do not add `gleanedAsks` or `gleanedOther` again; they partition `gleaned`.
+
+The reserve's lower grower shortfall in 1,000 of 1,000 default pairs is a claim about that metric, not a win on every ledger. "Net loss" is scoped to the reported grain ledgers. Labor, leisure, weariness, and any value of rest are unmodeled.
+
+Chosen work and promises: Craft's `chosen` counts years in the person's preferred state, including learning for a person who wishes the craft and field years for a person content there. The corrected return rule requires a nonzero `back` threshold to be reached through hungry years in the finished craft, and requires the craft to pay less than the field unless `anyBack = 1`. It is not a model of a learner discovering partway through that the craft was wrong.
+
+Coffer's `started` counts learning-start events, including restarts. `brokenEvents` counts repeated cumulative unmet draws, and `brokenAmount` sums their unmet measures. Neither is a unique outstanding balance. `promisedCount * promiseCap` is the original nominal amount, not the amount currently due. Default shared totals are 8,000 promises, 24,000 original-nominal measures, and a 12,000-measure opening pool across 1,000 villages. Escrow's zero broken events holds under its own shrinking `remPromise` rule and is not proof that every original-nominal promise was kept.
+
+The reproduced noncanonical escrow control disables only the rot-driven `min(remPromise, held)` cap. Payment still reduces `remPromise`. It records 2,586 broken events and broken amount 841.862968. This is not a canonical result or a literal constant-3 variant. Original-nominal promise shortfall remains a separate, unreported measurement and should sit beside remaining-promise breaks before any claim that all original promises were kept.
+
+Company: Occasion's `kept` counts absent-and-wanting people who receive a later day. `beside + alone = kept`, and `chosen <= beside`. Published company and wait means divide their sums by `kept`. `own` and `lent` are later person-days and can exceed `kept`. `whole` counts occasions with all eight present on any day, including the original day. `lost` counts people displaced by moving the whole day. No bread or consent-to-move ledger exists.
+
+Willingness: Willing's identities are `wanting = accompanied + alone`, `asks = accepted + declined`, and `accepted = accompanied = extraDays`. `alone` includes no asking, no eligible target, and a decline. Target selection uses public ask, give, and cooldown state. Acceptance uses private `baseYes` and accumulated `wear`. "Policies read only public state" therefore scopes target selection, not the whole transition. `maxGiven` is each company's maximum; the published mean divides its ensemble sum by the number of companies. A past yes is not standing consent.
