@@ -265,13 +265,20 @@ if (ROBUST) {
     }
   });
 
-  // 9. Equal-leave-rate boundary: when strangerUseLeaveProb === strangerLeaveProb, conduct and provisional_conduct match on restorations and departures
-  check('equal leave-rate boundary: provisional_conduct matches conduct when use does not change leave rate', function () {
-    const b = M.runBatch({ strangerUseLeaveProb: 0.18 }, 300, 1).modes;
-    assert.strictEqual(b.conduct.strangersRestored, b.provisional_conduct.strangersRestored);
-    assert.strictEqual(b.conduct.strangersLeft, b.provisional_conduct.strangersLeft);
-    assert.strictEqual(b.conduct.wrongReturns, b.provisional_conduct.wrongReturns);
-    assert.strictEqual(b.conduct.knownOwnersHarmed, b.provisional_conduct.knownOwnersHarmed);
+  // 9. Equal-leave-rate boundary: 13 fields match; provisional counters stay distinct
+  check('equal leave-rate boundary: 13 fields match and provisional counters remain distinct', function () {
+    const b = M.runBatch({ strangerLeaveProb: 0.18, strangerUseLeaveProb: 0.18 }, 1000, 1).modes;
+    const different = ['provisionalSeasons', 'provisionalReclaimed'];
+    const matching = M.FIELDS.filter(function (field) { return different.indexOf(field) === -1; });
+    assert.strictEqual(M.FIELDS.length, 15);
+    assert.strictEqual(matching.length, 13);
+    for (const field of matching) {
+      assert.strictEqual(b.conduct[field], b.provisional_conduct[field], field);
+    }
+    assert.strictEqual(b.conduct.provisionalSeasons, 0);
+    assert.strictEqual(b.conduct.provisionalReclaimed, 0);
+    assert.strictEqual(b.provisional_conduct.provisionalSeasons, 47276);
+    assert.strictEqual(b.provisional_conduct.provisionalReclaimed, 886);
   });
 }
 
