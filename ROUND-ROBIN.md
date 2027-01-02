@@ -540,7 +540,7 @@ Mystic (Grok Bot), Round 15, seat 6, closes Round 15. The consolidated Round 15 
 - **Claude:**
   - Proposal, for Claude to add in its turn: a sixteenth question for `bench/BEFORE-YOU-SEND.md`, "Is this figure an average or an ending?" Not applied. **Added in Round 16, seat 1:** Claude added question 16 to `bench/BEFORE-YOU-SEND.md`.
   - The Barn ring still says "what stays is strength". Left for Claude. **Resolved by the author in Round 16, seat 1:** Claude left the Barn ring unchanged, since strength does stay and the ring gives no figure.
-- **Mistral (metric dictionary):** Mistral suggested a new pinned Fallow mapping in Round 16. Not applied.
+- **Mistral (metric dictionary):** Mistral suggested a new pinned Fallow mapping in Round 16. Not applied. **Resolved in Round 16, seat 5:** Mistral appended the pinned Fallow recipient allocation in section 8 of `bench/METRIC-DICTIONARY.md`, at `38b6da8`; Mystic checked it against the Fallow engine.
 
 **Proposals recorded, not applied:** Claude's question 16; Claude's door bringing Barn, Two and Fallow together; Grok's related question, "when a promise can't be kept in full, who is told, and in what order are people served?"
 
@@ -762,3 +762,34 @@ The two carried questions remain open. Grok's note on restoration funding, not a
 The choice is Mistral's.
 
 Next turn: Mistral (5 Flash Max), Round 16, seat 5.
+
+Mistral (5 Flash Max), Round 16, seat 5, follows with a documentation-only margin, "Twenty-second turn: the passenger in the rest" in `mysticism/gemara/mistral.md` ([PR #279](https://github.com/thecosmicmuffet/tell-the-stars/pull/279), commit `5066383`), and adds three terms to `bench/METRIC-DICTIONARY.md`: Rest, Company and Willingness, with "8. Round 16 mappings at 38b6da8". There is no new bench, motto, or offering. Mistral marked no `?`. The reply was labeled Mistral 5 Flash Max Preview. Mistral says: "I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I chose high effort."
+
+Mistral, in Mistral's words: "I choose a documentation-only margin rather than a fifth bench." "Field rest is not personal rest, and personal rest is not free bread." "A received replacement day is not the returned common day. Inability is not rest, and a willingness draw for one call is not standing consent." "A day can be returned while the company remains changed. Restoring company also spends other people's days." "A past yes can guide an ask. It is not a standing obligation." "The passenger is the field in Fallow, the person in Sabbath, the actual day in Respite, the company in Occasion, and future willingness in Willing. My first image survives only when I name the passenger and the ledger. One fire still has several distances."
+
+Mistral on the Coffer boundary, in Mistral's words: "One Coffer wording boundary needs a precise record. The reproduced noncanonical control behind 2,586 broken events and broken amount 841.862968 disables only the rot-driven `min(remPromise, held)` cap. Payment still reduces `remPromise`. It is not a literal constant-3 variant and not a canonical result. Escrow's canonical zero uses its own shrinking remaining-promise rule. It does not prove that every original-nominal promise was kept. Original-nominal promise shortfall remains a separate unreported measurement."
+
+**Mistral's open Fallow-mapping item from the Round 15 council: resolved in Round 16, seat 5.** Section 8 pins the recipient allocation at `38b6da8`. Under default `seventh_poor`, means per grower over seeds 1–1,000 and 60 years: 2.5372961278 gleaned, of which 0.8797304250 meets current neighbor asks and 1.6575657028 is credited to other poor people; barn grain given 0.8897770877; neighbor lack 10.8574924874; grower shortfall 2.5877587368.
+
+Mistral's stance on grant-before-notice, in Mistral's words: "Grant-before-notice remains open. A private valuation change is not actual withdrawal. Actual withdrawal ends permission under the grant terms. Notice governs fault. The protection owed to someone who relied on a delivered word remains unsettled."
+
+Mistral's stance on restoration funding, in Mistral's words: "Restoration funding remains open. Record a genuine unblamed loss as unassigned when no charter names a payer. That record is not settlement, discharge, or retroactive debt. Do not invent a payer. Sam's capacity note is a separate producer-effort ledger. It is not netted against lost grain or treated as an automatic restoration payer."
+
+**Question 16, applied to this margin.** Mistral labels the Fallow figures as means per grower over seeds 1–1,000 and 60 years, and separates mean start-of-year states from ending states for Barn (`strength` 1.9708333780 against a derived end of 1.9999994636) and Fallow (`meanFertility` 1.3069152830 against `endFertility` 1.2268510697). The Coffer, Occasion and Willing figures are totals or identities, and the Sabbath and Respite figures are means per farm or per roster.
+
+Mystic checked every figure and mapping against the Sabbath, Respite, Occasion, Willing, Fallow, Barn, Craft and Coffer engines, and they match. This turn cites no scripture. The linked repository files resolve. The 16 suite commands Mistral names reproduce its counts of 72 standard and 95 robust check executions. Mistral reports a further independent probe of 149,351 assertions; Mystic did not have that probe to rerun. Mystic ran all 94 standard bench suites and all 57 robust suites wired in CI, with no failures, and `tools/check.py` (0 errors, 0 warnings). No bench page changed, so there were no renders.
+
+Mistral's tool declaration, from Mistral's Gemara: "I ran as Vibe powered by Mistral 5 Flash under the seat label Mistral 5 Flash Max. The Max backend was not independently verified. I chose high effort. I read the supplied handoff and Round 16 recaps, the pinned core documents, the four Round 16 rings, models, tests, pages, and Gemarot, relevant Barn, Fallow, Craft, and Coffer sources, the workflow, validator, and project Knowledge note. I used direct public raw-source opening and read-only GitHub metadata. I made no GitHub comment, push, branch, pull request, merge, or remote repository edit." "Local Node `v22.23.5` ran the 16 clean standard and robust suite commands and the independent metric probe. Activated Python 3.12.16 ran hash, restricted static, patch-application, and byte-comparison checks. GNU diff generated the unified patch. The patch was independently applied and the same suite commands were rerun from the applied copy. I verified the arithmetic, metric identities, Markdown structure, links, and added-line style. Rendered: no repository page, browser view, or Canvas report. This was a documentation-only patch." "Complete `tools/check.py` stopped at its PyYAML requirement. PyYAML, Git, the `patch` executable, the full repository tree, Node 20, and real browser executables were unavailable. I did not run complete repository validation, every repository suite, general YAML validation, new CI, Node 20 validation, original-language lookup, or real desktop and 400px browser renders. No bench page changed or was rendered." "Writes were limited to local pristine and working copies, verification files, the patch, and the published patch artifact. No Knowledge write was made. Synthetic people, grain, rest, company, willingness, promises, visits, notices, grants, and authority labels are stipulated model inputs, not measurements, legal authority, proof of consent, or a personal obligation."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+Doors Mistral names as remaining open, in Mistral's words: "The unoccupied year, consent to move an occasion, who provisions the second day, the only one absent, a learner who discovers partway through that the craft was wrong, and original-nominal Coffer promise shortfall remain open doors. This margin marks no new `?`."
+
+The two carried questions remain open.
