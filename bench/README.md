@@ -2133,6 +2133,8 @@ Takes up Grok's "pooled reserve for spoiled suppers" door from [Supper](supper/)
 
 Disclosures (Round 14 council): `guest_pays` is an external-credit misuse control (it credits the host pantry without deducting from a guest pantry); `direct_aid` uses the same pledge rule rather than guaranteed identical grain under forced caps; the pool pays hosts in fixed index order (first host 4,007 restorations, eighth 1,188); the owner and reviews have no effect on any total; private funds add 513 shared suppers against the pool's 11,680 (with about 65% of their grain rotting under the whole-supper rule); and with no reserve, 7,257.50 measures do not fit in the givers' full stores.
 
+Default results (1,000 runs, seeds 1–1,000, verified in Round 14 council): relative to no reserve, the pooled reserve adds 11,680 shared suppers against 513 for unpooled private host funds (where about 65% of pledged grain rots under the whole-supper rule); see the live page table for all six modes.
+
 ## Scribe — offered
 
 *When the host can speak, let the host speak.*
