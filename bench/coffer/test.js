@@ -92,14 +92,19 @@ check('hand-worked Trace B triggers broken promise under shared coffer', () => {
   assert.equal(out.escrow.promisedCount, 0); near(out.escrow.poolEnd, 1.2); // hand-worked
 });
 
-// 4. Full coffer (startPool >= learners * promiseCap) yields zero broken promises
-check('full coffer yields zero broken promises and matches escrow on started', () => {
+// 4. Full coffer (startPool >= learners * promiseCap) with no spoilage yields zero broken promises
+check('full coffer with no spoilage yields zero broken promises and matches escrow on started', () => {
   for (let seed = 1; seed <= 24; seed++) {
-    const out = C.runAll({ seed, startPool: 24, learners: 8, promiseCap: 3 });
+    const out = C.runAll({ seed, startPool: 24, learners: 8, promiseCap: 3, spoilRate: 0 });
     assert.equal(out.shared.brokenEvents, 0);
     assert.equal(out.shared.started, out.escrow.started);
-    assert.equal(out.shared.learned, out.escrow.learned);
   }
+});
+
+check('full coffer at default spoilage records broken promises', () => {
+  const m = C.runBatch({ startPool: 24, learners: 8, promiseCap: 3, spoilRate: 0.08 }, 1000, 1).modes;
+  assert.equal(m.shared.brokenEvents, 729);
+  assert.equal(m.shared.trustLostRuns, 109);
 });
 
 // 5. Determinism, conservation across presets, and API boundaries

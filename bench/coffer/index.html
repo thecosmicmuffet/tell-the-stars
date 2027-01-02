@@ -144,6 +144,7 @@
       <li><b>Fixed list order:</b> both <code>lump</code>/<code>escrow</code> earmarking and <code>shared</code> draws serve learners in index order (<code>0..N&minus;1</code>).</li>
       <li><b>Binary trust break:</b> in <code>shared_trust</code>, a single broken promise stops all future unstarted learners from counting promises; gradual or partial trust remains open.</li>
       <li><b>Standalone model:</b> does not import <code>bench/craft/model.js</code>; uses uniform <code>learnYears</code> in <code>2..5</code> and fixed good/lean yields.</li>
+      <li>In <code>shared</code> and <code>shared_trust</code>, each learner&rsquo;s remaining promise is a nominal cap that does not shrink as the coffer rots (unlike <code>escrow</code>, whose promise tracks its rotting earmarked grain), so even a fully funded shared coffer can break promises once spoilage occurs.</li>
       <li>Nothing here models a person, a financial institution, or a community.</li>
     </ul>
 
