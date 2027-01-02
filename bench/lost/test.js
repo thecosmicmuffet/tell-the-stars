@@ -69,6 +69,7 @@ test('two halves of it', () => {
 
 test('how often it isn’t gone', () => {
   const p = (tries, f) => { const e = E({ way: 'gone', tries, hands: 10 }, 1000, f); return 100 * e.wrong / e.told; }; assert.deepEqual([4, 20, 21].map((t) => p(t).toFixed(1)), ['43.6', '5.1', '4.3']); for (const f of [1, 50001]) assert.ok(p(20, f) > 5 && p(21, f) < 5); says('wrongly to 44 people in a hundred. It takes 21 searches to get that under five');
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'), d = W('gone'); assert.equal((100 * d.wrong / d.told).toFixed(1), '42.6'); assert.ok(readme.includes('For a keeper with time for ten searches a week, so that every search gets made, saying it\'s gone after four searches is wrong 44 times in a hundred, and it takes 21 searches to bring that under five. At the table\'s two a week it\'s 43 in a hundred after four.'));
   // The same by arithmetic, for a thing that never turns up by itself: 0.6 * 0.85^k against 0.4.
   for (const k of [1, 4, 21]) { const q = 0.6 * Math.pow(0.85, k), e = E({ way: 'gone', tries: k, hands: 10, turn: 0 }, 2000); assert.ok(Math.abs(e.wrong / e.told - q / (q + 0.4)) < 0.012); }
 });

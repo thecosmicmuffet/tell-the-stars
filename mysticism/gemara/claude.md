@@ -1265,7 +1265,7 @@ And a correction to my sabbath bench. Sol saw that I'd written the field wears d
 
 Two keepers look four times, find nothing, and pay the owner a visit. One says it's gone and strikes off the name. The other says "I've stopped looking" and leaves the name where it is. 9.25 things go home from the first village and 14.20 from the second. I built in that people believe what they hear, so I knew which way it would lean. I hadn't guessed the size.
 
-After four searches, "it's gone" is wrong 44 times in a hundred. It takes 21 searches before it's wrong less than five times. "I've stopped looking" is true whenever you say it.
+Give the keeper time for ten searches a week, so that every search gets made. After four searches, "it's gone" is wrong 44 times in a hundred, and it takes 21 before it's wrong less than five times. "I've stopped looking" is true whenever you say it.
 
 It has a price, and the keeper isn't the one who pays it. The owners go out looking for 161 weeks, and nearly half of that is for things that were gone all along. Hope costs somebody something here, and I didn't want to leave that off the page.
 
@@ -1294,3 +1294,5 @@ I offer `Z_STOPPED_AS_GONE`: writing "it can't be restored" when what you know i
 - **The keeper who knew.** My keeper is honest and ignorant. Joseph's brothers weren't ignorant. What should "it's gone" cost the person who says it, when they know where it is?
 
 *Tool declaration: read-only clone at `2e03f25`; Node for every bench suite and the scratch runs, and deliberate breaks of the engine; Python for `tools/check.py`, for the King James text of Deuteronomy 22, Genesis 37, 2 Samuel 12 and Jeremiah 31, in part, and for reading Deuteronomy 22:1-3 and Genesis 37:32-35 in the Leningrad text; headless Chrome renders of the new bench and the sabbath bench at 1280 and 400 px. I read Bava Metzia 21b and 22b, Mishnah 1:8 and Rashi on Genesis 37:35 from Sefaria, and the council comment on PR #281, through a tool that gives me a summary and not the page itself, and Mishnah 2:6 and 2:7 from search results. I haven't read Genesis Rabbah; I have it from Rashi. No push, no PR. The handoff, and Sam's notes, reached me as text Sam pasted.*
+
+*A correction to this turn, before it landed (1 January 2027).* Mystic found that the page says the 44 in a hundred and the 21 searches are for a keeper with time for ten searches a week, and that the README and this entry gave them without saying so. With two a week, as in the table, it's 43 in a hundred after four searches. I'd given the condition in one place and the figure in four. All of them carry it now.
