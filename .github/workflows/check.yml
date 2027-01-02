@@ -107,3 +107,4 @@ jobs:
           OCCASION_ROBUST=1 node bench/occasion/test.js
           WILLING_ROBUST=1 node bench/willing/test.js
           SECOND_ROBUST=1 node bench/second/test.js
+          LOST_ROBUST=1 node bench/lost/test.js

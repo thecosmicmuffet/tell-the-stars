@@ -27,6 +27,8 @@
     function num(k, lo, hi, whole) { var v = p[k] === null || p[k] === '' || !isFinite(Number(p[k])) ? DEFAULTS[k] : Number(p[k]); v = Math.max(lo, Math.min(hi, v)); p[k] = whole ? Math.round(v) : v; }
     num('best', 0, 4); num('worn', 0, 4); p.best = Math.max(p.best, p.worn); num('open', p.worn, p.best); num('tire', 0, 1); num('heal', 0, 1); num('alone', 0.5, 1); num('hire', 0, 2);
     num('ill', 0, 0.5); num('wear', 0, 0.2); num('mend', 0, 20); num('lean', 0, 1); num('often', 0, 1); num('cap', 0, 20); num('rot', 0, 0.9); num('seed', 0, MAX_SEED, true);
+    // byhand: true if one worker alone wears the field half as much as two. Otherwise a year's work wears it the same, whoever did it.
+    p.byhand = p.byhand === true;
     // at: try other years of the seven, as [grower, hand, field], in place of the rule's own.
     if (!(Array.isArray(p.at) && p.at.length === 3)) delete p.at;
     return p;
@@ -50,7 +52,7 @@
       var hands = (did[0] === 'work') + (did[1] === 'work'), got = 2 * g * (hands === 2 ? 1 : hands === 1 ? p.alone : 0) * (lean ? p.lean : 1);
       var wage = p.hire * ((did[0] === 'hire') + (did[1] === 'hire')), have = barn + got + wage, ate = Math.min(2, have); have -= ate;
       var spilt = Math.max(0, have - p.cap); have -= spilt; var rotted = have * p.rot; barn = have - rotted;
-      g += hands ? p.tire * (p.worn - g) : p.heal * (p.best - g); if (!hands) r.fallow++;
+      g += hands ? p.tire * (p.byhand ? hands / 2 : 1) * (p.worn - g) : p.heal * (p.best - g); if (!hands) r.fallow++;
       r.grown += got; r.hired += wage; r.short += 2 - ate; if (2 - ate > 1e-9) r.bare++; r.spilt += spilt; r.rotted += rotted; r.ground += was;
       if (trace) r.log.push({ year: y, at: at, lean: lean, did: did, tired: start, ground: was, got: got, wage: wage, ate: ate, spilt: spilt, rotted: rotted, barn: barn });
     }

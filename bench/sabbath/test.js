@@ -61,6 +61,11 @@ test('the same rest, in different years', () => {
   assert.deepEqual([at(W('apart', { hire: 0.8 }), 'short'), at(W('together', { hire: 0.8 }), 'short')], ['3.33', '3.39']); says('3.33 against 3.39'); assert.ok(W('apart', { hire: 1 }).short < t.short); assert.ok(W('apart', { alone: 0.8 }).short < W('together', { alone: 0.8 }).short);
 });
 
+test('if one person alone wore the field half as much', () => {
+  const b = (way) => at(W(way, { byhand: true }), 'short'); assert.deepEqual(ways.map(b), ['5.14', '6.67', '1.03', '4.41', '2.98']); says('resting apart, 2.98 against 4.41'); assert.equal(M.normalize({ byhand: 1 }).byhand, false);
+  const L = M.run({ way: 'grower', byhand: true, seed: 3 }, true).log, p = M.DEFAULTS; for (let j = 1; j < L.length; j++) { const h = count(L[j - 1].did, (x) => x === 'work'), g = L[j - 1].ground; near(L[j].ground, h ? g + p.tire * h / 2 * (p.worn - g) : g + p.heal * (p.best - g)); }
+});
+
 test('when nobody needs to rest', () => {
   assert.deepEqual([at(W('none', { worn: 1.2 }), 'short'), at(W('together', { worn: 1.2 }), 'short')], ['2.21', '2.21']); says('never resting does as well for bread as resting together, 2.21 each'); for (const worn of [1.3, 1.5]) { assert.ok(W('none', { worn }).short < W('together', { worn }).short); assert.equal(W('none', { worn }).laid0, W('none').laid0); }
 });
