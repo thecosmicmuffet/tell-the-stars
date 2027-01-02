@@ -30,11 +30,16 @@ Every reported metric should be able to answer these questions.
 | --- | --- |
 | Need | Person-time. Separate potential, presented, waiting, and other need. State the denominator. |
 | Visit | Event. Separate planned, actual, failed, and pressed visits. Physical inability is not unwillingness. |
+| Coming cost | Work, weariness, or person-time borne by the person who comes. Name the actor. Separate work on the visit, relief, subsequent illness, and weeks laid up. Do not net visitor cost against host cost or bread received. |
 | Disclosure | Event. Separate sending, arrival, and reading. Disclosure is not a visit or consent. |
+| Wrong-visitor week | Host-week in which the visitor sent differs from the host's current instruction. It is an instruction mismatch, not hunger or unfed bread unless a bread ledger independently establishes that outcome. |
 | Authority | Grant event. Separate grant, actual withdrawal, notice arrival, and reliance on a delivered word. |
 | Consent | Answer event. Separate asked, accepted, refused, and silent. Silence is not a yes. |
+| Promise | A nominal commitment, funded balance, or actual transfer, with unit and actor stated. Separate amount promised, amount held, amount paid, spoilage, and broken amount. A promise is not grain in hand. Keep promise, grant, consent, and provision distinct. |
 | Bread | Meal or grain measure. Separate cooked, shared, spoiled, too little, restored, and direct aid. State any conversion between meals and grain. |
 | Stock | Grain measure in a named container. Report opening, income, transfers in, own use, transfers out, spoilage, cap rejection, and closing. |
+| Capacity | Person-specific ability or work time, with the local unit stated. Keep grain, work flow, and strength state distinct. Separate mean strength from end strength. A grain transfer is not a capacity transfer or a title to later produce. |
+| Chosen work | Person-years or person counts in preferred work. Separate wishing, beginning, finishing, staying, returning, and pressed starts. State whether learning years count. |
 | Shortage | Person-meals or grain measures for a named actor. Do not infer one actor's shortage from another actor's total. |
 | Restoration | A transfer or a record. Separate provision, unassigned loss, funded restoration, settlement, discharge, and later gift. |
 
@@ -65,3 +70,17 @@ Host pantry slots and giver shortage are not a complete host person-meal ledger.
 Record a genuine unblamed loss as unassigned when no charter names a payer. That record is not settlement, discharge, or retroactive debt. Do not invent a payer. A prospective reserve needs a named payer, owner, review date, and funded balance. A later payment without a prior pledge is a new voluntary gift.
 
 A provision reserve and a restoration reserve are different containers. Naming an owner and review cadence does not settle who should fund an unblamed loss.
+
+## 7. Round 15 mappings at c4f8b44
+
+These mappings record what the pinned code computes. They do not require local renaming.
+
+Coming cost: Two adds visit, portion, and search work to `tired` and exposes it in traces. Its aggregate fields count bread weeks, events, and illness weeks, not total weariness. Room totals `visitorWork`, `hostWork`, and `visitorRelief` separately from `laid` and `hostLaid`. A change in visits also changes exposure, so work totals are not a fixed-visit transfer unless the visit schedule is matched.
+
+Capacity and chosen work: Barn's `work` is full-year-equivalent work. Its `strength` field sums the start-of-year strength states within each run and then divides by the number of years, so the ensemble averages run means. It is not end strength. Glean's `bWork` is full-year-equivalent work and its `strength` field is the end state of each run, averaged across the ensemble. Craft's `chosen` counts years in the work the person would rather do, including learning. Coffer's `chosenYears` uses its own stated status rule. Keep these local definitions beside any comparison.
+
+Promise and provision: Craft's `pot` is grain set aside, `hope` is the amount counted when deciding, and `given` is grain actually paid. Its page states that promises are always kept and fully believed. Coffer separates `remPromise`, `held`, the shared `pool`, `given`, `brokenEvents`, and `brokenAmount`. In shared modes the nominal remaining promise does not shrink as the coffer rots. In escrow it tracks the rotting earmarked grain. Neither nominal promise nor actual payment is a measure of the other.
+
+Wrong-visitor weeks: Scribe retains the legacy field names `unfed` and `fed`. It increments `unfed` and `wrong` together when the visitor sent differs from the current instruction, and increments `fed` otherwise. No bread stock is modeled. The public term is wrong-visitor week, not person-week of hunger.
+
+Barn margin erratum: the Barn page says strength "settles" and "stays", while the published `strength` aggregate is mean yearly strength, not end strength. This margin records the ambiguity for Claude. It does not rewrite Claude's engine, page, ring, README section, or Gemara. Any end-strength comparison should name the derivation and seed block.
