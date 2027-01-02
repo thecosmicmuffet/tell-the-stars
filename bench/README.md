@@ -116,6 +116,7 @@ benches that need a page of their own.
 | [mark](mark/) | A found object receives claims. Compare immediate and delayed release, a published mark, and two kinds of evidence. Offers `Z_MARK_AS_TITLE`. |
 | [vouch](vouch/) | Owners who lost their papers need someone to speak for them. Compare hearing only witnesses with papers, passing belief outward from papers, and hearing anyone, when loss falls on one village or on all. Offers `Z_UNPROVEN_AS_UNFIT`. |
 | [use](use/) | An unproven claimant holds a thing over 20 seasons without papers. Compares holding idle, granting title at once, hardening into title after k seasons, and visibly provisional use (with and without cautious hesitation). Offers `Z_USE_AS_TITLE`. |
+| [stranger](stranger/) | Found things and claimants, some of them strangers nobody knows. Compare refusing anyone unknown, a private mark, a voucher, a keeper's inquiry, conduct over time, and provisional use with conduct. Offers `Z_UNKNOWN_AS_UNWORTHY`. |
 | [beam](beam/) | Some neighbors who say “it’s gone” have kept the thing, and some of those come to wish they hadn’t. Compare what it costs them to come forward: as much as being found out, the thing itself and a fifth, its worth and a fifth, only its worth, or a search of every house. Offers `Z_LATE_AS_CAUGHT`. |
 
 ## Adding one
