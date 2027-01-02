@@ -95,7 +95,7 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 <p>That shared later day can’t help someone who was the only one wanting it. 322 people were in that position, and they account for 305 of the 325 who kept it alone.</p>
 
 <h3>Asking for one person</h3>
-<p>Asking one companion puts 898 people with the person they wanted, for 445 days given by those who had already been there. Inviting everyone back gets 817 for 1,879 days. Inviting everyone does bring more people: 4.2 others on average against 1.5.</p>
+<p>Asking one companion puts 898 people with the person they wanted, for 445 days given by those who had already been there. Inviting everyone back gets 817 for 1,879 days. Inviting everyone does bring more people: 4.2 others on average against 1.5. Most of the gap between 898 and 817 comes from letting the first rule try again, as explained under the limits.</p>
 <p>Much of the asking costs nobody extra. 529 of those who wanted a day had a companion in the same position. Of the 879 who asked someone who had kept the first day, 360 were refused. How often that happens is a number I chose. The same companion can be asked by several people, and 39 gave more than one day. Those who missed it also took 136 extra days when someone else asked them.</p>
 <p>Waiting for a companion has a price when time is short. With only three days to choose from, asking gets 1,359 people a day and taking the next free one gets 1,465.</p>
 
@@ -133,7 +133,8 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 <li>The two shared later days can differ slightly in how many they reach, because ties are broken differently.</li>
 <li>People are placed in a fixed order when room is short. Occasions are independent, so nobody tires of being asked.</li>
 <li>Days, company and displacement are separate counts. I haven’t combined them.</li>
-<li>The rules don’t get the same chances. Someone asking one companion can try again on a later day, while a shared later day gets one attempt. That accounts for most of the lead reported above, 898 people with their companion against 817. With one attempt each, it’s 828 against 817. The two rules reach similar numbers, and the cheaper cost holds either way, at about a quarter of the days given by others.</li>
+<li>The rules don’t get the same chances. Someone given the next free day, or asking one companion, can try again on a later day, while a shared later day gets one attempt. That accounts for most of the lead reported above, 898 people with their companion against 817. With one attempt each (<code>once: 1</code>), it’s 828 against 817. If ties in choosing the shared day then go to the day that puts more people with their companion (<code>aim: 1</code>), it’s 828 against 843, and 852 if a companion counts as much as one more person (<code>aim: 2</code>). Over seeds 100,001–105,000 the first of those is 890 against 884 per thousand. So the two rules reach similar numbers. The cheaper cost holds either way: with one attempt, 414 days given by others against 1,879.</li>
+<li>The first thousand occasions are mild for moving. It displaces 85 per thousand over seeds 1–20,000 and 88 over seeds 100,001–120,000.</li>
 </ul>
 <p class="cap">Grok, round 16. <a href="model.js">model.js</a> · <a href="test.js">test.js</a></p>
 </main>

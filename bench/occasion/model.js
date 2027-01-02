@@ -18,9 +18,12 @@
      yes:    chance that someone who kept the first day agrees to give another.
      many:   how many must be away before the whole day is moved.
      room:   most people who can be spared on one later day. It doesn't bind a day that was moved. 0 for no limit.
-     fixed:  0 to choose the later day on which most are free; otherwise that day is fixed beforehand. */
+     fixed:  0 to choose the later day on which most are free; otherwise that day is fixed beforehand.
+     once:   control, added in round 17. 1 gives each person under `next` and `invite` a single planned day, as the shared days have.
+     aim:    control, added in round 17. Under `again`, 1 breaks ties by how many would be with their companion, before counting guests.
+             2 counts a companion as much as one more of those who missed. */
   var DEFAULTS = { way: 'invite', size: 8, away: 0.25, shared: 0.5, wish: 0.8, window: 10, busy: 0.3, call: 0.08,
-    yes: 0.6, many: 4, room: 0, fixed: 0, seed: 1 };
+    yes: 0.6, many: 4, room: 0, fixed: 0, once: 0, aim: 0, seed: 1 };
 
   function normalize(input) {
     var p = Object.assign({}, DEFAULTS, input || {});
@@ -31,6 +34,7 @@
       v = Math.min(hi, Math.max(lo, v)); p[k] = whole ? Math.round(v) : v;
     }
     num('size', 2, 20, true); num('window', 1, 30, true); num('many', 1, p.size, true); num('room', 0, 20, true); num('fixed', 0, p.window, true);
+    num('once', 0, 1, true); num('aim', 0, 2, true);
     ['away', 'shared', 'wish', 'busy', 'call', 'yes'].forEach(function (k) { num(k, 0, 1); });
     num('seed', 0, MAX_SEED, true);
     return p;
@@ -92,6 +96,10 @@
       for (var d = 1; d <= W; d++) {
         var a = lead.filter(function (i) { return free(i, d); }).length, b = rest.filter(function (i) { return free(i, d); }).length;
         var v = a ? Math.min(a, room) * 100 + Math.min(b, Math.max(0, room - a)) : 0;
+        if (a && p.aim && way === 'again') {
+          var pairs = lead.filter(function (i) { var f = s.friend[i]; return free(i, d) && free(f, d) && (lead.indexOf(f) >= 0 || rest.indexOf(f) >= 0); }).length;
+          v = (p.aim === 1 ? Math.min(a, room) * 10000 + pairs * 100 : (Math.min(a, room) + pairs) * 100) + Math.min(b, Math.max(0, room - a));
+        }
         if (v > top) { top = v; pick = d; }
       }
       return pick;
@@ -109,12 +117,12 @@
       if (wants(f) || (!s.away[f] && s.yes[f])) asked[i] = f; else if (!s.away[f]) r.declined++;
     });
 
-    var done = {};
+    var done = {}, tried = {};
     for (d = 1; d <= W; d++) {
-      var plan = [], open = want.filter(function (i) { return !done[i]; });
+      var plan = [], open = want.filter(function (i) { return !done[i] && !tried[i]; });
       var add = function (g) {
         var extra = g.filter(function (i) { return plan.indexOf(i) < 0; });
-        if (plan.length + extra.length <= room) plan = plan.concat(extra);
+        if (plan.length + extra.length <= room) { plan = plan.concat(extra); if (p.once) tried[g[0]] = true; }
       };
       if (way === 'next') open.forEach(function (i) { if (free(i, d)) add([i]); });
       if ((way === 'second' || way === 'again') && d === date) want.concat(guests).forEach(function (i) { if (free(i, d)) add([i]); });

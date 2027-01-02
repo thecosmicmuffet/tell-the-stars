@@ -142,6 +142,23 @@ test('every figure on the page comes from the engine', () => {
   assert.equal(F['next.kept'], F['none.wanted']);
 });
 
+test('equal attempts and companion-minded dates, the round 17 controls', () => {
+  assert.deepEqual([M.DEFAULTS.once, M.DEFAULTS.aim], [0, 0]);
+  const o = { away: '1000', call: { 0: [1] } };
+  assert.equal(on(R('next', o)), '123 - 0 - -'); assert.equal(on(R('next', o, { once: 1 })), '123 - - - -');
+  assert.equal(on(R('invite', o)), '123 1 01 - -'); assert.equal(on(R('invite', o, { once: 1 })), '123 1 - - -');
+  // Person 0 wants 1, who is busy on day 1. Two guests are free on day 1 and one on day 2.
+  const t = { W: 2, away: '1000', busy: { 1: [1], 2: [2], 3: [2] } };
+  assert.equal(on(R('again', t)), '123 023 -'); assert.equal(on(R('again', t, { aim: 1 })), '123 - 01');
+  const a = M.compare({ once: 1 }), b = M.compare({ once: 1, aim: 1 }), e = M.compare({ once: 1, aim: 2 }), g = M.compare({ once: 1, aim: 1 }, 5000, 100001);
+  says('With one attempt each (once: 1), it’s ' + a.invite.chosen + ' against ' + a.again.chosen + '.');
+  says('(aim: 1), it’s ' + b.invite.chosen + ' against ' + b.again.chosen + ', and ' + e.again.chosen + ' if');
+  says('is ' + Math.round(g.invite.chosen / 5) + ' against ' + Math.round(g.again.chosen / 5) + ' per thousand');
+  says('with one attempt, ' + a.invite.lent + ' days given by others against ' + num(a.again.lent));
+  const lost = (from) => { let x = 0; for (let seed = from; seed < from + 20000; seed++) x += M.run({ way: 'move', seed }).lost; return Math.round(x / 20); };
+  says('It displaces ' + lost(1) + ' per thousand over seeds 1–20,000 and ' + lost(100001) + ' over seeds 100,001–120,000.');
+});
+
 function order(from, count) {
   const K = (o) => (from === 1 && count === 1000 ? C(o) : M.compare(o, count, from)), co = (e) => e.company / e.kept;
   const c = K({}); whole(c);

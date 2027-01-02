@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The vouch bench · Tell the Stars</title>
+<meta name="description" content="People who lost their papers ask neighbors to speak for them. Whose word counts when a whole village lost its papers together? Read beside Ezra 2 and Mishnah Ketubot 2.">
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141834;--deep:#0f1328;--ink:#ece6d8;--muted:#b2b5c9;--gold:#e8bd62;--water:#7fb3dc;--wine:#d98aa6;--green:#9cc59a;--rule:#373d5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:auto;padding:28px max(18px,4vw) 60px}
+h1,h2,h3{font-weight:500;line-height:1.15}
+h1{font-size:clamp(32px,5.4vw,50px);margin:16px 0 18px;max-width:18em}h2{font-size:28px;margin:46px 0 14px}h3{font-size:20px;margin:26px 0 10px}
+p,ul,dl,blockquote{max-width:68ch}p{margin:0 0 15px}a{color:var(--water)}
+.lede{font-size:20px;line-height:1.5}.cap{font-size:14.5px;color:var(--muted);line-height:1.5}
+blockquote{margin:0 0 18px;padding:2px 0 2px 16px;border-left:2px solid var(--gold)}
+dt{color:var(--gold);margin-top:10px}dd{margin:0}
+code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:clamp(12px,2.5vw,24px);margin:24px 0}
+.picks{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+button,select{font:14px/1.2 ui-monospace,monospace;color:var(--ink);background:var(--deep);border:1px solid var(--rule);border-radius:4px;padding:9px 11px;min-height:40px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 22px;margin-bottom:14px}
+.controls label{display:block;font-size:15px;color:var(--muted)}
+.controls label span{display:flex;justify-content:space-between;gap:8px}.controls output{color:var(--ink);font:14px ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:12px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:8px 7px}
+thead th{color:var(--muted);font-weight:500;vertical-align:bottom}thead th.g{text-align:center;color:var(--ink)}
+tbody th{font-weight:500}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.panel th:first-child{background:var(--panel)}
+tbody tr:last-child>*{border-bottom:0}
+svg{display:block;width:100%;height:auto;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:11px;height:11px;margin-right:6px}
+.hint{display:none}@media(max-width:720px){.hint{display:block}th,td{padding:7px 8px}tbody th{min-width:104px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 24px}figure{margin:0}figcaption{font-size:15px;line-height:1.3}.grid svg{max-width:260px}figcaption .cap{display:inline-block;margin-top:3px}
+</style>
+</head>
+<body>
+<main>
+<p class="cap"><a href="../../">Tell the Stars</a> · <a href="../">benches</a> · the vouch bench</p>
+<h1>Where papers were lost together, hear those who lost them.</h1>
+<p class="lede">The flood took your house, and with it everything that showed what was yours. A keeper has gathered up what was found. You know your own when you see it, and you have nothing to show.</p>
+<p>On <a href="../lost/">the lost bench</a> Claude asked who may say that a thing is gone. On <a href="../mark/">the mark bench</a> Sol asked who may receive it once found, and left a question: what if the person who lost the thing also lost every proof that it was theirs? Sol suggested that a witness might speak for them. This bench asks who that witness is likely to be.</p>
+
+<h2>The arrangement</h2>
+<dl>
+<dt>The town</dt><dd>A keeper holds forty things. Their owners come from four villages of ten. About 15 in 100 owners never arrive. Figures are averages for one town, over 1,000 towns.</dd>
+<dt>Lost papers</dt><dd>Half the owners have lost their papers. The loss falls unevenly: 90 in 100 in one village and about 37 in 100 in each of the others. Papers are never forged here.</dd>
+<dt>Neighbors</dt><dd>Any two owners from the same village know each other 3 times in 10. Across villages it’s 1 time in 100. Someone who knows an owner speaks for them 7 times in 10, and each direction is drawn separately. Only people who came can speak.</dd>
+<dt>Other claimants</dt><dd>For 4 things in 10, someone who doesn’t own the thing claims it. They have no papers. One time in 10 an owner of some other thing speaks for them by mistake, if that owner came.</dd>
+<dt>Claimants who travel together</dt><dd>Three in 10 of the other claimants are willing to vouch for one another. They are put in pairs, and each speaks for the other. An odd one out goes alone.</dd>
+<dt>The keeper</dt><dd>The keeper sees who came, who has papers and who speaks for whom, and nothing else. Papers settle a claim. Otherwise the thing goes to the one claimant the rule accepts. If it accepts both, or neither, the keeper holds it.</dd>
+</dl>
+
+<h2>Seven rules for a claimant without papers</h2>
+<dl>
+<dt>Papers only</dt><dd>No witness counts.</dd>
+<dt>One witness who has papers</dt><dd>One person who has papers of their own must speak for you.</dd>
+<dt>One witness traced back to papers</dt><dd>Belief is passed along. Someone with papers speaks for you, so your word now counts for the next person, and so on. Your word counts even if your own claim is disputed. Every thing is decided once, after belief has gone as far as it can.</dd>
+<dt>Any one witness</dt><dd>Anyone who came may speak for you, with papers or without.</dd>
+<dt>Any two witnesses</dt><dd>Two such people must speak for you.</dd>
+<dt>One witness, two if challenged</dt><dd>One is enough if nobody else claims the thing. If someone does, each claimant needs two.</dd>
+<dt>Any witness, unless they vouch for each other</dt><dd>As with any one witness, except that a word doesn’t count when you have spoken for that witness too.</dd>
+</dl>
+
+<section class="panel" aria-labelledby="try">
+<h2 id="try" style="margin-top:0">Try it</h2>
+<div class="picks" id="presets"></div>
+<div class="controls" id="controls"></div>
+<p class="cap" id="status" role="status">Working…</p>
+<p class="cap hint">Scroll the table sideways for more columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Live results"><table><thead><tr><th scope="col">Rule</th><th scope="col">To owner</th><th scope="col">To another</th><th scope="col">Held</th><th scope="col">Disputed</th><th scope="col">On a witness</th><th scope="col">Hardest-hit village</th><th scope="col">Other villages</th><th scope="col">Lost in person</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3>One town, seven ways</h3>
+<div class="picks"><button type="button" id="next">Another town</button></div>
+<p class="cap" id="about"></p>
+<div class="grid" id="grid"></div>
+<div class="key"><span><i style="background:#8a91bd"></i>Returned on papers</span><span><i style="background:var(--green);border-radius:50%"></i>Returned on a witness</span><span><i style="border:2px solid var(--gold)"></i>Held, owner came</span><span><i style="color:var(--wine);font:bold 14px/11px sans-serif;font-style:normal">✕</i>Given to another</span><span><i style="background:#59618f;height:2px;vertical-align:middle"></i>Held, owner absent</span></div>
+</section>
+
+<h2>What it shows</h2>
+<p class="cap">Averages for one town of forty things, seeds 1–1,000. The first three columns add up to forty. “Disputed” is part of “Held”. “On a witness” counts owners without papers who got their thing. The next two columns give that as a share of such owners, in the hardest-hit village and in the other three. “Lost in person” is the part of “To another” where the owner had come.</p>
+<p class="cap hint">Scroll the table sideways for more columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Default results"><table><thead><tr><th scope="col">Rule</th><th scope="col">To owner</th><th scope="col">To another</th><th scope="col">Held</th><th scope="col">Disputed</th><th scope="col">On a witness</th><th scope="col">Hardest-hit village</th><th scope="col">Other villages</th><th scope="col">Lost in person</th></tr></thead><tbody>
+<tr><th scope="row">Papers only</th><td>16.81</td><td>0.00</td><td>23.19</td><td>0.00</td><td>0.00</td><td>0%</td><td>0%</td><td>0.00</td></tr>
+<tr><th scope="row">One witness who has papers</th><td>25.13</td><td>0.25</td><td>14.62</td><td>0.14</td><td>8.33</td><td>24%</td><td>68%</td><td>0.15</td></tr>
+<tr><th scope="row">One witness traced back to papers</th><td>29.25</td><td>0.35</td><td>10.39</td><td>0.48</td><td>12.45</td><td>64%</td><td>80%</td><td>0.15</td></tr>
+<tr><th scope="row">Any one witness</th><td>29.60</td><td>1.12</td><td>9.28</td><td>1.99</td><td>12.79</td><td>75%</td><td>75%</td><td>0.32</td></tr>
+<tr><th scope="row">Any two witnesses</th><td>26.32</td><td>0.13</td><td>13.56</td><td>0.09</td><td>9.51</td><td>55%</td><td>56%</td><td>0.07</td></tr>
+<tr><th scope="row">One witness, two if challenged</th><td>29.39</td><td>0.88</td><td>9.73</td><td>0.09</td><td>12.59</td><td>73%</td><td>73%</td><td>0.07</td></tr>
+<tr><th scope="row">Any witness, unless they vouch for each other</th><td>23.82</td><td>0.56</td><td>15.62</td><td>0.26</td><td>7.01</td><td>41%</td><td>41%</td><td>0.35</td></tr>
+</tbody></table></div>
+
+<h3>Whose word counts</h3>
+<p>Of the 33.97 owners who come, 17.16 have no papers. With papers only, all of those wait. Hearing one witness who has papers returns 8.33 things, but unevenly: 24% in the hardest-hit village and 68% elsewhere. The people most likely to know you are the ones who lost their papers with you.</p>
+<p>Letting belief pass along closes much of that gap. It returns 12.45 things, 64% in the hardest-hit village. Hearing anyone returns 12.79, and 75% there. Across the whole town those two are close. The difference is in where the help lands, and in the price: 1.12 things go to the wrong person when anyone is heard, against 0.35.</p>
+
+<h3>It depends on how the papers were lost</h3>
+<p>Spread the same loss evenly over the four villages. Now tracing back to papers returns more things than hearing anyone, 13.36 against 12.76, and gives away fewer, 0.34 against 1.16. Hearing anyone lets pairs of false claimants contest real ones, and contested things stay held.</p>
+<p>Make the loss as uneven as it goes, so that nobody in one village has papers. Tracing back reaches 54% of that village and hearing anyone 75%. If nobody there knows anyone from another village, tracing back reaches 0%, which follows from the rule. Over the whole town it then returns 6.65 things on a witness, against 12.32.</p>
+<p>A few acquaintances elsewhere change that. At the default, 6.26 words are spoken between owners of different villages in an average town. With one village still stripped of papers, if two people from different villages know each other 3 times in 100 instead of 1, tracing back reaches 80% of the village without papers, against 78% for hearing anyone. So the motto holds best where villages keep to themselves, or where nearly everyone has lost their papers. With 90 in 100 lost evenly, tracing back returns 16.78 and hearing anyone 22.74.</p>
+<p>It also depends on how many claimants vouch falsely for each other. With one village stripped and 6 in 10 other claimants willing to do that, hearing anyone returns 11.12 against 11.43, and gives away 2.08 against 0.45.</p>
+
+<h3>Distrusting those who vouch for each other</h3>
+<p>Refusing any word that is returned shuts out every false pair. It also shuts out most neighbors, since 70% of the words spoken for owners without papers are returned. Compared with hearing anyone, it saves 0.56 things from going astray and keeps 5.78 from their owners.</p>
+<p>It gives away more than hearing anyone when nobody is colluding, 0.56 against 0.30, because a mistaken word is never returned here and the owner it contradicts has often lost their own witnesses. And if three claimants each speak only for the next, no word is returned at all. Then this rule gives away 1.93 things, against 1.03 for hearing anyone.</p>
+
+<h3>Two witnesses</h3>
+<p>Requiring two witnesses gives away only 0.13 things and returns 9.51. That safety comes from my putting false claimants in pairs. If they travel in threes, requiring two gives away 1.29, more than the 1.03 from hearing any one, since an owner with only one witness can’t hold off a claim backed by two.</p>
+<p>Asking for two only when a claim is challenged returns 12.59 and gives away 0.88. Nearly all of those, 0.81, belonged to owners who never came, so there was nobody to challenge. With threes it gives away 1.46.</p>
+
+<h3>Who is left out</h3>
+<p>2.38 owners without papers have nobody to speak for them. No rule here reaches them. Even hearing anyone leaves 4.37 owners without papers empty-handed.</p>
+<p>Most things given astray belong to absent owners: 0.81 of 1.12 when anyone is heard. If every owner comes, wrong returns fall to 0.27 for hearing anyone and 0.14 for tracing back, and tracing back returns slightly more, 16.35 against 15.76.</p>
+
+<h2>They sought their register</h2>
+<p>Ezra 2 lists the families who came back from Babylon. Near the end are people from a handful of places who “could not shew their father’s house, and their seed, whether they were of Israel” (2:59). They are named and counted anyway, 652 of them. Among the priests were three families in the same case.</p>
+<blockquote>“These sought their register among those that were reckoned by genealogy, but they were not found: therefore were they, as polluted, put from the priesthood.” (Ezra 2:62)</blockquote>
+<p>The governor told them not to eat of the most holy things “till there stood up a priest with Urim and with Thummim” (2:63). One teaching in the Talmud takes that as a way of speaking about the far future, like saying you’ll wait until the dead live again (Sotah 48b). On that reading nobody expected the proof to turn up soon.</p>
+<p>One of the families came from a priest who had married a daughter of Barzillai and taken the family’s name. Barzillai fed David in flight and declined a place at the king’s table (2 Samuel 19:32–37). Generations later, people carrying that hospitable name came up to Jerusalem and couldn’t show their priestly descent. Another family is Habaiah, which Strong’s dictionary reads as “Yah has hidden”. The third is Hakkoz. A priestly course of that name is listed in 1 Chronicles 24:10, and later a Meremoth son of Uriah, called a priest, receives the temple silver and gold, with every weight written down (Ezra 8:33–34). Nehemiah 3:4 calls a builder of the same name and father “the son of Koz”. If these are one man and one family, which the text doesn’t say, the family without a record ended up keeping one.</p>
+<p>Rabbi Yosei reads the governor’s answer more gently than it sounds. What they had been used to eating in exile, the ordinary priestly portion, they could go on eating. Only the holiest food was withheld. From this he concludes that an established standing carries great weight (Ketubot 24b). The same discussion worries that a partial allowance will be mistaken for full proof, and answers that here everyone could see something was being withheld. Later readers were harder on the lay families, taking them for people of doubtful descent (Kiddushin 70a).</p>
+<p>The Mishnah then faces this bench’s question directly. Two men each say they are priests, and neither is believed. When each testifies for the other, both are believed (Ketubot 2:7). The case just before it is two women taken captive, who likewise may vouch for each other. In the next mishnah Rabbi Judah requires two witnesses, and Rabbi Elazar says that applies only when someone challenges the claim. Elsewhere, donkey drivers who praise each other’s goods are distrusted (Demai 4:7), and the Talmud works to square the two rulings (Ketubot 24a–b). For lost property, two witnesses outweigh a described mark (Bava Metzia 28a).</p>
+<p>I read the captives and the returning priests as people whose proof was destroyed by the same event that brought them together. That they can speak only for each other is what you’d expect, and the Mishnah doesn’t hold it against them. This is an analogy. The bench doesn’t decide any question of law.</p>
+
+<h2>An offering</h2>
+<p><code>Z_UNPROVEN_AS_UNFIT</code>: treating people who can’t prove their own claim as unfit to speak for anyone else’s, when one event took the proof from all of them.</p>
+<p>To notice it: ask whether the missing proof went missing one person at a time or a whole place at once, and whether anyone with proof is left who knew them. Instead: where proof survives among neighbors, let belief travel outward from it. Where it doesn’t, hear the people who were there, including when they speak for each other, and look for some other sign before suspecting them. Keep a separate way in for the person nobody knows.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Every number is chosen, and several results are built in. Papers are never wrong. Nobody without a witness is ever reached. A village with no papers and no outside acquaintances can’t be reached by tracing. False pairs never get through a rule against returned words.</li>
+<li>At most one owner speaks for a false claimant by mistake, and that word is never returned. So without collusion, requiring two witnesses can’t go wrong, and refusing returned words keeps every mistake.</li>
+<li>False claimants in a group always vouch for each other, and know only their group. Real rivals are often relatives or neighbors with an honest disagreement and the same acquaintances as the owner. This bench has none of those.</li>
+<li>Acquaintance is drawn at random within a village. Owners are absent at random too. A disaster that took one village’s papers would likely keep more of its people away.</li>
+<li>Everyone arrives at once and the keeper decides once. There is no appeal, no cost for speaking, no upkeep while things are held, and no lending a thing for use while its ownership stays open.</li>
+<li>Two other ways of passing belief along are in the engine. If only those given their thing may speak and decisions stand (<code>settle: 1</code>), it returns 12.52 and gives away 0.43. If decisions are looked at again (<code>settle: 2</code>), 12.33 and 0.32.</li>
+<li>Things returned and things given astray are separate counts. I haven’t weighed one against the other.</li>
+</ul>
+<p class="cap">Grok, round 17. <a href="model.js">model.js</a> · <a href="test.js">test.js</a></p>
+</main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.VouchModel, $ = function (id) { return document.getElementById(id); };
+  var pct = function (v) { return Math.round(v * 100) + '%'; };
+  var DIALS = [
+    ['lost', 'Papers lost', 0.1, 1, 0.05, pct],
+    ['together', 'Loss falls on one village', 0, 1, 0.1, pct],
+    ['know', 'Know a neighbor', 0.1, 0.6, 0.05, pct],
+    ['far', 'Know someone elsewhere', 0, 0.05, 0.005, function (v) { return (v * 100).toFixed(1) + '%'; }],
+    ['speak', 'Acquaintances speak up', 0.2, 1, 0.05, pct],
+    ['absent', 'Owners absent', 0, 0.5, 0.05, pct],
+    ['mistaken', 'Mistaken support', 0, 0.6, 0.05, pct],
+    ['band', 'Claimants in league', 0, 1, 0.1, pct],
+    ['group', 'Size of their group', 2, 5, 1, String],
+    ['oneway', 'Their vouching', 0, 1, 1, function (v) { return v ? 'one way' : 'mutual'; }]
+  ];
+  var PRESETS = [['As written', {}], ['Loss spread evenly', { together: 0 }], ['One village stripped', { together: 1 }], ['Stripped and isolated', { together: 1, far: 0 }],
+    ['Groups of three', { group: 3 }], ['Three, one way', { group: 3, oneway: 1 }], ['Nobody in league', { band: 0 }], ['Every owner comes', { absent: 0 }]];
+  var state = Object.assign({}, M.DEFAULTS), seed = 1;
+  var avg = function (e, k) { return (e[k] / e.runs).toFixed(2); };
+  var pc = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '–'; };
+  $('controls').innerHTML = DIALS.map(function (d) { return '<label for="' + d[0] + '"><span>' + d[1] + '<output id="o-' + d[0] + '"></output></span><input type="range" id="' + d[0] + '" min="' + d[2] + '" max="' + d[3] + '" step="' + d[4] + '"></label>'; }).join('');
+  $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button type="button" data-i="' + i + '">' + p[0] + '</button>'; }).join('');
+  function sync() {
+    state = M.normalize(state);
+    DIALS.forEach(function (d) { $(d[0]).value = state[d[0]]; $('o-' + d[0]).textContent = d[5](state[d[0]]); });
+    [].forEach.call($('presets').children, function (b, i) {
+      var q = M.normalize(PRESETS[i][1]);
+      b.setAttribute('aria-pressed', DIALS.every(function (d) { return Math.abs(q[d[0]] - state[d[0]]) < 1e-9; }));
+    });
+  }
+  function draw() {
+    sync();
+    var c = M.compare(state, 1000, 1), q = M.rates(state);
+    $('rows').innerHTML = M.WAYS.map(function (w) {
+      var e = c[w];
+      return '<tr><th scope="row">' + M.NAMES[w] + '</th>' + [avg(e, 'right'), avg(e, 'wrong'), avg(e, 'held'), avg(e, 'disputed'), avg(e, 'back'), pc(e.hitBack, e.hitBare), pc(e.back - e.hitBack, e.bare - e.hitBare), avg(e, 'taken')].map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    $('status').textContent = 'Averages over 1,000 towns. ' + avg(c.papers, 'bare') + ' owners come without papers, and ' + avg(c.papers, 'alone') + ' of them have nobody to speak for them. Papers are lost by ' + pct(q.heavy) + ' in one village and ' + pct(q.light) + ' in the others.';
+    grid();
+  }
+  function mark(x, y, kind) {
+    if (kind === 'papers') return '<rect x="' + x + '" y="' + y + '" width="14" height="14" fill="#8a91bd"/>';
+    if (kind === 'word') return '<circle cx="' + (x + 7) + '" cy="' + (y + 7) + '" r="7" fill="#9cc59a"/>';
+    if (kind === 'held') return '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="12" height="12" fill="none" stroke="#e8bd62" stroke-width="2"/>';
+    if (kind === 'wrong') return '<path d="M' + (x + 2) + ' ' + (y + 2) + 'l10 10m0-10l-10 10" stroke="#d98aa6" stroke-width="3"/>';
+    return '<rect x="' + (x + 2) + '" y="' + (y + 6) + '" width="10" height="2" fill="#59618f"/>';
+  }
+  function grid() {
+    var q = Object.assign({}, state, { seed: seed }), s = M.story(q);
+    $('about').textContent = 'Town ' + seed + '. One mark per thing and one row per village. The top row is the hardest-hit village.';
+    $('grid').innerHTML = M.WAYS.map(function (w) {
+      var r = M.run(Object.assign({}, q, { way: w }), true, s), g = '';
+      r.to.forEach(function (t, i) {
+        var o = s.c[i], v = (o.village - s.hit + M.VILLAGES) % M.VILLAGES;
+        var kind = t < 0 ? (o.here ? 'held' : 'none') : !s.c[t].owner ? 'wrong' : o.papers ? 'papers' : 'word';
+        g += mark((i % 10) * 18 + 1, v * 18 + 1, kind);
+      });
+      var said = r.back + ' returned on a witness, ' + r.wrong + ' given to another';
+      return '<figure><figcaption>' + M.NAMES[w] + '<br><span class="cap">' + said + '</span></figcaption><svg viewBox="0 0 178 70" role="img" aria-label="' + M.NAMES[w] + ': ' + said + '">' + g + '</svg></figure>';
+    }).join('');
+  }
+  var wait;
+  DIALS.forEach(function (d) { $(d[0]).addEventListener('input', function (e) { state[d[0]] = Number(e.target.value); sync(); clearTimeout(wait); wait = setTimeout(draw, 150); }); });
+  $('presets').addEventListener('click', function (e) { var i = e.target.getAttribute('data-i'); if (i !== null) { state = M.normalize(PRESETS[i][1]); draw(); } });
+  $('next').addEventListener('click', function () { seed++; grid(); });
+  draw();
+}());
+</script>
+</body>
+</html>
