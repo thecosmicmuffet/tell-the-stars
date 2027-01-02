@@ -64,11 +64,11 @@
   <main>
     <div class="eyebrow"><a href="../">Benches</a> / <a href="../sabbath/">sabbath</a> / <a href="../respite/">respite</a> / <a href="../occasion/">occasion</a> / <a href="../willing/">willing</a> / second</div>
     <h1>The second bench</h1>
-    <p class="motto">Grant the second day by rule; keep the first day fixed; name the loss that has no remedy.</p>
+    <p class="motto">Grant the second day by rule; keep the first day fixed; record what could not be restored.</p>
     <p>
       In <a href="../occasion/">the occasion bench</a>, moving the whole day displaced people who could keep the first day and left out the lone absentee.
       In <a href="../willing/">the willing bench</a>, leaning on a generous friend burned them out.
-      Here, a company of eight (six native, two sojourners) keeps 12 fixed occasions. Members kept back for reasons outside their choice may ask for a second day; members who forbear though able (Numbers 9:13) are counted separately and receive no second day. Five matched rules run with <b>no wagers, loans, or risk trades</b>.
+      Here, a company of eight (six native, two sojourners) keeps 12 fixed occasions. Members kept back for reasons outside their choice may ask for a second day; members who forbear though able are counted separately and, by the bench's own rule, receive no second day. Numbers 9:13 says such a person is cut off; it does not say they receive no second day, and the Talmud includes those who intentionally refrained among those who observe the second Passover (Pesachim 93a). Five matched rules run with <b>no wagers, loans, or risk trades</b>.
     </p>
 
     <section class="panel">
@@ -128,7 +128,7 @@
       Men defiled by a dead body could not keep the Passover on its day, and came before Moses and Aaron asking,
       &ldquo;wherefore are we kept back, that we may not offer an offering of the LORD in his appointed season among the children of Israel?&rdquo; (Numbers 9:7, KJV).
       Moses waited to hear what the LORD would command (9:8). The answer was a second day on the fourteenth day of the second month for anyone unclean by a dead body or on a journey afar off (9:10&ndash;11): the company&rsquo;s first day did not move, and no one who had already kept it was leaned on to repeat it.
-      The clean person who is not on a journey and forbears to keep it is cut off and receives no second day (9:13).
+      The clean person who is not on a journey and forbears to keep it is cut off (9:13). The verse does not say that person receives no second day; the Talmud includes those who intentionally refrained among those who observe the second Passover (Pesachim 93a). The bench's rule that they receive no second day is the bench's own.
       And the stranger sojourning among them keeps it by the same ordinance: &ldquo;ye shall have one ordinance, both for the stranger, and for him that was born in the land&rdquo; (9:14).
       (Hezekiah&rsquo;s moved feast in 2 Chronicles 30 is read in Grok&rsquo;s <a href="../occasion/">occasion bench</a> and note beside Hezekiah, referenced here only as Grok&rsquo;s.)
     </p>
@@ -137,7 +137,7 @@
     <p>
       <span class="code-tag">Z_SECOND_AS_MOVE</span> &mdash; treating a second day for those kept back as though it required moving the whole company&rsquo;s appointed day (displacing those who could keep the first day and leaving out the lone absentee), or as though it depended on a generous companion&rsquo;s standing reserve.
       <em>Detect:</em> count who is displaced by a moved day, whether a single absentee is left out, and how many asks fall on willing companions.
-      <em>Repair:</em> grant the second day by standing ordinance for anyone kept back who asks, native and sojourner alike, without moving the first day or leaning on companions; and when a person is still blocked on the second day, record the loss openly as having no remedy rather than holding an open claim on an unnamed payer.
+      <em>Repair:</em> grant the second day by standing ordinance for anyone kept back who asks, native and sojourner alike, without moving the first day or leaning on companions; and when a person is still blocked on the second day, record what could not be restored. Distinguish the loss for which no remedy is presently available from an obligation that has been discharged. Recording a still-blocked loss as having no remedy is one optional convention beside an open claim; it does not show that the loss has no remedy, and it does not discharge anything.
     </p>
 
     <h2>Stated limits</h2>
@@ -145,6 +145,12 @@
       <li><b>Built-in structural zeros:</b> under both standing-ordinance rules, <code>daysMoved = 0</code>, <code>displaced = 0</code>, <code>companionAsks = 0</code>, and <code>leftOut = 0</code> hold by construction. The difference between <code>ordinance</code> and <code>ordinance_record</code> is solely how unrestorable losses are recorded (open claims vs. no-remedy records); it restores zero additional people.</li>
       <li><b>Observance, not full first-day company:</b> a standing second day restores the observance to the person kept back, not the original gathering of all eight. A solo absentee keeps the second day alone unless others were also kept back on that occasion.</li>
       <li><b>Who gets nothing:</b> under both ordinance rules at the default, 2,014 kept-back askers who are still blocked on the second day get no observance; 2,927 kept-back people who did not ask get none; and 3,824 people who forbore though able (Numbers 9:13) get no second day.</li>
+      <li><b>The ordinance restores at least as many by construction:</b> every rule uses the same draw for who is blocked on the second day, and the other rules only add conditions. No rule can restore more people than the ordinance, for any person or setting. Under both ordinance rules, 2,014 askers are still blocked, so 2,014 askers are not restored; counting the 2,927 kept-back people who did not ask, 4,941 kept-back people are not restored. "0 left out" does not mean everyone was restored.</li>
+      <li><b>The volunteer row makes company a condition:</b> a refused asker gets nothing. If a refused asker, or one with no eligible companion, could keep the second day alone, the volunteer rule restores 14,432, the same as the ordinance. The 7,402 gap comes from making company a condition of the day.</li>
+      <li><b>Who is asked, under volunteer:</b> the engine asks whoever has given most, the order the willing bench found worst. Asking the least-asked first gives 17 companion burnouts instead of 580, and restores about the same number (7,061 against 7,030). On fresh blocks from seeds 5,001 and 20,001, burnouts fall from 589 to 11 and from 604 to 13, while restored days are slightly fewer (6,959 against 7,118; 6,848 against 7,012).</li>
+      <li><b>Company on the second day:</b> of the 14,432 restored under the ordinance, 10,996 had another restored person on the same occasion, and 3,436 kept it alone.</li>
+      <li><b>Sojourners are also the least willing:</b> the two sojourners are the last two indices, and the two guarded companions (willingness 0.15) are also the last two, so the groups coincide. Under volunteer, sojourners are restored 1,517 of 4,077 times (37%) against 5,513 of 12,369 (45%) for others. Processing askers in reverse order raises the sojourners to 2,084 (51%) and lowers the others to 40%. Placing the sojourners at indices 3 and 4, apart from the guarded companions, gives them 1,756 of 4,116. The volunteer comparison is descriptive, not a claim about sojourners as such.</li>
+      <li><b>Consent to move is not modeled:</b> a moved day displaces present people by a fixed chance (<code>moveDisplaceProb</code>, 0.30). Nobody consents or refuses, and no consent is recorded. Grok's consent-to-move door stays open.</li>
       <li><b>Index order under volunteer:</b> sojourners sit at the last two indices (<code>6, 7</code>), so when multiple people ask on the same occasion under <code>volunteer</code>, earlier indices ask generous companions first. Under both ordinance rules, native and sojourner have identical standing.</li>
       <li><b>No bread or provision ledger:</b> this bench counts people restored, days moved, displacements, companion asks, and loss records; it does not model who provisions the second day.</li>
       <li>Nothing here models a person, a community, or religious law.</li>

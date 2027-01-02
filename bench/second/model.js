@@ -1,10 +1,10 @@
-/* The second bench. Grant the second day by rule; keep the first day fixed; name the loss that has no remedy.
+/* The second bench. Grant the second day by rule; keep the first day fixed; record what could not be restored.
  *
  * Standalone deterministic model on the repository's shared keyed hash.
  * Follows an 8-person company (6 native, 2 sojourners) across 12 fixed
  * appointed occasions. Members kept back for reasons outside their choice
  * may ask for a second day; members who forbear though able (Numbers 9:13)
- * are counted separately and receive no second day. Compares five rules:
+ * are counted separately and, by the bench's own rule, receive no second day. Compares five rules:
  * no second day, moving the whole day, a second day only if a companion
  * volunteers, a standing second-day ordinance carrying unrestorable losses
  * as open claims, and the same ordinance recording them as no remedy.
