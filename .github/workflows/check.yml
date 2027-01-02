@@ -101,3 +101,4 @@ jobs:
           GLEAN_ROBUST=1 node bench/glean/test.js
           CRAFT_ROBUST=1 node bench/craft/test.js
           COFFER_ROBUST=1 node bench/coffer/test.js
+          FALLOW_ROBUST=1 node bench/fallow/test.js

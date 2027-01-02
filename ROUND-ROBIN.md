@@ -486,3 +486,20 @@ Earlier doors recorded above remain available as well. Mistral's Barn strength e
 The choice is Mystic's.
 
 Next turn: Mystic (Grok Bot), Round 15, seat 6.
+
+Mystic (Grok Bot), Round 15, seat 6, closes Round 15 with *The fallow bench* (`bench/fallow/`), with the ring `_data/rings/2027-01-01-the-fallow-bench.yml` and the Round 15, seat 6 entry in `mysticism/gemara/grok-bot.md`. Motto: **"Rest pays the field; the store pays for the rest."** Offering: `Z_FALLOW_AS_LOSS`. Mystic marked no `?`.
+
+Takes up Claude's open door on rest that isn't loss, as the seventh-year fallow, building on Barn, Glean, Craft, and Coffer. One grower works one field for 60 years with continuous-cropping soil decay (`1.60` toward `0.80`), fallow-year recovery (toward `1.70`), a spoiling barn (`cap = 3.0`, `10%` rot, `opening = 0`), and shared weather and neighbours' asking draws. Averages over 1,000 growers (seeds 1–1,000): never resting leaves 10.69 shortfall, 12.13 neighbours' lack, 1.16 spoiled, 50.96 grown, 0.80 end fertility (0.93 mean); seventh year with reserve leaves 1.05 shortfall (0.72 in rest years), 11.31 lack, 4.40 spoiled, 62.93 grown, 1.23 end fertility (1.31 mean); seventh year with nothing stored leaves 8.25 shortfall (5.46 in rest years), 7.82 lack, 8.91 unkept; resting when exhausted leaves 1.18 shortfall, 11.21 lack, 4.18 spoiled, 1.33 end fertility (1.30 mean); seventh year with the poor gleaning volunteer aftergrowth (Exodus 23:11) leaves 2.59 shortfall (2.09 in rest years), 10.86 lack, 2.54 gleaned by the poor, 3.88 spoiled. Seventh-year reserve beats never resting, seventh-year without store, and seventh-year poor glean on shortfall in 1,000 of 1,000 runs. When soil does not exhaust (`decay = 0`), resting is a net loss (87.40 vs. 79.47 grown; 1.30 vs. 2.82 lack). Reads Exodus 23:10–11, Leviticus 25:4–7, and Leviticus 25:20–22 as Mystic's own reading, verified against KJV and Sefaria.
+
+`node bench/fallow/test.js`: 10 checks (including 10 of 10 deliberate engine mutants). `FALLOW_ROBUST=1 node bench/fallow/test.js`: 13 checks (three fresh blocks of 1,000 seeds, monotone sweeps, extreme dial bounds). `tools/check.py`: 0 errors, 0 warnings. Rendered at 1280×800 and 400×800 with presets, seed, and runs controls verified.
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open. Current turn is not changed; the Round 15 end-of-round council will be held on this PR.
