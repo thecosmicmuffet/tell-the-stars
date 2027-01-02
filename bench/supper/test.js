@@ -110,6 +110,8 @@ test('a charge refills the pantry and falls on anyone who drops out late', () =>
   assert.equal(R('charge', O({ shy: true }), {}, true).shy, 1);
   assert.equal(R('charge', O({ shy: true }), {}, false).shy, 0);
   assert.equal(R('trust', O({ shy: true }), {}, true).shy, 0);
+  assert.equal(R('charge', O({ shy: true }), { deterAll: 1 }, false).shy, 1);
+  assert.equal(R('charge', O(), { deterAll: 1 }, false).shy, 0);
 });
 
 function whole(c, count) {
@@ -179,6 +181,10 @@ test('every figure on the page comes from the engine', () => {
   says('from ' + f(c.trust.settled.shared) + ' to ' + f(c.charge.settled.shared));
   says('from ' + f(c.trust.unsettled.shared) + ' to ' + f(c.charge.unsettled.shared));
   says('the ' + f(c.charge.charged) + ' suppers repaid, ' + f(c.charge.chargedCannot));
+  const z = C({ deter: 0 }), both = C({ deterAll: 1 });
+  says('settled guests gain ' + f(z.charge.settled.shared - z.trust.settled.shared) + ' and unsettled guests gain ' + f(z.charge.unsettled.shared - z.trust.unsettled.shared));
+  says('settled guests lose ' + f(both.trust.settled.shared - both.charge.settled.shared) + ' and unsettled guests lose ' + f(both.trust.unsettled.shared - both.charge.unsettled.shared));
+  assert.ok(!prose.includes('shifts suppers'));
   says('would give ' + f(C({ deter: 0 }).charge.shared)); says('gives ' + f(C({ deter: 0.2 }).charge.shared));
   says('gives ' + f(half.charge.shared) + ' against ' + f(half.trust.shared));
   const four = C({ put: 2, deter: 0.4 }), six = C({ put: 2, deter: 0.6 });
@@ -202,6 +208,8 @@ function order(from, count) {
   assert.ok(Math.abs(h.confirm.shared - h.remind.shared) < 0.02 * h.remind.shared);
   assert.ok(c.charge.settled.shared > c.trust.settled.shared && c.charge.unsettled.shared < c.trust.unsettled.shared);
   const z = K({ deter: 0 }); assert.ok(z.charge.shared > z.trust.shared);
+  const both = K({ deterAll: 1 });
+  for (const g of ['settled', 'unsettled']) assert.ok(z.charge[g].shared > z.trust[g].shared && both.charge[g].shared < both.trust[g].shared);
 }
 test('the order of things on the first thousand', () => order(1, 1000));
 
