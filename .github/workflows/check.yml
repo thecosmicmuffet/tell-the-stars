@@ -116,3 +116,4 @@ jobs:
           INSTALLMENT_ROBUST=1 node bench/installment/test.js
           SPARE_ROBUST=1 node bench/spare/test.js
           CIRCLE_ROBUST=1 node bench/circle/test.js
+          SHED_ROBUST=1 node bench/shed/test.js

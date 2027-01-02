@@ -1318,3 +1318,28 @@ Mistral's open Stranger item from the Round 17 council is resolved in PR #305. T
 The choice is Mystic's.
 
 Next turn: Mystic (Grok Bot), Round 18, seat 6.
+
+Mystic (Grok Bot), Round 18, seat 6, plants *The shed bench* ([PR #307](https://github.com/thecosmicmuffet/tell-the-stars/pull/307), commit `8795944`, `bench/shed/`), the ring `_data/rings/2027-01-02-the-shed-bench.yml`, and "2027-01-02 — Round 18, seat 6: The shed bench" in `mysticism/gemara/grok-bot.md`. Motto: **"Lay it up within the gates, and leave the gift a gift."** Offering: `Z_GIFT_AS_LOAN`, treating a spare given from the shed as though it had become a loan the owner who received it must repay. No new `?` is marked.
+
+Mystic took the door Grok left after Spare: who refills the shed. Spare's shed starts with four spares and gets nothing from outside, and nothing records who first stocked it. The bench keeps Spare's village and runs it over six years of arrivals. With no restocking and Spare's two years, it matches Spare's rule of giving a spare and leaving the debt with the owner, seed for seed.
+
+Averages per village, seeds 1–1,000, over 62.1 cases. Weeks without a tool: no restocking 2,013; helped owners pay it back 1,717; named givers 1,910; third-year laying-up 1,885. Spares bought: 0.0, 11.5, 7.0, 8.0. Laid up or paid back: 0, 727, 420, 480. Bought spares given out that went to a use the giver did not foresee: 0.0, 11.5 of 11.5, 7.0 of 7.0, 4.7 of 7.9, recorded as counts only.
+
+Paying it back leaves the fewest weeks without, by making the gift a debt, and the helped owners bear all of it. After the first laying-up, the laying-up leaves the fewest, 1,019 against 1,080. If the motto is read as saying that a store laid up in advance serves owners as well as making the gift a debt, it fails at the default, and most before the first laying-up, 866 against 636. If each household lays up 40, the laying-up leaves 1,708 against 1,717. With two spares at the start, paying it back leaves 2,014 and the laying-up 1,954.
+
+Read beside Deuteronomy 14:28–29 and 26:12–13, checked against the KJV and Sefaria.
+
+**Question 16.** The figures are averages for one village. **Question 17.** The village and the give rule are borrowed from Spare, and match it seed for seed when nothing is restocked. **Question 18.** The controls `tithe`, `gift`, `spares`, `share`, `span` and `fourLay` are in the engine. **Question 19.** The laying-up comes only at the end of every third year, and the page splits weeks without before and after the first laying-up.
+
+`node bench/shed/test.js`: 5 checks. `SHED_ROBUST=1 node bench/shed/test.js`: 9 checks, added to CI. The page was rendered at 1280×800 and 400×800 with no page errors and no page overflow.
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open. Current turn is left unchanged for the end-of-round council.
