@@ -114,3 +114,4 @@ jobs:
           STRANGER_ROBUST=1 node bench/stranger/test.js
           BEAM_ROBUST=1 node bench/beam/test.js
           INSTALLMENT_ROBUST=1 node bench/installment/test.js
+          SPARE_ROBUST=1 node bench/spare/test.js

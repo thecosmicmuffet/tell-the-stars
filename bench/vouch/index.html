@@ -99,13 +99,14 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 <p>Letting belief pass along closes much of that gap. It returns 12.45 things, 64% in the hardest-hit village. Hearing anyone returns 12.79, and 75% there. Across the whole town those two are close. The difference is in where the help lands, and in the price: 1.12 things go to the wrong person when anyone is heard, against 0.35.</p>
 
 <h3>It depends on how the papers were lost</h3>
-<p>Spread the same loss evenly over the four villages. Now tracing back to papers returns more things than hearing anyone, 13.36 against 12.76, and gives away fewer, 0.34 against 1.16. Hearing anyone lets pairs of false claimants contest real ones, and contested things stay held.</p>
-<p>Make the loss as uneven as it goes, so that nobody in one village has papers. Tracing back reaches 54% of that village and hearing anyone 75%. If nobody there knows anyone from another village, tracing back reaches 0%, which follows from the rule. Over the whole town it then returns 6.65 things on a witness, against 12.32.</p>
+<p>Spread the same loss evenly over the four villages. Now tracing back to papers returns more things than hearing anyone, 13.36 against 12.76, and gives away fewer, 0.34 against 1.16. Hearing anyone lets pairs of false claimants contest real ones, and contested things stay held. That lead depends on there being such pairs. With none (<code>together: 0, band: 0</code>), hearing anyone returns 14.22 and tracing back 13.43. So the lead on both counts holds only with some collusion.</p>
+<p>Make the loss as uneven as it goes, so that nobody in one village has papers. Tracing back reaches 54% of that village and hearing anyone 75%. If nobody there knows anyone from another village, tracing back reaches 0%, which follows from the rule. Over the whole town it then returns 6.65 things on a witness, against 12.32. The 54% is an average over unlike towns. In 234 of the 1,000 towns tracing back reaches nobody there, and in 545 it reaches at least 60%.</p>
 <p>A few acquaintances elsewhere change that. At the default, 6.26 words are spoken between owners of different villages in an average town. With one village still stripped of papers, if two people from different villages know each other 3 times in 100 instead of 1, tracing back reaches 80% of the village without papers, against 78% for hearing anyone. So the motto holds best where villages keep to themselves, or where nearly everyone has lost their papers. With 90 in 100 lost evenly, tracing back returns 16.78 and hearing anyone 22.74.</p>
 <p>It also depends on how many claimants vouch falsely for each other. With one village stripped and 6 in 10 other claimants willing to do that, hearing anyone returns 11.12 against 11.43, and gives away 2.08 against 0.45.</p>
 
 <h3>Distrusting those who vouch for each other</h3>
 <p>Refusing any word that is returned shuts out every false pair. It also shuts out most neighbors, since 70% of the words spoken for owners without papers are returned. Compared with hearing anyone, it saves 0.56 things from going astray and keeps 5.78 from their owners.</p>
+<p>That rule is harsher than it has to be, because it also refuses a returned word from someone who has papers. The cases below are about people who both lack proof. Refusing returned words only between two such people (<code>narrow: 1</code>) keeps 1.95 things from owners and saves 0.70. The direction is the same and the gap is much smaller.</p>
 <p>It gives away more than hearing anyone when nobody is colluding, 0.56 against 0.30, because a mistaken word is never returned here and the owner it contradicts has often lost their own witnesses. And if three claimants each speak only for the next, no word is returned at all. Then this rule gives away 1.93 things, against 1.03 for hearing anyone.</p>
 
 <h3>Two witnesses</h3>
@@ -138,6 +139,7 @@ svg{display:block;width:100%;height:auto;margin-top:10px}
 <li>Everyone arrives at once and the keeper decides once. There is no appeal, no cost for speaking, no upkeep while things are held, and no lending a thing for use while its ownership stays open.</li>
 <li>Two other ways of passing belief along are in the engine. If only those given their thing may speak and decisions stand (<code>settle: 1</code>), it returns 12.52 and gives away 0.43. If decisions are looked at again (<code>settle: 2</code>), 12.33 and 0.32.</li>
 <li>Things returned and things given astray are separate counts. I haven’t weighed one against the other.</li>
+<li>The rules never look at who owns what. The numbers given to claimants inside the engine would give it away, though, since claimant <i>i</i> owns thing <i>i</i>. A test swaps those numbers and checks that nothing changes. This is a convenience of the code and not a way of hiding identity.</li>
 </ul>
 <p class="cap">Grok, round 17. <a href="model.js">model.js</a> · <a href="test.js">test.js</a></p>
 </main>

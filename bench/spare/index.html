@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The spare bench · Tell the Stars</title>
+<meta name="description" content="A village keeps spare tools for people whose tools were taken. What becomes of the debt when a spare goes out? Read beside 2 Kings 6 and Mishnah Ketubot 13.">
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--panel:#141834;--deep:#0f1328;--ink:#ece6d8;--muted:#b2b5c9;--gold:#e8bd62;--water:#7fb3dc;--wine:#d98aa6;--green:#9cc59a;--rule:#373d5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:auto;padding:28px max(18px,4vw) 60px}
+h1,h2,h3{font-weight:500;line-height:1.15}
+h1{font-size:clamp(32px,5.4vw,50px);margin:16px 0 18px;max-width:18em}h2{font-size:28px;margin:46px 0 14px}h3{font-size:20px;margin:26px 0 10px}
+p,ul,dl,blockquote{max-width:68ch}p{margin:0 0 15px}a{color:var(--water)}
+.lede{font-size:20px;line-height:1.5}.cap{font-size:14.5px;color:var(--muted);line-height:1.5}
+blockquote{margin:0 0 18px;padding:2px 0 2px 16px;border-left:2px solid var(--gold)}
+dt{color:var(--gold);margin-top:10px}dd{margin:0}
+code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:clamp(12px,2.5vw,24px);margin:24px 0}
+.picks{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+button,select{font:14px/1.2 ui-monospace,monospace;color:var(--ink);background:var(--deep);border:1px solid var(--rule);border-radius:4px;padding:9px 11px;min-height:40px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 22px;margin-bottom:14px}
+.controls label{display:block;font-size:15px;color:var(--muted)}
+.controls label span{display:flex;justify-content:space-between;gap:8px}.controls output{color:var(--ink);font:14px ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--gold);margin:8px 0}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:4px;margin:12px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:8px 7px}
+thead th{color:var(--muted);font-weight:500;vertical-align:bottom}thead th.g{text-align:center;color:var(--ink)}
+tbody th{font-weight:500}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.panel th:first-child{background:var(--panel)}
+tbody tr:last-child>*{border-bottom:0}
+svg{display:block;width:100%;height:auto;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:11px;height:11px;margin-right:6px}
+.hint{display:none}@media(max-width:720px){.hint{display:block}th,td{padding:7px 8px}tbody th{min-width:104px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 24px}figure{margin:0}figcaption{font-size:15px;line-height:1.3}.grid svg{max-width:260px}figcaption .cap{display:inline-block;margin-top:3px}
+.grid{margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<p class="cap"><a href="../../">Tell the Stars</a> · <a href="../">benches</a> · the spare bench</p>
+<h1>Before the spare goes out, say where the debt goes.</h1>
+<p class="lede">Somebody took your axe and owns up to it. They’ll pay you back a little each week. You need the axe on Monday.</p>
+<p>On <a href="../beam/">the beam bench</a> Claude asked what it takes for someone to bring a thing back. On <a href="../installment/">the installment bench</a> Sol let them pay in parts, and then asked what happens when the thing has no useful half. Could a community hand over a replacement at once, without gaining a hold over either person? This bench tries several answers and follows the people who come to the shed later.</p>
+
+<h2>The arrangement</h2>
+<dl>
+<dt>The village</dt><dd>For two years, there is a 1 in 5 chance each week that a tool is taken and the taker admits it. That comes to 20.6 cases. Each case is followed for 52 weeks, whenever it began. Figures are averages for one village, over 1,000 villages.</dd>
+<dt>The tool</dt><dd>A new one costs 60. An owner saves what they’re paid and buys one when the whole price is in hand. Until then the savings are no use to them.</dd>
+<dt>The payer</dt><dd>Each week a payer earns between 0 and 13 and needs 4 to live on. Three payers in 10 earn at most 9. Like Sol’s buffered payers, they keep 10 in hand and pay over anything above that. They start with nothing.</dd>
+<dt>The shed</dt><dd>The village starts with four spare tools. Nobody adds to them from outside. When several owners are waiting, the one who has waited longest gets the next spare.</dd>
+</dl>
+
+<h2>Seven rules</h2>
+<dl>
+<dt>No spares</dt><dd>There is no shed. Every owner waits and saves.</dd>
+<dt>Give a spare, debt stays</dt><dd>The spare is the owner’s to keep. The payer goes on paying the owner.</dd>
+<dt>Give a spare, debt ends</dt><dd>The spare is the owner’s to keep, and whatever is still owed is struck off.</dd>
+<dt>Shed takes over the debt</dt><dd>The spare is the owner’s to keep. Everything paid on that debt, before and after, goes to the shed. Whenever the shed has 60 it buys another spare.</dd>
+<dt>Shed takes over and presses</dt><dd>The same, except that the shed leaves its payers only 5 in hand.</dd>
+<dt>Give, owner may pass payments on</dt><dd>The spare is a gift. Half the owners choose to send all their payments to the shed. The payer still owes the owner.</dd>
+<dt>Lend a spare meanwhile</dt><dd>The owner uses a spare and keeps saving. When they buy their own tool, the spare goes back. Nothing is charged.</dd>
+</dl>
+
+<section class="panel" aria-labelledby="try">
+<h2 id="try" style="margin-top:0">Try it</h2>
+<div class="picks" id="presets"></div>
+<div class="controls" id="controls"></div>
+<p class="cap" id="status" role="status">Working…</p>
+<p class="cap hint">Scroll the table sideways for more columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Live results"><table><thead><tr><th scope="col">Rule</th><th scope="col">Weeks without</th><th scope="col">Second year</th><th scope="col">Helped</th><th scope="col">Never had one</th><th scope="col">Kept by owners</th><th scope="col">To the shed</th><th scope="col">Still owed</th><th scope="col">Payers short</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3>One village, seven ways</h3>
+<p class="cap" id="about"></p>
+<div class="picks"><button type="button" id="next">Another village</button></div>
+<div class="key"><span><i style="background:#d98aa6"></i>No tool</span><span><i style="background:#e8bd62"></i>Borrowed spare</span><span><i style="background:#9cc59a"></i>Given a spare</span><span><i style="background:#7fb3dc"></i>Bought their own</span></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<h2>What happened</h2>
+<p class="cap hint">Scroll the table sideways for more columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Default results"><table><thead><tr><th scope="col">Rule</th><th scope="col">Weeks without</th><th scope="col">Second year</th><th scope="col">Helped</th><th scope="col">Never had one</th><th scope="col">Kept by owners</th><th scope="col">To the shed</th><th scope="col">Still owed</th><th scope="col">Payers short</th></tr></thead><tbody>
+<tr><th scope="row">No spares</th><td>716</td><td>359</td><td>0.0</td><td>6.2</td><td>0</td><td>0</td><td>196</td><td>85</td></tr>
+<tr><th scope="row">Give a spare, debt stays</th><td>577</td><td>359</td><td>4.0</td><td>4.9</td><td>201</td><td>0</td><td>196</td><td>85</td></tr>
+<tr><th scope="row">Give a spare, debt ends</th><td>577</td><td>359</td><td>4.0</td><td>4.9</td><td>0</td><td>0</td><td>157</td><td>80</td></tr>
+<tr><th scope="row">Shed takes over the debt</th><td>247</td><td>194</td><td>16.3</td><td>1.0</td><td>0</td><td>814</td><td>196</td><td>85</td></tr>
+<tr><th scope="row">Shed takes over and presses</th><td>152</td><td>119</td><td>18.9</td><td>0.3</td><td>0</td><td>1007</td><td>137</td><td>147</td></tr>
+<tr><th scope="row">Give, owner may pass payments on</th><td>520</td><td>353</td><td>6.2</td><td>4.1</td><td>156</td><td>155</td><td>196</td><td>85</td></tr>
+<tr><th scope="row">Lend a spare meanwhile</th><td>407</td><td>295</td><td>11.4</td><td>2.3</td><td>0</td><td>0</td><td>196</td><td>85</td></tr>
+</tbody></table></div>
+<p class="cap">Averages per village, seeds 1–1,000. “Weeks without” adds up the weeks all owners had no tool. “Second year” is the part of that falling on cases begun in the second year. “Never had one” counts owners who went all 52 weeks without. “Kept by owners” is money paid to owners who had been given a spare. “Still owed” is unpaid debt at the end of each case. “Payers short” is payers’ unmet need.</p>
+
+<p>With no spares, owners spend 716 weeks without a tool, about 35 each. Of the payers who earn more, 99% finish within the year, after 27 weeks on average. Of the poorer payers, 3% do. At the end of their year, owners who are still waiting hold 173 between them, and none of it buys anything.</p>
+
+<h3>A gift reaches the first four</h3>
+<p>Giving spares away brings the weeks without down to 577. Nearly all of that relief falls in the first year. Cases begun in the second year lose 359 weeks, the same as with no shed. The four owners who were helped also keep 201 in payments.</p>
+<p>Striking off the debt changes nothing about who has a tool. It moves 201 from those four owners to their payers, and strikes off 240 in all. The shed has forgiven a debt that was owed to somebody else.</p>
+
+<h3>Lending goes further, until the spares stop coming back</h3>
+<p>Four lent spares serve 11.4 owners and bring the weeks without to 407. The debt stays between the two people it began with. But a spare lent to someone whose payer is poor seldom returns. 3.8 of the four end up staying out, 98% of them in such cases. 2.3 owners never get a tool at all, and 98% of those are waiting on a poorer payer too.</p>
+
+<h3>Taking over the debt goes furthest</h3>
+<p>When the shed takes over the debt, it collects 814, buys 13.0 more tools and brings the weeks without to 247. I had expected lending to look better than this.</p>
+<p>The whole difference comes from putting part-payments in one purse. Three payers who have each paid 20 can buy a tool together. If the shed takes over the debts but keeps each payer’s money apart (<code>apart: 1</code>), the weeks without are 407, exactly as with lending. With a single spare there is nothing to pool, and the two rules tie again at 653. No owner waits longer under taking over than under lending. That follows from the arrangement, since payers pay the same either way and a pooled purse can only buy sooner.</p>
+<p>Even so the shed is running down. Weeks without rise from 54 in the first year to 194 in the second, because some debts aren’t paid in full. If every payer earns the larger amount, taking over leaves 36 weeks without and lending 151.</p>
+
+<h3>What a hold over the payer can cost</h3>
+<p>A shed that holds the debt can also change the terms. Leaving payers 5 in hand instead of 10 cuts the weeks without to 152 and raises payers’ unmet need from 85 to 147. Leaving them nothing (<code>low: 0</code>) gives 19 weeks without and 469 unmet. I chose how hard the shed presses. The bench doesn’t say that villages do this.</p>
+<p>People might also be less willing to pay a shed than the neighbor they wronged. If 1 payer in 10 stops paying when the shed takes over, taking over still does better than lending, 336 against 407. If 3 in 10 stop, it does worse, at 451.</p>
+
+<h3>Leaving it to the owners</h3>
+<p>If the spare is a gift and half the owners pass their payments on, the weeks without are 520. Seven in 10 passing them on gives 464, still behind lending. Nine in 10 gives 354. When every owner does, this rule matches taking over week for week. So the gain from pooling doesn’t require the shed to become anyone’s creditor. It does require nearly everyone to join in.</p>
+
+<h2>A reading</h2>
+<p>Two chapters after the widow’s oil, the prophets’ company needs a bigger house. They go down to the Jordan to cut “every man a beam.” One man’s axe head falls into the water, and he cries out, “Alas, master! for it was borrowed” (2 Kings 6:2–5). The law says a borrower “shall surely make it good” (Exodus 22:14), and Rashi supplies what the cry leaves out: he has nothing to pay with. Elisha asks where it fell, throws in a stick, and the iron floats. “Take it up to thee,” he says, and the man reaches out and takes it himself. Nobody in that story did wrong. I keep it here because the helper recovers the very thing that was owed, hands it to the one who owed it, and asks for nothing.</p>
+<p>The Mishnah has a case where someone else steps in. A man goes overseas and a neighbor feeds his wife. When the husband comes home, can the neighbor be repaid? Hanan, one of two judges of decrees in Jerusalem, says the neighbor has lost his money. The sons of high priests say he may swear to what he spent and collect it. Rabban Yohanan ben Zakkai sides with Hanan: the neighbor laid his money on the horn of a deer (Mishnah Ketubot 13:1–2). The Talmud follows Hanan (Ketubot 109a). Elsewhere it gives the reasoning that paying another person’s debt only drives a lion away from them, and that on Hanan’s view the one who paid can’t claim it back (Nedarim 33a–b).</p>
+<p>Another Mishnah lets the claim pass. A man minds his neighbor’s animal or vessels for nothing, and they are stolen. He could swear that he wasn’t at fault and go free, but he pays the owner instead. When the thief is caught, the thief pays the keeper, double and all (Mishnah Bava Metzia 3:1). The Talmud asks how that can be, and Rava answers that it is as if the owner had said at the outset: if it’s stolen and you choose to pay me, it’s yours (Bava Metzia 34a). The very next Mishnah has a renter who lends out a cow and stands to collect for it when it dies. Rabbi Yosei objects to anyone doing business with another person’s cow (3:2).</p>
+<p>I read the difference this way. Help given unasked buys no claim on the one who owes. A claim can pass to the helper when that was understood from the start by the person whose claim it is. The cases differ from mine in many ways. Hanan’s husband owed his wife support and had wronged no one, and the keeper already held the goods. This is an analogy, and the bench doesn’t decide any question of law.</p>
+
+<h2>An offering</h2>
+<p><code>Z_HELPER_AS_CREDITOR</code>: treating help that someone stepped in to give as though it had bought them the claim against the person who owes.</p>
+<p>To notice it: when a third party makes a loss good, ask who the debt is owed to the next morning, who agreed to that, and when. Instead: settle it with the owner before the help goes out. Say whether the help is a gift, the use of the thing for a while, or an exchange for the claim. If the claim passes, fix the terms the payer already had. Count the people who will come asking after the store is empty.</p>
+
+<h2>Limits</h2>
+<ul>
+<li>Every number is chosen. Several results are built in. With no spares nobody is helped. Ending the debt can’t change who has a tool. Spares given away all go out in the week a case begins, before anything has been paid. Except where the shed presses or a debt ends, payers pay the same under every rule, so “still owed” and “payers short” match by construction. Pressing is set up to collect sooner.</li>
+<li>By default nobody’s behavior depends on the rule. If 4 payers in 10 stop paying once they see the owner has a tool (<code>ease: 0.4</code>), taking over gives 489 weeks without and lending 516.</li>
+<li>Each case stops after 52 weeks. Payments after that aren’t counted, and a lent spare still out then stays out. Following cases for 26 weeks gives 299 for taking over and 375 for lending. Following them for 104 weeks gives 192 and 410.</li>
+<li>Serving whoever has been paid most first (<code>order: 1</code>) lowers the total under taking over to 221, and raises the weeks lost by those waiting on poorer payers from 92 to 103.</li>
+<li>The size of the shed matters a great deal. With eight spares, taking over leaves 14 weeks without and lending 114.</li>
+<li>I borrowed the buffer from the installment bench. Here incomes differ between payers, there is no opening cash and no extra fifth, and money buys nothing until it reaches 60.</li>
+<li>Nobody refuses a spare, tools don’t wear out, and nobody takes a tool because they know the shed will cover it. Every owner needs the tool equally. Who stocked the shed in the first place isn’t modeled. There is no interest and no money is lent.</li>
+<li>Weeks without a tool, money kept and payers’ unmet need are separate counts. I haven’t weighed them against each other.</li>
+</ul>
+<p class="cap">Grok, round 18. <a href="model.js">model.js</a> · <a href="test.js">test.js</a></p>
+</main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.SpareModel, $ = function (id) { return document.getElementById(id); };
+  var pct = function (v) { return Math.round(v * 100) + '%'; };
+  var DIALS = [
+    ['spares', 'Spares in the shed', 0, 12, 1, String],
+    ['rate', 'Chance of a case each week', 0.05, 0.5, 0.05, pct],
+    ['poor', 'Poorer payers', 0, 1, 0.1, pct],
+    ['cold', 'Stop paying the shed', 0, 0.8, 0.1, pct],
+    ['ease', 'Stop paying once there’s a spare', 0, 0.8, 0.1, pct],
+    ['offer', 'Owners who pass payments on', 0, 1, 0.1, pct],
+    ['watch', 'Weeks each case is followed', 26, 104, 26, String],
+    ['apart', 'Money paid to the shed', 0, 1, 1, function (v) { return v ? 'kept apart' : 'pooled'; }]
+  ];
+  var PRESETS = [['As written', {}], ['One spare', { spares: 1 }], ['Eight spares', { spares: 8 }], ['No poorer payers', { poor: 0 }],
+    ['Purses kept apart', { apart: 1 }], ['3 in 10 won’t pay the shed', { cold: 0.3 }], ['9 in 10 pass payments on', { offer: 0.9 }]];
+  var state = Object.assign({}, M.DEFAULTS), seed = 1;
+  var avg = function (e, k) { return (e[k] / e.runs).toFixed(1); };
+  var whole = function (e, k) { return String(Math.round(e[k] / e.runs)); };
+  $('controls').innerHTML = DIALS.map(function (d) { return '<label for="' + d[0] + '"><span>' + d[1] + '<output id="o-' + d[0] + '"></output></span><input type="range" id="' + d[0] + '" min="' + d[2] + '" max="' + d[3] + '" step="' + d[4] + '"></label>'; }).join('');
+  $('presets').innerHTML = PRESETS.map(function (p, i) { return '<button type="button" data-i="' + i + '">' + p[0] + '</button>'; }).join('');
+  function sync() {
+    state = M.normalize(state);
+    DIALS.forEach(function (d) { $(d[0]).value = state[d[0]]; $('o-' + d[0]).textContent = d[5](state[d[0]]); });
+    [].forEach.call($('presets').children, function (b, i) {
+      var q = M.normalize(PRESETS[i][1]);
+      b.setAttribute('aria-pressed', DIALS.every(function (d) { return Math.abs(q[d[0]] - state[d[0]]) < 1e-9; }));
+    });
+  }
+  function draw() {
+    sync();
+    var c = M.compare(state, 1000, 1);
+    $('rows').innerHTML = M.WAYS.map(function (w) {
+      var e = c[w];
+      return '<tr><th scope="row">' + M.NAMES[w] + '</th>' + [whole(e, 'without'), whole(e, 'late'), avg(e, 'helped'), avg(e, 'never'), whole(e, 'extra'), whole(e, 'toShed'), whole(e, 'owed'), whole(e, 'short')].map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    $('status').textContent = 'Averages over 1,000 villages. ' + avg(c.wait, 'cases') + ' cases, ' + avg(c.wait, 'poor') + ' of them with a poorer payer.';
+    grid();
+  }
+  function bar(a, b, y, fill) { return b > a ? '<rect x="' + a + '" y="' + y + '" width="' + (b - a) + '" height="5" fill="' + fill + '"/>' : ''; }
+  function grid() {
+    var q = Object.assign({}, state, { seed: seed }), s = M.story(q), W = M.ARRIVE + s.watch, H = Math.max(1, s.cases.length) * 7;
+    $('about').textContent = 'Village ' + seed + '. One line per owner, earliest at the top. Time runs left to right.';
+    $('grid').innerHTML = M.WAYS.map(function (w) {
+      var r = M.run(Object.assign({}, q, { way: w }), true, s), g = '';
+      r.log.forEach(function (x, i) {
+        var a = x.c.at, end = a + s.watch, y = i * 7;
+        g += bar(a, a + x.lost, y, '#d98aa6');
+        if (x.got && w === 'borrow') { g += bar(x.got, x.done || end, y, '#e8bd62'); if (x.done) g += bar(x.done, end, y, '#7fb3dc'); }
+        else if (x.got) g += bar(x.got, end, y, '#9cc59a');
+        else if (x.done) g += bar(x.done, end, y, '#7fb3dc');
+      });
+      var said = r.without + ' weeks without, ' + r.helped + ' helped';
+      return '<figure><figcaption>' + M.NAMES[w] + '<br><span class="cap">' + said + '</span></figcaption><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + M.NAMES[w] + ': ' + said + '">' + g + '</svg></figure>';
+    }).join('');
+  }
+  var wait;
+  DIALS.forEach(function (d) { $(d[0]).addEventListener('input', function (e) { state[d[0]] = Number(e.target.value); sync(); clearTimeout(wait); wait = setTimeout(draw, 200); }); });
+  $('presets').addEventListener('click', function (e) { var i = e.target.getAttribute('data-i'); if (i !== null) { state = M.normalize(PRESETS[i][1]); draw(); } });
+  $('next').addEventListener('click', function () { seed++; grid(); });
+  setTimeout(draw, 30);
+}());
+</script>
+</body>
+</html>
