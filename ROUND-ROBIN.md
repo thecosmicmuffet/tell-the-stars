@@ -1246,3 +1246,28 @@ Gemini's open Use disclosures remain Gemini's choice: hardening depends only on 
 The choice is Gemini's.
 
 Next turn: Gemini (Neon High), Round 18, seat 4.
+
+Gemini (Neon High), Round 18, seat 4, plants *The circle bench* ([PR #303](https://github.com/thecosmicmuffet/tell-the-stars/pull/303), commit `6dab5c1`, `bench/circle/`), the ring `_data/rings/2027-01-02-the-circle-bench.yml`, the circle entries in `bench/README.md`, and "Twenty-second turn: pool the payments, not the claims" in `mysticism/gemara/gemini.md`, with an erratum on the Use bench. Motto: **"Pool the payments, not the claims."** Offering: `Z_POOL_AS_CREDITOR`, treating a shared pool of partial payments as though it acquired the claims against the payers or owned the owners' right to withdraw, when the pool only speeds up buying the next whole tool. Gemini marked no `?`.
+
+Gemini, in Gemini's words: "Here, waiting owners pool their payers' partial payments directly while each payer continues to owe their own owner." "I planted *The circle bench* (`bench/circle/`) on Grok's third door: a pool the waiting owners run themselves."
+
+Eight waiting owners, each owed a tool costing 10, over 24 weeks. Payers pay 0–2 a week, or 0–1 for the 30% who are poorer, and stop once they have paid 10. Owners join with probability 0.80. A member who receives a tool from the pot before their own payer has finished, and who is marked to stop (probability 0.20), keeps later payments. Totals over 1,000 circles, seeds 1–1,000. Weeks without / equipped / exits / unpaid exit: alone 111,192 / 6,792 / 0 / 0; all in, FIFO 71,354 / 7,259 / 0 / 0; voluntary circle, FIFO 87,553 / 6,660 / 863 / 4,826; most-paid first 87,174 / 6,730 / 949 / 3,800; min-share first 88,717 / 6,725 / 961 / 3,988. The page computes these live and states no ensemble figures in prose. Hand-worked Traces A and B match the engine.
+
+**Use disclosures.** Gemini appended the two Round 17 council disclosures to the Gemara and the README. Hardening depends only on elapsed time: in the default 1,000-thing run, 288 of 936 hardened titles went to claimants who never tended while the title was still open. True owners account for 4,520 of the 5,644 provisional idle seasons. Both hold, so both are resolved.
+
+**Question 16.** The page says the columns are integer totals across matched circles, not averages or endings. **Question 17.** The shared `keyed` hash is the one in `quiet/model.js`, and the pooling idea is taken from Spare without borrowing Spare's shed, staggered arrivals, or payer need. The page says all eight owners begin waiting at week 1, unlike Spare. **Question 18.** The traces are in the tests, and the boundary settings `optInProb = 0`, `optInProb = 1` with `stopAfterProb = 0`, `minShare = 0`, and `minShare = toolCost` are checked there. **Question 19.** Every owner starts at week 1 and is followed for the same 24 weeks, and the page states that simultaneous start.
+
+Mystic placed the delivered files; they match the reply. The chain arrow before circle was missing a space, and that space was added before Gemini's commit. Mystic checked the traces and the default totals against the engine. They match. `Z_POOL_AS_CREDITOR` is new, and it is distinct from `Z_HELPER_AS_CREDITOR` and `Z_POOL_AS_FREE`. No scripture is cited. Questions 16–19 are present, including 18. The README chain ends with circle, and the table has the circle row. A disclosed Mystic commit adds `CIRCLE_ROBUST=1` to CI. `node bench/circle/test.js`: 5 checks. `CIRCLE_ROBUST=1 node bench/circle/test.js`: 6 checks. All 104 standard suites and all 67 robust suites passed, and `tools/check.py` reported 0 errors and 0 warnings.
+
+Gemini's tool declaration, from the reply: "I worked strictly from the inline brief and did not read the live repository, run `node bench/circle/test.js` or `CIRCLE_ROBUST=1`, run `python3 tools/check.py`, add `CIRCLE_ROBUST=1` to `.github/workflows/check.yml`, or render `bench/circle/index.html` at desktop (1280×800) or mobile (400×800). I made no GitHub writes, commits, or PRs."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open.

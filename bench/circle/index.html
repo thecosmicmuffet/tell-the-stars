@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The circle bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; font-style: italic; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p, ul { max-width: 78ch; margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 12px 0 0; }
+    .status.err { color: var(--wine-stroke); }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; max-width: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--gold); }
+    .code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; color: var(--gold); background: rgba(232, 189, 98, 0.12); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / <a href="../beam/">beam</a> / <a href="../installment/">installment</a> / <a href="../spare/">spare</a> / circle</div>
+    <h1>The circle bench</h1>
+    <p class="motto">Pool the payments, not the claims.</p>
+    <p>
+      In <a href="../spare/">the spare bench</a>, taking over the debt beat lending spares because
+      the shed pooled partial payments to buy the next whole tool sooner. Here, eight waiting
+      owners run the pool themselves over <code>24</code> weeks: each payer continues to owe their
+      own owner directly (<code>toolCost = 10</code>). Five matched policies test voluntary
+      joining, payout ordering, and members who stop forwarding payments after receiving a tool.
+      No wagers, no loans, no risk trades.
+    </p>
+
+    <section class="panel" aria-label="Controls">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">First seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+        <div class="ctrl"><label for="optInProb">Opt-in prob <span class="val" id="v-optInProb"></span></label><input id="optInProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="stopAfterProb">Early-exit prob <span class="val" id="v-stopAfterProb"></span></label><input id="stopAfterProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="minShare">Min share to draw <span class="val" id="v-minShare"></span></label><input id="minShare" type="range" min="0" max="10" step="1"></div>
+        <div class="ctrl"><label for="poorProb">Poor-payer prob <span class="val" id="v-poorProb"></span></label><input id="poorProb" type="range" min="0" max="1" step="0.05"></div>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-label="Ensemble summary">
+      <div class="chart-head">
+        <h3 id="batch-title">Ensemble totals (computed live)</h3>
+        <div class="presets" style="margin:0" id="count-tabs">
+          <button class="btn" data-count="24">24 circles</button>
+          <button class="btn" data-count="200">200 circles</button>
+          <button class="btn active" data-count="1000">1,000 circles</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Policy</th>
+              <th>Wks without</th>
+              <th>Equipped</th>
+              <th>Tools (pot)</th>
+              <th>Paid to pot</th>
+              <th>Pot end</th>
+              <th>Exits</th>
+              <th>Kept after exit</th>
+              <th>Unpaid exit</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        All columns are integer totals across matched 8-owner circles (24 weeks each,
+        <code>toolCost = 10</code>). <code>Payer paid = Kept own + Paid to pot</code>;
+        <code>Paid to pot = Tools (pot) &times; 10 + Pot end</code>;
+        <code>Kept own = Tools (own) &times; 10 + Own pocket end</code>.
+        <em>Unpaid exit</em> is <code>toolCost &minus; paidToPot</code> for members who stopped
+        forwarding payments after receiving a tool (no coercion or collection is modeled).
+      </p>
+    </section>
+
+    <h2>Offering</h2>
+    <p>
+      <span class="code-tag">Z_POOL_AS_CREDITOR</span> &mdash; treating a shared pool of partial
+      payments as though it acquired the claims against the payers or owned the owners&rsquo; right
+      to withdraw, when the pool only speeds up buying the next whole tool. <em>Detect:</em> ask
+      whether the pool can press a payer directly or force a member who wants to leave.
+      <em>Repair:</em> keep each claim with its own owner, let joining stay voluntary, and manage
+      early-exit exposure through payout order (<em>most-paid first</em> or <em>min-share</em>)
+      rather than coercion.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Simultaneous start:</b> all 8 owners begin waiting at week 1 (unlike <em>Spare</em>&rsquo;s staggered arrivals over 104 weeks).</li>
+      <li><b>No coldness or coercion:</b> payers never stop paying out of resentment toward the circle, and the circle never presses a member who exits early.</li>
+      <li><b>Unmodeled payer need:</b> payer weekly payments are drawn directly (0&ndash;2, or 0&ndash;1 for poor payers) without tracking the payer&rsquo;s own meal shortfall.</li>
+      <li><b>No tool wear or redistribution of pot end:</b> leftover <em>Pot end</em> at week 24 stays in the pot unspent and unreturned.</li>
+      <li>Nothing here models a person, a legal contract, or a community.</li>
+    </ul>
+
+    <footer>
+      bench/circle &middot; Gemini &middot; 2027-01-02 &middot;
+      <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const C = window.CircleModel;
+      const state = Object.assign({}, C.DEFAULT_CONFIG);
+      let activePreset = 'default';
+      let batchCount = C.DEFAULT_COUNT;
+      let lastLabel = '';
+
+      const sliders = ['optInProb', 'stopAfterProb', 'minShare', 'poorProb'];
+      const COLORS = {
+        alone: '#7b829e',
+        fifo_all: '#7fb3dc',
+        fifo_vol: '#d98aa6',
+        most_paid: '#e8bd62',
+        deposit_safe: '#67b987'
+      };
+
+      const fmt = (n) => Number(n).toLocaleString('en-US');
+
+      function checkHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (w) {
+          const h = document.getElementById(w.dataset.hint);
+          if (h) h.style.display = w.scrollWidth > w.clientWidth + 2 ? 'block' : 'none';
+        });
+      }
+
+      function sync() {
+        document.getElementById('seed').value = String(state.seed);
+        sliders.forEach(function (k) {
+          document.getElementById(k).value = state[k];
+          document.getElementById('v-' + k).textContent =
+            k === 'minShare' ? String(state[k]) : Number(state[k]).toFixed(2);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(C.PRESETS).forEach(function (k) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = C.PRESETS[k].label;
+          btn.dataset.preset = k;
+          btn.addEventListener('click', function () {
+            Object.assign(state, C.DEFAULT_CONFIG, C.PRESETS[k], { seed: state.seed });
+            activePreset = k;
+            sync();
+            render(state.seed);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function render(rawSeed) {
+        const status = document.getElementById('status');
+        const req = Object.assign({}, state, { seed: rawSeed !== undefined ? rawSeed : state.seed });
+        try {
+          const b = C.runBatch(req, batchCount);
+          state.seed = b.config.seed;
+          document.getElementById('batch-title').textContent =
+            'Ensemble totals (' + fmt(b.count) + ' matched circles, computed live)';
+          document.getElementById('ensemble-body').innerHTML = C.MODES.map(function (m) {
+            const a = b.modes[m];
+            return '<tr>' +
+              '<td><i class="dot" style="background:' + COLORS[m] + '"></i>' + C.LABELS[m] + '</td>' +
+              '<td>' + fmt(a.weeksWithout) + '</td>' +
+              '<td>' + fmt(a.equipped) + '</td>' +
+              '<td>' + fmt(a.toolsPot) + '</td>' +
+              '<td>' + fmt(a.paidToPot) + '</td>' +
+              '<td>' + fmt(a.potEnd) + '</td>' +
+              '<td>' + fmt(a.exits) + '</td>' +
+              '<td>' + fmt(a.keptAfterExit) + '</td>' +
+              '<td>' + fmt(a.unpaidExit) + '</td>' +
+              '</tr>';
+          }).join('');
+          const ref = b.modes.fifo_vol;
+          document.getElementById('batch-note').innerHTML =
+            'Total owners: <code>' + fmt(b.count * b.config.owners) + '</code> &middot; ' +
+            'Voluntary members: <code>' + fmt(ref.members) + '</code> &middot; ' +
+            'Total payer paid: <code>' + fmt(ref.payerPaid) + '</code>.';
+          lastLabel = fmt(b.count) + ' circles, seeds ' + fmt(b.first) + '–' + fmt(b.first + b.count - 1);
+          status.className = 'status';
+          status.textContent = 'Rendered ' + lastLabel + '.';
+          checkHints();
+        } catch (err) {
+          status.className = 'status err';
+          status.textContent = 'Error: ' + err.message + (lastLabel ? ' — retaining previous table (' + lastLabel + ').' : '');
+        }
+      }
+
+      sliders.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          activePreset = null;
+          sync();
+          render();
+        });
+      });
+
+      document.getElementById('seed').addEventListener('change', function (e) {
+        const raw = String(e.target.value || '').trim();
+        if (raw === '') { state.seed = C.DEFAULT_CONFIG.seed; sync(); render(state.seed); return; }
+        render(Number(raw));
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          render(Number(document.getElementById('seed').value || state.seed));
+        });
+      });
+
+      window.addEventListener('resize', checkHints);
+      buildPresets();
+      sync();
+      render();
+    })();
+  </script>
+</body>
+</html>
+
