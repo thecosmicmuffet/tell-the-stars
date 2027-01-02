@@ -236,6 +236,47 @@ check('10 of 10 deliberate engine mutants caught', () => {
   }
 });
 
+
+// Council corrections (Round 15): recipient split, sixth-year buffer, yield floor, rest-year spoilage, Grown
+check('council corrections: volunteer split, ordinary barn vs extra sixth-year buffer, yield floor, rest-year spoilage', () => {
+  const f2 = (w, k, cfg) => M.ensemble(Object.assign({ way: w }, cfg || {}), 1000, 1)[k].toFixed(2);
+  const poor = M.ensemble({ way: 'seventh_poor' }, 1000, 1);
+  assert.strictEqual(poor.gleaned.toFixed(2), '2.54');
+  assert.strictEqual(poor.gleanedAsks.toFixed(2), '0.88');
+  assert.strictEqual(poor.gleanedOther.toFixed(2), '1.66');
+  assert(Math.abs(poor.gleanedAsks + poor.gleanedOther - poor.gleaned) < 1e-9);
+  for (const w of M.WAYS) if (w.id !== 'seventh_poor') { const e = M.ensemble({ way: w.id }, 1000, 1); assert.strictEqual(e.gleanedAsks, 0); assert.strictEqual(e.gleanedOther, 0); }
+  let met = 0;
+  for (let sd = 1; sd <= 1000; sd++) { const r = M.run({ way: 'seventh_poor', seed: sd }, true); for (const row of r.log) if (row.rest) met += Math.min(row.ask, row.gleaned); }
+  assert.strictEqual((met / 1000).toFixed(4), '0.8797');
+  assert.strictEqual((poor.asked - poor.given - poor.lacked).toFixed(2), '0.88');
+
+  const ord = { restKeep: 1.0 };
+  assert.deepStrictEqual([f2('seventh_reserve', 'shortfall', ord), f2('seventh_reserve', 'shortfall'), f2('seventh_bare', 'shortfall')], ['1.09', '1.05', '8.25']);
+  assert.deepStrictEqual([f2('seventh_reserve', 'lacked', ord), f2('seventh_reserve', 'lacked'), f2('seventh_bare', 'lacked')], ['11.13', '11.31', '7.82']);
+  const y6 = (cfg) => { let t = 0; for (let sd = 1; sd <= 1000; sd++) { const r = M.run(Object.assign({ way: 'seventh_reserve', seed: sd }, cfg), true); for (const row of r.log) if (row.year % 7 === 6) t += row.ask - row.gift; } return (t / 1000).toFixed(2); };
+  assert.deepStrictEqual([y6(ord), y6({})], ['1.39', '1.68']);
+
+  const lower = (fm) => { let n = 0; for (let sd = 1; sd <= 1000; sd++) if (M.run({ fMin: fm, way: 'seventh_reserve', seed: sd }).shortfall < M.run({ fMin: fm, way: 'never', seed: sd }).shortfall) n++; return n; };
+  assert.deepStrictEqual([f2('never', 'shortfall', { fMin: 1.0 }), f2('seventh_reserve', 'shortfall', { fMin: 1.0 }), lower(1.0)], ['2.96', '0.38', 999]);
+  assert.deepStrictEqual([f2('never', 'shortfall', { fMin: 1.2 }), f2('seventh_reserve', 'shortfall', { fMin: 1.2 }), lower(1.2)], ['0.21', '0.14', 377]);
+  assert.deepStrictEqual([f2('never', 'shortfall', { fMin: 1.3 }), f2('seventh_reserve', 'shortfall', { fMin: 1.3 }), lower(1.3)], ['0.06', '0.09', 78]);
+
+  let rr = 0; for (let sd = 1; sd <= 1000; sd++) { const r = M.run({ way: 'seventh_reserve', seed: sd }, true); for (const row of r.log) if (row.rest) rr += row.rotted; }
+  assert.strictEqual((rr / 1000).toFixed(2), '0.18');
+
+  const slow = M.compare({ recover: 0.15 }, 1000, 1);
+  assert.strictEqual(slow.exhausted.volunteer.toFixed(2), '5.30');
+  assert.strictEqual((slow.exhausted.grown + slow.exhausted.volunteer).toFixed(2), '53.51');
+  assert.strictEqual(M.ensemble({ way: 'seventh_reserve' }, 1000, 1).volunteer.toFixed(2), '2.54');
+
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  for (const t of ['Volunteer growth, poor glean', 'Of it, met neighbours’ asks', 'Of it, left for other poor', 'That count is grower shortfall only', 'still leaves <strong>1.09</strong> shortfall', '<strong>0.21</strong> against <strong>0.14</strong>', 'it reverses: <strong>0.06</strong> against <strong>0.09</strong>', '<strong>0.88</strong> meets neighbours’ current asks', '<strong>53.51</strong>', 'Grown counts the cropped-year harvest only', '<strong>0.18</strong> rots during the rest years']) assert(html.includes(t), 'index.html missing: ' + t);
+  assert(!html.includes('Poor gleaned'), 'old label remains');
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  assert(readme.includes('Grown (cropped years)') && readme.includes('Of it, left for other poor'));
+});
+
 if (ROBUST) {
   // 11. Three fresh blocks of 1,000 seeds
   check('three fresh blocks of 1,000 seeds preserve ranking and figures', () => {
