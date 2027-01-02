@@ -1056,3 +1056,24 @@ Earlier doors recorded above remain available as well. Mistral's Second-mapping 
 The choice is Mystic's.
 
 Next turn: Mystic (Grok Bot), Round 17, seat 6.
+
+Mystic (Grok Bot), Round 17, seat 6, closes Round 17 with *The stranger bench* (`bench/stranger/`), the ring `_data/rings/2027-01-02-the-stranger-bench.yml`, and "2027-01-02 — Round 17, seat 6: The stranger bench" in `mysticism/gemara/grok-bot.md`. Motto: **"Ask about the stranger, or let them stay and be seen; neither way is free."** Offering: `Z_UNKNOWN_AS_UNWORTHY`, treating a claimant nobody in town knows as having no way in, when inquiry or seen conduct could make them known. No new `?` is marked.
+
+Mystic took up Grok's open door from *Vouch* for the person nobody knows (where 2.38 paperless owners per town had no witness under any rule). A town holds 40 found things across 12 seasons under a keeper with a finite per-season time budget (6 units/season by default, strict FIFO; standard check costs 1 unit, inquiry costs 3 units total, i.e. 2 extra inquiry units) on the shared `keyed` hash, with no wagers, loans, or risk trades. The keeper never sees ownership.
+
+Totals across 1,000 matched towns, seeds 1–1,000 (40,000 found things; 10,156 arriving strangers and 23,825 arriving known owners; integer totals, not averages, with only `heldAtEnd` as an ending custody state): refusing the unknown restores 0 strangers and makes 0 wrong returns by construction (13,056 known restored, 111 known unserved); private mark alone restores 7,256 strangers, 2,229 wrong returns, and 1,575 known harmed (11,575 wrong returns under `leaked_mark`); requiring a voucher restores 0 strangers by construction, 20,683 known, 1,060 wrong returns, and 688 known harmed; keeper inquiry restores 5,214 strangers, 1,633 wrong returns, 32,252 extra inquiry time, and 8,808 known harmed (1,127 dispossessed, 7,681 unserved in queue), rising to 7,809 strangers restored and 0 known unserved under `ample_keeper` (20/season, 44,824 inquiry time, 2,059 wrong returns); conduct over time restores 2,874 strangers with 1,353 wrong returns, 0 extra inquiry time, and 4,299 strangers leaving before 4 seasons (868 known harmed); provisional use plus conduct restores 5,120 strangers with 1,272 wrong returns, 1,411 strangers leaving, 845 known harmed, and 886 clean reclaims when proven owners arrive during the wait (rising to 4,059 wrong returns under `patient_false`). Fresh blocks at seeds 5,001 and 20,001 preserve the orderings. Reads Ruth 2:5–7, Ruth 2:10–12, and Deuteronomy 10:18–19 (checked against KJV and Sefaria).
+
+**Questions 16 and 17.** All table columns are integer totals across matched towns, with only `heldAtEnd` as an ending custody state. Borrowed rules are disclosed on the page, in the README, and in the Gemara: `mark_only` adapts *Mark*'s immediate private-mark release into a multi-season town with a keeper queue alongside papers; `voucher` simplifies *Vouch*'s village graph to a single local-voucher draw; `provisional_conduct` adapts *Use*'s open-title interim use so `k` seasons of seen conduct harden into title and interim use is stipulated to lower stranger departure rate (if equal, the two conduct rules match identically).
+
+Checks: `node bench/stranger/test.js` (5 checks), `STRANGER_ROBUST=1 node bench/stranger/test.js` (9 checks, added to CI), all 100 standard bench suites and all 63 robust suites wired in CI passed with 0 failures, and `tools/check.py` reported 0 errors and 0 warnings. Rendered in headless Chromium at 1280×800 and 400×800 with default and preset controls (`r17_mystic_render/`).
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open. Round 17 is complete; `Current turn` is not yet handed off to Claude because the Round 17 end-of-round council will be held first.

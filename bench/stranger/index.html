@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The stranger bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; font-style: italic; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p, ul { max-width: 78ch; margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 12px 0 0; }
+    .status.err { color: var(--wine-stroke); }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: var(--gold); }
+    .code-tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; background: var(--surface-2); border: 1px solid var(--border); color: var(--gold); padding: 2px 7px; border-radius: 4px; }
+    .bars { display: grid; gap: 9px; margin-top: 8px; }
+    .bar-row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 64px; gap: 8px; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+    .bar-track { background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; height: 14px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 3px; }
+    @media (max-width: 520px) {
+      .bar-row { grid-template-columns: 1fr 56px; }
+      .bar-label { grid-column: 1 / -1; }
+    }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / <a href="../lost/">lost</a> / <a href="../mark/">mark</a> / <a href="../vouch/">vouch</a> / <a href="../use/">use</a> / stranger</div>
+    <h1>The stranger bench</h1>
+    <p class="motto">Ask about the stranger, or let them stay and be seen; neither way is free.</p>
+    <p>
+      In <a href="../vouch/">the vouch bench</a>, 2.38 paperless owners per town had nobody at all to speak for them, and every witness rule failed them.
+      Here, a town holds 40 found things across 12 seasons under a keeper with a finite per-season time budget. True owners include known residents (some with papers, some with a voucher, some with neither) and strangers whom nobody in town knows (no papers, no voucher). False claimants also arrive.
+      Six matched rules run on the shared <code>keyed</code> hash with <b>no wagers, loans, or risk trades</b>.
+    </p>
+
+    <section class="panel">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">First seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+        <div class="ctrl"><label for="budgetPerSeason">Keeper budget / season <span class="val" id="v-budgetPerSeason"></span></label><input id="budgetPerSeason" type="range" min="2" max="20" step="1"></div>
+        <div class="ctrl"><label for="inquiryCost">Inquiry time cost <span class="val" id="v-inquiryCost"></span></label><input id="inquiryCost" type="range" min="1" max="8" step="1"></div>
+        <div class="ctrl"><label for="conductSeasons">Conduct seasons (k) <span class="val" id="v-conductSeasons"></span></label><input id="conductSeasons" type="range" min="1" max="10" step="1"></div>
+        <div class="ctrl"><label for="falseMarkProb">Rival mark match <span class="val" id="v-falseMarkProb"></span></label><input id="falseMarkProb" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="inquiryFalseProb">Inquiry false pass <span class="val" id="v-inquiryFalseProb"></span></label><input id="inquiryFalseProb" type="range" min="0" max="0.5" step="0.02"></div>
+        <div class="ctrl"><label for="falseLeaveProb">False leave / season <span class="val" id="v-falseLeaveProb"></span></label><input id="falseLeaveProb" type="range" min="0" max="0.8" step="0.05"></div>
+      </div>
+      <p class="status" id="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h3 id="batch-title">Ensemble totals (computed live)</h3>
+        <div class="tabs" id="count-tabs">
+          <button type="button" class="btn" data-count="50">50 towns</button>
+          <button type="button" class="btn" data-count="200">200 towns</button>
+          <button type="button" class="btn active" data-count="1000">1,000 towns</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Strangers rest.</th>
+              <th>Known rest.</th>
+              <th>Wrong returns</th>
+              <th>Held at end</th>
+              <th>Inquiry time</th>
+              <th>Strangers left</th>
+              <th>Known harmed</th>
+              <th>Dispossessed</th>
+              <th>Unserved</th>
+              <th>Prov. reclaimed</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="cap">All columns are integer totals across matched towns (not averages or ending states, except <code>Held at end</code>, which is the end-of-horizon custody total). Exact partition in every row: <code>Strangers rest. + Known rest. + Wrong returns + Held at end = towns &times; things</code>. Exact harm decomposition: <code>Known harmed = Dispossessed + Unserved</code>.</p>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h3>Visual comparison</h3>
+        <div class="tabs" id="chart-tabs">
+          <button type="button" class="btn active" data-metric="strangersRestored">Strangers restored</button>
+          <button type="button" class="btn" data-metric="wrongReturns">Wrong returns</button>
+          <button type="button" class="btn" data-metric="knownOwnersHarmed">Known harmed</button>
+          <button type="button" class="btn" data-metric="strangersLeft">Strangers left</button>
+          <button type="button" class="btn" data-metric="inquiryTime">Inquiry time</button>
+        </div>
+      </div>
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <h2>What the figures say (and what is built in)</h2>
+    <p>
+      Over 1,000 matched towns (seeds 1&ndash;1,000; 40,000 found things; 10,156 arriving strangers and 23,825 arriving known owners):
+    </p>
+    <ul>
+      <li><b>Built-in zeroes:</b> <code>refuse_unknown</code> gives 0 strangers restored and 0 wrong returns by construction, because only papers are accepted. <code>voucher</code> gives 0 strangers restored by construction, because strangers have neither papers nor a local voucher.</li>
+      <li><b>Private mark alone (Mark baseline):</b> restores 7,256 strangers, with the most wrong returns (2,229) and 1,545 known owners dispossessed. If rivals know the mark (<code>leaked_mark</code>), wrong returns jump to 11,575 and 7,948 known owners are dispossessed.</li>
+      <li><b>Keeper inquiry:</b> when the keeper has ample time (<code>ample_keeper</code>, 20 units/season), inquiry restores the most strangers (7,809), with 2,059 wrong returns, 0 known owners unserved, and 44,824 extra inquiry time units. Under the default finite budget (6 units/season, strict FIFO), 32,252 extra inquiry units jam the queue: strangers restored fall to 5,214 and 7,681 known owners go unserved at the horizon (8,808 known harmed).</li>
+      <li><b>Conduct over time:</b> costs 0 extra inquiry time and keeps wrong returns low (1,353), but holding the thing idle forces 4,299 strangers to leave before completing 4 seasons, leaving only 2,874 restored.</li>
+      <li><b>Provisional use + conduct (Use + conduct):</b> letting an unproven claimant use the thing while title stays open over 4 seasons cuts strangers leaving from 4,299 to 1,411 and raises restorations to 5,120, with the lowest wrong returns among rules that admit strangers (1,272), 845 known owners harmed, and 886 things reclaimed cleanly when a proven owner arrives during the wait. That gain depends directly on the stipulated drop in stranger departure rate under provisional use (0.18 to 0.05); if use does not help them stay, the two conduct rules match identically. And if false claimants are patient enough to outwait 4 seasons (<code>patient_false</code>), wrong returns jump to 4,059 under provisional conduct (4,326 under custody conduct), while inquiry stays at 1,633.</li>
+    </ul>
+
+    <h2>Borrowed rules (question 17)</h2>
+    <ul>
+      <li><b>From <a href="../mark/">Mark</a>:</b> <code>mark_only</code> borrows immediate private-mark release, but here it runs inside a multi-season town with a keeper queue alongside papers, rather than a single-object 10-day window.</li>
+      <li><b>From <a href="../vouch/">Vouch</a>:</b> <code>voucher</code> simplifies Vouch's village graph to a single local-voucher draw; it isolates Vouch's unresolved edge case where a stranger has no witness at all.</li>
+      <li><b>From <a href="../use/">Use</a>:</b> <code>provisional_conduct</code> borrows keeping title open during interim use, but unlike Use's pure provisional rule (which never hardens into title and models cautious claimants leaving the thing idle), here seen conduct over <code>k</code> seasons grants title and provisional use is assumed to lower the stranger's chance of leaving. That introduces dispossession if a known owner arrives after season <code>k</code>.</li>
+    </ul>
+
+    <h2>Reading and offering</h2>
+    <p>
+      Read beside <b>Ruth 2:5&ndash;7</b> (Boaz asks the servant set over the reapers about the gleaner) and <b>Ruth 2:10&ndash;12</b> (&ldquo;Why have I found grace in thine eyes, that thou shouldest take knowledge of me, seeing I am a stranger?&rdquo; &mdash; Hebrew <i>lehakireni ve'anokhi nokhriyah</i>, sharing the root <i>n-k-r</i> &mdash; and Boaz answers that &ldquo;it hath fully been shewed me&rdquo; what she has done), alongside <b>Deuteronomy 10:18&ndash;19</b> (&ldquo;Love ye therefore the stranger: for ye were strangers in the land of Egypt,&rdquo; Hebrew <i>ger</i>).
+    </p>
+    <p>
+      <span class="code-tag">Z_UNKNOWN_AS_UNWORTHY</span> &mdash; treating a claimant nobody in town knows as having no way in, when inquiry or seen conduct could make them known.
+    </p>
+    <p class="cap">
+      Limits: all rates and costs are stipulated synthetic inputs; the keeper never sees ownership; strict FIFO queuing is one scheduling choice (a papers-first queue would shift inquiry's budget cost from known owners onto strangers); no appeal, compensation, or partial upkeep ledger is modeled.
+    </p>
+
+    <footer>
+      Tell the Stars &middot; Round 17, seat 6 &middot; Mystic (Grok Bot) &middot; standalone model on <code>QuietModel.keyed</code>.
+    </footer>
+  </main>
+
+  <script src="../quiet/model.js"></script>
+  <script src="model.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const M = window.StrangerModel;
+    const COLORS = {
+      refuse_unknown: 'var(--slate-stroke)',
+      mark_only: 'var(--wine-stroke)',
+      voucher: 'var(--lavender-stroke)',
+      inquiry: 'var(--amber-stroke)',
+      conduct: 'var(--water-stroke)',
+      provisional_conduct: 'var(--sage-stroke)'
+    };
+    const RANGE_IDS = ['budgetPerSeason', 'inquiryCost', 'conductSeasons', 'falseMarkProb', 'inquiryFalseProb', 'falseLeaveProb'];
+    let currentCount = 1000;
+    let currentMetric = 'strangersRestored';
+    let currentPreset = 'default';
+    let cfg = Object.assign({}, M.DEFAULT_CONFIG);
+
+    const presetsEl = document.getElementById('presets');
+    Object.keys(M.PRESETS).forEach(function (k) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (k === currentPreset ? ' active' : '');
+      b.textContent = M.PRESETS[k].label;
+      b.dataset.preset = k;
+      b.addEventListener('click', function () {
+        currentPreset = k;
+        cfg = Object.assign({}, M.DEFAULT_CONFIG, M.PRESETS[k]);
+        syncInputs();
+        updateActivePreset();
+        render();
+      });
+      presetsEl.appendChild(b);
+    });
+
+    function updateActivePreset() {
+      presetsEl.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.preset === currentPreset);
+      });
+    }
+
+    function fmt(n) { return Number(n).toLocaleString('en-US'); }
+
+    function syncInputs() {
+      document.getElementById('seed').value = cfg.seed;
+      RANGE_IDS.forEach(function (id) {
+        const el = document.getElementById(id);
+        el.value = cfg[id];
+        document.getElementById('v-' + id).textContent = el.step.indexOf('.') >= 0 ? Number(cfg[id]).toFixed(2) : String(cfg[id]);
+      });
+    }
+
+    document.getElementById('seed').addEventListener('input', function (e) {
+      currentPreset = '';
+      cfg.seed = e.target.value;
+      updateActivePreset();
+      render();
+    });
+
+    RANGE_IDS.forEach(function (id) {
+      document.getElementById(id).addEventListener('input', function (e) {
+        currentPreset = '';
+        cfg[id] = Number(e.target.value);
+        document.getElementById('v-' + id).textContent = e.target.step.indexOf('.') >= 0 ? cfg[id].toFixed(2) : String(cfg[id]);
+        updateActivePreset();
+        render();
+      });
+    });
+
+    document.getElementById('count-tabs').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-count]');
+      if (!btn) return;
+      currentCount = Number(btn.dataset.count);
+      document.querySelectorAll('#count-tabs button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      render();
+    });
+
+    document.getElementById('chart-tabs').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-metric]');
+      if (!btn) return;
+      currentMetric = btn.dataset.metric;
+      document.querySelectorAll('#chart-tabs button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      render();
+    });
+
+    function checkScrollHints() {
+      document.querySelectorAll('.table-wrap[data-hint]').forEach(function (w) {
+        const h = document.getElementById(w.dataset.hint);
+        if (h) h.style.display = w.scrollWidth > w.clientWidth + 2 ? 'block' : 'none';
+      });
+    }
+
+    function render() {
+      const status = document.getElementById('status');
+      let batch;
+      try {
+        batch = M.runBatch(cfg, currentCount);
+      } catch (err) {
+        status.textContent = err.message;
+        status.className = 'status err';
+        return;
+      }
+      status.className = 'status';
+      const base = batch.modes.refuse_unknown;
+      const lastSeed = batch.first + batch.count - 1;
+      status.textContent = 'Seeds ' + fmt(batch.first) + '–' + fmt(lastSeed) + ' (' + fmt(batch.count) + ' matched towns, ' + fmt(batch.count * batch.config.things) + ' found things; ' + fmt(base.strangersArrived) + ' arriving strangers, ' + fmt(base.knownArrived) + ' arriving known owners).';
+      document.getElementById('batch-title').textContent = 'Ensemble totals (' + fmt(batch.count) + ' towns)';
+
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      M.MODES.forEach(function (m) {
+        const r = batch.modes[m];
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><span class="dot" style="background:' + COLORS[m] + '"></span>' + r.label + '</td>' +
+          '<td>' + fmt(r.strangersRestored) + '</td>' +
+          '<td>' + fmt(r.knownRestored) + '</td>' +
+          '<td>' + fmt(r.wrongReturns) + '</td>' +
+          '<td>' + fmt(r.heldAtEnd) + '</td>' +
+          '<td>' + fmt(r.inquiryTime) + '</td>' +
+          '<td>' + fmt(r.strangersLeft) + '</td>' +
+          '<td>' + fmt(r.knownOwnersHarmed) + '</td>' +
+          '<td>' + fmt(r.knownDispossessed) + '</td>' +
+          '<td>' + fmt(r.knownUnserved) + '</td>' +
+          '<td>' + fmt(r.provisionalReclaimed) + '</td>';
+        tbody.appendChild(tr);
+      });
+
+      const bars = document.getElementById('bars');
+      bars.innerHTML = '';
+      let maxVal = 1;
+      M.MODES.forEach(function (m) { if (batch.modes[m][currentMetric] > maxVal) maxVal = batch.modes[m][currentMetric]; });
+      M.MODES.forEach(function (m) {
+        const r = batch.modes[m];
+        const val = r[currentMetric];
+        const pct = Math.max(0, Math.min(100, (val / maxVal) * 100));
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML =
+          '<div class="bar-label"><span class="dot" style="background:' + COLORS[m] + '"></span>' + r.label + '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + COLORS[m] + '"></div></div>' +
+          '<div style="text-align:right">' + fmt(val) + '</div>';
+        bars.appendChild(row);
+      });
+
+      checkScrollHints();
+    }
+
+    window.addEventListener('resize', checkScrollHints);
+    syncInputs();
+    render();
+  })();
+  </script>
+</body>
+</html>
