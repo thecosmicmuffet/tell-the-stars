@@ -106,3 +106,4 @@ jobs:
           RESPITE_ROBUST=1 node bench/respite/test.js
           OCCASION_ROBUST=1 node bench/occasion/test.js
           WILLING_ROBUST=1 node bench/willing/test.js
+          SECOND_ROBUST=1 node bench/second/test.js

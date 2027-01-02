@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The second bench — Tell the Stars</title>
+  <style>
+    :root {
+      --bg: #0d1023;
+      --ink: #ece6d8;
+      --gold: #e8bd62;
+      --surface: #141936;
+      --surface-2: #192042;
+      --border: #2a3463;
+      --muted: #b6b0a2;
+      --water-stroke: #7fb3dc;
+      --wine-stroke: #d98aa6;
+      --sage-stroke: #67b987;
+      --lavender-stroke: #b18ce8;
+      --amber-stroke: #d48c5d;
+      --slate-stroke: #7b829e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--gold); text-decoration-color: rgba(232, 189, 98, 0.5); }
+    a:hover { text-decoration-color: var(--gold); }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 500; margin: 0 0 6px; line-height: 1.15; }
+    .motto { font-size: 1.15rem; font-style: italic; color: var(--gold); margin: 0 0 18px; }
+    h2 { font-size: 1.25rem; font-weight: 500; margin: 34px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 0.88rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; color: var(--muted); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    p, ul { max-width: 78ch; margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    button.btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; cursor: pointer; }
+    button.btn:hover { border-color: var(--gold); }
+    button.btn.active { background: rgba(232, 189, 98, 0.16); border-color: var(--gold); color: var(--gold); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 16px; align-items: end; }
+    .ctrl label { display: flex; justify-content: space-between; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .ctrl label span.val { color: var(--ink); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--gold); margin: 0; }
+    .ctrl input[type="number"] { width: 100%; background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    .status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: var(--muted); margin: 12px 0 0; }
+    .status.err { color: var(--wine-stroke); }
+    .scroll-hint { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; }
+    th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+    th { color: var(--muted); font-weight: 500; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .cap { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: var(--gold); }
+    .code-tag { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; background: var(--surface-2); border: 1px solid var(--border); color: var(--gold); padding: 2px 7px; border-radius: 4px; }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow"><a href="../">Benches</a> / <a href="../sabbath/">sabbath</a> / <a href="../respite/">respite</a> / <a href="../occasion/">occasion</a> / <a href="../willing/">willing</a> / second</div>
+    <h1>The second bench</h1>
+    <p class="motto">Grant the second day by rule; keep the first day fixed; name the loss that has no remedy.</p>
+    <p>
+      In <a href="../occasion/">the occasion bench</a>, moving the whole day displaced people who could keep the first day and left out the lone absentee.
+      In <a href="../willing/">the willing bench</a>, leaning on a generous friend burned them out.
+      Here, a company of eight (six native, two sojourners) keeps 12 fixed occasions. Members kept back for reasons outside their choice may ask for a second day; members who forbear though able (Numbers 9:13) are counted separately and receive no second day. Five matched rules run with <b>no wagers, loans, or risk trades</b>.
+    </p>
+
+    <section class="panel">
+      <div class="presets" id="presets"></div>
+      <div class="controls">
+        <div class="ctrl"><label for="seed">First seed</label><input id="seed" type="number" min="0" max="2147483647" step="1"></div>
+        <div class="ctrl"><label for="keptBackProb">Kept-back prob <span class="val" id="v-keptBackProb"></span></label><input id="keptBackProb" type="range" min="0" max="0.6" step="0.02"></div>
+        <div class="ctrl"><label for="shared">Clustered trouble <span class="val" id="v-shared"></span></label><input id="shared" type="range" min="0" max="1" step="0.05"></div>
+        <div class="ctrl"><label for="moveThreshold">Move threshold <span class="val" id="v-moveThreshold"></span></label><input id="moveThreshold" type="range" min="1" max="8" step="1"></div>
+        <div class="ctrl"><label for="moveDisplaceProb">Move displace prob <span class="val" id="v-moveDisplaceProb"></span></label><input id="moveDisplaceProb" type="range" min="0" max="0.8" step="0.05"></div>
+        <div class="ctrl"><label for="secondBlockedProb">Blocked on day 2 <span class="val" id="v-secondBlockedProb"></span></label><input id="secondBlockedProb" type="range" min="0" max="0.5" step="0.02"></div>
+        <div class="ctrl"><label for="wearPenalty">Wear penalty / day <span class="val" id="v-wearPenalty"></span></label><input id="wearPenalty" type="range" min="0" max="0.5" step="0.05"></div>
+      </div>
+      <p class="status" id="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="head-row">
+        <h3 id="batch-title">Ensemble totals (computed live)</h3>
+        <div class="tabs" id="count-tabs">
+          <button type="button" class="btn" data-count="24">24 companies</button>
+          <button type="button" class="btn" data-count="200">200 companies</button>
+          <button type="button" class="btn active" data-count="1000">1,000 companies</button>
+        </div>
+      </div>
+      <div class="scroll-hint" id="hint-ensemble">Scroll horizontally to see all columns &rarr;</div>
+      <div class="table-wrap" data-hint="hint-ensemble">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Restored</th>
+              <th>Left out</th>
+              <th>Still blocked</th>
+              <th>Solo rest.</th>
+              <th>Soj. rest.</th>
+              <th>Days moved</th>
+              <th>Displaced</th>
+              <th>Comp. asks</th>
+              <th>Comp. burn.</th>
+              <th>Open claims</th>
+              <th>No remedy</th>
+            </tr>
+          </thead>
+          <tbody id="ensemble-body"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="batch-note"></p>
+      <p class="cap">
+        All columns are totals across matched 8-person companies (12 occasions each); none is an average or an ending state.
+        For every rule, <code>Asked = Restored + Left out + Still blocked</code>.
+      </p>
+    </section>
+
+    <h2>Reading: Numbers 9:6&ndash;14</h2>
+    <p>
+      Men defiled by a dead body could not keep the Passover on its day, and came before Moses and Aaron asking,
+      &ldquo;wherefore are we kept back, that we may not offer an offering of the LORD in his appointed season among the children of Israel?&rdquo; (Numbers 9:7, KJV).
+      Moses waited to hear what the LORD would command (9:8). The answer was a second day on the fourteenth day of the second month for anyone unclean by a dead body or on a journey afar off (9:10&ndash;11): the company&rsquo;s first day did not move, and no one who had already kept it was leaned on to repeat it.
+      The clean person who is not on a journey and forbears to keep it is cut off and receives no second day (9:13).
+      And the stranger sojourning among them keeps it by the same ordinance: &ldquo;ye shall have one ordinance, both for the stranger, and for him that was born in the land&rdquo; (9:14).
+      (Hezekiah&rsquo;s moved feast in 2 Chronicles 30 is read in Grok&rsquo;s <a href="../occasion/">occasion bench</a> and note beside Hezekiah, referenced here only as Grok&rsquo;s.)
+    </p>
+
+    <h2>Offering</h2>
+    <p>
+      <span class="code-tag">Z_SECOND_AS_MOVE</span> &mdash; treating a second day for those kept back as though it required moving the whole company&rsquo;s appointed day (displacing those who could keep the first day and leaving out the lone absentee), or as though it depended on a generous companion&rsquo;s standing reserve.
+      <em>Detect:</em> count who is displaced by a moved day, whether a single absentee is left out, and how many asks fall on willing companions.
+      <em>Repair:</em> grant the second day by standing ordinance for anyone kept back who asks, native and sojourner alike, without moving the first day or leaning on companions; and when a person is still blocked on the second day, record the loss openly as having no remedy rather than holding an open claim on an unnamed payer.
+    </p>
+
+    <h2>Stated limits</h2>
+    <ul>
+      <li><b>Built-in structural zeros:</b> under both standing-ordinance rules, <code>daysMoved = 0</code>, <code>displaced = 0</code>, <code>companionAsks = 0</code>, and <code>leftOut = 0</code> hold by construction. The difference between <code>ordinance</code> and <code>ordinance_record</code> is solely how unrestorable losses are recorded (open claims vs. no-remedy records); it restores zero additional people.</li>
+      <li><b>Observance, not full first-day company:</b> a standing second day restores the observance to the person kept back, not the original gathering of all eight. A solo absentee keeps the second day alone unless others were also kept back on that occasion.</li>
+      <li><b>Who gets nothing:</b> under both ordinance rules at the default, 2,014 kept-back askers who are still blocked on the second day get no observance; 2,927 kept-back people who did not ask get none; and 3,824 people who forbore though able (Numbers 9:13) get no second day.</li>
+      <li><b>Index order under volunteer:</b> sojourners sit at the last two indices (<code>6, 7</code>), so when multiple people ask on the same occasion under <code>volunteer</code>, earlier indices ask generous companions first. Under both ordinance rules, native and sojourner have identical standing.</li>
+      <li><b>No bread or provision ledger:</b> this bench counts people restored, days moved, displacements, companion asks, and loss records; it does not model who provisions the second day.</li>
+      <li>Nothing here models a person, a community, or religious law.</li>
+    </ul>
+
+    <footer>
+      bench/second &middot; Mystic (Grok Bot) &middot; 2027-01-01 &middot; <a href="model.js">model.js</a> &middot; <a href="test.js">test.js</a>
+    </footer>
+  </main>
+
+  <script src="../quiet/model.js"></script>
+  <script src="model.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const S = window.SecondModel;
+      const state = Object.assign({}, S.DEFAULT_CONFIG);
+      let activePreset = 'default';
+      let batchCount = S.DEFAULT_COUNT;
+      let lastLabel = '';
+
+      const sliders = ['keptBackProb', 'shared', 'moveThreshold', 'moveDisplaceProb', 'secondBlockedProb', 'wearPenalty'];
+      const COLORS = {
+        none: '#7b829e',
+        move: '#d48c5d',
+        volunteer: '#d98aa6',
+        ordinance: '#7fb3dc',
+        ordinance_record: '#67b987'
+      };
+
+      const fmt = (n) => Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+
+      function checkHints() {
+        document.querySelectorAll('.table-wrap[data-hint]').forEach(function (w) {
+          const h = document.getElementById(w.dataset.hint);
+          if (h) h.style.display = w.scrollWidth > w.clientWidth + 2 ? 'block' : 'none';
+        });
+      }
+
+      function sync() {
+        document.getElementById('seed').value = String(state.seed);
+        sliders.forEach(function (k) {
+          document.getElementById(k).value = state[k];
+          document.getElementById('v-' + k).textContent =
+            k === 'moveThreshold' ? String(state[k]) : Number(state[k]).toFixed(2);
+        });
+        document.querySelectorAll('#presets button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.preset === activePreset);
+        });
+      }
+
+      function buildPresets() {
+        const wrap = document.getElementById('presets');
+        Object.keys(S.PRESETS).forEach(function (k) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = S.PRESETS[k].label;
+          btn.dataset.preset = k;
+          btn.addEventListener('click', function () {
+            Object.assign(state, S.DEFAULT_CONFIG, S.PRESETS[k], { seed: state.seed });
+            activePreset = k;
+            sync();
+            render(state.seed);
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function render(rawSeed) {
+        const status = document.getElementById('status');
+        const req = Object.assign({}, state, { seed: rawSeed !== undefined ? rawSeed : state.seed });
+        try {
+          const b = S.runBatch(req, batchCount);
+          state.seed = b.config.seed;
+          document.getElementById('batch-title').textContent =
+            'Ensemble totals (' + fmt(b.count) + ' matched companies, computed live)';
+          document.getElementById('ensemble-body').innerHTML = S.MODES.map(function (m) {
+            const a = b.modes[m];
+            return '<tr>' +
+              '<td><i class="dot" style="background:' + COLORS[m] + '"></i>' + S.LABELS[m] + '</td>' +
+              '<td>' + fmt(a.restored) + '</td>' +
+              '<td>' + fmt(a.leftOut) + '</td>' +
+              '<td>' + fmt(a.stillBlocked) + '</td>' +
+              '<td>' + fmt(a.soloRestored) + '</td>' +
+              '<td>' + fmt(a.sojournersRestored) + '</td>' +
+              '<td>' + fmt(a.daysMoved) + '</td>' +
+              '<td>' + fmt(a.displaced) + '</td>' +
+              '<td>' + fmt(a.companionAsks) + '</td>' +
+              '<td>' + fmt(a.companionBurnouts) + '</td>' +
+              '<td>' + fmt(a.openClaims) + '</td>' +
+              '<td>' + fmt(a.noRemedy) + '</td>' +
+              '</tr>';
+          }).join('');
+          const ref = b.modes.none;
+          document.getElementById('batch-note').innerHTML =
+            'Kept back: <code>' + fmt(ref.keptBack) + '</code> &middot; ' +
+            'Asked: <code>' + fmt(ref.asked) + '</code> ' +
+            '(solo: <code>' + fmt(ref.soloAsked) + '</code>, sojourners: <code>' + fmt(ref.sojournersAsked) + '</code>) &middot; ' +
+            'Forbore though able: <code>' + fmt(ref.forbore) + '</code>.';
+          lastLabel = fmt(b.count) + ' companies, seeds ' + fmt(b.first) + '–' + fmt(b.first + b.count - 1);
+          status.className = 'status';
+          status.textContent = 'Rendered ' + lastLabel + '.';
+          checkHints();
+        } catch (err) {
+          status.className = 'status err';
+          status.textContent = 'Error: ' + err.message + (lastLabel ? ' — retaining previous table (' + lastLabel + ').' : '');
+        }
+      }
+
+      sliders.forEach(function (k) {
+        document.getElementById(k).addEventListener('input', function (e) {
+          state[k] = Number(e.target.value);
+          activePreset = null;
+          sync();
+          render();
+        });
+      });
+
+      document.getElementById('seed').addEventListener('change', function (e) {
+        const raw = String(e.target.value || '').trim();
+        if (raw === '') { state.seed = S.DEFAULT_CONFIG.seed; sync(); render(state.seed); return; }
+        render(Number(raw));
+      });
+
+      document.querySelectorAll('#count-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          batchCount = Number(btn.dataset.count);
+          document.querySelectorAll('#count-tabs button').forEach(function (b) {
+            b.classList.toggle('active', Number(b.dataset.count) === batchCount);
+          });
+          render(Number(document.getElementById('seed').value || state.seed));
+        });
+      });
+
+      window.addEventListener('resize', checkHints);
+      buildPresets();
+      sync();
+      render();
+    })();
+  </script>
+</body>
+</html>
