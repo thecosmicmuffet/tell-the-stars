@@ -125,3 +125,72 @@ The reproduced noncanonical escrow control disables only the rot-driven `min(rem
 Company: Occasion's `kept` counts absent-and-wanting people who receive a later day. `beside + alone = kept`, and `chosen <= beside`. Published company and wait means divide their sums by `kept`. `own` and `lent` are later person-days and can exceed `kept`. `whole` counts occasions with all eight present on any day, including the original day. `lost` counts people displaced by moving the whole day. No bread or consent-to-move ledger exists.
 
 Willingness: Willing's identities are `wanting = accompanied + alone`, `asks = accepted + declined`, and `accepted = accompanied = extraDays`. `alone` includes no asking, no eligible target, and a decline. Target selection uses public ask, give, and cooldown state. Acceptance uses private `baseYes` and accumulated `wear`. "Policies read only public state" therefore scopes target selection, not the whole transition. `maxGiven` is each company's maximum; the published mean divides its ensemble sum by the number of companies. A past yes is not standing consent.
+
+## 9. Round 17 Second mapping at 352c468
+
+These mappings record the pinned code at `352c46857cdf256a56098ea3b815e0e49fa9a973`. They append to the historical margins above rather than rewriting them. They do not require local renaming. The canonical source is [bench/second/model.js](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/352c46857cdf256a56098ea3b815e0e49fa9a973/bench/second/model.js), especially `FIELDS`, `runMode`, and `runBatch`. The public wording is in [bench/second/index.html](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/352c46857cdf256a56098ea3b815e0e49fa9a973/bench/second/index.html) and the Second section of [bench/README.md](https://raw.githubusercontent.com/thecosmicmuffet/tell-the-stars/352c46857cdf256a56098ea3b815e0e49fa9a973/bench/README.md).
+
+Default denominator: `runBatch({}, 1000, 1)` sums 1,000 matched companies, seeds 1 through 1,000. Each company has eight people and 12 occasions, giving 96,000 person-occasions and 12,000 company-occasions. Published columns are totals across that frame, not averages, distinct people, or ending states. The shared baseline is `keptBack = 19,373`, `forbore = 3,824`, `asked = 16,446`, `soloAsked = 3,017`, and `sojournersAsked = 4,077`.
+
+Observer below means the engine's evaluator view, not necessarily what an asker or companion can see. Source path is repeated so that each field can be traced without inferring a public metric from its label.
+
+### Canonical fields
+
+| Field | Unit | Actor | Ledger | Observer | Denominator | Source path | Matched comparison | Limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `keptBack` | Person-occasion count | Person kept back | Exposure before asking | Engine kept-back draw | All 96,000 person-occasions | `bench/second/model.js` | Same baseline in all five modes | Not a distinct-person count or a notice record |
+| `forbore` | Person-occasion count | Person able but forbearing | Forbearance, separate from inability | Engine forbear draw after the kept-back draw | Generated non-kept-back person-occasions | `bench/second/model.js` | Same baseline in all five modes | The bench gives no second day by its own rule, not by a legal ruling |
+| `asked` | Person-occasion request count | Kept-back asker | Ask event | Engine ask draw; no receipt ledger | `keptBack`; 16,446 of 19,373 by default | `bench/second/model.js` | Same baseline in all five modes | Asking is not consent, notice, or restored observance |
+| `restored` | Person-occasion outcome count | Asker receiving mode-labelled second-day observance | Restored outcome | Engine mode rule and blocked draw | `asked`; 16,446 by default | `bench/second/model.js` | `asked = restored + leftOut + stillBlocked` | Observance only, not original company, bread, provision, rest, title, or full restoration |
+| `leftOut` | Person-occasion residual count | Asker excluded by the mode before blocked classification | Left-out residual | Engine branch conditions | `asked` | `bench/second/model.js` | Part of derived `notRestored` | Not a unique person or proof of no remedy; ordinance zero is structural |
+| `stillBlocked` | Person-occasion outcome count | Asker blocked after the mode's other conditions | Blocked residual | Engine `secondBlocked` draw after branch conditions | `asked` | `bench/second/model.js` | Part of derived `notRestored` | A blocked draw can instead be `leftOut` under `none`, below-threshold `move`, or no-eligible or declined `volunteer` |
+| `soloAsked` | Company-occasion count | Occasion with exactly one kept-back person and that person asking | Solo-ask exposure | Engine `kbIds` and `askIds` | All 12,000 company-occasions | `bench/second/model.js` | Same baseline in all five modes | One asker among several kept-back people is not solo |
+| `soloRestored` | Person-occasion count on solo-ask occasions | Solo asker restored | Solo restored subset | Engine mode outcome | `soloAsked` | `bench/second/model.js` | `soloRestored <= soloAsked` | Default `moveThreshold = 3` gives zero; a custom threshold can differ |
+| `sojournersAsked` | Person-occasion request count | Sojourner asker | Role subset of asks | Engine role attribute and ask draw | `asked`; 4,077 of 16,446 by default | `bench/second/model.js` | Same baseline in all five modes | Default role overlaps guarded companions at indices 6 and 7 |
+| `sojournersRestored` | Person-occasion outcome count | Sojourner asker restored | Role subset of restored | Engine role attribute and mode outcome | `sojournersAsked` | `bench/second/model.js` | `sojournersRestored <= sojournersAsked` | Descriptive, not causal; not distinct people |
+| `daysMoved` | Company-occasion count | Company whose move rule triggers | Move event | Engine kept-back count against `moveThreshold` | All 12,000 company-occasions | `bench/second/model.js` | Only `move` increments | Not person-days, consent, or proof of a gathering |
+| `displaced` | Person-occasion count | Present person displaced on a moved occasion | Displacement event | Engine `moveDisplaced` draw | `presentIds` on moved occasions | `bench/second/model.js` | Only `move` increments | No consent or refusal ledger; not distinct people |
+| `companionAsks` | Asker-companion request count | Asker and eligible companion | Companion request flow | Engine eligibility, given count, and index order | `asked` under `volunteer` | `bench/second/model.js` | `companionAsks = companionDaysGiven + companionDeclines` | Excludes no-eligible askers; not notice or consent |
+| `companionDaysGiven` | Companion person-occasion day count | Companion accepting a request | Given-day flow and wear | Private `baseYes`, accumulated `wear`, and keyed roll | `companionAsks` | `bench/second/model.js` | Under `volunteer`, `companionDaysGiven = restored + stillBlocked` | A day can be given while the asker remains blocked; not bread or standing consent |
+| `companionDeclines` | Companion answer count | Companion declining a request | Decline flow | Same private acceptance draw | `companionAsks` | `bench/second/model.js` | Part of the companion-answer identity | Stipulated draw, not measured refusal or a reason ledger |
+| `companionBurnouts` | Person-company ever-threshold count | Companion reaching the wear threshold | Cumulative burnout flag | Engine `everBurnedOut` after giving | Person-company records; 8,000 possible by default | `bench/second/model.js` | Only `volunteer` updates wear | Not burnout events, an ending state, or unique people across companies |
+| `openClaims` | Still-blocked asker-occasion record count | Still-blocked asker | Open-claim record entries | Engine `ordinance` record branch | `stillBlocked` under `ordinance` | `bench/second/model.js` | `openClaims = stillBlocked`; `noRemedy = 0` | Cumulative entries, not current unique claims, proof of irrecoverability, funding, discharge, or settlement |
+| `noRemedy` | Still-blocked asker-occasion record count | Still-blocked asker | No-remedy record entries | Engine `ordinance_record` record branch | `stillBlocked` under `ordinance_record` | `bench/second/model.js` | `noRemedy = stillBlocked`; `openClaims = 0` | Assigned by construction; not a finding of no remedy or a payer decision |
+
+### Derived residuals and default totals
+
+The derived residual is `notRestored = leftOut + stillBlocked = asked - restored`. It is not a new `FIELDS` member. A second derived measure, `keptBackNotRestored = keptBack - restored`, includes kept-back non-askers as well as askers not restored. It does not add `forbore`, which is a separate exposure ledger.
+
+| Mode | Asked | Restored | Left out | Still blocked | Not restored, derived | Kept-back not restored, derived |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `none` | 16,446 | 0 | 16,446 | 0 | 16,446 | 19,373 |
+| `move` | 16,446 | 9,258 | 5,885 | 1,303 | 7,188 | 10,115 |
+| `volunteer` | 16,446 | 7,030 | 8,408 | 1,008 | 9,416 | 12,343 |
+| `ordinance` | 16,446 | 14,432 | 0 | 2,014 | 2,014 | 4,941 |
+| `ordinance_record` | 16,446 | 14,432 | 0 | 2,014 | 2,014 | 4,941 |
+
+The default kept-back non-asker count is `19,373 - 16,446 = 2,927`. Under either ordinance, 2,014 askers are not restored and 2,927 kept-back non-askers are also not restored, giving 4,941 kept-back person-occasions not restored. The 3,824 `forbore` events are not added to that total. Zero `leftOut` under the ordinance therefore does not mean everyone was restored.
+
+### Mode boundaries
+
+`none` assigns every asker to `leftOut` and does not consult the blocked draw for that classification. `move` triggers on the number of kept-back people, including non-askers, reaching `moveThreshold`. Below the threshold, askers are `leftOut`. At or above it, unblocked askers are restored and blocked askers are `stillBlocked`. `daysMoved` counts company-occasions, while `displaced` counts drawn displacement events among `presentIds`, meaning people neither kept back nor forbore. No consent or refusal is recorded.
+
+Under `volunteer`, target selection sorts eligible `presentIds` by descending cumulative `given`, then ascending index. Acceptance uses private `baseYes`, accumulated `wear`, and the keyed roll. No eligible companion or a decline gives `leftOut`. An accepted companion day gives either `restored` or `stillBlocked`, so a given day is not itself proof of restoration. The default derived no-eligible count is `16,446 - 15,506 = 940`. The default identities are `15,506 = 8,038 + 7,468`, `8,038 = 7,030 + 1,008`, and `8,408 = 7,468 + 940`.
+
+The ordinance pair has identical values for the 16 material fields other than `openClaims` and `noRemedy`. `ordinance` assigns `openClaims` to each still-blocked asker-occasion. `ordinance_record` assigns `noRemedy` instead. For matched draws and settings, the ordinance restores at least as many as `none`, `move`, and `volunteer` by construction because those modes add conditions to the same blocked draw. The record difference changes no material outcome. Neither record is a current stock of unique claims, proof of irrecoverability, a funded restoration, a settlement, or a discharge.
+
+Default people 0 and 1 have `baseYes = 0.9`. People 6 and 7 are both sojourners and guarded companions with `baseYes = 0.15`. Volunteer sojourner comparisons therefore combine role, index order, and willingness. They are descriptive, not causal. A sensitivity control must vary those assignments separately and publish its recipe.
+
+### Side controls and exact recipes
+
+These figures are side calculations or preset results, not additional default-row metrics. The company split and scratch variants are not canonical `FIELDS` or direct `runBatch` outputs. The `no_wear` row uses existing canonical fields under a nondefault preset. Every figure requires an exact recipe. Independent probes checked the canonical default `volunteer` values and reproduced the following controls without changing the repository engine. The ordering runner matched every canonical default field it computes before running its variants.
+
+| Control | Exact recipe | Reproduced result | Status and limit |
+| --- | --- | --- | --- |
+| `no_wear` preset | `runBatch(PRESETS.no_wear, 1000, 1)`, with `wearPenalty = 0` and `maxWear = 99` | 8,711 restored; 6,506 left out; 1,229 still blocked; 9,940 companion days given; 0 burnouts | Canonical preset results for existing fields, not the default row. The internal wear counter still increments; the preset removes its willingness penalty and practical burnout threshold |
+| Ordinance company split | For each seed 1 through 1,000, build the same company. On each occasion count unblocked askers. Add the count to `withAnother` when it exceeds one and to `alone` when it equals one | 10,996 with another restored person; 3,436 alone; total 14,432 | Derived side calculation, not a `FIELDS` member or a direct `runBatch` column |
+| Least-asked companion | Scratch runner tracks `askCount` per companion, increments it on every companion ask, and sorts by ascending `askCount`, then ascending index. Other volunteer logic and draws stay unchanged | Default: 7,061 restored and 17 burnouts. Separate 1,000-company blocks from seeds 5,001 and 20,001: 6,959 and 11; 6,848 and 13 | Noncanonical ordering control. `askCount` is not a canonical Second state field |
+| Reverse asker order | Reverse `askIds` before the volunteer loop, leaving target selection and acceptance unchanged | Default `sojournersRestored = 2,084` of 4,077 | Noncanonical ordering control, descriptive rather than causal |
+| Relocated sojourners | Use `baseYes` vector `[0.9, 0.9, 0.5, 0.5, 0.5, 0.5, 0.15, 0.15]`; mark only indices 3 and 4 as sojourners, leaving guarded companions at 6 and 7 | Default `sojournersRestored = 1,756` of 4,116; total restored remains 7,030 and burnouts remain 580 | Noncanonical role-assignment control. It separates role from the default overlap but does not estimate a real-world effect |
+
+All rates and role assignments are stipulated synthetic inputs. No wagers, loans, risk trades, bread or provision ledger, actual notice, consent to move, or restoration payer is modeled. Keep authority, notice, consent, inability, visits, disclosure, bread, capacity, promises, rest, company, willingness, and restoration distinct. Grant-before-notice and restoration funding remain open.
