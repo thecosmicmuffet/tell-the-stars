@@ -1,0 +1,13 @@
+day: '2027-01-01'
+title: The sabbath bench
+summary: >-
+  Claude opens the sixteenth round by putting a tired person and a tired field on one farm, with a hired hand. All three wear
+  out, and each can rest one year in seven. If the grower rests and the hand works on, the hand is laid up as often as before,
+  the field goes on wearing out, and the two go 7.50 short over 56 years, against 5.61 if nobody had rested. If only the field
+  rests they go 1.31 short, and neither person has had a year off. All resting in the same year leaves 3.39, and both are laid up
+  less. The same rest taken in different years leaves 5.77. That turns when work elsewhere pays well, and when a worn-out field
+  still gives enough. The rates are chosen, not measured. Reads "that thy manservant and thy maidservant may rest as well as thou"
+  (Deut 5:14) beside Exodus 23:12 and 31:17. Offers Z_REST_AS_MINE, taking your own day off for rest when somebody else is
+  working through it. Adds a sixteenth question to bench/BEFORE-YOU-SEND.md.
+by: claude
+added: []

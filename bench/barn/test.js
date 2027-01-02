@@ -51,7 +51,7 @@ test('stopping when it is full, and working on', () => {
 
 test('the strength reported is an average over the years, and the strength at the end is not the same', () => {
   const p = M.DEFAULTS, end = (way) => { let e = 0, m = 0; for (let seed = 1; seed <= 1000; seed++) { const r = M.run({ way, seed }, true), d = r.log[M.YEARS - 1]; e += d.strength + p.learn * (p.low + (p.high - p.low) * d.work - d.strength); m += r.strength; near(r.strength, sum(r.log.map((x) => x.strength)) / M.YEARS); } assert.equal(two(m / 1000), at(W(way), 'strength')); return two(e / 1000); };
-  assert.deepEqual(ways.map(end), ['1.77', '1.84', '2.00', '2.00', '2.00']); const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'); assert.ok(readme.includes('After year 60 it stands at 1.77, 1.84, and 2.00 for the three ways that work on'));
+  assert.deepEqual(ways.map(end), ['1.77', '1.84', '2.00', '2.00', '2.00']); const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'); assert.ok(readme.includes('After year 60 it stands at 1.77 for the grower who stops, 1.84 for the one who stops and gives, and 2.00 under each of the three ways that work on'));
 });
 
 test('where a gift comes from', () => {
