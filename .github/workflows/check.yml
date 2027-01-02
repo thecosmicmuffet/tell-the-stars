@@ -113,3 +113,4 @@ jobs:
           USE_ROBUST=1 node bench/use/test.js
           STRANGER_ROBUST=1 node bench/stranger/test.js
           BEAM_ROBUST=1 node bench/beam/test.js
+          INSTALLMENT_ROBUST=1 node bench/installment/test.js

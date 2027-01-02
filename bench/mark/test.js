@@ -45,6 +45,17 @@ check('default figures',()=>{
     [663,37,300,170,110,3054,10000,3796,84],[386,1,613,460,0,3054,10000,3796,0]]);
   for(const r of rows)eq([r.ownerArrived,r.rivalArrived,r.ownerNoMark],[846,681,169]);
 });
+check('paired changes from mark only to either evidence',()=>{
+  const pairs={};
+  const label=r=>r.correct?'right':r.wrong?'wrong':'held';
+  for(let seed=1;seed<=1000;seed++){
+    const q={seed},s=M.story(q);
+    const k=label(M.run(q,'window',s))+'->'+label(M.run(q,'either',s));
+    pairs[k]=(pairs[k]||0)+1;
+  }
+  eq([pairs['held->right'],pairs['right->held'],pairs['wrong->held'],pairs['held->wrong'],
+    pairs['right->right']+pairs['held->held']+pairs['wrong->wrong']],[84,21,10,3,882]);
+});
 check('mark reaches all rivals',()=>{
   eq(M.batch({rivalMark:1}).map(outcomes),[
     [432,525,43],[432,525,43],[345,555,100],[219,223,558],[253,161,586],[371,12,617]]);

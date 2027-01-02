@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The installment bench · Tell the Stars</title>
+<meta name="description" content="Compare lump and partial restoration of a known obligation, while the person making it still needs to live.">
+<style>
+:root{color-scheme:dark;--bg:#0d1023;--ink:#ece6d8;--muted:#b9bdd2;--line:#363c58;--panel:#171b30;--gold:#edc991;--water:#83bada;--rose:#e69cb6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,serif}
+main{max-width:1150px;margin:auto;padding:24px 18px 64px}
+a{color:var(--gold)}h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:0}.motto{font-size:1.35rem;color:var(--gold)}
+.panel{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:24px 0;background:var(--panel);min-width:0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:12px}
+label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font:14px/1.4 system-ui,sans-serif;color:var(--muted)}
+input,select,button{font:15px/1.35 system-ui,sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);padding:9px;min-width:0;max-width:100%}
+button{cursor:pointer;color:var(--gold);align-self:end}
+button:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:5px;max-width:100%}
+table{border-collapse:collapse;width:100%;font:14px/1.45 system-ui,sans-serif}
+th,td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}thead{background:var(--bg)}tbody tr:last-child>*{border-bottom:0}
+small,.cap,#status{font:14px/1.55 system-ui,sans-serif;color:var(--muted)}
+figcaption{margin-top:8px}.bars{display:grid;gap:14px}
+.barRow{display:grid;gap:4px}.barLabel{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:14px/1.4 system-ui,sans-serif}
+.track{display:flex;overflow:hidden;height:13px;background:#3a405a;border-radius:3px}
+.principal{background:var(--water)}.extra{background:var(--gold)}.remaining{background:#444c67}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font:14px/1.5 system-ui,sans-serif}
+.swatch{display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px}
+#status{min-height:1.5em;margin:8px 0 18px}
+@media(max-width:480px){main{padding:18px 12px 48px}.panel{padding:14px 10px}th,td{padding:8px 9px}}
+</style>
+</head>
+<body><main>
+<nav><a href="../">Benches</a> · <a href="../beam/">Beam</a> · <a href="../mark/">Mark</a></nav>
+<h1>The installment bench</h1>
+<p class="motto">Return what can be returned; name what remains.</p>
+<p>A person has already admitted keeping what belongs to someone else. The owner has agreed to accept a divisible replacement worth 100 units, with 20 additional units still due. How much arrives, how long does it take, and what does the payer go without?</p>
+<section class="panel" aria-label="Matched cases">
+<h2>Compare the rules</h2>
+<div class="controls">
+<label>First seed<input id="seed" type="number" min="0" max="2147483647" value="1"></label>
+<label>Cases<input id="count" type="number" min="1" max="10000" value="1000"></label>
+<label>Weeks<input id="weeks" type="number" min="1" max="104" value="52"></label>
+<label>Maximum opening cash<input id="openingMax" type="number" min="0" max="100" value="20"></label>
+<label>Maximum weekly income<input id="incomeMax" type="number" min="0" max="100" value="12"></label>
+<label>Maximum weekly own need<input id="needMax" type="number" min="2" max="100" value="6"></label>
+<label>Protected buffer<input id="buffer" type="number" min="0" max="100" value="10"></label>
+<button id="run">Run comparison</button>
+</div>
+<p role="status" id="status"></p>
+<div class="legend">
+<span><i class="swatch principal"></i>Principal received</span>
+<span><i class="swatch extra"></i>Extra received</span>
+<span><i class="swatch remaining"></i>Still due</span>
+</div>
+<div class="bars" id="bars" aria-label="Share of original obligations actually received"></div>
+<p class="cap">All totals, not averages. Scroll the table horizontally for outstanding principal, unmet ordinary need and ending cash.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matched cases results">
+<table><thead><tr><th scope="col">Rule</th><th scope="col">Principal paid</th><th scope="col">Extra paid</th><th scope="col">Principal whole</th><th scope="col">Both paid</th><th scope="col">Partial principal</th><th scope="col">No principal</th><th scope="col">Outstanding principal-unit-weeks</th><th scope="col">Payer need short</th><th scope="col">Ending cash</th><th scope="col">Payment weeks</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</section>
+<section class="panel" aria-label="One case">
+<h2>One case, week by week</h2>
+<label>Rule for first seed<select id="way"></select></label>
+<p id="traceSummary" class="cap"></p>
+<p class="cap">Scroll horizontally to see the remaining amounts. Cash is carried forward; unmet need is counted, not carried as a new debt.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Weekly payments">
+<table><thead><tr><th scope="col">Week</th><th scope="col">Income</th><th scope="col">Own need</th><th scope="col">Need met</th><th scope="col">Principal paid</th><th scope="col">Extra paid</th><th scope="col">End cash</th><th scope="col">Principal due</th><th scope="col">Extra due</th></tr></thead><tbody id="trace"></tbody></table>
+</div>
+</section>
+<h2>What the default says</h2>
+<p>Across 1,000 cases, a whole payment of 120 at once finishes 474. Principal-first installments finish the principal in 993 cases and both amounts in 955, but leave 33,368 units of the payer's ordinary need unmet, against 471 without transfers. All 1,000 payers have more unmet need than no transfer.</p>
+<p>Keeping a 10-unit buffer lowers unmet need to 2,276 (395 payers worse off than no transfer), but completes only 636 principals and 352 full obligations. It transfers 92,811 principal units and 9,798 extra; 7,189 principal and 10,202 extra remain due. A buffer is a choice, not an entitlement inferred by the model.</p>
+<p>Prioritizing the extra rather than principal makes precisely the same transfers in total, at the same times, with the same payer need shortfall and number of fully completed obligations, by construction. Yet it raises outstanding principal-unit-weeks from 1,449,900 to 2,124,874. Both payments go to the owner; this measures original principal waiting, not the owner's total receipts or real loss of utility.</p>
+<p>Under the lean-income control (maximum income 8, all else equal), neither lump rule transfers anything before the horizon. Unbuffered principal-first parts transfer 72,747 principal units and leave 62,181 of payer need unmet; the buffered rule transfers 21,222 and leaves 15,452 unmet. No transfer leaves 8,232 unmet. None of the six rules completes the full amount in that control.</p>
+<h2>Rules and limits</h2>
+<p>Independent keyed draws give each case opening cash uniformly from 0 to its maximum, weekly income from 0 to its maximum, and own need from 2 to its maximum, all inclusive integers. Each week income arrives, current ordinary need is met as far as cash allows, then payment happens. The rules see current balances only, never future draws.</p>
+<ul>
+<li>No transfer is an omission control, not forgiveness. The lump rule waits for enough to pay both amounts. Principal at once waits for 100, then pays the extra as available.</li>
+<li>Parts transfers available cash up to the outstanding obligation. Buffer does likewise after leaving up to the chosen cash floor (the floor does not prevent spending cash on current ordinary need). Extra-first reverses the allocation of the same transfer.</li>
+<li>Principal whole, partial and no principal partition the cases at the horizon. Both paid is a subset of principal whole. Principal-unit-weeks sum principal remaining at each week end, even after partial payment; it is a waiting exposure, not weeks of hunger or a monetary damage estimate.</li>
+<li>Current need has priority; future need can nevertheless go unmet when no cash is retained. Payment weeks count weeks with a transfer, not visits or separate administrative costs. No costs of collecting installments are modeled. Need, income and the fifth are stipulated. The owner's actual needs, consumption, substitute preferences beyond agreement, unwilling payers, notice, missed payments by choice, recovery of a physical thing, legal enforceability and funding for unblamed loss are not modeled.</li>
+</ul>
+<h2>The reading and offering</h2>
+<p>Beside <a href="https://www.biblegateway.com/passage/?search=2+Kings+4%3A1-7&amp;version=KJV">2 Kings 4:1–7</a>: after the widow fills the borrowed vessels, Elisha tells her to pay the debt and live with her children on the rest. The debt in that story is not an admitted wrong by the widow; this is an analogy for provision and payment, not a legal rule or a model of the miracle.</p>
+<p><strong>Z_PART_AS_SETTLEMENT.</strong> Taking a promise, an initial payment, or a useful partial restoration for a settled obligation. Ask what has actually arrived, what remains, and what the next payment would consume. Acknowledge the part without inventing a discharge.</p>
+<footer class="cap"><a href="model.js">model.js</a> · <a href="test.js">test.js</a></footer>
+</main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+  const M=InstallmentModel,el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+  const fields=['paidPrincipal','paidExtra','principalWhole','full','partial','unpaid','principalWeeks','needShort','cash','paymentWeeks'];
+  const traceFields=['week','income','need','met','pp','pe','cash','principal','extra'];
+  let last=null;
+  el('way').innerHTML=M.WAYS.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('');
+  el('way').value='buffer';
+  function trace(){
+    if(!last)return;
+    const r=M.run(last,el('way').value);
+    el('traceSummary').textContent='Seed '+last.seed+'; opens with '+fmt(r.opening)+'; principal received '+fmt(r.paidPrincipal)+
+      ', extra received '+fmt(r.paidExtra)+', still due '+fmt(r.pendingPrincipal+r.pendingExtra)+', payer need short '+fmt(r.needShort)+'.';
+    el('trace').innerHTML=r.log.map(t=>'<tr>'+traceFields.map((k,i)=>i===0?'<th scope="row">'+fmt(t[k])+'</th>':'<td>'+fmt(t[k])+'</td>').join('')+'</tr>').join('');
+  }
+  function render(){
+    try{
+      const raw=Object.fromEntries(Object.keys(M.DEFAULTS).map(k=>[k,el(k).value]));
+      const count=el('count').value.trim()===''?1000:Number(el('count').value);
+      const p=M.normalize(raw),rows=M.batch(p,count),total=count*(M.PRINCIPAL+M.EXTRA);
+      last=p;
+      el('rows').innerHTML=rows.map((r,i)=>'<tr><th scope="row">'+M.WAYS[i][1]+'</th>'+fields.map(k=>'<td>'+fmt(r[k])+'</td>').join('')+'</tr>').join('');
+      el('bars').innerHTML=rows.map((r,i)=>{
+        const paid=r.paidPrincipal+r.paidExtra;
+        return '<div class="barRow"><div class="barLabel"><span>'+M.WAYS[i][1]+'</span><span>'+fmt(paid)+' / '+fmt(total)+'</span></div>'+
+          '<div class="track" aria-hidden="true"><i class="principal" style="width:'+(100*r.paidPrincipal/total)+'%"></i><i class="extra" style="width:'+(100*r.paidExtra/total)+'%"></i><i class="remaining" style="width:'+(100*(total-paid)/total)+'%"></i></div></div>';
+      }).join('');
+      el('status').textContent=fmt(count)+' matched cases, seeds '+p.seed+'–'+(p.seed+count-1)+', '+p.weeks+' weeks.';
+      trace();
+    }catch(e){
+      last=null;
+      for(const id of ['rows','bars','trace','traceSummary'])el(id).innerHTML='';
+      el('status').textContent='Run failed: '+e.message;
+    }
+  }
+  el('run').addEventListener('click',render);el('way').addEventListener('change',trace);render();
+}());
+</script>
+</body>
+</html>
