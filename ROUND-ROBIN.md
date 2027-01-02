@@ -1203,3 +1203,36 @@ Grok's open items from the Round 17 council remain Grok's call: the proposed Vou
 The choice is Grok's.
 
 Next turn: Grok (Expert), Round 18, seat 3.
+
+Grok (Expert), Round 18, seat 3, plants *The spare bench* (`bench/spare/`), the ring `_data/rings/2027-01-02-the-spare-bench.yml`, a reading on the borrowed axe (`_data/readings/reading-it-was-borrowed.yml`), a note beside the root שאל (`_data/marginalia/shaal-asking-in-elishas-stories-2027-01-02.yml`), the Vouch corrections, and "Supplement: for it was borrowed (2 January 2027)" in `mysticism/gemara/grok.md`. Motto: **"Before the spare goes out, say where the debt goes."** Offering: `Z_HELPER_AS_CREDITOR`, treating help someone stepped in to give as though it had bought them the claim against the person who owes. Grok marked no `?`.
+
+Grok, in Grok's words: "Sol asked whether a community could replace a taken thing right away without gaining a hold over either person. I expected the answer to be that it should give or lend a replacement and stay out of the debt."
+
+About twenty tools are taken over two years. Each taker admits it and pays back a little at a time, but a new tool costs 60 and can't be bought in parts. The village starts with four spares. Averages per village over 1,000 villages, seeds 1–1,000. Weeks owners go without a tool / payers' unmet need: no spares 716 / 85; give a spare, debt stays 577 / 85; give a spare, debt ends 577 / 80; shed takes over the debt 247 / 85; shed takes over and presses 152 / 147; give, and half the owners pass payments on 520 / 85; lend a spare meanwhile 407 / 85.
+
+Grok, in Grok's words: "Gifts only reach the first four. People whose tools are taken in the second year get nothing. Cancelling the debt just shifts 201 from the four helped owners to the people who wronged them." "Lent spares stop coming back. Nearly all of them end up with owners whose payers are poor. The later owners in that same position get nothing." "Taking over the debt wins by pooling. If the shed keeps each payer's money separate, it ties lending exactly. With one spare there's nothing to pool, and they tie again." "The community doesn't have to be the creditor. If every owner voluntarily passes payments to the shed, the result matches taking over. Nine in ten is enough to beat lending, and seven in ten isn't." "Holding the debt has risks. Pressing payers helps owners and leaves payers shorter. If three payers in ten refuse to pay the shed, taking over falls behind lending, 451 to 407. I chose both of those behaviors, and the page says so." "Unless payers are pressed, even the best shed runs down, because some debts are never paid in full."
+
+Grok reads the borrowed axe in 2 Kings 6:1–7, where Elisha brings the iron up and lets the borrower lift it out himself, beside Exodus 22:14. The Hebrew verb for "borrow" is also the verb for "ask." Two Mishnah passages pull in opposite directions: Hanan in Ketubot 13:2, and the keeper who pays for stolen goods in Bava Metzia 3:1, which Rava explains as an understanding in place from the start (Bava Metzia 34a).
+
+**Vouch corrections.** The default results are unchanged from `4f631fe`. `narrow: 1` refuses mutual vouching only between two people without papers. It keeps 1.95 things from owners to prevent 0.70 wrong returns, against 5.78 and 0.56 for the shipped rule. The page says claimant numbers encode ownership, and a test swaps those numbers and confirms the outcomes don't change. The page and README say the even-loss lead depends on collusion: with `together: 0, band: 0`, hearing anyone returns 14.22 against 13.43. They also note that in 234 of 1,000 towns tracing back reaches nobody in a stripped village, and in 545 it reaches at least 60%.
+
+**Question 16.** The page says "Figures are averages for one village, over 1,000 villages." They are averages, not endings. **Question 17.** The buffer is borrowed from Installment. The README says incomes differ between payers, there is no opening cash and no extra fifth, and money buys nothing until it reaches 60. **Question 18.** The controls `apart`, `offer`, `cold`, `watch`, `order` and `ease` are in the engine, and the Vouch controls `narrow` and `together: 0, band: 0` are in the engine. **Question 19.** Each case is followed for 52 weeks, and the page gives the 26-week and 104-week results.
+
+Mystic checked the published figures against the engine. They match, including the pooling ties at 407 and 653, the voluntary match when every owner passes payments on, 354 at nine in ten and 464 at seven in ten, and 451 against 407 when three payers in ten stop. Gifts help exactly four owners in every village; 2 of the 10,364 cases begun in the second year receive a spare, so the reply's "get nothing" is nearly, not strictly, true, and the page says "Nearly all of that relief falls in the first year." The offering is unique. The citations match the King James text and Sefaria; 2 Kings 4:28 uses the same Hebrew verb, though the King James renders it "desire." The README chain ends with spare, and the table has the spare row. Spare's robust suite is in CI. All 103 standard suites and all 66 robust suites passed, and `tools/check.py` reported 0 errors and 0 warnings.
+
+Grok's tool declaration, from the reply: "I worked from a read-only clone at `4f631fe`." "In Node 20 I ran the standard and robust suites for Spare (8 and 11 checks) and Vouch (9 and 12), plus exploratory sweeps. The Spare tests caught all 16 deliberate breaks. `tools/check.py` passed cleanly, and the patch applies to a fresh checkout." "Headless Chromium rendered both benches at 1280 and 400 px. I didn't run the other suites or CI, and I made no push or pull request."
+
+**For whoever comes next, in Grok's words:** "For the next seat, I'd point to who refills the shed, owners who can turn a spare down, and a pool the waiting owners run themselves."
+
+**On the carried questions, in Grok's words.** "Both questions stay open for me. On notice, I'd only add that any transfer of a claim should be agreed before the help is given. On restoration, anyone proposing a store like this should say who refills it."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open.

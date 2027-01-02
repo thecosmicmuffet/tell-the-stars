@@ -9,7 +9,7 @@ const cells = (e) => [avg(e, 'right'), avg(e, 'wrong'), avg(e, 'held'), avg(e, '
 const row = (w, e) => '<tr><th scope="row">' + M.NAMES[w] + '</th>' + cells(e).map((x) => '<td>' + x + '</td>').join('') + '</tr>';
 
 const SETS = { t0: { together: 0 }, t1: { together: 1 }, iso: { together: 1, far: 0 }, mix: { together: 1, far: 0.03 }, b6: { together: 1, band: 0.6 },
-  b0: { band: 0 }, g3: { group: 3 }, ring: { group: 3, oneway: 1 }, home: { absent: 0 }, s1: { settle: 1 }, s2: { settle: 2 }, l9: { lost: 0.9, together: 0 } };
+  b0: { band: 0 }, g3: { group: 3 }, ring: { group: 3, oneway: 1 }, home: { absent: 0 }, s1: { settle: 1 }, s2: { settle: 2 }, l9: { lost: 0.9, together: 0 }, t0b0: { together: 0, band: 0 }, nar: { narrow: 1 } };
 function figures() {
   const F = {};
   const put = (pre, c) => { for (const w of M.WAYS) { const e = c[w];
@@ -21,6 +21,12 @@ function figures() {
   F.left = avg({ x: c.any.bare - c.any.back, runs: c.any.runs }, 'x');
   F.cost = avg({ x: c.any.back - c.unreturned.back, runs: c.any.runs }, 'x');
   F.saved = avg({ x: c.any.wrong - c.unreturned.wrong, runs: c.any.runs }, 'x');
+  const nr = C(SETS.nar);
+  F.ncost = avg({ x: nr.any.back - nr.unreturned.back, runs: nr.any.runs }, 'x');
+  F.nsaved = avg({ x: nr.any.wrong - nr.unreturned.wrong, runs: nr.any.runs }, 'x');
+  let none = 0, most = 0;
+  for (let seed = 1; seed <= 1000; seed++) { const r = M.run({ seed, together: 1, way: 'passed' }); if (!r.hitBack) none++; if (r.hitBack / r.hitBare >= 0.6) most++; }
+  F.none = String(none); F.most = String(most);
   let words = 0, ret = 0, banded = 0, ties = 0;
   for (let seed = 1; seed <= 1000; seed++) {
     const s = M.story({ seed });
@@ -62,7 +68,7 @@ test('runs repeat, and bad input is refused or brought into range', () => {
   }
 });
 
-test('the town is drawn as described, and the keeper can’t see who owns what', () => {
+test('the town is drawn as described, and the rules don’t read who owns what', () => {
   let heavy = 0, light = 0, near = 0, far = 0, wrongWords = 0, rivals = 0, gone = 0;
   for (let seed = 1; seed <= 400; seed++) {
     const s = M.story({ seed, absent: 0, speak: 1, group: 3, oneway: seed % 2 });
@@ -87,6 +93,18 @@ test('the town is drawn as described, and the keeper can’t see who owns what',
   for (const x of M.view(s).c) assert.deepEqual(Object.keys(x).sort(), ['by', 'here', 'id', 'papers', 'thing']);
   const swapped = { size: s.size, hit: s.hit, c: s.c.map((x) => Object.assign({}, x, { owner: !x.owner })) };
   for (const w of M.WAYS) assert.equal(to(w, s), to(w, swapped));
+});
+
+test('controls added after review: a narrower rule against returned words, and renumbered claimants', () => {
+  const s = S('Pbbb', [], [[0, 1], [1, 0], [2, 3], [3, 2]]);
+  assert.equal(to('unreturned', s), '0,-1,-1,-1'); assert.equal(to('unreturned', s, { narrow: 1 }), '0,1,-1,-1');
+  for (const w of M.WAYS) if (w !== 'unreturned') assert.deepEqual(M.run({ seed: 5, way: w, narrow: 1 }), M.run({ seed: 5, way: w }));
+  // Swap the numbers of every owner and rival. The outcomes, read back by who is who, don't change.
+  for (let seed = 1; seed <= 100; seed++) {
+    const t = M.story({ seed, group: 3 }), N = t.size, flip = (i) => (i + N) % (2 * N);
+    const u = { size: N, hit: t.hit, c: t.c.map((x) => Object.assign({}, x, { id: flip(x.id), by: x.by.map(flip) })).sort((a, b) => a.id - b.id) };
+    for (const w of M.WAYS) assert.deepEqual(R(w, u).to.map((i) => (i < 0 ? i : flip(i))), R(w, t).to);
+  }
 });
 
 test('papers, one witness with papers, and belief passed along', () => {
@@ -142,7 +160,7 @@ test('the counts agree, and what is built in holds', () => {
   assert.equal(M.compare({ lost: 0 }, 100).any.right, M.compare({ lost: 0 }, 100).papers.came);
 });
 
-const CLAIMS = [["ord counts Of the ", "papers.came", " owners who co"], [" owners who come, ", "papers.bare", " have no paper"], ["as papers returns ", "once.back", " things, but u"], ["gs, but unevenly: ", "once.hit", " in the hardes"], ["t-hit village and ", "once.oth", " elsewhere. Th"], ["t gap. It returns ", "passed.back", " things, 64% i"], ["rns 12.45 things, ", "passed.hit", " in the hardes"], ["ng anyone returns ", "any.back", ", and 75% ther"], ["eturns 12.79, and ", "any.hit", " there. Across"], ["and in the price: ", "any.wrong", " things go to "], ["is heard, against ", "passed.wrong", ". It depends o"], ["n hearing anyone, ", "t0.passed.back", " against 12.76"], ["ne, 13.36 against ", "t0.any.back", ", and gives aw"], ["gives away fewer, ", "t0.passed.wrong", " against 1.16."], ["wer, 0.34 against ", "t0.any.wrong", ". Hearing anyo"], ["cing back reaches ", "t1.passed.hit", " of that villa"], ["nd hearing anyone ", "t1.any.hit", ". If nobody th"], ["cing back reaches ", "iso.passed.hit", ", which follow"], ["n it then returns ", "iso.passed.back", " things on a w"], [" witness, against ", "iso.any.back", ". A few acquai"], [". At the default, ", "ties", " words are spo"], ["cing back reaches ", "mix.passed.hit", " of the villag"], ["t papers, against ", "mix.any.hit", " for hearing a"], ["cing back returns ", "l9.passed.back", " and hearing a"], ["nd hearing anyone ", "l9.any.back", ". It also depe"], ["ng anyone returns ", "b6.any.back", " against 11.43"], ["rns 11.12 against ", "b6.passed.back", ", and gives aw"], ["3, and gives away ", "b6.any.wrong", " against 0.45."], ["away 2.08 against ", "b6.passed.wrong", ". Distrusting "], [" neighbors, since ", "ret", " of the words "], [" anyone, it saves ", "saved", " things from g"], [" astray and keeps ", "cost", " from their ow"], ["ody is colluding, ", "b0.unreturned.wrong", " against 0.30,"], ["ing, 0.56 against ", "b0.any.wrong", ", because a mi"], ["s rule gives away ", "ring.unreturned.wrong", " things, again"], ["3 things, against ", "ring.any.wrong", " for hearing a"], ["s gives away only ", "two.wrong", " things and re"], ["hings and returns ", "two.back", ". That safety "], ["ng two gives away ", "g3.two.wrong", ", more than th"], ["29, more than the ", "g3.any.wrong", " from hearing "], ["hallenged returns ", "challenged.back", " and gives awa"], ["59 and gives away ", "challenged.wrong", ". Nearly all o"], ["rly all of those, ", "challenged.away", ", belonged to "], ["ees it gives away ", "g3.challenged.wrong", ". Who is left "], [". Who is left out ", "papers.alone", " owners withou"], ["ing anyone leaves ", "left", " owners withou"], ["to absent owners: ", "any.away", " of 1.12 when "], ["t owners: 0.81 of ", "any.wrong", " when anyone i"], ["g returns fall to ", "home.any.wrong", " for hearing a"], ["earing anyone and ", "home.passed.wrong", " for tracing b"], ["ns slightly more, ", "home.passed.back", " against 15.76"], ["re, 16.35 against ", "home.any.back", ". They sought "], ["e: 1), it returns ", "s1.passed.back", " and gives awa"], ["52 and gives away ", "s1.passed.wrong", ". If decisions"], ["gain (settle: 2), ", "s2.passed.back", " and 0.32. Thi"], ["le: 2), 12.33 and ", "s2.passed.wrong", ". Things retur"]];
+const CLAIMS = [["ord counts Of the ", "papers.came", " owners who co"], [" owners who come, ", "papers.bare", " have no paper"], ["as papers returns ", "once.back", " things, but u"], ["gs, but unevenly: ", "once.hit", " in the hardes"], ["t-hit village and ", "once.oth", " elsewhere. Th"], ["t gap. It returns ", "passed.back", " things, 64% i"], ["rns 12.45 things, ", "passed.hit", " in the hardes"], ["ng anyone returns ", "any.back", ", and 75% ther"], ["eturns 12.79, and ", "any.hit", " there. Across"], ["and in the price: ", "any.wrong", " things go to "], ["is heard, against ", "passed.wrong", ". It depends o"], ["n hearing anyone, ", "t0.passed.back", " against 12.76"], ["ne, 13.36 against ", "t0.any.back", ", and gives aw"], ["gives away fewer, ", "t0.passed.wrong", " against 1.16."], ["wer, 0.34 against ", "t0.any.wrong", ". Hearing anyo"], ["cing back reaches ", "t1.passed.hit", " of that villa"], ["nd hearing anyone ", "t1.any.hit", ". If nobody th"], ["cing back reaches ", "iso.passed.hit", ", which follow"], ["n it then returns ", "iso.passed.back", " things on a w"], [" witness, against ", "iso.any.back", ". The 54% is a"], [". At the default, ", "ties", " words are spo"], ["cing back reaches ", "mix.passed.hit", " of the villag"], ["t papers, against ", "mix.any.hit", " for hearing a"], ["cing back returns ", "l9.passed.back", " and hearing a"], ["nd hearing anyone ", "l9.any.back", ". It also depe"], ["ng anyone returns ", "b6.any.back", " against 11.43"], ["rns 11.12 against ", "b6.passed.back", ", and gives aw"], ["3, and gives away ", "b6.any.wrong", " against 0.45."], ["away 2.08 against ", "b6.passed.wrong", ". Distrusting "], [" neighbors, since ", "ret", " of the words "], [" anyone, it saves ", "saved", " things from g"], [" astray and keeps ", "cost", " from their ow"], ["ody is colluding, ", "b0.unreturned.wrong", " against 0.30,"], ["ing, 0.56 against ", "b0.any.wrong", ", because a mi"], ["s rule gives away ", "ring.unreturned.wrong", " things, again"], ["3 things, against ", "ring.any.wrong", " for hearing a"], ["s gives away only ", "two.wrong", " things and re"], ["hings and returns ", "two.back", ". That safety "], ["ng two gives away ", "g3.two.wrong", ", more than th"], ["29, more than the ", "g3.any.wrong", " from hearing "], ["hallenged returns ", "challenged.back", " and gives awa"], ["59 and gives away ", "challenged.wrong", ". Nearly all o"], ["rly all of those, ", "challenged.away", ", belonged to "], ["ees it gives away ", "g3.challenged.wrong", ". Who is left "], [". Who is left out ", "papers.alone", " owners withou"], ["ing anyone leaves ", "left", " owners withou"], ["to absent owners: ", "any.away", " of 1.12 when "], ["t owners: 0.81 of ", "any.wrong", " when anyone i"], ["g returns fall to ", "home.any.wrong", " for hearing a"], ["earing anyone and ", "home.passed.wrong", " for tracing b"], ["ns slightly more, ", "home.passed.back", " against 15.76"], ["re, 16.35 against ", "home.any.back", ". They sought "], ["e: 1), it returns ", "s1.passed.back", " and gives awa"], ["52 and gives away ", "s1.passed.wrong", ". If decisions"], ["gain (settle: 2), ", "s2.passed.back", " and 0.32. Thi"], ["le: 2), 12.33 and ", "s2.passed.wrong", ". Things retur"], ["(together: 0, band: 0), hearing anyone returns ", "t0b0.any.back", " and tracing back "], [" and tracing back ", "t0b0.passed.back", ". So the lead"], ["unlike towns. In ", "none", " of the 1,000 towns"], ["reaches nobody there, and in ", "most", " it reaches"], ["keeps ", "ncost", " things from owners"], ["and saves ", "nsaved", ". The direction"]];
 
 test('every figure on the page comes from the engine', () => {
   const d = M.DEFAULTS;
@@ -172,6 +190,8 @@ function order(from, count) {
   const z = K(SETS.b0); assert.ok(z.unreturned.wrong > z.any.wrong);
   const g = K(SETS.g3); assert.ok(g.two.wrong > g.any.wrong && g.challenged.wrong > c.challenged.wrong);
   const r = K(SETS.ring); assert.ok(r.unreturned.wrong > r.any.wrong);
+  const z0 = K(SETS.t0b0); assert.ok(z0.any.back > z0.passed.back);
+  const nr = K(SETS.nar), cost = nr.any.back - nr.unreturned.back; assert.ok(cost > 1.5 * (nr.any.wrong - nr.unreturned.wrong) && cost < c.any.back - c.unreturned.back);
   const h = K(SETS.home); assert.ok(h.any.wrong < c.any.wrong / 2 && h.passed.back > h.any.back);
 }
 test('the order of things on the first thousand', () => order(1, 1000));

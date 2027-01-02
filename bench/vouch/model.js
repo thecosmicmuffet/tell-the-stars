@@ -21,9 +21,10 @@
      oneway:   1 if each in a group speaks only for the next, so that in a group of three or more no word is returned.
      settle:   how belief is passed on from those with papers. 0: anyone reached may pass it on, even if their own claim is
                disputed, and every thing is decided once at the end. 1: only those given their thing pass it on, and a thing
-               once decided stays decided. 2: only those given their thing pass it on, and every thing is looked at again. */
+               once decided stays decided. 2: only those given their thing pass it on, and every thing is looked at again.
+     narrow:   1 if the rule against returned words refuses them only between two people without papers. A control. */
   var DEFAULTS = { way: 'passed', lost: 0.5, together: 0.8, absent: 0.15, rival: 0.4, know: 0.3, far: 0.01, speak: 0.7,
-    mistaken: 0.1, band: 0.3, group: 2, oneway: 0, settle: 0, seed: 1 };
+    mistaken: 0.1, band: 0.3, group: 2, oneway: 0, settle: 0, narrow: 0, seed: 1 };
 
   function normalize(input) {
     var p = Object.assign({}, DEFAULTS, input || {});
@@ -34,7 +35,7 @@
       v = Math.min(hi, Math.max(lo, v)); p[k] = whole ? Math.round(v) : v;
     }
     ['lost', 'together', 'absent', 'rival', 'know', 'far', 'speak', 'mistaken', 'band'].forEach(function (k) { num(k, 0, 1); });
-    num('group', 2, 10, true); num('oneway', 0, 1, true); num('settle', 0, 2, true); num('seed', 0, MAX_SEED, true);
+    num('group', 2, 10, true); num('oneway', 0, 1, true); num('settle', 0, 2, true); num('narrow', 0, 1, true); num('seed', 0, MAX_SEED, true);
     return p;
   }
 
@@ -79,13 +80,15 @@
     return { size: SIZE, hit: hit, c: c };
   }
 
-  /* What the keeper sees: who came, for which thing, with papers or without, and who speaks for whom. */
+  /* What the keeper sees: who came, for which thing, with papers or without, and who speaks for whom.
+     The rules in `decide` never read ownership from the numbers, but the numbers do carry it (id === thing for an owner),
+     so this view hides nothing from a rule that chose to look. */
   function view(s) {
     return { size: s.size, c: s.c.map(function (x) { return { id: x.id, thing: x.thing, here: x.here, papers: x.here && x.papers, by: x.by }; }) };
   }
 
   /* Returns, for each thing, the claimant it goes to, -1 if nobody qualified, or -2 if more than one did. */
-  function decide(v, way, settle) {
+  function decide(v, way, settle, narrow) {
     var c = v.c, claims = [], i, first = c.map(function (x) { return x.papers; });
     for (i = 0; i < v.size; i++) claims.push([]);
     c.forEach(function (x) { if (x.here) claims[x.thing].push(x); });
@@ -97,7 +100,7 @@
         case 'any': return x.by.length >= 1;
         case 'two': return x.by.length >= 2;
         case 'challenged': return x.by.length >= (many ? 2 : 1);
-        case 'unreturned': return count(x, function (w) { return c[w].by.indexOf(x.id) < 0; }) >= 1;
+        case 'unreturned': return count(x, function (w) { return (narrow && c[w].papers) || c[w].by.indexOf(x.id) < 0; }) >= 1;
         default: return false;
       }
     };
@@ -143,7 +146,7 @@
   var FIELDS = ['came', 'bare', 'rivals', 'right', 'wrong', 'held', 'disputed', 'unclaimed', 'waiting', 'taken', 'away', 'back', 'hitBare', 'hitBack', 'alone', 'rounds', 'unsettled'];
 
   function run(input, trace, given) {
-    var p = normalize(input), s = given || story(p), n = s.size, D = decide(view(s), p.way, p.settle), r = {};
+    var p = normalize(input), s = given || story(p), n = s.size, D = decide(view(s), p.way, p.settle, p.narrow), r = {};
     FIELDS.forEach(function (f) { r[f] = 0; });
     r.rounds = D.rounds; r.unsettled = D.unsettled;
     var cs = [];
