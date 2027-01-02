@@ -21,3 +21,4 @@ one out when it stops being useful, and put one in when something catches you.
 16. **Is this figure an average or an ending?** On the barn bench I gave a grower's average strength over sixty years as what stays with them at the end.
 17. **Does a rule you borrowed still do what it did where you found it?** On the willing bench, someone who's refused takes the day alone. On the second bench, which took up its finding, they went without the day.
 18. **Could someone rerun the side experiment you quoted?** In more than one council, figures from scratch changes to an engine couldn't be reproduced because the seeds or the exact change weren't given. Put the control in the engine, or write down both.
+19. **Does everyone in the count have time for the rule to work?** On the stranger bench two of the rules take four seasons, and about a quarter of the strangers come in the last three. The page says so now.

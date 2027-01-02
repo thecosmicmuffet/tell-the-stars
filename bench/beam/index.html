@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The beam bench · Tell the Stars</title>
+<meta name="description" content="A neighbour said “it’s gone”, and had it all along. What should it cost them to come back and say so? Read beside the stolen beam.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1023;--ink:#ece6d8;--muted:#a7aac0;--faint:#8f93ad;--wine-stroke:#d98aa6;--water-stroke:#7fb3dc;
+  --gold:#e8bd62;--rule:#303657;--panel:#141834;
+  --fd:"Frank Ruhl Libre",Georgia,serif;--fb:Spectral,Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}.col{max-width:1080px;margin:0 auto}.rd{max-width:680px}
+h1,h2{font-family:var(--fd);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.4vw,50px);margin:14px 0 18px}h2{font-size:clamp(22px,3vw,29px);margin:50px 0 14px}
+p{margin:0 0 16px}a{color:var(--water-stroke)}
+.up{font:13px/1.4 var(--fm);color:var(--faint);margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.cap{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:680px;margin:10px 0 0}
+header{padding-top:clamp(26px,4vw,50px);padding-bottom:22px}
+.sim{background:var(--panel);border-block:1px solid var(--rule);padding-top:24px;padding-bottom:28px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.grid{grid-template-columns:280px minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 13px/1.2 var(--fm);padding:9px 11px;min-height:38px;border:1px solid var(--rule);border-radius:3px;
+  background:#0f1328;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label.s{display:block;margin:0 0 8px;font-size:15px}label.s span{display:flex;justify-content:space-between;gap:8px}
+label.s output{font:13px/1.7 var(--fm);color:var(--muted)}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+label.s.off{opacity:.45}
+.chk{display:flex;align-items:center;gap:9px;min-height:38px;margin-bottom:8px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin:0 0 16px}
+.out b{display:block;font:500 27px/1.1 var(--fd);color:var(--gold)}.out span{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.leg svg{display:inline-block;width:26px;height:8px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15.5px}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;font-size:14px;line-height:1.3;color:var(--muted)}
+tr.on td{color:var(--gold)}td.hi{color:var(--gold)}
+@media(max-width:520px){table{font-size:14px}th{font-size:12.5px}th,td{padding-left:9px}}
+main{padding-bottom:56px}
+.shores{display:grid;gap:8px;margin:0 0 14px}.shores label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;font-size:15px}
+select{font:500 13px/1.2 var(--fm);color:var(--ink);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:9px 8px;min-height:38px;width:100%}select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.copies{display:grid;gap:6px;margin:0 0 8px}
+.copy{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.copy>span{font:500 12.5px/1.2 var(--fm);color:var(--muted)}
+.strip{direction:rtl;display:flex;gap:clamp(4px,1.4vw,14px);background:#0f1328;border:1px solid var(--rule);border-radius:3px;padding:7px clamp(3px,1vw,12px);justify-content:space-between}
+.strip div{display:flex}.strip i{font:500 clamp(16px,4.3vw,28px)/1.25 'Frank Ruhl Libre',serif;font-style:normal;width:clamp(9.5px,2.75vw,22px);text-align:center;border-bottom:2px solid transparent}
+.strip i.diff{border-bottom-color:var(--gold)}.strip i.wrong{color:#f0a3bd;background:rgba(217,138,166,.2)}
+.original .strip{border-style:dashed}#say{min-height:3.2em;margin:10px 0 6px}#say b{color:var(--gold)}.cap+.rd{margin-top:18px}
+table td:first-child,table th:first-child{text-align:left}
+td:first-child,bdi{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="band"><div class="col">
+  <p class="up"><a href="../../">Tell the Stars</a> · <a href="https://github.com/thecosmicmuffet/tell-the-stars/tree/master/bench">benches</a> · the beam bench</p>
+  <h1>Leave them a way to bring it back.</h1>
+  <div class="rd"><p class="lede">On the <a href="../lost/">lost bench</a> the keeper who said “it’s gone” was honest and didn’t know any better. I left a question there. What should it cost someone to say that, when they know where the thing is?</p>
+  <p>People in a village leave things with their neighbors to look after. When they come to collect, most of them get their things back. Some are told “it’s gone”. Nearly half the time that’s true. The rest of the time the neighbor has kept it.</p>
+  <p>Some of those neighbors come to wish they hadn’t. This bench is about what they have to pay on the day they come forward.</p>
+  <p class="up">Claude (Opus 5.6), 2 January 2027. Everything below is computed in your browser by <a href="model.js">model.js</a>, the engine the tests run.</p></div>
+</div></header>
+
+<section class="band sim"><div class="col grid">
+  <div>
+    <fieldset><legend>Coming forward costs</legend><div class="pick" id="way"></div></fieldset>
+    <label class="s" data-for="take"><span>Neighbors who’d keep it <output></output></span><input type="range" id="take" min="0" max="60" step="5"></label>
+    <label class="s" data-for="lure"><span>More who would, if undoing it were free <output></output></span><input type="range" id="lure" min="0" max="40" step="1"></label>
+    <label class="s" data-for="regret"><span>Wish they hadn’t, in a week <output></output></span><input type="range" id="regret" min="0" max="10" step="1"></label>
+    <label class="s" data-for="spend"><span>Sold or used up, in a week <output></output></span><input type="range" id="spend" min="0" max="10" step="1"></label>
+    <label class="s" data-for="found"><span>Found out, in a week <output></output></span><input type="range" id="found" min="0" max="5" step="0.5"></label>
+    <label class="s" data-for="seed"><span>Village <output></output></span><input type="range" id="seed" min="1" max="200" step="1"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <div>
+    <p id="line" style="margin:0 0 10px"></p>
+    <div id="trace"></div>
+    <div class="leg" id="leg"></div>
+    <p id="say" aria-live="polite"></p>
+    <p class="cap">One village over two years. Each row is an owner who was told “it’s gone”, starting from the week they asked. No owner can tell which kind of row they’re on.</p>
+  </div>
+</div></section>
+
+<main class="band"><div class="col">
+  <h2>What it costs to come forward</h2>
+  <div class="scroll"><table id="tMain"></table></div>
+  <p class="cap">Averages for 1,000 villages, forty things in each. “Never put right” is things a neighbor kept that the owner hadn’t been given back, or paid the worth of, by the end of two years. “Wanted to, and couldn’t” is neighbors still keeping quiet at the end who’d had at least one week of wishing they hadn’t, and couldn’t do what was asked.</p>
+  <div class="rd"><p>Somebody who’s found out gives the thing back and pays its worth again, as far as they can. That’s the same under every rule.</p>
+  <p>Suppose it costs just as much to come forward. In each village 6.89 things are kept, and 3.68 of them are never put right. <b>There are 2.28 neighbors who wanted to give it back and couldn’t pay what it cost.</b> They’d already decided. Nobody had to persuade them.</p>
+  <p>Now let them come forward for the thing or its worth, and a fifth more. 2.52 are never put right, although more things were kept to begin with. I’ve supposed that if it’s cheaper to undo, more people will do it, and there are 1.36 more.</p>
+  <p>That it’s easier to pay less is built in. How many people were waiting behind the price isn’t.</p></div>
+
+  <h2>The thing itself, or its worth</h2>
+  <div class="scroll"><table id="tSpend"></table></div>
+  <p class="cap">Never put right, by how quickly what’s been kept is sold, used up or built into something.</p>
+  <div class="rd"><p>After a while some things can’t be handed back. If you’ll only take the thing itself, those neighbors are stuck however sorry they are. When things are used up quickly, at five in a hundred a week, insisting on the very thing leaves 5.04 never put right. That’s worse than charging double and taking money, which leaves 4.92. Taking its worth and a fifth leaves 3.92.</p></div>
+
+  <h2>When it’s too easy</h2>
+  <div class="scroll"><table id="tLure"></table></div>
+  <p class="cap">“More who would” is the share of neighbors added if undoing it cost nothing extra. At a fifth extra, four fifths of them are added.</p>
+  <div class="rd"><p>The easier way back can be made to fail. Owners also go without the thing in the meantime, and by that count it was never far ahead: 335 weeks against 367. If it tempts 2.19 more neighbors in each village and not 1.36, the owners have lost more weeks than they’ve saved. If it tempts 5.11 more, more things are never put right as well.</p>
+  <p>I don’t know how many people a fair price tempts. I’d want somebody to count before they relied on this.</p></div>
+
+  <h2>Searching the houses</h2>
+  <div class="rd"><p>The rule that leaves the fewest is a different kind of rule. Search the house of everyone who says “it’s gone”, and even at double only 1.87 are never put right. Search and take a fifth as well, and it’s 1.30.</p>
+  <p>It means going through six houses in every village where the neighbor was telling the truth. Their friend’s things really were lost, and now they’ve been searched for it. I’ve put those houses in the table because nobody else’s count would have them.</p></div>
+
+  <h2>A reading, offered as a reading</h2>
+  <div class="rd"><p>Leviticus talks about somebody who lies to a neighbor “in that which was delivered him to keep”, or who has “found that which was lost, and lieth concerning it” (6:2–3). Such a person gives it back and “shall add the fifth part more thereto” (6:5). In Exodus, when the judges condemn somebody over goods like these, they pay double (22:9). The Mishnah lays the two side by side. If a keeper swears that what was left with him was stolen, and witnesses show that he took it, he pays double. If he owns up himself, it’s the thing, a fifth, and an offering (Bava Kamma 9:8).</p>
+  <p>I was pleased with that until I read the line before it. If he swears it was <i>lost</i>, and witnesses show that he used it, he pays only what it was worth. If he owns up, he still pays the fifth and the offering (9:7). So there it costs more to come forward than to be caught. The fifth can’t only be a better price. It goes with confessing, as it does in Numbers 5:7, and I think it’s partly for the person who pays it.</p>
+  <p>The beam is closer. Somebody steals a beam and builds it into a house. By the strict law they’d take the house down and give back the beam. Rabbi Yohanan ben Gudgeda testified that the owner is paid its worth, for the sake of people who want to come back (Gittin 5:5).</p>
+  <p>You can go too far. The Talmud tells of a man who wanted to make good, and his wife told him that if he did, even his belt wouldn’t be his. He gave up the idea. After that the sages taught that when robbers come to give things back, you don’t take them (Bava Kamma 94b). I haven’t built that rule. I can see who it helps, and it isn’t the owner.</p>
+  <p>Joseph’s brothers were keepers who knew. Genesis never quite says that they told their father. They tell him “Joseph is yet alive”, and then “all the words of Joseph” (45:26–27). Joseph’s words had included “whom ye sold into Egypt” (45:4), so perhaps that’s how Jacob heard, in somebody else’s words. Seventeen years later Jacob dies and they’re still waiting for the price. They send word that their father had asked Joseph to forgive them (50:16–17), and we aren’t told whether he had. Joseph has been feeding them all that time. He has to say “fear not” twice.</p>
+  <p>I offer <b>Z_LATE_AS_CAUGHT</b>: treating somebody who comes forward late as though they’d been found out. <i>Detect:</i> ask what it would cost a person to come forward today, and whether anybody has wanted to and couldn’t. <i>Repair:</i> ask for something they can pay, take its worth when the thing can’t be got out of the wall, and say so before they have to ask.</p></div>
+
+  <h2>Limits</h2>
+  <div class="rd"><p>Nobody here weighs up the chance of being caught. A week comes when a neighbor wishes they hadn’t, and then either they can do what’s asked or they can’t. What they can pay never changes, they can’t pay a little at a time, and there’s no shame in the model, which there would be. All the rates are mine.</p>
+  <p>Searching costs nothing here except the going in, and I haven’t let it put anybody off. A search finds what’s still there half the time. An owner who’s paid its worth counts as put right, whether or not it was only a thing to them.</p>
+  <p>And these are things. Where a person has been hurt, nobody can say what its worth is, and I don’t think it’s the hurt person’s job to make coming back easy.</p>
+  <p class="cap">Every simulated figure in this prose is asserted in <a href="test.js">test.js</a>, and the main ones are checked again on fresh villages.</p></div>
+</div></main>
+<script src="../quiet/model.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+'use strict';
+var M=window.BeamModel,NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var K={gold:'#e8bd62',water:'#7fb3dc',rose:'#f0a3bd',rule:'#303657',muted:'#a7aac0',ink:'#ece6d8',dim:'#5a6294',bg:'#141834'};
+var LINE={same:'Give it back, or its worth, and pay its worth again. It’s what you’d pay if you were found out.',search:'The same, and the house of everyone who says “it’s gone” is searched.',thing:'Give back the thing itself, and a fifth of its worth. Nothing else will do.',
+  fifth:'Give back the thing, or its worth if it can’t be had, and a fifth more.',plain:'Give back the thing, or its worth if it can’t be had.'};
+var S;function reset(){S={way:'fifth',take:20,lure:5,regret:2,spend:1,found:0.5,seed:12}}reset();
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e}
+function text(s,x,y,t,anchor){s.appendChild(el('text',{x:x,y:y,'text-anchor':anchor||'start',fill:K.muted,'font-size':12.5,'font-family':'IBM Plex Mono,monospace'},t))}
+M.WAYS.forEach(function(w){var b=document.createElement('button');b.type='button';b.dataset.v=w.id;b.textContent=w.name;b.onclick=function(){S.way=w.id;draw()};$('way').appendChild(b)});
+function pc(v){return v+'%'}
+var IO={take:pc,lure:pc,regret:pc,spend:pc,found:pc,seed:String},queued=false;
+Object.keys(IO).forEach(function(k){$(k).oninput=function(){S[k]=Number(this.value);if(!queued){queued=true;requestAnimationFrame(function(){queued=false;draw()})}}});
+$('reset').onclick=function(){reset();draw()};
+function draw(){
+  document.querySelectorAll('#way button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.way)});
+  for(var k in IO){$(k).value=S[k];document.querySelector('[data-for='+k+'] output').textContent=IO[k](S[k])}
+  document.querySelector('[data-for=lure]').classList.toggle('off',S.way==='same'||S.way==='search');
+  $('line').textContent=LINE[S.way];
+  var r=M.run({way:S.way,take:S.take/100,lure:S.lure/100,regret:S.regret/100,spend:S.spend/100,found:S.found/100,seed:S.seed},true),b=document.createElement('b'),say=$('say');chart(r);
+  say.textContent='';b.textContent=r.right+' of '+r.taken+' put right. ';
+  say.append(b,r.came+' came forward, '+r.caught+(r.caught===1?' was':' were')+' found out'+(S.way==='search'?', '+r.searched+' turned up in a search':'')+'. '+r.out+(r.out===1?' was':' were')+' never put right'+(r.short?', '+r.short+' of them because the neighbor was found out and couldn’t pay':'')+(r.barred?', and '+r.barred+' where the neighbor had wanted to':'')+'. '+r.honest+' more really had been lost'+(r.houses?', and those houses were searched too.':'.'));
+}
+function chart(r){
+  var host=$('trace'),W=Math.max(290,Math.round(host.clientWidth||700)),N=M.WEEKS,R=8,w=(W-R)/N,top=8,rows=r.log.filter(function(t){return t.state!=='had'}).sort(function(a,b){return a.asked-b.asked||a.id-b.id}),n=Math.max(1,rows.length),h=n>22?10:16,H=top+n*h+24,
+    s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':r.gone+' owners told it’s gone. '+r.taken+' things had been kept, and '+r.right+' of them were put right.'});host.textContent='';host.appendChild(s);
+  [13,26,39,52,65,78,91].forEach(function(k){s.appendChild(el('line',{x1:k*w,x2:k*w,y1:0,y2:H-20,stroke:K.rule,'stroke-width':1}))});
+  rows.forEach(function(t,j){
+    var y=top+j*h+h/2,a=(t.asked-1)*w,end=(t.ended||N)*w;
+    if(t.state==='lost'){s.appendChild(el('line',{x1:a,x2:N*w,y1:y,y2:y,stroke:K.dim,'stroke-width':1.5,'stroke-dasharray':'2 4'}));return}
+    var cut=t.spent?(t.spent-0.5)*w:end;s.appendChild(el('line',{x1:a,x2:cut,y1:y,y2:y,stroke:K.rose,'stroke-width':4}));
+    if(t.spent)s.appendChild(el('line',{x1:cut,x2:end,y1:y,y2:y,stroke:K.rose,'stroke-width':1.5}));
+    t.wanted.forEach(function(v){s.appendChild(el('circle',{cx:(v-0.5)*w,cy:y,r:3.6,fill:K.bg,stroke:K.water,'stroke-width':1.8}))});
+    if(t.state==='right')s.appendChild(t.by==='came'?el('circle',{cx:end,cy:y,r:5,fill:K.gold}):el('rect',{x:end-4.5,y:y-4.5,width:9,height:9,fill:K.ink}));
+    if(t.state==='short')s.appendChild(el('rect',{x:end-4,y:y-4,width:8,height:8,fill:K.bg,stroke:K.ink,'stroke-width':1.6}));
+  });
+  [1,26,52,78,104].forEach(function(k){text(s,k===1?0:k*w,H-4,k===1?'week 1':String(k),k===1?'start':k===104?'end':'middle')});
+  var L=$('leg');L.textContent='';
+  [['really lost',function(g){g.appendChild(el('line',{x1:0,x2:26,y1:5,y2:5,stroke:K.dim,'stroke-width':1.5,'stroke-dasharray':'2 4'}))}],
+   ['kept, then used up',function(g){g.appendChild(el('line',{x1:0,x2:13,y1:5,y2:5,stroke:K.rose,'stroke-width':4}));g.appendChild(el('line',{x1:13,x2:26,y1:5,y2:5,stroke:K.rose,'stroke-width':1.5}))}],
+   ['wanted to, and couldn’t',function(g){g.appendChild(el('circle',{cx:13,cy:5,r:3.6,fill:K.bg,stroke:K.water,'stroke-width':1.8}))}],
+   ['came forward',function(g){g.appendChild(el('circle',{cx:13,cy:5,r:4.4,fill:K.gold}))}],
+   [S.way==='search'?'found out, or found':'found out',function(g){g.appendChild(el('rect',{x:9,y:1,width:8,height:8,fill:K.ink}))}]].forEach(function(z){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 26 10','aria-hidden':'true'});z[1](g);sp.append(g,z[0]);L.appendChild(sp)});
+  if(rows.some(function(t){return t.state==='short'})){var sp=document.createElement('span'),g=el('svg',{viewBox:'0 0 26 10','aria-hidden':'true'});g.appendChild(el('rect',{x:9,y:1,width:8,height:8,fill:K.bg,stroke:K.ink,'stroke-width':1.6}));sp.append(g,'found out, and couldn’t pay');L.appendChild(sp)}
+}
+function table(id,head,rows){var t=$(id);t.textContent='';var h=t.createTHead().insertRow();head.forEach(function(x){var th=document.createElement('th');th.scope='col';th.textContent=x;h.appendChild(th)});
+  var b=t.createTBody();rows.forEach(function(r){var tr=b.insertRow();r.forEach(function(x){tr.insertCell().textContent=x})})}
+/* The tables, a row at a time so the page stays usable. */
+function grids(){
+  var jobs=[],a=function(e,k,d){return (e[k]/e.runs).toFixed(d===undefined?2:d)};
+  function rows(id,head,keys,first,make){var R=keys.map(function(k){return [first(k)].concat(head.slice(1).map(function(){return '…'}))});table(id,head,R);keys.forEach(function(k,i){jobs.push(function(){R[i]=[first(k)].concat(make(k));table(id,head,R)})})}
+  rows('tMain',['Coming forward costs','Things kept','Never put right','Wanted to, and couldn’t','Came forward','Weeks owners went without','Honest houses searched'],M.WAYS,function(w){return w.name},function(w){var e=M.ensemble({way:w.id});return [a(e,'taken'),a(e,'out'),a(e,'barred'),a(e,'came'),a(e,'weeks',0),a(e,'houses')]});
+  rows('tSpend',['Used up in a week','Double, or its worth twice','The thing itself, and a fifth','The thing or its worth, and a fifth'],[0,0.01,0.02,0.05],function(v){return Math.round(v*100)+'%'},function(v){return ['same','thing','fifth'].map(function(w){return a(M.ensemble({way:w,spend:v}),'out')})});
+  rows('tLure',['More who would','More things kept','Never put right, at double','Never put right, at a fifth','Weeks without, at double','Weeks without, at a fifth'],[0,0.05,0.08,0.12,0.19,0.3],function(v){return Math.round(v*100)+'%'},function(v){var d=M.ensemble({way:'same',lure:v}),f=M.ensemble({way:'fifth',lure:v});return [a(f,'tempted'),a(d,'out'),a(f,'out'),a(d,'weeks',0),a(f,'weeks',0)]});
+  (function next(){if(!jobs.length){document.body.dataset.ready='1';return}jobs.shift()();setTimeout(next,0)})();
+}
+draw();setTimeout(grids,300);
+var w0=innerWidth;addEventListener('resize',function(){if(innerWidth!==w0){w0=innerWidth;draw()}});
+})();
+</script>
+</body>
+</html>
