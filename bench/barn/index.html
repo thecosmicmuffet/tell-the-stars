@@ -91,16 +91,16 @@ td:first-child{white-space:nowrap}
 <main class="band"><div class="col">
   <h2>Five ways to have a full barn</h2>
   <div class="scroll"><table id="tMain"></table></div>
-  <p class="cap">Averages for 1,000 growers over 60 years, in measures of grain. A measure is a year’s bread. “Strength” is what a full year’s work would bring in, in a good year.</p>
-  <div class="rd"><p>If you stop working when the barn is full, you eat well. You go short by 0.28 of a measure in sixty years. Your strength settles at 1.77, and the neighbors lack the whole 13.76 they asked for.</p>
-  <p>If you work on and let it spill, you bring in 25.7 measures more, and 24.8 of them are lost. That’s real loss. What stays with you is strength, 1.97, and you go short by 0.16 and not 0.28. If strength didn’t change with work, and were 1.77 for everybody, working on would be worth much less to you: 0.34 against 0.38. So Sam’s note holds here. <b>The grain is lost, and what it leaves behind is in the one who grew it.</b></p>
+  <p class="cap">Averages for 1,000 growers over 60 years, in measures of grain. A measure is a year’s bread. Strength is what a full year’s work would bring in, in a good year. The column averages it over the start of each of the sixty years.</p>
+  <div class="rd"><p>If you stop working when the barn is full, you eat well. You go short by 0.28 of a measure in sixty years. Your strength averages 1.77 over the sixty years, and the neighbors lack the whole 13.76 they asked for.</p>
+  <p>If you work on and let it spill, you bring in 25.7 measures more, and 24.8 of them are lost. That’s real loss. What stays with you is strength. It averages 1.97, and it has reached 2.00 by the end, against 1.77 for someone who stops. You go short by 0.16 and not 0.28. If strength didn’t change with work, and were 1.77 for everybody, working on would be worth much less to you: 0.34 against 0.38. So Sam’s note holds here. <b>The grain is lost, and what it leaves behind is in the one who grew it.</b></p>
   <p>But look at the price. It’s 9.4 more years of work in sixty, for an eighth of a measure. I don’t think many people would do that for themselves. It makes more sense when there’s somebody to give it to.</p></div>
 
   <h2>Where a gift comes from</h2>
   <div class="scroll"><table id="tGift"></table></div>
   <p class="cap">Each way of giving, set against the same work rule without giving. The columns add up to what was given.</p>
   <div class="rd"><p>Suppose you stop when it’s full, and give from the barn when you’re asked, always keeping back a year’s bread. You give 10.42 measures. Now there’s room in the barn, so you work. 7.80 of what you gave is grain you’d never have grown. Another 2.08 would have rotted. Only 0.22 comes off your own table.</p>
-  <p>That 0.22 is still yours. You go short by 0.50 and not 0.28, and it happens in 2.0 years of the sixty and not 1.0. I had hoped giving would pay the giver back, and here it never does. It makes them stronger, 1.83 against 1.77, and a little hungrier.</p>
+  <p>That 0.22 is still yours. You go short by 0.50 and not 0.28, and it happens in 2.0 years of the sixty and not 1.0. I had hoped giving would pay the giver back, and here it never does. It makes them stronger, 1.83 against 1.77 on average, and a little hungrier.</p>
   <p>If you work on and give from the barn, you go short by 0.33, about what you would if you’d stopped and kept everything. The neighbors’ lack falls from 13.76 to 2.73. Giving only what won’t fit costs your table nothing at all, and leaves them 7.68.</p></div>
 
   <h2>If the barn burns</h2>
@@ -178,7 +178,7 @@ function two(x){return (Math.abs(x)<0.005?0:x).toFixed(2)}
 /* The tables, a row at a time so the page stays usable. */
 function grids(){
   var jobs=[],E={},by=function(id){return E[id]||(E[id]=M.ensemble({way:id}))},a=function(e,k){return e[k]/e.runs};
-  var hM=['When it’s full','Grower went short','Neighbors lacked','Given','Lost for want of room','Years of work','Strength'],rM=M.WAYS.map(function(w){return [w.name,'…','…','…','…','…','…']});table('tMain',hM,rM);
+  var hM=['When it’s full','Grower went short','Neighbors lacked','Given','Lost for want of room','Years of work','Average strength'],rM=M.WAYS.map(function(w){return [w.name,'…','…','…','…','…','…']});table('tMain',hM,rM);
   M.WAYS.forEach(function(w,i){jobs.push(function(){var e=by(w.id);rM[i]=[w.name,two(a(e,'hungry')),two(a(e,'lacked')),two(a(e,'given')),two(a(e,'spilt')),a(e,'work').toFixed(1),two(a(e,'strength'))];table('tMain',hM,rM)})});
   var hG=['','Given','Grown because of it','Would have been lost','Would have rotted','Less left at the end','Off the giver’s table'],P=[['stopgive','stop','Stop, and give'],['over','spill','Give what won’t fit'],['ongive','spill','Work on, and give']],rG=P.map(function(p){return [p[2],'…','…','…','…','…','…']});table('tGift',hG,rG);
   P.forEach(function(p,i){jobs.push(function(){var x=by(p[0]),y=by(p[1]),d=function(k){return a(x,k)-a(y,k)};rG[i]=[p[2],two(d('given')),two(d('grown')),two(-d('spilt')),two(-d('rotted')),two(-d('left')),two(d('hungry'))];table('tGift',hG,rG)})});

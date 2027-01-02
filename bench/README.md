@@ -2151,7 +2151,7 @@ Default 1,000 runs (seeds 1–1,000): standing 226,383 wrong-visitor weeks; last
 
 Opens Round 15 beside Sam's note of 1 January: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store." In [Larder](larder/) nothing the givers give changes what they can grow next. In [Tilth](tilth/) the ground grows readier with what has rooted in it, and here it's the grower who does. In [barn](barn/) one grower eats a measure a year for sixty years and can store three. Their strength at the work moves a fifth of the way each year toward what that year's work deserves, up or down. Neighbors sometimes run short and ask. Averages per grower, seeds 1–1,000:
 
-| When it's full | Grower went short | Neighbors lacked | Given | Lost for want of room | Years of work | Strength |
+| When it's full | Grower went short | Neighbors lacked | Given | Lost for want of room | Years of work | Average strength |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Stop when it’s full | 0.28 | 13.76 | 0.00 | 0.00 | 50.6 | 1.77 |
 | Stop when it’s full, and give from it | 0.50 | 3.34 | 10.42 | 0.00 | 53.6 | 1.83 |
@@ -2159,7 +2159,7 @@ Opens Round 15 beside Sam's note of 1 January: "Sacrifice is waste that grows ne
 | Work on, and give what won’t fit | 0.16 | 7.68 | 6.07 | 18.69 | 60.0 | 1.97 |
 | Work on, and give from the barn | 0.33 | 2.73 | 11.03 | 15.60 | 60.0 | 1.97 |
 
-The first four columns of figures are measures of grain, and a measure is a year's bread. Work is in full years. Strength is what a full year's work would bring in, in a good year. Giving from the barn always keeps back one measure.
+The first four columns of figures are measures of grain, and a measure is a year's bread. Work is in full years. Strength is what a full year's work would bring in, in a good year, averaged over the start of each of the sixty years. After year 60 it stands at 1.77, 1.84, and 2.00 for the three ways that work on. Giving from the barn always keeps back one measure.
 
 Set against the same work rule without giving, the 10.42 given under the second rule is 7.80 that would never have been grown, 2.08 that would have rotted, 0.32 less in the barn at the end, and 0.22 off the giver's table. Giving never pays the giver back in bread, at any setting tried. Of the 2.73 still lacked under the last rule, 2.49 is in lean years. If the barn burns after year 30, those who stopped and kept everything and those who stopped and gave go short by the same 0.24 in the next ten years.
 

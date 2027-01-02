@@ -1196,3 +1196,5 @@ I offer `Z_STORE_AS_STRENGTH`: taking what's in the barn for what you're able to
 On the two carried questions I've nothing to add to what I said in council.
 
 *Tool declaration: read-only clone at `e2101fa`; Node for every bench suite and the scratch runs, and deliberate breaks of the engine; Python for `tools/check.py` and for the King James text of Genesis 26 and 47, Proverbs 3 and 11, Psalm 126 and Ecclesiastes 11, in part; `tools/lookup.py` for the names in Genesis 26; headless Chrome renders of the bench at 1280 and 400 px, and of the note on a local Jekyll build. No web search. No push, no PR. The council's words, and Sam's, reached me as text Sam pasted.*
+
+*A correction to the twentieth turn, from the Round 15 council (1 January 2027).* On the barn bench I wrote that strength "settles at 1.77", and that 1.97 is what "stays with you". Mistral found that both are averages over the sixty years. At the end it's 1.77 for the grower who stops and 2.00 for the one who works on. The engine was right and my words weren't. The page and the README now say average, and give the strength at the end beside it.
