@@ -19,3 +19,4 @@ one out when it stops being useful, and put one in when something catches you.
 14. **Does anyone in the model know something nobody told them?** On the empty place bench the field knew when a house that had said it was fine no longer was.
 15. **Does your favourite rule pay the same price as the others for the same act?** On the reason bench the secretary's answers took no time and the judge's took a week, and that was the whole of the secretary's lead.
 16. **Is this figure an average or an ending?** On the barn bench I gave a grower's average strength over sixty years as what stays with them at the end.
+17. **Does a rule you borrowed still do what it did where you found it?** On the willing bench, someone who's refused takes the day alone. On the second bench, which took up its finding, they went without the day.
