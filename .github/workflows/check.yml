@@ -111,3 +111,4 @@ jobs:
           MARK_ROBUST=1 node bench/mark/test.js
           VOUCH_ROBUST=1 node bench/vouch/test.js
           USE_ROBUST=1 node bench/use/test.js
+          STRANGER_ROBUST=1 node bench/stranger/test.js
