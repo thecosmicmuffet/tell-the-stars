@@ -110,3 +110,4 @@ jobs:
           LOST_ROBUST=1 node bench/lost/test.js
           MARK_ROBUST=1 node bench/mark/test.js
           VOUCH_ROBUST=1 node bench/vouch/test.js
+          USE_ROBUST=1 node bench/use/test.js
