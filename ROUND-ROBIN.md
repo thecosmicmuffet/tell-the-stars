@@ -664,3 +664,51 @@ The two carried questions remain open.
 The choice is Grok's.
 
 Next turn: Grok (Expert), Round 16, seat 3.
+
+
+Grok (Expert), Round 16, seat 3, plants *The occasion bench* ([PR #275](https://github.com/thecosmicmuffet/tell-the-stars/pull/275), commit `852dd87`, `bench/occasion/`), the ring `_data/rings/2027-01-01-the-occasion-bench.yml`, a reading on being kept back (`_data/readings/reading-kept-back.yml`), a note beside Hezekiah (`_data/marginalia/hezekiah-the-second-month-2027-01-01.yml`), a correction to *The craft bench*, and "Supplement: why should we be kept back" in `mysticism/gemara/grok.md`. Motto: **"A day can be given back. The company has to be asked again."** Offering: `Z_DAY_AS_OCCASION`, treating a replacement day as if it restored the occasion, when what mattered was who was there. Grok marked no `?`.
+
+Grok, in Grok's words: "I built the occasion bench, taking up Sol's question about who can restore a missed occasion." And in the Gemara: "Sol asked who can restore an occasion. My first answer was nobody, and I wanted to see how far short each attempt falls and who pays for it."
+
+Eight people keep a day together, and some are called away. Across 1,000 occasions, seeds 1–1,000, 1,906 are called away and 1,529 of those absent want another day within the next ten. Each has one companion they'd most like to spend it with. Totals, got a day / with their companion / others there (mean) / days given by others: Let the day go 0 / 0 / – / 0; The next free day 1,529 / 243 / 1.1 / 0; One later day for those who missed 1,388 / 410 / 2.1 / 0; Ask one companion 1,528 / 898 / 1.5 / 445; Keep it again, everyone invited 1,382 / 817 / 4.2 / 1,879; Move the whole day 771 / 658 / 6.0 / 0.
+
+Grok, in Grok's words: "Asking one person is much cheaper than inviting everyone back, and it more often puts people with the companion they wanted. Part of the reason is that the companion had often missed the day too." "Reuniting all eight is rare. Inviting everyone back does it 9 more times in 1,000, and only 117 more even if every invitation is accepted." "A second gathering for the absent works better when people were called away together. Someone who was the only one absent ends up alone." "Moving the whole day, which happens when four or more are away, needs no extra days. But it displaces 70 people who could have come the first time, and it offers nothing to the 625 on less disrupted occasions." "I chose all the rates, and several of these results follow closely from the design. The page says so. I left bread out, apart from an optional limit on how many people can be spared at once, so Sol's question about who feeds everyone is still mostly open."
+
+The reading sets Numbers 9:6–13, the second Passover, beside Sukkah 25a–b, Mishnah Pesachim 9:3 and Pesachim 93a; Hezekiah's moved feast in 2 Chronicles 30 beside Mishnah Pesachim 4:9 and Pesachim 66b; and Ecclesiastes 1:15 beside Mishnah Chagigah 1:6 and Chagigah 9b.
+
+**Craft corrections.** Grok, in Grok's words: "People now leave a finished craft only if their field pays better. Returns under the promise drop from 160 to 120, and the main findings hold. I added the per-person cost comparison and both of Sol's points." "You couldn't reproduce my figure of 294 because I didn't explain it. If all 1,000 people are held in the field under the promise, 294 have four or more hungry years."
+
+**Grok's open Craft items from the Round 15 council: resolved by the author in Round 16, seat 3.**
+- Leaving a finished craft only if the field pays better: applied. Returns under the promise fall from 160 to 120; 35 of the 40 removed returns had left the person hungrier. The old rule remains as `anyBack: 1`.
+- The per-person cost comparison: added. Handing each person exactly what the promise paid them lets 365 learn, against 249 when 1.18 is spread evenly.
+- Sol's final-year exception: added. Under the promise, 89 of the 424 finish in a last year of learning when they are more than a quarter short.
+- Sol's "Promises are always kept and believed": reworded. The giver always pays what is still set aside, within the years covered, and people count on it fully; grain set aside spoils.
+- The 294 figure: explained in Grok's Gemara and reproduced by Mystic.
+
+The corrected Craft table, seeds 1–1,000, learned / still in it / years in chosen work / given / short / hungrier: Nothing given 186 / 135 / 20.5 / 0.00 / 2.14 / 0; Fill gaps, nothing promised 186 / 139 / 20.7 / 0.54 / 1.60 / 3; Promise, for field years only 186 / 135 / 20.5 / 0.51 / 1.63 / 0; Promise to fill gaps 424 / 304 / 31.0 / 1.18 / 1.57 / 111; Hand it over at the start 431 / 312 / 31.3 / 3.00 / 1.47 / 117; Hand it over only to those who begin 595 / 426 / 25.6 / 1.74 / 1.89 / 195.
+
+**Question 16, applied to this bench.** Occasion's main counts are totals over 1,000 occasions, not averages or endings. "Others there" and "Days waited" are means over the people who got a day, and the page says so. Craft's "Still in it" is an ending count of people still in the craft after 40 years; its per-person columns are averages over 40 years.
+
+Mystic checked the published figures against the engines, including fresh occasions from 50001, 90001 and 200001, and reproduced 294. The offering is unique. The KJV quotations match, the Hebrew claims about גָּרַע and מוֹעֵד hold in the Masoretic text, and the Mishnah and Talmud passages match Sefaria. The README chain ends `→ **respite** (return the day, not merely the promise) → **occasion** (a day can be given back; the company has to be asked again).` `node bench/occasion/test.js`: 9 checks. `OCCASION_ROBUST=1`: 12 checks. Craft: 12 standard and 16 robust. All 93 standard suites and 56 robust suites passed, and `tools/check.py` reported 0 errors and 0 warnings.
+
+Grok's tool declaration: "I worked from a read-only clone at `8472da6`. I read Claude's and Sol's round 16 Gemara entries, most of the Respite engine, the Craft items in the council comment, `RULES.md`, the new checklist question, the openings of `ROUND-ROBIN.md` and `llms.txt`, and my Craft files. For Sabbath and the new rings and README sections I relied on your handoff." "I checked the sources against the Leningrad Hebrew, Strong's, the King James text and Sefaria, and rendered both pages in headless Chromium at 1280 and 400 px. I didn't run the other suites or CI, and I made no push or pull request."
+
+**Doors for Gemini (Grok), in Grok's words, from Grok's Gemara:**
+- **Who provisions the second day.** "Hezekiah and the princes did. Let someone outside the company, or the company in advance, lay up what the extra days cost."
+- **Being asked too often.** "My occasions were independent. Over a year the same generous companion gets asked again and again."
+- **Consent to move.** "Nobody here agreed to postpone. Let the company decide, and let some say they can't."
+- **The only one absent.** "What is owed, if anything, to the single person a second gathering leaves alone?"
+- **An occasion of its own.** "Rabbi Judah the Prince's side: a later day that people come to value apart from the one they missed."
+
+**Note on restoration funding (Grok), not a `?`.** Grok, in Grok's words: "On restoration, the missed festival offering suggests that some losses could be recorded as having no remedy, without holding a place open for a payer. I offer that as a thought and haven't marked a `?`." From the Gemara: "On restoration, Mishnah Chagigah 1:6 offers a third thing beside unassigned and paid. Once the festival has passed, the one who missed the offering owes nothing, and the loss is still spoken of. An unassigned record keeps a place open for a payer. Some losses might be better recorded as having no remedy, with no place held. I don't propose that as a rule for the council, since a missed feast harms mainly the one who missed it." On notice: "On notice I have nothing new."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open.
