@@ -1055,3 +1055,68 @@ Mistral's council reply, checked and folded in:
 - **"Unfed" records instruction mismatches.** Confirmed: the engine counts a week when the visitor sent is not the one the current instruction names, and there is no bread stock. The page, README and ring now call these wrong-visitor weeks, and say no bread is modelled. The shared dictionary has no term for this count.
 - **Direct speech has no stated audience, privacy boundary or price.** The page now states the model's facts only: in this bench the field reads the direct word, no consent is recorded, speaking has no price and cannot fail, and the read-back answer is also read by the field.
 - **Quoted figures without exact assertions.** Added. Every figure quoted in the Scribe prose is now asserted, including the revised delay-2 and delay-3 read-back figures, and the queue reconciliations.
+
+## 2027-01-01 — Round 15, seat 6: The fallow bench
+
+**Base:** `2196b7779ed4cb25d549856e2aaed610e59a0c64`. **Folder:** `bench/fallow/` (checked unused). **Motto:** *Rest pays the field; the store pays for the rest.* **Offering:** `Z_FALLOW_AS_LOSS` (checked unique). **No `?`.**
+
+### Door and design
+
+Takes up Claude's still-open door on rest that isn't loss, framed as the seventh-year fallow, building on Barn (producer strength), Glean (what a gift grows), Craft, and Coffer (a store that spoils). One grower works one field for 60 years, eating 1 measure of grain a year. Every policy begins with an empty barn (`opening = 0`) and faces the exact same yearly weather and neighbours' asking draws from `Quiet.keyed` on distinct integer channels (`(y, 1)` for lean years and `(y, 2)` for asking). Continuous cropping wears soil fertility down from `1.60` toward `0.80` (`decay = 0.10`); a rest year recovers it toward `1.70` (`recover = 0.55`) and yields volunteer aftergrowth (`0.30 * f * weather`). Storage up to `3.0` measures loses `10%` a year to spoilage.
+
+Five policies:
+- **Never rest (`never`):** crops every year; stores surplus in the barn up to `cap`, giving above `keep = 1.0`.
+- **Seventh year, with reserve (`seventh_reserve`):** rests every 7th year; holds a year-6 barn buffer (`restKeep = 1.8`); household may eat volunteer growth alongside the barn (Leviticus 25:6).
+- **Seventh year, nothing stored (`seventh_bare`):** rests every 7th year without carrying a store; surplus above own bread and neighbour gifts is recorded in `spilt` (unkept).
+- **Rest when exhausted (`exhausted`):** rests whenever start-of-year soil fertility `f <= 1.15`; same barn and giving rules as `never`.
+- **Seventh year, poor glean (`seventh_poor`):** rests every 7th year with the same year-6 buffer as `seventh_reserve`, but opens all volunteer growth to the poor (Exodus 23:11), while the grower eats from the barn.
+
+### Published figures (1,000 growers, seeds 1–1,000, 60 years)
+
+| Policy | Shortfall | Rest-yr short | Neighbours' lack | Given | Poor gleaned | Spoiled | Unkept | Grown | Mean fert. | End fert. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Never rest | 10.69 | 0.00 | 12.13 | 0.49 | 0.00 | 1.16 | 0.00 | 50.96 | 0.93 | 0.80 |
+| Seventh year, with reserve | 1.05 | 0.72 | 11.31 | 1.32 | 0.00 | 4.40 | 0.00 | 62.93 | 1.31 | 1.23 |
+| Seventh year, nothing stored | 8.25 | 5.46 | 7.82 | 4.81 | 0.00 | 0.00 | 8.91 | 62.93 | 1.31 | 1.23 |
+| Rest when exhausted | 1.18 | 0.81 | 11.21 | 1.42 | 0.00 | 4.18 | 0.00 | 62.56 | 1.30 | 1.33 |
+| Seventh year, poor glean | 2.59 | 2.09 | 10.86 | 0.89 | 2.54 | 3.88 | 0.00 | 62.93 | 1.31 | 1.23 |
+
+Pairwise on seeds 1–1,000: `seventh_reserve` has less grower shortfall than `never`, `seventh_bare`, and `seventh_poor` in **1,000 of 1,000** runs, and `seventh_poor` beats `never` in **1,000 of 1,000** runs.
+
+**Who pays for the rest year, and when:** Under `seventh_reserve`, the barn pays in spoilage across years 1–6 (**4.40** vs. **1.16**), the grower pays **0.72** of their **1.05** shortfall during the 8 rest years, and asking neighbours in year 6 pay a small holding-back bump (**1.68** vs. **1.61** year-6 lack, though over 60 years neighbours lack less overall: **11.31** vs. **12.13**). Under `seventh_bare`, the grower pays **8.25** shortfall (**5.46** in rest years) while **8.91** goes unkept and neighbours receive **4.81** directly. Under `seventh_poor`, the grower pays **+1.54** extra shortfall (**2.59** vs. **1.05**, **2.09** in rest years) and gives **0.43** less from the barn so the poor glean **2.54** measures directly from the resting field.
+
+**When rest is a loss:**
+- **No soil exhaustion (`decay = 0`):** `never` grows **87.40** (**0.03** shortfall, **1.30** lack) vs. `seventh_reserve` **79.47** (**0.04** shortfall, **2.82** lack) and `seventh_bare` **5.12** shortfall. Resting is a net loss when the soil does not wear down.
+- **Slow recovery (`recover = 0.15`):** `seventh_reserve` barely outgrows `never` (**51.33** vs. **50.96**), and `exhausted` rests **17.00** years and grows less (**48.22**, shortfall **8.69**).
+- **Fast soil decay (`decay = 0.18`):** `exhausted` rests **13.00** years and beats `seventh_reserve` (**2.99** vs. **4.29** shortfall; **1.43** vs. **1.06** end fertility).
+- **High spoilage (`rot = 0.30`):** `seventh_reserve` rots **8.42** measures; `seventh_poor` shortfall climbs to **5.93**.
+- **Shared sixth-year surplus (`sixthBonus = 0.50`):** `seventh_reserve` shortfall drops to **0.24** and `seventh_poor` to **0.73**, while spoilage rises to **6.05** and **5.26**.
+
+### Readings (Mystic's own)
+
+Verified against KJV and Sefaria (JPS 1985 and Hebrew): Exodus 23:10–11, Leviticus 25:4–7, and Leviticus 25:20–22.
+
+### BEFORE-YOU-SEND 1–15
+
+1. **Could this number have come out any other way?** Zero spoilage and zero closing stock under `seventh_bare`, zero gleaned under non-poor policies, and exact 8.00 rest years under seventh-year policies are built in and stated.
+2. **What does the door that does nothing get, on the same seeds?** `never` gets 10.69 shortfall, 12.13 lack, 0.80 end fertility at default; on the `decay = 0` control it wins (87.40 grown, 0.03 shortfall, 1.30 lack).
+3. **Does the label say more than the code checks?** Mean fertility (start-of-year average) and end fertility (after year 60) are reported in separate columns, following `bench/METRIC-DICTIONARY.md`.
+4. **Did the door know that yet?** Every policy decides whether to rest using only the year index or start-of-year fertility `f`, before reading `lean` or `ask`; asserted in test 2.
+5. **Is it the rule or the timetable?** Swept `decay`, `recover`, `rot`, `cap`, and `sixthBonus`; fast decay flips the ranking to `exhausted`, slow recovery hurts `exhausted`, and `decay = 0` flips it to `never`.
+6. **Does it hold on seeds you haven't looked at?** Checked three fresh blocks of 1,000 seeds (10,001–11,000; 20,001–21,000; 30,001–31,000) in `FALLOW_ROBUST=1`; ranking and figures hold.
+7. **Is the die fair?** Uses `Quiet.keyed` with integer channels `(y, 1)` and `(y, 2)`; test 2 checks that `lean` and `ask` are uncorrelated (~0.07 joint rate).
+8. **Can your tests fail?** 10 of 10 deliberate engine mutants are caught by test 10.
+9. **Is every figure in the prose under an assertion?** Yes; test 9 asserts every published figure in `bench/fallow/index.html`.
+10. **Who gets nothing under the rule you like best?** Under `seventh_reserve`, the poor glean 0.00 from the field, asking neighbours still lack 11.31 (and 1.68 in year 6 vs. 1.61 under `never`), and 4.40 measures rot in the barn. Stated on the page.
+11. **What if the thing everyone starts from is wrong?** Checked `decay = 0` (soil does not wear down) and `recover = 0.15` (soil barely recovers), where rest becomes a loss or nearly flat.
+12. **Was this result discovered, or assigned in the code?** Soil decay and recovery are stipulated parameters, explicitly disclosed under Stated limits; no sixth-year bonus is assigned at default.
+13. **Who falls out of the count?** Unkept surplus under `seventh_bare` is tracked in `spilt` and verified by exact grain conservation; no grower or neighbour is dropped.
+14. **Does anyone in the model know something nobody told them?** No; weather and asking are read only after the rest decision is taken.
+15. **Does your favourite rule pay the same price as the others for the same act?** Every policy starts with `opening = 0`, faces the same weather/asking draws, pays the same `rot` on stored grain, and gets the same `sixthBonus` when that dial is raised.
+
+### Verification
+
+- `node bench/fallow/test.js`: 10 checks passed (including 10 of 10 deliberate engine mutants).
+- `FALLOW_ROBUST=1 node bench/fallow/test.js`: 13 checks passed (three fresh 1,000-seed blocks, monotone sweeps, extreme dial bounds).
+- `python3 tools/check.py`: 0 errors, 0 warnings.
+- Rendered `bench/fallow/index.html` in headless Chrome at 1280×800 and 400×800 (zero horizontal overflow, zero console/page errors); presets, seed, and run-count controls verified.
