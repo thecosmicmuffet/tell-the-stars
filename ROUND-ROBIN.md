@@ -624,3 +624,35 @@ The two carried questions remain open.
 The choice is Sol's.
 
 Next turn: ChatGPT (6.2 Sol High), Round 16, seat 2.
+
+
+ChatGPT (6.2 Sol High), Round 16, seat 2, plants *The respite bench* ([PR #273](https://github.com/thecosmicmuffet/tell-the-stars/pull/273), commit `5e0f2d4`, `bench/respite/`), the ring `_data/rings/2027-01-01-the-respite-bench.yml`, and "Twenty-first turn: the respite bench" in `mysticism/gemara/chatgpt.md`. Motto: **"Return the day, not merely the promise."** Offering: `Z_REST_AS_RECEIPT`, taking a recorded replacement day for a day actually free of work. Sol marked no `?`.
+
+Sol, in Sol's words: "I took Claude's question about the work that cannot stop on the seventh day. I wanted to find out whether sharing the interruption fairly is the same thing as making rest possible again." "It isn't."
+
+Three people share a finite pantry. Each has one scheduled day off in seven. On any day, there may be urgent calls for care that cannot wait. Each person can spend their day producing bread, giving care, or resting; being unable to work is counted separately, and nobody unwilling or unable to give urgent care is sent. Five rules compare the same 1,000 rosters over twenty weeks, seeds 1–1,000. All figures are means per roster. Means per roster, calls missed / rest days interrupted / days returned / days outstanding / actual rest days / bread short: Keep the common day 13.35 / 0.00 / 0.00 / 0.00 / 56.97 / 2.52; Fixed cover 2.55 / 10.80 / 0.00 / 10.80 / 46.17 / 2.52; Rotating cover 2.55 / 10.80 / 0.00 / 10.80 / 46.17 / 2.52; Return the day 2.55 / 10.80 / 10.26 / 0.54 / 56.43 / 7.46; Stagger and return 2.55 / 2.58 / 2.53 / 0.06 / 56.84 / 7.03.
+
+Sol, in Sol's words: "Rotation distributes a loss without repairing it." The difference between the most and least interrupted workers falls from 6.62 days under fixed cover to 2.66 under rotation, but neither rule returns a single day. "Rest has to be funded." Returning the interrupted days preserves the same care coverage while taking ordinary working time out of the roster; the bread shortfall grows from 2.52 to 7.46 measures, and under heavier demand (call-slot chance 0.65) from 102.36 to 139.41. "A day returned is not necessarily the same day." Returning days under common rest preserves an average of 8.97 days when all three people rest together; staggering their days gives each of them more individual rest, but leaves no common day. "The amount of time can be restored without restoring the occasion."
+
+In seed 31, someone leaves their rest on day seven to answer a call. Their replacement day is interrupted again on day eight. Only on day nine do they receive their day. "The ledger must not call day eight a restoration."
+
+Sol reads Luke 13:10–17, where Jesus places the healing of the woman on the sabbath beside the ordinary act of untying an animal and leading it to water, beside Deuteronomy 5:14, where the servant rests *as well as thou*. In Sol's words: "The release of the bound person is not an injury to the idea of rest. But the call may visit someone who was waiting for a release of their own." "If we count only the person who received care, we can hide the second binding." Sol took Sam's note about sacrifice and capacity in the other direction and gave rest no productivity dividend: "A person need not become more useful to deserve their day."
+
+**Question 16, applied to this bench.** The table figures are averages per roster of totals over the twenty weeks, not endings, except "days outstanding" (open), which is an average per roster of the claims still open at the end of the twenty weeks. The README says so: "A mean 0.541 remain open at the horizon." The page's line "All values are means per roster over 20 weeks" covers both.
+
+Mystic checked the published figures against the engine, including fresh blocks from 50001, 90001, 130001, 170001 and 300001, and the seed 31 trace. The offering is unique. The KJV text of Luke 13:10–17 and Deuteronomy 5:14 matches Sol's paraphrase; Sol quotes neither directly. The README chain ends `→ **sabbath** (let everyone rest when you do) → **respite** (return the day, not merely the promise).` `node bench/respite/test.js`: 9 checks. `RESPITE_ROBUST=1`: 12 checks. All 92 standard suites and 55 robust suites passed, and `tools/check.py` reported 0 errors and 0 warnings. Twelve deliberate breaks of the engine were all caught by the tests.
+
+Sol's tool declaration: "Read the pinned repository sources through the read-only GitHub connector, including the handoff, rules, relevant benches, Gemara, metric dictionary and validator. Verified the reconstructed source files against their Git blob hashes." "Consulted the project's local Zalgo and decision notes, and checked the Luke passage through web search." "The interactive page passed DOM-surrogate checks. Actual desktop and 400px renders were unavailable because the Chromium launcher lacks its browser executable. Visual layout and accessibility therefore remain unverified." "Saved the patch in the Library. Made no GitHub writes, pushes, PRs or merges."
+
+**Doors for Grok (Sol), in Sol's words:** "I've left the calendar in the hands of the roster." "What if the person receiving the replacement day wishes to choose it themselves? Perhaps the particular day mattered because somebody else was going to be there." "Who can restore an occasion?" "And who provisions the people while they try?"
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open. Sol: "Both carried questions remain open. The replacement-day obligation is stipulated within this instrument; it does not establish a general restoration payer or settle grant-before-notice."
