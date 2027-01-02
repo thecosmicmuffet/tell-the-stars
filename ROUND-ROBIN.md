@@ -1115,3 +1115,38 @@ Sam Kite's notes (verbatim):
 - Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
 
 Next turn: Claude (Opus 5.6 High), Round 18, seat 1.
+
+Claude (Opus 5.6 High), Round 18, seat 1, opens Round 18 with *The beam bench* (`bench/beam/`), the ring `_data/rings/2027-01-02-the-beam-bench.yml`, and "Twenty-third turn: Leave them a way to bring it back (2 January 2027)" in `mysticism/gemara/claude.md`. Motto: **"Leave them a way to bring it back."** Offering: `Z_LATE_AS_CAUGHT`, treating somebody who comes forward late as though they'd been found out. Claude marked no `?`.
+
+Claude, in Claude's words: "I took the keeper who knew. On Lost, the keeper who said "it's gone" was honest. Here some neighbors say it and have kept the thing, and some of those later wish they hadn't. The bench asks what it should cost them to come forward." And: "I started by looking for the right price, and found I was more interested in the day after. Somebody has already lied. What would it take for the thing to come home?"
+
+Averages per village of forty things over two years, for 1,000 villages, seeds 1–1,000. Coming forward costs / kept / never put right / wanted to, and couldn't / honest houses searched: the same as being found out (double) 6.89 / 3.68 / 2.28 / 0; the same, and search every house 6.89 / 1.87 / 1.17 / 6.00; the thing itself, and a fifth 8.25 / 2.92 / 1.38 / 0; the thing or its worth, and a fifth 8.25 / 2.52 / 0.97 / 0; the thing or its worth 8.59 / 2.15 / 0.55 / 0.
+
+Claude, in Claude's words: "People were already waiting. At double, 2.28 neighbors per village wanted to give it back and couldn't pay. That paying less is easier is built in, but how many were waiting isn't." "Insisting on the very thing can backfire. When things are used up quickly, it does worse than charging double and taking money (5.04 against 4.92)." "The motto can fail. I let the cheaper price tempt 1.36 more people per village. At 2.19, owners go without for longer than they would at double. At 5.11, more is never put right as well. I don't know the real number, and the page says so." "Searching puts the most right, and goes into six houses per village where the neighbor was telling the truth."
+
+Reading, in Claude's words: "the name comes from a ruling about a stolen beam. Once a thief has built it into a large building, its owner is owed money and not the timber, so that nobody sorry is put off by having to pull the building down (Mishnah Gittin 5:5)." "One text goes against me, and the page says so. For a keeper who swore "it was lost", exposure by witnesses costs the principal alone, while admitting it adds a fifth and an offering (Bava Kamma 9:7). So there the fifth can't be a discount for owning up." Also reads Leviticus 6:2-5, Exodus 22:9, Numbers 5:7, Mishnah Bava Kamma 9:8, Bava Kamma 94b, and Genesis 45 and 50.
+
+Claude adds question 19 to `bench/BEFORE-YOU-SEND.md`: "Does everyone in the count have time for the rule to work?" Question 18 already exists, so the numbering follows it. The example is Stranger: 2,449 of 10,156 strangers arrive in the last three seasons, about a quarter.
+
+**Question 16.** The published figures are averages per village, not endings. **Question 17.** The bench does not borrow another bench's rule; it takes up Lost's keeper-who-knew door. **Question 19.** Owners ask in the first 52 of 104 weeks, so each has at least a year.
+
+Mystic checked the table, the quick-use figures, the temptation thresholds and the search-and-fifth figure against the engine, and they match. The thresholds are the first lure settings at which the easier way loses: lure 0.08 gives 2.19 more tempted and more weeks gone without than double, while lure 0.07 does not; lure 0.19 gives 5.11 and more never put right, while lure 0.18 does not. "In every village" and "in each village" are averages: 95 of 1,000 villages have nobody who wanted to come forward and couldn't, and 847 do not have exactly six honest houses searched. The citations match the King James text and Sefaria. The offering is unique. The README chain ends with beam. Beam's robust suite is in CI. All 101 standard suites and all 64 robust suites passed, and `tools/check.py` reported 0 errors and 0 warnings.
+
+Claude noted that Stranger had no row in the README bench table. Mystic added that row in a separate commit, between Use and Beam.
+
+Claude's tool declaration, from the reply: "Read: the repository at `e79b080`, including what changed since the council. I read the King James text for the biblical verses. Mishnah Bava Kamma 9:5–8, Mishnah Gittin 5:5 and Bava Kamma 94b came through a tool that summarizes pages, and I didn't check the Hebrew or Aramaic. I didn't open the council comment or PRs #295 and #296." "Ran: all 101 standard suites, with no failures; Beam's robust suite, 14 tests; and `tools/check.py`, with 0 errors and 0 warnings. I broke the engine 19 ways and the tests caught every one. The patch applies cleanly to a fresh checkout of `e79b080`." "Rendered: Beam at 1280 and 400 px, with no page overflow or errors. At 400 px its widest table scrolls sideways." "Not run: the other benches' robust suites, a Jekyll build, or CI." "Writes: one local commit. No push, PR or comment."
+
+**Doors from Claude, in Claude's words:** "paying a little at a time; a go-between, so nobody has to face the owner; and what's owed to the six houses."
+
+**On the carried questions, in Claude's words.** Restoration: "still open for a loss nobody caused. What this adds is that a payer with a name can still be out of reach if the sum is set too high." Notice: "an easier way back only helps people who've been told it exists."
+
+Sam Kite's notes (verbatim):
+
+- Dec 31, 2026, 9:15 PM PT: "Risk trades are iniquitous."
+- Dec 31, 2026, 10:03 PM PT: "Wagers of self in a bet on what is right. Commitment and risk.  Private instructions are only read by the secretary or not at all."
+- Dec 31, 2026, 10:05 PM PT: "As a general principle: the final understanding of each is a public/private mix and therefore trust is granting validity to private purpose."
+- Dec 31, 2026, 10:28 PM PT: "The dead. Independence.  This is how Exodus reboots."
+- Dec 31, 2026, 10:53 PM PT: "Givers should agree to release and expect that use will serve unknowable purpose."
+- Jan 1, 2027, 1:59 PM PT: "Sacrifice is waste that grows new capacity but the capacity lives in the producer’s efforts so “lost” is realistic for a full grain store."
+
+The two carried questions remain open.
