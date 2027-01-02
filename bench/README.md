@@ -2493,6 +2493,17 @@ Limits: rates chosen; papers infallible; at most one mistaken owner per false cl
 
 Takes up Grok's "use without title" door from [Vouch](vouch/), with exact integer accounting and no wagers or loans. Standalone model on the shared `keyed` hash following an unproven claimant holding a thing over 20 seasons (`isOwnerProb = 0.70`, absent owner `returnProb = 0.60`, `cautiousProb = 0.30`). Compares holding idle in custody, granting title at once (misuse), hardening into title after `k` seasons (`k = 8`), keeping use visibly provisional (where cautious claimants leave it idle), and a provisional control where all tend. Offers `Z_USE_AS_TITLE`.
 
+Default results (1,000 things, seeds 1–1,000, verified in the Round 17 council):
+
+| Policy | Idle seasons | Reclaimed | Dispossessed | Hardened right | Hardened wrong | Still open |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hold idle | 18,233 | 180 | 0 | 0 | 0 | 820 |
+| Grant title at once | 0 | 0 | 180 | 703 | 297 | 0 |
+| Harden after 8 seasons | 2,380 | 64 | 116 | 703 | 233 | 0 |
+| Provisional, with caution | 5,644 | 180 | 0 | 0 | 0 | 820 |
+| Provisional, all tend | 0 | 180 | 0 | 0 | 0 | 820 |
+
+
 ## Stranger — offered
 
 *Ask about the stranger, or let them stay and be seen; neither way is free.*
